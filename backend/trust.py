@@ -2,13 +2,19 @@
 
 Compares an hourly subject series (a low-cost sensor, a model field, a
 strategy's predictions) with a reference series. Aggregation is to UTC days —
-the US EPA 2021 PM2.5 sensor performance targets are defined on 24-hour
-averages — keeping days with >= 18/24 paired hours (75%).
+the US EPA sensor performance targets are defined on 24-hour averages —
+keeping days with >= 18/24 paired hours (75%).
 
-EPA checks (daily means, regression of subject (y) on reference (x)):
+PM2.5 checks (daily means, regression of subject (y) on reference (x)):
     data completeness >= 75%, R^2 >= 0.70, slope within 1.0 ± 0.35,
     -5 <= intercept <= 5 µg/m³, RMSE <= 7 µg/m³ OR NRMSE <= 30% (either ok).
-This is an indicative comparison, not certification.
+PM10 checks: completeness >= 75%, R^2 >= 0.70, slope 1.0 ± 0.35,
+    NRMSE <= 30% (EPA applies no PM2.5-specific absolute RMSE or intercept
+    target to PM10 here).
+Both are indicative comparisons, not certification.
+
+Physically invalid negative concentrations are dropped before scoring and the
+count is reported in the result (`quality_filter`).
 
 Drift is an AeroLoop heuristic (not EPA): chronological halves of the daily
 series; drift_flag when |bias(second) - bias(first)| > max(2.0, 0.25 * mean
@@ -25,8 +31,24 @@ MIN_DAY_HOURS = 18  # 75% of 24
 
 STANDARD = ("US EPA 2021 PM2.5 sensor performance targets (24-h averages)"
             " — indicative comparison, not certification")
+STANDARD_PM10 = (
+    "US EPA-style PM10 sensor performance targets on 24-h averages "
+    "(completeness >= 75%, R2 >= 0.70, slope 1.0 +/- 0.35, NRMSE <= 30%; "
+    "no PM10-specific intercept or absolute-RMSE target applied)"
+    " — indicative comparison, not certification"
+)
+SPECIES = ("PM25", "PM10")
+
+QUALITY_FILTER_RULE = (
+    "pairs with a negative subject or reference concentration are dropped "
+    "before scoring (physically invalid value)"
+)
 
 Triple = Tuple[str, float, float]  # (iso_timestamp, subject, reference)
+
+
+def standard_for(species: str) -> str:
+    return STANDARD_PM10 if species == "PM10" else STANDARD
 
 
 def daily_means(triples: List[Triple]) -> List[Tuple[str, float, float, int]]:
@@ -62,9 +84,23 @@ def _ols(x: List[float], y: List[float]) -> Tuple[float, float]:
 
 
 def score_triples(triples: List[Triple],
-                  min_days: Optional[int] = None) -> Dict[str, Any]:
+                  min_days: Optional[int] = None,
+                  species: str = "PM25") -> Dict[str, Any]:
     """Full trust metrics for hourly (timestamp, subject, reference) triples."""
     min_days = TRUST_MIN_DAYS if min_days is None else min_days
+    if species not in SPECIES:
+        raise ValueError(f"unknown species {species}")
+    dropped = {"negative_subject": 0, "negative_reference": 0}
+    kept: List[Triple] = []
+    for ts, sv, rv in triples:
+        if sv is not None and sv < 0:
+            dropped["negative_subject"] += 1
+            continue
+        if rv is not None and rv < 0:
+            dropped["negative_reference"] += 1
+            continue
+        kept.append((ts, sv, rv))
+    triples = kept
     daily = daily_means(triples)
     n_days = len(daily)
     # completeness: valid days / days spanned by the daily record
@@ -119,12 +155,15 @@ def score_triples(triples: List[Triple],
         "r2_ge_0_70": r2 is not None and r2 >= 0.70,
         "slope_within_0_65_1_35": (
             slope is not None and 0.65 - 1e-6 <= slope <= 1.35 + 1e-6),
-        "intercept_within_pm5": (
-            intercept is not None and -5 - 1e-6 <= intercept <= 5 + 1e-6),
-        "rmse_le_7_or_nrmse_le_30pct": bool(
-            (rmse is not None and rmse <= 7)
-            or (nrmse is not None and nrmse <= 0.30)),
     }
+    if species == "PM10":
+        checks["nrmse_le_30pct"] = nrmse is not None and nrmse <= 0.30
+    else:
+        checks["intercept_within_pm5"] = (
+            intercept is not None and -5 - 1e-6 <= intercept <= 5 + 1e-6)
+        checks["rmse_le_7_or_nrmse_le_30pct"] = bool(
+            (rmse is not None and rmse <= 7)
+            or (nrmse is not None and nrmse <= 0.30))
     meets = all(checks.values())
 
     if n_days < min_days:
@@ -138,11 +177,18 @@ def score_triples(triples: List[Triple],
 
     return {
         "status": status,
+        "species": species,
         "daily_points": [
             {"day": d, "subject": s, "reference": r, "n_hours": n}
             for d, s, r, n in daily
         ],
-        "standard": STANDARD,
+        "standard": standard_for(species),
+        "quality_filter": {
+            "rule": QUALITY_FILTER_RULE,
+            "dropped": dropped,
+            "dropped_total": dropped["negative_subject"]
+            + dropped["negative_reference"],
+        },
         "n_days": n_days,
         "total_days": total_days,
         "completeness": completeness,

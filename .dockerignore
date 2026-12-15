@@ -1,0 +1,17 @@
+.git
+.github
+.vscode
+**/__pycache__
+**/*.pyc
+backend/.venv
+backend/.env
+node_modules
+video
+connectors
+submission
+docs
+data
+!seed
+.gitignore
+.dockerignore
+fly.toml

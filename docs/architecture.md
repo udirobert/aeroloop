@@ -37,7 +37,16 @@
 - **commitments.py** — SHA-256 commit-before-truth hash per prediction at save
   time; `commit_kind` ∈ live / simulated / hindcast (hindcast never claims
   pre-truth). `anchor_daily.py` builds daily Merkle batches → OpenTimestamps
-  + Base (`base_anchor.py`); `/anchors/*` endpoints serve proofs.
+  + Base (`base_anchor.py`); `/anchors/*` endpoints serve proofs. Live
+  proposals are appended as leaves after the prediction leaves, so earlier
+  published proof paths stay valid. `live_commitment(id)` serves the same
+  verification view for a live proposal.
+- **live.py** — live tournament: proposers see only stored truth, every
+  proposal (params/analysis/prompt hash) is hashed into a canonical payload,
+  and resolution scores committed params strictly on pairs stamped after
+  `tune_cutoff`. No auto-adoption: accuracy + Reppo gates still decide.
+  Failed proposer attempts persist with `commit_hash = NULL` and are never
+  presented as commitments.
 - **reference_sites.py** — empirical reference-site qualification. Probes every
   open site × species against the data endpoint (never metadata — it's wrong
   both ways); ≥75% hourly coverage over the window qualifies. Networks:
@@ -45,6 +54,9 @@
 - **trust.py** — subject-agnostic trust engine: daily-mean regression vs
   reference, US EPA 24-hr sensor targets (indicative, not certification) +
   AeroLoop drift heuristic → fit / drifting / unfit / insufficient_evidence.
+  Species-aware: PM2.5 keeps the absolute RMSE/intercept checks, PM10 uses
+  completeness/R²/slope/NRMSE only. Physically invalid negative
+  concentrations are dropped and counted (`quality_filter`).
   Subjects: `cams_raw`, `incumbent`.
 - **sensors/** — low-cost sensor adapters (listings + readings):
   `breathe_london.py` (400+ Clarity nodes, key-gated, OGL v3 attribution is
@@ -66,11 +78,15 @@
   errors, strategies (incl. `-rejected`), tournament_runs/proposals, anchors,
   reference_sites, sensors, sensor_readings, sensor_audits.
 - **main.py** — FastAPI: /predict, /ground-truth (LAQN-first), /evaluate,
-  /self-improve, /tournament (+/tournament/runs), /demo-day, /strategies,
-  /errors, /trust, /reference-sites, /colocation, /sensor-trust, /sensors,
-  /overview, /config (basemap tile URL), /map-data (slim aggregate for the
-  coverage map), /anchors (+build, upgrade-ots), /commitments/prediction/{id},
-  /commitments/recent, /wind-field, /aq-field, /fields-timeline, /scene-state,
+  /self-improve, /tournament (+/tournament/runs), /tournament/live
+  (+commit, /{id}, /{id}/resolve — admin-gated mutations), /demo-day,
+  /strategies, /errors, /trust, /reference-sites, /colocation, /sensor-trust,
+  /sensors, /overview, /config (basemap tile URL), /map-data (slim aggregate
+  for the coverage map), /anchors (+build, upgrade-ots),
+  /commitments/prediction/{id}, /commitments/recent,
+  /appendix/{uid}?species=&format=json|html (standalone printable
+  verification appendix; asserts OGL attribution when the reference is
+  Breathe London), /wind-field, /aq-field, /fields-timeline, /scene-state,
   dashboard (/), scene (/scene), /health.
 - **connectors/** (repo root) — TimeNet dataset connector
   (`aeroloop/pm-sensor-audit`): exports each audit window as a TimeF record

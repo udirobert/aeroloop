@@ -34,3 +34,6 @@ video/.thumbnails/
 connectors/.venv/
 connectors/.cache/
 connectors/registry/
+
+# deployment-local secrets (Fly admin token etc.)
+.env.local

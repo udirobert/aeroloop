@@ -10,6 +10,10 @@ It is location-agnostic: any sensor source, any reference network, the same
 trust engine. Live today: London (LAQN) and the Netherlands (RIVM Luchtmeetnet
 × sensor.community), with 22 sensor-vs-reference pairs scored.
 
+Public instance: **https://aeroloop.fly.dev/** (Fly.io; London region, single
+machine, SQLite + anchors on a volume — runbook in
+[`docs/deployment.md`](docs/deployment.md)).
+
 ## Quick start
 
 ```bash
@@ -40,6 +44,13 @@ A ①②③ guided tour pill walks first-timers from pair → proof → tourname
   qualifying proposals get a blind peer soundness review.
 - **Proves its history.** Every prediction is SHA-256 committed at save;
   daily Merkle roots anchor to OpenTimestamps and Base. Anyone can verify.
+- **Commits tournament proposals before their truth.** `POST
+  /tournament/live/commit` hashes each proposal into the same daily Merkle
+  batch, then scores it only on pairs stamped after the tune cutoff — no
+  post-hoc tuning, no auto-adoption.
+- **Hands out proof sheets.** `GET /appendix/{uid}?species=PM10&format=html`
+  renders one device's audit as a printable verification appendix (JSON with
+  a self-check `payload_sha256`).
 
 ## Docs
 
@@ -51,6 +62,12 @@ A ①②③ guided tour pill walks first-timers from pair → proof → tourname
 | [`docs/mozilla-incubator-plan.md`](docs/mozilla-incubator-plan.md) | Mozilla Human-Scale AI application plan |
 | [`docs/history.md`](docs/history.md) | Hackathon provenance: Ghost/TrueForge arcs |
 | [`docs/research/positioning-2026-11.md`](docs/research/positioning-2026-11.md) | Evidence base (42 sources) |
+| [`docs/kaggle-squares-in-squares.md`](docs/kaggle-squares-in-squares.md) | Kaggle plan: Squares in Squares packing optimization (deadline 2027-07-18) — certified-merge + audit-trail pattern applied to geometry |
+| [`docs/kite-serv-builder-rewards.md`](docs/kite-serv-builder-rewards.md) | Kite × SERV Builder Rewards evaluation: fit, gaps, smallest honest qualifying slice |
+| [`docs/kite-entry-prep.md`](docs/kite-entry-prep.md) | Entry prep: SERV provenance, x402 verify design, post drafts (owner sends) |
+| [`docs/deployment.md`](docs/deployment.md) | Fly.io runbook: volume, secrets, admin ops, mainnet switch |
+| [`docs/outreach/consultancy-emails.md`](docs/outreach/consultancy-emails.md) | Outreach drafts (consultancies, councils, Breathe London) — owner sends |
+| [`docs/timenet-status.md`](docs/timenet-status.md) | TimeNet/TSLM frozen 2026-12-13; unfreeze criteria |
 | [`AGENTS.md`](AGENTS.md) | Agent guide: commands, integrity rules, env vars |
 
 Submissions: [`SUBMISSION-OPENSERV.md`](SUBMISSION-OPENSERV.md) ·
@@ -58,9 +75,14 @@ Submissions: [`SUBMISSION-OPENSERV.md`](SUBMISSION-OPENSERV.md) ·
 
 ## Status
 
+- Public instance live at https://aeroloop.fly.dev/ (Fly.io): dashboard,
+  per-device verification appendices, live tournament (mutations admin-gated).
 - First real sensor-vs-reference audits done (NL, 1–9 Nov 2026): PM2.5
   4 fit / 3 drifting / 4 unfit; PM10 11/11 unfit — evidence in
   `submission/evidence/`.
 - 22,309-pair model hindcast audited and anchored on Base Sepolia.
-- Next: Breathe London sensors (key pending), public deployment, open
+- 2026-12-13 batch (96 leaves) anchored on **Base Sepolia and Base mainnet**
+  (mainnet tx `0xe2d246ed…7ef4cd`); `existed_by` reports the earliest
+  confirmed block time across chains.
+- Next: Breathe London sensors (key pending), first outreach sends, open
   tournament. Roadmap in [`docs/vision.md`](docs/vision.md#roadmap).

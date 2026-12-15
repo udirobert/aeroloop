@@ -63,7 +63,7 @@ async def audit(species: str, start: datetime, end: datetime
 
             triples = [(ts, sv, reference[ts]) for ts, sv in subject.items()
                        if ts in reference]
-            scored = trust.score_triples(triples)
+            scored = trust.score_triples(triples, species=species)
             db.save_sensor_audit({
                 "uid": uid, "species": species, "reference": ref_code,
                 "distance_m": c["distance_m"], "sensor_type": stype,
@@ -99,7 +99,7 @@ async def audit(species: str, start: datetime, end: datetime
         "colocation_max_m": colocation.COLOCATION_MAX_M,
         "sensor_source": "sensor.community archive CSVs (P1=PM10, P2=PM2.5)",
         "reference_source": "RIVM Luchtmeetnet open API",
-        "standard": trust.STANDARD,
+        "standard": trust.standard_for(species),
         "n_candidates": len(candidates),
         "results": results,
     }

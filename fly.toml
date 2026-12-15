@@ -1,0 +1,29 @@
+app = "aeroloop"
+primary_region = "lhr"
+kill_signal = "SIGINT"
+kill_timeout = "5s"
+
+[build]
+  dockerfile = "backend/Dockerfile"
+
+[env]
+  PYTHONUNBUFFERED = "1"
+  DATABASE_PATH = "/data/aeroloop.db"
+  ANCHORS_DIR = "/data/anchors"
+  TOURNAMENT_WINDOWS = "3"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "aeroloop_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

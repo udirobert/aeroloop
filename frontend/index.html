@@ -1009,7 +1009,11 @@
         <tr><td><code>${a.batch_date}</code></td><td>${a.n_leaves}</td>
         <td><code>${(a.root || '').slice(0, 12)}…</code></td>
         <td>${a.ots_status || '—'}</td>
-        <td>${a.base_tx ? `<a href="https://${a.base_chain_id === 84532 ? 'sepolia.' : ''}basescan.org/tx/${a.base_tx}" style="color:var(--beam)">${a.base_status || 'submitted'}</a>` : (a.base_status || '—')}</td>
+        <td>${(a.chains && a.chains.length)
+          ? a.chains.filter(c => c.explorer_url).map(c =>
+              `<a href="${c.explorer_url}" title="${c.status || ''}" style="color:var(--beam)">${c.network === 'base' ? 'mainnet' : (c.network || c.chain_id)}</a>`
+            ).join(' + ') || '—'
+          : (a.base_tx ? `<a href="https://${a.base_chain_id === 84532 ? 'sepolia.' : ''}basescan.org/tx/${a.base_tx}" style="color:var(--beam)">${a.base_status || 'submitted'}</a>` : (a.base_status || '—'))}</td>
         </tr>`).join('') : '<tr><td colspan="5" style="color:var(--faint)">No anchors yet.</td></tr>';
     }
 

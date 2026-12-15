@@ -47,8 +47,9 @@ def _client() -> httpx.Client:
     return httpx.Client(timeout=30)
 
 
-def _rpc(client: httpx.Client, method: str, params: list) -> Any:
-    url = os.getenv("BASE_RPC_URL", BASE_RPC_URL)
+def _rpc(client: httpx.Client, method: str, params: list,
+         url: Optional[str] = None) -> Any:
+    url = url or os.getenv("BASE_RPC_URL", BASE_RPC_URL)
     r = client.post(url, json={"jsonrpc": "2.0", "id": 1, "method": method,
                                "params": params})
     body = r.json()
@@ -61,15 +62,21 @@ def anchor_root(
     root_hex: str,
     receipt_timeout_s: float = RECEIPT_TIMEOUT_S,
     client: Optional[httpx.Client] = None,
+    chain_id: Optional[int] = None,
+    rpc_url: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Send the self-send anchor tx and poll for a receipt.
+
+    chain_id/rpc_url override the env defaults — used to put an already
+    published root on a second chain (e.g. Base mainnet after Sepolia).
 
     Returns {status, network, chain_id, tx_hash, block, block_time, error,
     explorer_url} with status in confirmed|submitted|failed|error|not_configured.
     block_time is the confirmed block's UTC timestamp (ISO 8601, Z) — the
     publicly provable "existed by" bound for the anchor.
     """
-    chain_id = _chain_id()
+    chain_id = _chain_id() if chain_id is None else chain_id
+    url = rpc_url or os.getenv("BASE_RPC_URL", BASE_RPC_URL)
     out: Dict[str, Any] = {
         "status": "error", "network": _network(chain_id), "chain_id": chain_id,
         "tx_hash": None, "block": None, "block_time": None, "error": None,
@@ -90,11 +97,11 @@ def anchor_root(
     client = client or _client()
     try:
         account = Account.from_key(key)
-        tip = int(_rpc(client, "eth_maxPriorityFeePerGas", []), 16)
-        hist = _rpc(client, "eth_feeHistory", ["0x1", "latest", [50]])
+        tip = int(_rpc(client, "eth_maxPriorityFeePerGas", [], url=url), 16)
+        hist = _rpc(client, "eth_feeHistory", ["0x1", "latest", [50]], url=url)
         base_fee = int(hist["baseFeePerGas"][-1], 16)
         nonce = int(_rpc(client, "eth_getTransactionCount",
-                         [account.address, "pending"]), 16)
+                         [account.address, "pending"], url=url), 16)
         data = DATA_PREFIX + bytes.fromhex(root_hex)
         tx = {
             "type": 2,
@@ -112,19 +119,21 @@ def anchor_root(
                 continue
             est_params[k] = hex(v) if isinstance(v, int) else (
                 "0x" + v.hex() if isinstance(v, bytes) else v)
-        est = _rpc(client, "eth_estimateGas", [est_params])
+        est = _rpc(client, "eth_estimateGas", [est_params], url=url)
         tx["gas"] = int(est, 16) if isinstance(est, str) else int(est)
 
         signed = Account.sign_transaction(tx, key)
         raw = getattr(signed, "raw_transaction", None) or signed.rawTransaction
         tx_hash = _rpc(client, "eth_sendRawTransaction",
-                       ["0x" + raw.hex() if isinstance(raw, bytes) else raw])
+                       ["0x" + raw.hex() if isinstance(raw, bytes) else raw],
+                       url=url)
         out["tx_hash"] = tx_hash
         out["explorer_url"] = _explorer_url(chain_id, tx_hash)
 
         deadline = time.monotonic() + receipt_timeout_s
         while time.monotonic() < deadline:
-            receipt = _rpc(client, "eth_getTransactionReceipt", [tx_hash])
+            receipt = _rpc(client, "eth_getTransactionReceipt", [tx_hash],
+                           url=url)
             if receipt is not None:
                 out["block"] = int(receipt["blockNumber"], 16)
                 out["status"] = ("confirmed"
@@ -133,7 +142,7 @@ def anchor_root(
                 if out["status"] == "confirmed":
                     try:
                         blk = _rpc(client, "eth_getBlockByNumber",
-                                   [hex(out["block"]), False])
+                                   [hex(out["block"]), False], url=url)
                         ts = int(blk["timestamp"], 16)
                         out["block_time"] = (
                             datetime.fromtimestamp(ts, timezone.utc)

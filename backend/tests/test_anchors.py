@@ -155,6 +155,87 @@ def test_admin_token_enforced(temp_db, monkeypatch, tmp_path):
         assert client.post("/anchors/upgrade-ots").status_code == 401
 
 
+def test_base_chain_override_mainnet(monkeypatch):
+    """chain_id/rpc_url override lets a published root go to Base mainnet."""
+    key = Account.create().key.hex()
+    monkeypatch.setenv("BASE_ANCHOR_PRIVATE_KEY", key)
+    sent = {}
+
+    def handler(req):
+        body = json.loads(req.content)
+        m = body["method"]
+        if m == "eth_maxPriorityFeePerGas":
+            result = hex(1)
+        elif m == "eth_feeHistory":
+            result = {"baseFeePerGas": [hex(1)]}
+        elif m == "eth_getTransactionCount":
+            result = "0x0"
+        elif m == "eth_estimateGas":
+            result = hex(30_000)
+        elif m == "eth_sendRawTransaction":
+            sent["data"] = body["params"][0]
+            result = "0x" + "bb" * 32
+        elif m == "eth_getTransactionReceipt":
+            result = {"blockNumber": "0x10", "status": "0x1"}
+        elif m == "eth_getBlockByNumber":
+            result = {"timestamp": "0x691a4f00"}
+        else:
+            raise AssertionError(m)
+        return httpx.Response(200, json={"jsonrpc": "2.0", "id": 1, "result": result})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    r = base_anchor.anchor_root("ab" * 32, client=client, chain_id=8453,
+                                rpc_url="https://rpc.main")
+    assert r["status"] == "confirmed"
+    assert r["chain_id"] == 8453
+    assert r["network"] == "base"
+    assert r["explorer_url"].startswith("https://basescan.org/tx/")
+
+    import rlp
+    raw = bytes.fromhex(sent["data"][2:])
+    fields = rlp.decode(raw[1:])
+    assert int.from_bytes(fields[0], "big") == 8453
+
+
+def test_anchor_chain_endpoint(temp_db, monkeypatch, tmp_path):
+    """A published root can be anchored on a second chain, both recorded."""
+    from fastapi.testclient import TestClient
+    import main
+
+    monkeypatch.setenv("ANCHORS_DIR", str(tmp_path / "anchors"))
+    monkeypatch.setenv("ADMIN_TOKEN", "t")
+    monkeypatch.setattr(commitments, "_ots_bin", lambda: None)
+
+    def fake_anchor(root_hex, receipt_timeout_s=120.0, client=None,
+                    chain_id=None, rpc_url=None):
+        return {"status": "confirmed", "network": "base", "chain_id": 8453,
+                "tx_hash": "0x" + "cd" * 32, "block": 42,
+                "block_time": "2026-12-13T18:00:00Z", "error": None,
+                "explorer_url": "https://basescan.org/tx/0x" + "cd" * 32}
+
+    monkeypatch.setattr(base_anchor, "anchor_root", fake_anchor)
+
+    with TestClient(main.app) as client:
+        assert client.post("/anchors/1/chains/anchor").status_code == 401
+        client.post("/demo-day?hours=4", headers={"X-Admin-Token": "t"})
+        day = db.get_predictions()[0]["committed_at"][:10]
+        built = client.post(f"/anchors/build?date={day}&force=true",
+                            headers={"X-Admin-Token": "t"}).json()
+        assert built["status"] == "built"
+        aid = built["id"]
+
+        r = client.post(f"/anchors/{aid}/chains/anchor?chain_id=8453",
+                        headers={"X-Admin-Token": "t"})
+        assert r.status_code == 200
+        assert [c["chain_id"] for c in r.json()["chains"]] == [8453]
+
+        v = client.get("/commitments/prediction/1").json()
+        assert v["existed_by"] == "2026-12-13T18:00:00Z"
+        assert v["anchor"]["chains"][0]["network"] == "base"
+        listed = client.get("/anchors").json()
+        assert listed[0]["chains"][0]["chain_id"] == 8453
+
+
 def test_blind_reppo_input(temp_db, monkeypatch, llm_spy):
     """The gate's eval text must not name the proposer or model."""
     monkeypatch.delenv("SERV_API_KEY", raising=False)

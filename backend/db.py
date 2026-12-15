@@ -116,6 +116,20 @@ def init_db() -> None:
             base_error TEXT,
             ots_error TEXT
         );
+        CREATE TABLE IF NOT EXISTS anchor_chains (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            anchor_id INTEGER NOT NULL,
+            chain_id INTEGER NOT NULL,
+            network TEXT,
+            tx_hash TEXT,
+            block INTEGER,
+            block_time TEXT,
+            status TEXT,
+            error TEXT,
+            explorer_url TEXT,
+            created_at TEXT NOT NULL,
+            UNIQUE(anchor_id, chain_id)
+        );
         CREATE TABLE IF NOT EXISTS reference_sites (
             code TEXT NOT NULL,
             species TEXT NOT NULL,
@@ -164,6 +178,27 @@ def init_db() -> None:
             audited_at TEXT NOT NULL,
             PRIMARY KEY (uid, species, window_start, window_end)
         );
+        CREATE TABLE IF NOT EXISTS live_commitments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            tune_cutoff TEXT NOT NULL,
+            tune_n INTEGER,
+            proposer TEXT NOT NULL,
+            label TEXT,
+            model TEXT,
+            uses_serv INTEGER,
+            status TEXT,
+            error TEXT,
+            params TEXT,
+            analysis TEXT,
+            prompt_sha256 TEXT,
+            commit_payload TEXT,
+            commit_hash TEXT,
+            resolved_at TEXT,
+            resolution TEXT,
+            anchor_id INTEGER,
+            provider_evidence TEXT
+        );
         """
     )
     cols = {r["name"] for r in c.execute("PRAGMA table_info(proposals)")}
@@ -182,6 +217,9 @@ def init_db() -> None:
     anch_cols = {r["name"] for r in c.execute("PRAGMA table_info(anchors)")}
     if "base_block_time" not in anch_cols:
         c.execute("ALTER TABLE anchors ADD COLUMN base_block_time TEXT")
+    live_cols = {r["name"] for r in c.execute("PRAGMA table_info(live_commitments)")}
+    if "provider_evidence" not in live_cols:
+        c.execute("ALTER TABLE live_commitments ADD COLUMN provider_evidence TEXT")
     c.commit()
     c.close()
 
@@ -562,6 +600,33 @@ def update_anchor(anchor_id: int, **fields: Any) -> None:
     c.close()
 
 
+def add_anchor_chain(anchor_id: int, result: Dict[str, Any],
+                     created_at: Optional[str] = None) -> None:
+    """Record one chain's tx for an anchor root (latest tx per chain wins)."""
+    c = _conn()
+    c.execute(
+        """INSERT OR REPLACE INTO anchor_chains
+           (anchor_id, chain_id, network, tx_hash, block, block_time, status,
+            error, explorer_url, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+        (anchor_id, result["chain_id"], result.get("network"),
+         result.get("tx_hash"), result.get("block"), result.get("block_time"),
+         result.get("status"), result.get("error"),
+         result.get("explorer_url"), created_at or _utcnow()),
+    )
+    c.commit()
+    c.close()
+
+
+def get_anchor_chains(anchor_id: int) -> List[Dict[str, Any]]:
+    c = _conn()
+    rows = c.execute(
+        "SELECT * FROM anchor_chains WHERE anchor_id=? ORDER BY created_at, id",
+        (anchor_id,),
+    ).fetchall()
+    c.close()
+    return [dict(r) for r in rows]
+
+
 def upsert_reference_site(s: Dict[str, Any]) -> None:
     c = _conn()
     c.execute(
@@ -694,3 +759,111 @@ def get_sensor_audits(species: Optional[str] = None) -> List[Dict[str, Any]]:
         d["score"] = json.loads(d["score"]) if d.get("score") else {}
         out.append(d)
     return out
+
+
+# ---------------------------------------------------------------------------
+# Live tournament commitments
+# ---------------------------------------------------------------------------
+
+_LIVE_JSON_FIELDS = ("params", "analysis", "resolution", "provider_evidence")
+
+
+def save_live_commitment(row: Dict[str, Any]) -> int:
+    """Persist one proposal committed before its future truth exists."""
+    c = _conn()
+    cur = c.execute(
+        """INSERT INTO live_commitments (created_at, tune_cutoff, tune_n,
+           proposer, label, model, uses_serv, status, error, params, analysis,
+           prompt_sha256, commit_payload, commit_hash, provider_evidence)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (
+            row["created_at"], row["tune_cutoff"], row.get("tune_n"),
+            row["proposer"], row.get("label"), row.get("model"),
+            int(bool(row.get("uses_serv"))), row.get("status"),
+            row.get("error"),
+            json.dumps(row.get("params")) if row.get("params") is not None else None,
+            json.dumps(row.get("analysis")) if row.get("analysis") is not None else None,
+            row.get("prompt_sha256"), row.get("commit_payload"),
+            row.get("commit_hash"),
+            json.dumps(row.get("provider_evidence"))
+            if row.get("provider_evidence") else None,
+        ),
+    )
+    c.commit()
+    rid = cur.lastrowid
+    c.close()
+    return rid
+
+
+def _decode_live(row: Dict[str, Any]) -> Dict[str, Any]:
+    d = dict(row)
+    for f in _LIVE_JSON_FIELDS:
+        if d.get(f) is not None:
+            d[f] = json.loads(d[f])
+    d["uses_serv"] = bool(d.get("uses_serv"))
+    return d
+
+
+def get_live_commitments(limit: int = 20) -> List[Dict[str, Any]]:
+    c = _conn()
+    rows = c.execute(
+        "SELECT * FROM live_commitments ORDER BY id DESC LIMIT ?", (limit,)
+    ).fetchall()
+    c.close()
+    return [_decode_live(r) for r in rows]
+
+
+def get_live_commitment(commit_id: int) -> Optional[Dict[str, Any]]:
+    c = _conn()
+    row = c.execute(
+        "SELECT * FROM live_commitments WHERE id=?", (commit_id,)
+    ).fetchone()
+    c.close()
+    return _decode_live(row) if row else None
+
+
+def update_live_resolution(commit_id: int, resolved_at: str,
+                           resolution: Dict[str, Any]) -> None:
+    c = _conn()
+    c.execute(
+        "UPDATE live_commitments SET status='scored', resolved_at=?, "
+        "resolution=? WHERE id=?",
+        (resolved_at, json.dumps(resolution), commit_id),
+    )
+    c.commit()
+    c.close()
+
+
+def get_unanchored_live(date: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Hashed live commitments not yet folded into a Merkle batch."""
+    q = "SELECT * FROM live_commitments WHERE commit_hash IS NOT NULL AND anchor_id IS NULL"
+    args: list = []
+    if date:
+        q += " AND substr(created_at, 1, 10)=?"
+        args.append(date)
+    q += " ORDER BY id"
+    c = _conn()
+    rows = c.execute(q, args).fetchall()
+    c.close()
+    return [dict(r) for r in rows]
+
+
+def set_live_anchor(anchor_id: int, ids: List[int]) -> None:
+    c = _conn()
+    c.executemany(
+        "UPDATE live_commitments SET anchor_id=? WHERE id=?",
+        [(anchor_id, i) for i in ids],
+    )
+    c.commit()
+    c.close()
+
+
+def get_anchor(anchor_id: int) -> Optional[Dict[str, Any]]:
+    c = _conn()
+    row = c.execute("SELECT * FROM anchors WHERE id=?", (anchor_id,)).fetchone()
+    c.close()
+    if not row:
+        return None
+    d = dict(row)
+    d["leaf_ids"] = json.loads(d["leaf_ids"]) if d.get("leaf_ids") else []
+    return d

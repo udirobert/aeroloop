@@ -43,4 +43,34 @@ The root is anchored twice:
   i.e. to `sha256(root_bytes)`.
 - **Base.** A self-send transaction carries calldata `"AEROLOOP1" + root` —
   check it on the explorer (`basescan.org` / `sepolia.basescan.org`) linked
-  from `GET /anchors`. Base Sepolia by default; see `.env.example`.
+  from `GET /anchors`. The same root can be anchored on more than one chain:
+  the anchor view lists every chain's tx under `chains`, and `existed_by` is
+  the **earliest confirmed** block time across them (a later mainnet tx never
+  weakens a bound already proven on Sepolia).
+
+## Live tournament proposals
+
+`POST /tournament/live/commit` asks every proposer using only truth already
+stored, then hashes a canonical payload per proposal —
+`{"v":1,"kind":"live-proposal", tune_cutoff, tune_n, incumbent_version,
+incumbent_params, proposer, model, uses_serv, analysis, params, prompt_sha256}`,
+sorted keys, no spaces. `GET /tournament/live/{id}` re-hashes the stored
+payload (`hash_matches`), and resolution scores the committed params only on
+pairs whose timestamp is strictly after `tune_cutoff`. Failed proposer
+attempts are stored with `commit_hash = NULL` and reported as
+`kind = "failed-attempt"` — they are never presented as commitments.
+
+Live proposals join the daily Merkle batch as leaves **after** the prediction
+leaves (`live_commitment_id` instead of `prediction_id` in the published
+record), so proofs published for earlier batches stay valid.
+
+## Verification appendix
+
+`GET /appendix/{uid}?species=PM25|PM10&format=json|html` returns one device's
+audit as a standalone sheet: identity, reference site, window, daily averages,
+EPA-style target checks, drift note, and the quality-filter counts. The JSON
+carries `payload_sha256` — the SHA-256 of the canonical JSON payload with the
+hash field itself excluded — so two copies can be compared byte-for-byte.
+Whenever the reference is Breathe London, every rendering asserts the OGL v3
+attribution.
+
