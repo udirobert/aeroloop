@@ -520,9 +520,17 @@ sensor/reference pairs**, all using the same future scoring window:
 | Round | Subject vs RIVM reference | Response freeze UTC | Channel | Anchor extrinsic | Anchor chain time UTC |
 |---|---|---:|---:|---|---|
 | `round1` | `sc:89661` vs `NL49680` | 17:13:11 | 0 | `8739570-0006` | 17:17:48 |
-| `round2-sc83819` | `sc:83819` vs `NL50011` | 17:32:23 | 1 | `8739648-0006` | 17:33:24 |
-| `round3-sc58553` | `sc:58553` vs `NL10937` | 17:32:27 | 2 | `8739650-0006` | 17:33:48 |
-| `round4-sc93588` | `sc:93588` vs `NL01493` | 17:32:30 | 3 | `8739652-0007` | 17:34:12 |
+| `round2f-sc83819` | `sc:83819` vs `NL50011` | 17:44:39 | 4 | `8739712-0006` | 17:46:12 |
+| `round3f-sc58553` | `sc:58553` vs `NL10937` | 17:44:42 | 5 | `8739708-0007` | 17:45:24 |
+| `round4f-sc93588` | `sc:93588` vs `NL01493` | 17:44:45 | 6 | `8739710-0006` | 17:45:48 |
+
+Every pretruth bundle in this wave records the current chain-registered Fly.io
+endpoints (`137.66.7.96:8918` and `137.66.7.96:8919`) as the miner URLs; no
+round in the scoring wave uses the retired ngrok endpoints.
+`submission/forward-rounds/chain-axon-validation-2026-12-25.json` reads the
+neurons back from chain and shows both configured URLs match the axon metadata
+published in blocks `8738908` and `8738910`, before response collection. New
+collections can enforce this before fan-out with `collect --verify-chain-axons`.
 
 The important evidence is timing plus immutability. Each chain commitment is
 the raw SHA-256 bytes of that round's `pretruth.json`; every inclusion block is
@@ -546,7 +554,9 @@ Relevant artifacts live in `submission/forward-rounds/`:
 - `pretruth.json` — immutable frozen response bundle;
 - `pretruth.json.ots` — pending OpenTimestamps receipt;
 - `chain-anchor.json` — Bittensor channel commitment submission, readback,
-  inclusion block, timestamp, timing proof, and verification commands.
+  inclusion block, timestamp, timing proof, and verification commands;
+- `chain-axon-validation-2026-12-25.json` — post-collection chain readback
+  proving the configured miner URLs match the published axons.
 
 The lifecycle is intentionally one-shot per round directory: `open` refuses to
 overwrite an existing `round.json`, and `collect` refuses to overwrite frozen
@@ -561,15 +571,15 @@ them into one weight decision:
 
 ```bash
 cd backend
-for round in round1 round2-sc83819 round3-sc58553 round4-sc93588; do
+for round in round1 round2f-sc83819 round3f-sc58553 round4f-sc93588; do
   .venv-subnet/bin/python -m aeroloop_subnet.forward_round score \
     --round-dir "../submission/forward-rounds/$round"
 done
 .venv-subnet/bin/python -m aeroloop_subnet.forward_aggregate \
   --round-dir ../submission/forward-rounds/round1 \
-  --round-dir ../submission/forward-rounds/round2-sc83819 \
-  --round-dir ../submission/forward-rounds/round3-sc58553 \
-  --round-dir ../submission/forward-rounds/round4-sc93588 \
+  --round-dir ../submission/forward-rounds/round2f-sc83819 \
+  --round-dir ../submission/forward-rounds/round3f-sc58553 \
+  --round-dir ../submission/forward-rounds/round4f-sc93588 \
   --miners ~/.local/share/aeroloop-ops/miners-chain.json \
   --set-weights --netuid 778 \
   --out ../submission/forward-rounds/aggregate-2026-12-26.json

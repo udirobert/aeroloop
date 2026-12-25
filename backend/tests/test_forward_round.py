@@ -234,3 +234,33 @@ def test_anchor_pretruth_publishes_and_records_channel_commitment(tmp_path, monk
     assert commitment["chain_timestamp"] == "2098-12-31T23:00:00+00:00"
     assert commitment["before_response_deadline"] is True
     assert commitment["before_holdout_start"] is True
+
+
+def test_chain_axon_validation_matches_configured_urls_to_neuron_metadata(monkeypatch):
+    neurons = [
+        {
+            "uid": 1,
+            "hotkey": "miner-a-hotkey",
+            "raw": {"axon_info": {"ip": 2302805856, "port": 8918, "block": 100}},
+        },
+        {
+            "uid": 2,
+            "hotkey": "miner-b-hotkey",
+            "raw": {"axon_info": {"ip": 2302805856, "port": 8919, "block": 101}},
+        },
+    ]
+    monkeypatch.setattr(fr, "_default_btcli_bin", lambda: "/tmp/btcli")
+    monkeypatch.setattr(fr, "_run_btcli_json", lambda argv, timeout_s=fr.BTCLI_TIMEOUT_S: neurons)
+    miners = [
+        {"id": "miner-a", "uid": 1, "hotkey": "miner-a-hotkey", "url": "http://137.66.7.96:8918"},
+        {"id": "miner-b", "uid": 2, "hotkey": "miner-b-hotkey", "url": "http://137.66.7.96:8919"},
+    ]
+
+    validation = fr.validate_miners_match_chain_axons(miners, netuid=778)
+
+    assert [row["matches_chain_axon"] for row in validation["rows"]] == [True, True]
+    assert validation["rows"][0]["chain_axon"] == "137.66.7.96:8918"
+
+    miners[1]["url"] = "http://4.tcp.eu.ngrok.io:28743"
+    with pytest.raises(ValueError, match="does not match chain axon"):
+        fr.validate_miners_match_chain_axons(miners, netuid=778)

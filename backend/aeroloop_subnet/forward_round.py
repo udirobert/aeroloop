@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import hashlib
+import ipaddress
 import json
 import os
 import shutil
@@ -18,6 +19,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
 
 import httpx
 
@@ -340,7 +342,7 @@ def _default_btcli_bin() -> Optional[str]:
     return str(local) if local.exists() else None
 
 
-def _run_btcli_json(argv: List[str], timeout_s: int = BTCLI_TIMEOUT_S) -> Dict[str, Any]:
+def _run_btcli_json(argv: List[str], timeout_s: int = BTCLI_TIMEOUT_S) -> Any:
     try:
         result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout_s)
     except subprocess.TimeoutExpired as exc:
@@ -351,11 +353,7 @@ def _run_btcli_json(argv: List[str], timeout_s: int = BTCLI_TIMEOUT_S) -> Dict[s
         document = json.loads(result.stdout)
     except json.JSONDecodeError as exc:
         raise RuntimeError(f"btcli did not emit JSON: {result.stdout[:300]}") from exc
-    if document is None:
-        return {}
-    if not isinstance(document, dict):
-        raise RuntimeError("btcli emitted JSON, but not an object")
-    return document
+    return {} if document is None else document
 
 
 def _btcli_base(
@@ -378,6 +376,77 @@ def _btcli_base(
 
 def _commitment_hex(document: Dict[str, Any]) -> str:
     return str(document.get("data") or "").lower().removeprefix("0x")
+
+
+def validate_miners_match_chain_axons(
+    miners: List[Dict[str, Any]],
+    *,
+    netuid: int,
+    network: str = "test",
+    wallet: str = "aeroloop-test-owner",
+    validator_hotkey: str = "owner",
+    wallet_path: str = "~/.bittensor/wallets",
+) -> Dict[str, Any]:
+    """Require configured miner URLs to match their current chain axon metadata."""
+    binary = _default_btcli_bin()
+    if not binary:
+        raise ValueError("btcli is unavailable; install the subnet environment or set BTCLI_BIN")
+    base = _btcli_base(
+        binary,
+        network=network,
+        wallet=wallet,
+        validator_hotkey=validator_hotkey,
+        wallet_path=wallet_path,
+    )
+    neurons = _run_btcli_json(base + ["query", "neurons", "--netuid", str(netuid)])
+    if not isinstance(neurons, list):
+        raise RuntimeError("btcli query neurons did not return a list")
+    by_uid = {int(neuron["uid"]): neuron for neuron in neurons if neuron.get("uid") is not None}
+
+    rows: List[Dict[str, Any]] = []
+    errors: List[str] = []
+    for miner in miners:
+        miner_id = miner["id"]
+        uid = miner.get("uid")
+        neuron = by_uid.get(int(uid)) if uid is not None else None
+        if neuron is None:
+            errors.append(f"{miner_id}: no chain neuron for uid {uid}")
+            continue
+        if miner.get("hotkey") != neuron.get("hotkey"):
+            errors.append(f"{miner_id}: configured hotkey does not match chain uid {uid}")
+            continue
+        axon = (neuron.get("raw") or {}).get("axon_info") or {}
+        try:
+            expected_host = str(ipaddress.IPv4Address(int(axon.get("ip") or 0)))
+            expected_port = int(axon.get("port") or 0)
+        except (TypeError, ValueError):
+            errors.append(f"{miner_id}: undecodable chain axon metadata")
+            continue
+        parsed = urlparse(miner["url"])
+        actual_port = parsed.port
+        matches = parsed.hostname == expected_host and actual_port == expected_port
+        row = {
+            "miner_id": miner_id,
+            "uid": int(uid),
+            "hotkey": neuron.get("hotkey"),
+            "configured_url": miner["url"],
+            "chain_axon": f"{expected_host}:{expected_port}",
+            "axon_block": axon.get("block"),
+            "matches_chain_axon": matches,
+        }
+        rows.append(row)
+        if not matches:
+            errors.append(
+                f"{miner_id}: configured URL {miner['url']} does not match chain axon {expected_host}:{expected_port}"
+            )
+    if errors:
+        raise ValueError("miner endpoint chain-axon validation failed: " + "; ".join(errors))
+    return {
+        "netuid": netuid,
+        "network": network,
+        "checked_at": iso(utcnow()),
+        "rows": rows,
+    }
 
 
 def anchor_pretruth_to_channel(
@@ -541,6 +610,12 @@ def collect_responses(
     use_ots: bool = False,
     transport: Optional[httpx.AsyncBaseTransport] = None,
     now: Optional[datetime] = None,
+    verify_chain_axons: bool = False,
+    netuid: Optional[int] = None,
+    network: str = "test",
+    wallet: str = "aeroloop-test-owner",
+    validator_hotkey: str = "owner",
+    wallet_path: str = "~/.bittensor/wallets",
 ) -> Dict[str, Any]:
     """Collect and freeze miner responses before the future scoring window."""
     state = load_round(round_dir)
@@ -556,6 +631,19 @@ def collect_responses(
         raise ValueError("response deadline has passed; open a new forward round rather than admitting late responses")
     if now >= holdout_start:
         raise ValueError("scoring window has started; responses would not be commit-before-truth")
+
+    axon_validation = None
+    if verify_chain_axons:
+        if netuid is None:
+            raise ValueError("netuid is required when verify_chain_axons is enabled")
+        axon_validation = validate_miners_match_chain_axons(
+            miners,
+            netuid=netuid,
+            network=network,
+            wallet=wallet,
+            validator_hotkey=validator_hotkey,
+            wallet_path=wallet_path,
+        )
 
     challenge = CorrectionChallenge.model_validate(state["challenge"])
     collection_started = utcnow()
@@ -622,6 +710,8 @@ def collect_responses(
             ),
         ],
     }
+    if axon_validation is not None:
+        document["chain_axon_validation"] = axon_validation
     path = pretruth_path(round_dir)
     _write_json(path, document)
     state.update({
@@ -792,6 +882,9 @@ def main() -> None:
     collect_parser.add_argument("--validator-hotkey", default="owner")
     collect_parser.add_argument("--wallet-path", default="~/.bittensor/wallets")
     collect_parser.add_argument("--ots", action="store_true", help="stamp pretruth.json with OpenTimestamps")
+    collect_parser.add_argument("--verify-chain-axons", action="store_true")
+    collect_parser.add_argument("--netuid", type=int)
+    collect_parser.add_argument("--network", default="test")
 
     anchor_parser = sub.add_parser("anchor")
     anchor_parser.add_argument("--round-dir", required=True)
@@ -854,6 +947,12 @@ def main() -> None:
             header_factories=header_factories,
             timeout=args.timeout,
             use_ots=args.ots,
+            verify_chain_axons=args.verify_chain_axons,
+            netuid=args.netuid,
+            network=args.network,
+            wallet=args.wallet,
+            validator_hotkey=args.validator_hotkey,
+            wallet_path=args.wallet_path,
         )
         print(json.dumps({"status": state["status"], "pretruth": state["pretruth"]}, indent=2, sort_keys=True))
         return

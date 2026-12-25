@@ -1,0 +1,33 @@
+{
+  "applies_to_rounds": [
+    "fw-sc89661-nl49680-pm25-2026-12-26",
+    "fw-sc83819-nl50011-pm25-2026-12-26-fly",
+    "fw-sc58553-nl10937-pm25-2026-12-26-fly",
+    "fw-sc93588-nl01493-pm25-2026-12-26-fly"
+  ],
+  "checked_at": "2026-12-25T17:50:18.940158+00:00",
+  "kind": "aeroloop-forward-wave-chain-axon-validation-v1",
+  "netuid": 778,
+  "network": "test",
+  "note": "configured miner URLs in every scoring-wave pretruth bundle match the chain axon metadata read back after collection; axon blocks predate response collection",
+  "rows": [
+    {
+      "axon_block": 8738908,
+      "chain_axon": "137.66.7.96:8918",
+      "configured_url": "http://137.66.7.96:8918",
+      "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "matches_chain_axon": true,
+      "miner_id": "miner-a",
+      "uid": 1
+    },
+    {
+      "axon_block": 8738910,
+      "chain_axon": "137.66.7.96:8919",
+      "configured_url": "http://137.66.7.96:8919",
+      "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "matches_chain_axon": true,
+      "miner_id": "miner-b",
+      "uid": 2
+    }
+  ]
+}

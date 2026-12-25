@@ -1,7 +1,7 @@
 {
   "challenge": {
-    "challenge_id": "fw-sc83819-nl50011-pm25-2026-12-26",
-    "created_at": "2026-12-25T17:32:06.161859+00:00",
+    "challenge_id": "fw-sc83819-nl50011-pm25-2026-12-26-fly",
+    "created_at": "2026-12-25T17:44:20.319804+00:00",
     "data_source": "forward-looking sensor.community sc:83819 vs RIVM NL50011; tune rows were published before round opening; scoring rows are collected only after miner responses",
     "incumbent_params": {
       "bias": 0.0,
@@ -2658,100 +2658,57 @@
     ],
     "tune_cutoff": "2026-12-24T22:00:00+00:00"
   },
-  "collection_completed_at": "2026-12-25T17:32:23.415088+00:00",
-  "collection_started_at": "2026-12-25T17:32:23.062314+00:00",
+  "created_at": "2026-12-25T17:44:20.319804+00:00",
   "integrity_notes": [
     "the challenge sent to miners contains only pre-cutoff tune rows",
     "the future scoring window and response deadline are fixed before response collection",
     "miner responses must be collected before both the response deadline and the start of the scoring window",
-    "weather fields are neutral placeholders; subject and actual values are measurement series",
-    "this file is written before collection of the future scoring truth",
-    "response hashes commit to the semantic response payload; OpenTimestamps, when present, commits to this file's bytes"
+    "weather fields are neutral placeholders; subject and actual values are measurement series"
   ],
-  "kind": "aeroloop-subnet-forward-round-pretruth-v1",
+  "kind": "aeroloop-subnet-forward-round-v1",
   "miners": [
     {
       "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
       "id": "miner-a",
       "uid": 1,
-      "url": "http://5.tcp.eu.ngrok.io:28973"
+      "url": "http://137.66.7.96:8918"
     },
     {
       "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
       "id": "miner-b",
       "uid": 2,
-      "url": "http://4.tcp.eu.ngrok.io:28743"
+      "url": "http://137.66.7.96:8919"
     }
   ],
+  "pretruth": {
+    "bittensor_channel_commitment": {
+      "before_holdout_start": true,
+      "before_response_deadline": true,
+      "block": 8739712,
+      "chain_timestamp": "2026-12-25T17:46:12+00:00",
+      "channel": 4,
+      "extrinsic_id": "8739712-0006",
+      "file": "../submission/forward-rounds/round2f-sc83819/chain-anchor.json",
+      "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+      "mechid": 0,
+      "netuid": 778,
+      "network": "test",
+      "readback_matches_pretruth_sha256": true
+    },
+    "collection_completed_at": "2026-12-25T17:44:39.283651+00:00",
+    "file": "../submission/forward-rounds/round2f-sc83819/pretruth.json",
+    "ots": {
+      "ots_file": "../submission/forward-rounds/round2f-sc83819/pretruth.json.ots",
+      "output": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com",
+      "status": "pending"
+    },
+    "sha256": "f7ad9ca4a877b6ebb0fb64d0aa9b08480f70aec95daf6f317aff344f1b23321d"
+  },
   "reference": {
     "source": "RIVM Luchtmeetnet open API hourly measurements",
     "station": "NL50011"
   },
-  "responses": [
-    {
-      "admissible_before_deadline": true,
-      "commitment_sha256": "b84c453ddf6e8c6dfe3c7c95ff3fcbdb3207d61f458ed2a539508fe226140d21",
-      "completion_index": 1,
-      "latency_ms": 342,
-      "miner_id": "miner-a",
-      "received_at_estimate": "2026-12-25T17:32:23.404314+00:00",
-      "received_at_method": "collection_started_utc_plus_validator_measured_latency",
-      "response": {
-        "analysis": {
-          "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
-          "pattern_discovered": "Largest systematic bias at station 'sc:83819' (mean error -8.12).",
-          "what_went_wrong": "Mean bias -8.12 ug/m3 across 165 tune-set predictions.",
-          "why_it_should_help": "Bias correction counters systematic under/over-prediction."
-        },
-        "challenge_id": "fw-sc83819-nl50011-pm25-2026-12-26",
-        "commitment_sha256": "b84c453ddf6e8c6dfe3c7c95ff3fcbdb3207d61f458ed2a539508fe226140d21",
-        "kind": "parametric_correction_v1",
-        "model": "deterministic-heuristic-ols-v1",
-        "params": {
-          "bias": 4.0576,
-          "humidity_coef": 0.0,
-          "precip_coef": 0.0,
-          "scale": 1.0,
-          "wind_coef": 0.0
-        },
-        "protocol_version": "aeroloop-correction/0.1"
-      },
-      "response_sha256": "b84c453ddf6e8c6dfe3c7c95ff3fcbdb3207d61f458ed2a539508fe226140d21",
-      "status": "response"
-    },
-    {
-      "admissible_before_deadline": true,
-      "commitment_sha256": "a549285e4ff915f1d38552fc3a2df10e98ef5b649237742dab50c02eced6cdfd",
-      "completion_index": 0,
-      "latency_ms": 308,
-      "miner_id": "miner-b",
-      "received_at_estimate": "2026-12-25T17:32:23.370314+00:00",
-      "received_at_method": "collection_started_utc_plus_validator_measured_latency",
-      "response": {
-        "analysis": {
-          "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
-          "pattern_discovered": "Largest systematic bias at station 'sc:83819' (mean error -8.12).",
-          "what_went_wrong": "Mean bias -8.12 ug/m3 across 165 tune-set predictions.",
-          "why_it_should_help": "Bias correction counters systematic under/over-prediction."
-        },
-        "challenge_id": "fw-sc83819-nl50011-pm25-2026-12-26",
-        "commitment_sha256": "a549285e4ff915f1d38552fc3a2df10e98ef5b649237742dab50c02eced6cdfd",
-        "kind": "parametric_correction_v1",
-        "model": "deterministic-conservative-interpolation-v1",
-        "params": {
-          "bias": 2.0288,
-          "humidity_coef": 0.0,
-          "precip_coef": 0.0,
-          "scale": 1.0,
-          "wind_coef": 0.0
-        },
-        "protocol_version": "aeroloop-correction/0.1"
-      },
-      "response_sha256": "a549285e4ff915f1d38552fc3a2df10e98ef5b649237742dab50c02eced6cdfd",
-      "status": "response"
-    }
-  ],
-  "round_id": "fw-sc83819-nl50011-pm25-2026-12-26",
+  "round_id": "fw-sc83819-nl50011-pm25-2026-12-26-fly",
   "species": "PM25",
   "status": "responses_collected",
   "subject": {

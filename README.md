@@ -84,8 +84,8 @@ Current testnet proof:
   mid-flight for the 2026-12-26 UTC scoring window, covering four
   sensor.community/RIVM pairs. Miner responses were frozen before the response
   deadline, and each pretruth SHA-256 was published as a distinct Bittensor
-  channel commitment (`8739570-0006`, `8739648-0006`, `8739650-0006`,
-  `8739652-0007`) before the holdout window opened;
+  channel commitment (`8739570-0006`, `8739712-0006`, `8739708-0007`,
+  `8739710-0006`) before the holdout window opened;
 - adversarial incentive evidence now shows exact/near copycats, incumbent
   repetition, poor-holdout responses, malformed commitments, and transport
   failures receiving zero weight, while a slow but valid independent response
