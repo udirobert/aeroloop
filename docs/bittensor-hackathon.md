@@ -1,0 +1,369 @@
+# AeroLoop × 2026 Bittensor Global Hackathon
+
+Working plan of record, written 2026-12-24. This is a time-boxed hackathon
+planning document; durable product truth remains in [`vision.md`](vision.md)
+and [`architecture.md`](architecture.md).
+
+## Decision
+
+**Enter AeroLoop in Track 1 — Build a Subnet.**
+
+Proposed submission: **AeroLoop Subnet — decentralized validation and
+correction of environmental sensor data.**
+
+AeroLoop is the best fit among the current project portfolio because the
+existing correction tournament is already miner/validator-shaped:
+
+- proposers compete to produce better corrections;
+- a neutral referee scores them on hidden chronological holdouts;
+- proposals can be committed before the reference truth exists;
+- rejected attempts remain in the audit trail;
+- the output is a buyer-facing verification artifact, not a generic AI demo.
+
+Track 1 requires a live subnet on Bittensor testnet and a Testnet NetUID. That
+is the critical path, ahead of product polish.
+
+## One-entry constraint
+
+HackQuest rules allow each participant to join only one team and submit one
+project. AeroLoop is the selected entry. VOISSS is documented only as a backup
+Track 3 concept in the VOISSS repository; do not split implementation effort
+unless AeroLoop is blocked.
+
+## Hackathon facts to design against
+
+- Final submission deadline: **2027-01-19 23:59 UTC+8 (15:59 UTC)**.
+- Official schedule checked 2026-12-24: registration and submission are both
+  open until the final deadline. Checkpoint #1 has passed; Checkpoint #2
+  (Working Prototype) ends **2026-12-25 23:59 UTC+8 (15:59 UTC)**. The public
+  page presents checkpoints as schedule milestones but does not state that
+  missing one eliminates eligibility; still confirm in HackQuest because they
+  may affect feedback or visibility.
+- Reward announcement is scheduled for **2027-01-23 23:59 UTC+8 (15:59 UTC)**.
+- Track 1 judging weights incentive design and technical execution heavily:
+  incentive mechanism design 30%, technical execution 25%, market relevance
+  15%, suitability for Bittensor 10%, scalability/sustainability 10%, and
+  go-to-market 10%.
+- Pre-existing projects are allowed only with clear disclosure. Judges evaluate
+  the new subnet/testnet work built during the hackathon, not the existing
+  AeroLoop product as a whole.
+
+## Subnet commodity
+
+The subnet commodity is **verified correction and validation of environmental
+sensor series**.
+
+Initial narrow version:
+
+1. Validators issue a bounded correction challenge for a sensor/reference pair
+   and time window.
+2. Miners return correction parameters or a compact correction program/output.
+3. Miners cannot see future reference truth.
+4. Validators score committed responses against reference-monitor observations
+   that arrive after the challenge cutoff.
+5. Scores reward held-out error reduction, physical plausibility, calibration,
+   completeness, latency, and cost.
+6. The buyer-facing artifact remains the AeroLoop verification appendix: an
+   auditable statement of what was corrected, what evidence was used, what was
+   rejected, and where the trust boundary sits.
+
+The first implementation should use already-supported PM2.5/PM10 audit data
+from the Netherlands and London rather than adding a new geography during the
+hackathon.
+
+## Why Bittensor is a real fit here
+
+A centralized referee can run one correction model, but it cannot manufacture
+competition among independent correction strategies. Bittensor is relevant
+because:
+
+- correction quality has objective delayed ground truth from reference
+  monitors;
+- many independent model operators can plausibly improve corrections;
+- scoring can be repeated across windows and sites rather than relying on a
+  single benchmark number;
+- commit-before-truth and hidden-holdout scoring make post-hoc tuning visible;
+- a subnet creates a market for correction quality rather than a vendor
+  claiming its own calibration is good.
+
+This is adjacent to, but distinct from, weather-forecasting subnets: the
+commodity is not a forecast. It is evidence about whether sensor data can be
+trusted and how it can be corrected near decision thresholds.
+
+## Existing AeroLoop mechanisms to reuse
+
+| Existing piece | Subnet role |
+|---|---|
+| correction tournament | prototype miner competition |
+| hidden chronological holdout | core validator scoring primitive |
+| commit-before-truth | anti-post-hoc-tuning primitive |
+| Reppo soundness gate | validator-side plausibility check, initially advisory |
+| sensor/reference audit data | challenge corpus |
+| verification appendix | consumer-facing output |
+| rejected strategy archive | transparency and anti-gaming evidence |
+
+Do not present modelled or synthetic values as measurements. Existing AeroLoop
+integrity rules still apply unchanged.
+
+## Pre-existing vs new-work boundary
+
+Use this split in the public README and submission form, then keep it current.
+
+**Pre-existing before the hackathon build window:**
+
+- sensor and reference-network ingestion;
+- LAQN/Luchtmeetnet qualification and co-location;
+- sensor-vs-reference trust scoring;
+- correction tournament and hidden-holdout evaluation;
+- prediction/proposal commitment and Merkle-anchor infrastructure;
+- dashboard, verification appendix, and public AeroLoop instance;
+- evidence corpus from London and the Netherlands.
+
+**New hackathon work to build and disclose:**
+
+- Bittensor-native challenge/response protocol;
+- miner service wrapping correction strategies;
+- validator service issuing challenges, verifying signed requests, scoring
+  miners, and setting weights;
+- explicit incentive-mechanism documentation and abuse analysis;
+- localnet/testnet deployment evidence, including Testnet NetUID;
+- multi-miner comparison run and public proof artifacts;
+- hackathon demo video and go-to-market pitch.
+
+## Current Bittensor implementation warning
+
+The old `opentensor/bittensor-subnet-template` repository is archived and
+targets the removed v10 Axon/Dendrite/Synapse networking stack. Do not copy it
+blindly.
+
+Current Bittensor v11 uses plain HTTP plus `bittensor.http_auth` signed
+requests. The chain still stores endpoint information and weights, but the
+miner/validator application stack is ours to implement:
+
+- miner service: FastAPI or equivalent HTTP server;
+- validator client: httpx or equivalent signed fan-out client;
+- identity: `bt.http_auth.sign` / `bt.http_auth.verify`;
+- endpoint publication: `serve-axon` transaction;
+- validator scoring: `SetWeights` intent / `bt.set_weights`;
+- chain operations and CLI: unified `bittensor` package / `btcli`.
+
+This is good news for AeroLoop: the backend is already Python/FastAPI-shaped,
+so the subnet can be a thin protocol adapter around the evaluation engine
+rather than a rewrite.
+
+Current implementation facts, checked 2026-12-24:
+
+- Use Bittensor SDK `11.3.11` initially. Newer `11.3.x` releases exist, but
+  this pin is old enough to avoid taking a just-published supply-chain artifact
+  during the first build. Upgrade deliberately after checking release notes.
+- Keep the subnet environment separate: `backend/requirements-subnet.txt`.
+  Bittensor 11.3.11 resolves `eth-account<0.14`, while the existing Base anchor
+  path pins `eth-account==0.14.0`; do not force both into one environment until
+  that conflict is consciously resolved.
+- Testnet chain read succeeded with the pinned CLI. The live subnet registration
+  cost observed on testnet was **τ1.000000000** and typical neuron registration
+  burn on listed testnet subnets was **τ0.0005**. Both are dynamic chain state;
+  always query again before transacting. A dry-run of `register-subnet` on
+  2026-12-24 also showed a transaction fee around **τ0.00173**.
+- The TaoSwap testnet faucet currently offers **τ2 per claim** for an unsigned
+  coldkey, limited to one claim per IP/address/day. A τ2 claim for the AeroLoop
+  test wallet succeeded on 2026-12-24; the Discord faucet route was therefore
+  not needed.
+- Testnet subnet creation is network-rate-limited: `NetworkRateLimit` was 720
+  blocks (~2.4 hours), and observed subnets were being created exactly at each
+  boundary. To win a contested slot, the registration extrinsic must already be
+  in the transaction pool when the first eligible block is authored; submitting
+  after observing that block is too late. Preserve the registration-race log
+  and transaction receipts as submission evidence once the final NetUID is
+  known.
+- Canonical v11 commands are `btcli tx register-subnet` and
+  `btcli tx start-call`; `btcli subnets create` remains a convenience wrapper.
+
+## Threat model the mechanism must answer
+
+The hackathon implementation does not need to solve every attack, but the
+writeup must name how v1 treats each one:
+
+- **post-hoc tuning** — commit responses before future truth exists; score only
+  post-cutoff reference pairs;
+- **weight copying** — use chain commit-reveal where available and make miner
+  rankings move across windows/sites;
+- **miner copying** — compare response payloads and correction parameter
+  similarity; penalize exact/near duplicates. The scaffold currently implements
+  only the simplest exact-duplicate, input-order demonstration; before testnet
+  weight-setting we need a deliberately specified tie-break/penalty rule rather
+  than treating it as final incentive design;
+- **data poisoning** — empirically qualify reference sites, filter physically
+  impossible values, preserve rejected/suspect rows rather than silently
+  repairing them;
+- **validator capture** — publish scoring inputs, hashes, code version, and
+  evidence bundles so third parties can replay scores;
+- **benchmark overfitting** — rotate sites/windows and keep a hidden validation
+  slice out of public documentation;
+- **oracle substitution** — never treat modelled data as measured reference
+  truth; label source and trust boundary in every artifact;
+- **griefing/spam** — bounded payload sizes, request signing, per-hotkey rate
+  limits, and validator-only challenge access.
+
+## Implementation plan
+
+### Phase 0 — operational unblocking (now)
+
+- [x] Register for the hackathon on HackQuest.
+- [ ] Confirm whether checkpoint submissions affect feedback/visibility with
+      HackQuest/Federation; the public page does not state an eligibility
+      elimination rule.
+- [x] Obtain testnet TAO. The TaoSwap unsigned-coldkey path delivered τ2 on
+      2026-12-24; the Discord route was not needed.
+- [x] Create fresh testnet-only wallets. The `aeroloop-test-owner` wallet has a
+      passwordless testnet coldkey and hotkeys; key files stay outside the repo
+      and must not be reused for mainnet.
+- [x] Record public wallet addresses and NetUID in docs only after creation;
+      never commit secret key material.
+
+### Phase 1 — protocol and offline scoring prototype
+
+- [x] Define versioned challenge and response schemas
+      (`backend/aeroloop_subnet/protocol.py`).
+- [x] Implement a miner endpoint that accepts a correction challenge and
+      returns deterministic correction parameters (`miner.py`); unsigned local
+      replay is the default, `btauth/1` is enabled by env config.
+- [x] Implement validator-side local scoring against a fixture reference
+      window (`validator.py`).
+- [x] Add tests for commit-before-truth, hidden-holdout separation, duplicate
+      detection, malformed responses, transport failure preservation, and
+      empty/insufficient-evidence handling (`backend/tests/test_subnet.py`).
+- [x] Produce a local evidence bundle that a judge can replay without chain
+      access (`submission/evidence/bittensor-subnet-local-round1.json`).
+
+### Phase 2 — Bittensor chain integration
+
+- [x] Pin the initial `bittensor` package version (`11.3.11`) in an isolated
+      subnet environment.
+- [x] Implement `btauth/1` signed HTTP verification on the miner and prove it
+      with temporary test keys: signed validator request passes, unsigned
+      request returns 401.
+- [x] Implement signed validator fan-out with httpx; the signer seam is
+      `btauth_header_factory`, and offline tests cover concurrent fan-out.
+- [x] Add a validator runner that persists per-round evidence bundles from
+      live HTTP fan-out (`validator_runner.py`); first localhost artifact is
+      `submission/evidence/bittensor-subnet-live-fanout-round1.json`.
+- [x] Publish miner endpoint metadata on testnet.
+- [x] Register miner and validator hotkeys on testnet.
+- [ ] Specify and test the duplicate/tie-break rule, cost/latency treatment,
+      and zero-improvement behavior as part of the incentive mechanism.
+- [x] Set weights from replayable scores; because the subnet has commit-reveal
+      enabled, the accepted commit and scheduled reveal are the immediate
+      readback evidence.
+
+### Phase 3 — testnet deployment
+
+- [x] Create the subnet on Bittensor testnet.
+- [x] Record the NetUID and exact transaction evidence.
+- [x] Register at least two miner identities and one validator identity.
+- [x] Run one validator scoring round against fixture challenges.
+- [x] Publish weights and provide a reproducible verification path.
+- [x] Keep the service small: one species, a fixed synthetic challenge corpus,
+      and explicit limitations.
+
+### Phase 4 — submission package
+
+- [ ] Open-source README with architecture, setup, security notes, NetUID, and
+      pre-existing/new-work disclosure.
+- [ ] Demo video showing challenge → miner responses → validator scoring →
+      on-chain weights → verification appendix.
+- [ ] Short go-to-market pitch focused first on UK construction/demolition
+      dust monitoring, then EU sensor operators under Directive 2024/2881.
+- [ ] Final integrity pass: no synthetic data represented as measurement, no
+      unsupported certification claims, no secrets or private keys in the repo.
+
+## Scope cuts
+
+Do not build these during the hackathon unless the core testnet loop is done:
+
+- a new geography or sensor network;
+- a general-purpose data marketplace;
+- a token or additional chain integration;
+- certification-language claims;
+- a full replacement of the existing AeroLoop backend;
+- VOISSS or other Track 3 work.
+
+## Testnet deployment status — 2026-12-25
+
+**AeroLoop is live on Bittensor testnet as NetUID `778`.**
+
+Public chain identities:
+
+| Role | UID | Hotkey |
+|---|---:|---|
+| subnet owner / validator | 0 | `5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT` |
+| miner-a / heuristic | 1 | `5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G` |
+| miner-b / conservative | 2 | `5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ` |
+
+Owner coldkey (public address only):
+
+`5CJURL6ab…Y3bLm`
+
+Key transaction evidence:
+
+| Action | Testnet extrinsic | Notes |
+|---|---|---|
+| subnet registration | `8734919-0006` | won the first eligible block after the 720-block network rate-limit window |
+| emissions start / activation | `8734920-0006` | `start_call` succeeded |
+| validator stake | `8734959-0007` | τ0.003 staked to the owner hotkey; validator permit became active after epoch processing |
+| miner-a registration | `8735221-0007` | dynamic burn cost observed before submission: τ0.561230906 |
+| miner-b registration | `8735223-0007` | dynamic burn cost observed before submission: τ0.704433067 |
+| miner-a axon publication | `8735224-0006` | port `28973`, IPv4 endpoint metadata |
+| miner-b axon publication | `8735226-0007` | port `28743`, IPv4 endpoint metadata |
+| validator weight commit | `8735228-0006` | accepted; commit-reveal is enabled, reveal scheduled for 2026-12-25 04:00:42 UTC |
+
+The two miner endpoints used for the first proof are authenticated ngrok TCP
+tunnels to local FastAPI miners:
+
+- miner-a: `http://5.tcp.eu.ngrok.io:28973` (chain-published as IPv4 `18.194.190.125:28973`)
+- miner-b: `http://4.tcp.eu.ngrok.io:28743` (chain-published as IPv4 `18.195.23.59:28743`)
+
+These endpoints are intentionally ephemeral hackathon infrastructure, not the
+final production deployment. They prove external signed validator → miner
+connectivity and chain endpoint publication. Before final submission they should
+be replaced with a stable host, or the document must clearly state that the
+proof used time-limited tunnels.
+
+### First live round
+
+`chain_round.py` issued a deterministic synthetic correction challenge to both
+public miner endpoints over signed `btauth/1` HTTP requests, verified and scored
+the responses, mapped the evidence weights to chain UIDs, and submitted weights.
+
+Result:
+
+- UID 1 / miner-a: weight `0.66666667` (MAE `0.0`, exact fixture correction)
+- UID 2 / miner-b: weight `0.33333333` (MAE `0.45`, conservative under-correction)
+- weight transaction: `8735228-0006`
+- miner responses were non-duplicate and their response commitments matched
+
+Because commit-reveal weights are enabled on the subnet, the weight transaction
+is visible immediately as a timelocked commit while the public weight row remains
+empty until reveal. This is mechanism-relevant evidence, not a failed weight
+submission: commit-reveal is part of the anti-copying story.
+
+Replayable artifacts:
+
+| Artifact | Contents |
+|---|---|
+| `submission/evidence/bittensor-subnet-local-round1.json` | offline in-process protocol/scoring replay |
+| `submission/evidence/bittensor-subnet-live-fanout-round1.json` | real HTTP fan-out before chain deployment |
+| `submission/evidence/bittensor-subnet-testnet-round1.json` | signed public-endpoint round, scores, response hashes, UID mapping, weight extrinsic receipt |
+| `submission/evidence/bittensor-subnet-testnet-deployment.json` | registration, axon publication, neuron and transaction evidence |
+| `submission/evidence/bittensor-subnet-testnet-chain-readback.json` | chain neuron readback, empty pre-reveal weight matrix, timelocked commit metadata |
+
+### Remaining technical work before final submission
+
+1. Replace ngrok TCP tunnels with stable public miner infrastructure.
+2. Harden the incentive mechanism beyond the current exact-duplicate/input-order
+   demonstration: explicit tie-breaks, near-duplicate similarity, latency/cost
+   treatment, zero-improvement behavior, and multi-window robustness.
+3. Add a final demo video that shows challenge → signed miner responses →
+   validator scoring → weight commit/reveal → replay evidence.
+4. Re-run a round after weights reveal and capture the post-reveal matrix.
+5. Keep the pre-existing/new-work boundary current in the HackQuest submission.

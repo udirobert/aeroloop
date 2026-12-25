@@ -1,0 +1,7 @@
+[
+  {
+    "id": "miner-a",
+    "url": "http://127.0.0.1:8917",
+    "hotkey": "replace-with-miner-hotkey-ss58"
+  }
+]

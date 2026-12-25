@@ -52,6 +52,30 @@ A ①②③ guided tour pill walks first-timers from pair → proof → tourname
   renders one device's audit as a printable verification appendix (JSON with
   a self-check `payload_sha256`).
 
+## Bittensor hackathon subnet
+
+For the 2026 Bittensor Global Hackathon, AeroLoop is being entered in **Track 1:
+Build a Subnet** as a correction/validation subnet for environmental sensor
+series. The subnet is live on Bittensor testnet as **NetUID `778`**.
+
+Current testnet proof:
+
+- subnet registration extrinsic `8734919-0006`; activation `8734920-0006`;
+- validator UID `0`, miner-a UID `1`, miner-b UID `2`;
+- signed `btauth/1` validator fan-out to two public miner endpoints;
+- first scoring round produced UID weights `1: 0.66666667`, `2: 0.33333333`;
+- weight commit extrinsic `8735228-0006` (commit-reveal enabled; public weight
+  row appears after the timelocked reveal);
+- replay evidence in [`submission/evidence/`](submission/evidence/), especially
+  `bittensor-subnet-testnet-round1.json` and
+  `bittensor-subnet-testnet-chain-readback.json`.
+
+The first deployment uses ephemeral authenticated ngrok TCP tunnels to two small
+FastAPI miners; replacing them with stable public infrastructure is explicit
+remaining work. Details, exact public keys, transaction table, limitations, and
+the pre-existing vs new-work disclosure are in
+[`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).
+
 ## Docs
 
 | Doc | What's in it |
@@ -59,6 +83,7 @@ A ①②③ guided tour pill walks first-timers from pair → proof → tourname
 | [`docs/vision.md`](docs/vision.md) | North star: market, evidence, roadmap |
 | [`docs/architecture.md`](docs/architecture.md) | Modules, data flow, endpoints, integrity rules |
 | [`docs/verification.md`](docs/verification.md) | Commitment/Merkle/anchor scheme — how to verify a prediction |
+| [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md) | 2026 Bittensor Global Hackathon: Track 1 subnet decision, mechanism design, disclosure boundary, critical path |
 | [`docs/mozilla-incubator-plan.md`](docs/mozilla-incubator-plan.md) | Mozilla Human-Scale AI application plan |
 | [`docs/history.md`](docs/history.md) | Hackathon provenance: Ghost/TrueForge arcs |
 | [`docs/research/positioning-2026-11.md`](docs/research/positioning-2026-11.md) | Evidence base (42 sources) |

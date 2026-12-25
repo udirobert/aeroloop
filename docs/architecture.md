@@ -47,6 +47,17 @@
   `tune_cutoff`. No auto-adoption: accuracy + Reppo gates still decide.
   Failed proposer attempts persist with `commit_hash = NULL` and are never
   presented as commitments.
+- **aeroloop_subnet/** — Bittensor correction-subnet scaffold: versioned
+  challenge/response schemas, deterministic synthetic replay fixture,
+  reference miner, offline validator scoring/evidence harness, async validator
+  fan-out client and live-runner evidence writer, optional `btauth/1`
+  signed-request verification, and a chain-weight mapping boundary used by
+  `chain_round.py`. The fixture is synthetic and never presented as
+  measurement. Chain dependencies are isolated in
+  `backend/requirements-subnet.txt` because Bittensor 11 currently constrains
+  `eth-account` below the version used by the Base anchor path. Testnet
+  deployment evidence for NetUID 778 is indexed in
+  `docs/bittensor-hackathon.md`.
 - **reference_sites.py** — empirical reference-site qualification. Probes every
   open site × species against the data endpoint (never metadata — it's wrong
   both ways); ≥75% hourly coverage over the window qualifies. Networks:

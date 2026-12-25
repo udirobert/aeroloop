@@ -1,0 +1,168 @@
+{
+  "netuid": 778,
+  "network": "test",
+  "neurons": [
+    {
+      "active": true,
+      "coldkey": "5CJURL6ab…Y3bLm",
+      "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+      "last_update": 8735228,
+      "raw": {
+        "active": true,
+        "axon_info": {
+          "block": 0,
+          "ip": 0,
+          "ip_type": 0,
+          "placeholder1": 0,
+          "placeholder2": 0,
+          "port": 0,
+          "protocol": 0,
+          "version": 0
+        },
+        "coldkey": "5CJURL6ab…Y3bLm",
+        "consensus": 0,
+        "dividends": 0,
+        "emission": 246821377978,
+        "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+        "incentive": 0,
+        "last_update": 8735228,
+        "netuid": 778,
+        "prometheus_info": {
+          "block": 0,
+          "ip": 0,
+          "ip_type": 0,
+          "port": 0,
+          "version": 0
+        },
+        "pruning_score": 65535,
+        "rank": 0,
+        "stake": [
+          [
+            "5CJURL6ab…Y3bLm",
+            187326928872
+          ]
+        ],
+        "trust": 0,
+        "uid": 0,
+        "validator_permit": true,
+        "validator_trust": 0
+      },
+      "total_stake": "187.326928872\u03b1\u2087\u2087\u2088",
+      "uid": 0,
+      "validator_permit": true
+    },
+    {
+      "active": true,
+      "coldkey": "5CJURL6ab…Y3bLm",
+      "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "last_update": 8735221,
+      "raw": {
+        "active": true,
+        "axon_info": {
+          "block": 8735224,
+          "ip": 314752637,
+          "ip_type": 4,
+          "placeholder1": 0,
+          "placeholder2": 0,
+          "port": 28973,
+          "protocol": 4,
+          "version": 1
+        },
+        "coldkey": "5CJURL6ab…Y3bLm",
+        "consensus": 0,
+        "dividends": 0,
+        "emission": 0,
+        "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+        "incentive": 0,
+        "last_update": 8735221,
+        "netuid": 778,
+        "prometheus_info": {
+          "block": 0,
+          "ip": 0,
+          "ip_type": 0,
+          "port": 0,
+          "version": 0
+        },
+        "pruning_score": 65535,
+        "rank": 0,
+        "stake": [
+          [
+            "5CJURL6ab…Y3bLm",
+            0
+          ]
+        ],
+        "trust": 0,
+        "uid": 1,
+        "validator_permit": false,
+        "validator_trust": 0
+      },
+      "total_stake": "0.000000000\u03b1\u2087\u2087\u2088",
+      "uid": 1,
+      "validator_permit": false
+    },
+    {
+      "active": true,
+      "coldkey": "5CJURL6ab…Y3bLm",
+      "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "last_update": 8735223,
+      "raw": {
+        "active": true,
+        "axon_info": {
+          "block": 8735226,
+          "ip": 314775355,
+          "ip_type": 4,
+          "placeholder1": 0,
+          "placeholder2": 0,
+          "port": 28743,
+          "protocol": 4,
+          "version": 1
+        },
+        "coldkey": "5CJURL6ab…Y3bLm",
+        "consensus": 0,
+        "dividends": 0,
+        "emission": 0,
+        "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+        "incentive": 0,
+        "last_update": 8735223,
+        "netuid": 778,
+        "prometheus_info": {
+          "block": 0,
+          "ip": 0,
+          "ip_type": 0,
+          "port": 0,
+          "version": 0
+        },
+        "pruning_score": 65535,
+        "rank": 0,
+        "stake": [
+          [
+            "5CJURL6ab…Y3bLm",
+            0
+          ]
+        ],
+        "trust": 0,
+        "uid": 2,
+        "validator_permit": false,
+        "validator_trust": 0
+      },
+      "total_stake": "0.000000000\u03b1\u2087\u2087\u2088",
+      "uid": 2,
+      "validator_permit": false
+    }
+  ],
+  "notes": [
+    "set_weights was accepted in extrinsic 8735228-0006; commit-reveal is enabled, so the public weights row is expected to remain empty until the timelocked commit reveals."
+  ],
+  "timelocked_weight_commits": {
+    "1": [
+      {
+        "ciphertext": "0xb0773b9ddc3fd47c861fc0ddbb2da92ca169188109f8303f36be2a1e6b44d10cf16d5a11fd9218b401c1a482a16a36700e3a915db11d3f7b0084bbb66cd50c02891863107cb4c2ca45bfc0dbff8cef25ef67dc7be4e89a86cfad5f4f9542a00f2000000000000000e1cd9f3aafa1b55c9d48306a145a8618eeb2dea287f6c641c82fa329f85411232000000000000000af5060b1178d920aec0fce259b0629d977ab9ab906a233194c8e4b898df25b905f0000000000000043000000000000000ec432364b366a595ec816f77f5e181e826c0d047cbce76a5e01956f3220ce1cbccf341fcbe4fb1f8324ed867440d7a56202eb9db677f220b97377aa3e7ed86b37e4690c00000000000000effbd9a9fb94895098d70fff08000000000000004145535f47434d5f",
+        "commit_block": 8735228,
+        "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+        "reveal_round": 35122626,
+        "reveals_at": "2026-12-25T04:00:42+00:00"
+      }
+    ]
+  },
+  "weights": {}
+}

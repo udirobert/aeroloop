@@ -1,0 +1,288 @@
+{
+  "challenge": {
+    "challenge_id": "fixture-pm25-2026-01-01",
+    "holdout_n": 8,
+    "holdout_window": {
+      "from": "2026-01-01T16:00:00+00:00",
+      "to": "2026-01-01T23:00:00+00:00"
+    },
+    "incumbent_params": {
+      "bias": 2.0,
+      "humidity_coef": -0.05,
+      "precip_coef": -0.5,
+      "scale": 1.0,
+      "wind_coef": -0.3
+    },
+    "incumbent_version": "v2-improved",
+    "species": "PM25",
+    "tune_cutoff": "2026-01-01T15:00:00+00:00",
+    "tune_n": 16
+  },
+  "challenge_sha256": "b479492ec2381c3d031006af4a5673c795728ac102301bd1318467449e9e048a",
+  "data_source": "deterministic_fixture",
+  "generated_at": "2026-12-24T03:56:02.400743+00:00",
+  "holdout_reveal": [
+    {
+      "actual": 13.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 12.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T16:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T16:00:00+00:00"
+    },
+    {
+      "actual": 14.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 13.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T17:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T17:00:00+00:00"
+    },
+    {
+      "actual": 15.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 14.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T18:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T18:00:00+00:00"
+    },
+    {
+      "actual": 16.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 15.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T19:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T19:00:00+00:00"
+    },
+    {
+      "actual": 17.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 16.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T20:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T20:00:00+00:00"
+    },
+    {
+      "actual": 11.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 10.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T21:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T21:00:00+00:00"
+    },
+    {
+      "actual": 12.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 11.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T22:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T22:00:00+00:00"
+    },
+    {
+      "actual": 13.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 12.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T23:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T23:00:00+00:00"
+    }
+  ],
+  "holdout_sha256": "83545aeaea48286b645538017ad60b29728644b14b20d8b69190830fe685d566",
+  "incumbent": {
+    "bias": -0.9,
+    "by_condition": {},
+    "by_station": {
+      "fixture-a": {
+        "ae": 3.5999999999999996,
+        "bias": -0.8999999999999999,
+        "e": -3.5999999999999996,
+        "mae": 0.8999999999999999,
+        "n": 4,
+        "rmse": 0.8999999999999999,
+        "se": 3.2399999999999993
+      },
+      "fixture-b": {
+        "ae": 3.6000000000000014,
+        "bias": -0.9000000000000004,
+        "e": -3.6000000000000014,
+        "mae": 0.9000000000000004,
+        "n": 4,
+        "rmse": 0.9000000000000004,
+        "se": 3.2400000000000024
+      }
+    },
+    "mae": 0.9,
+    "n": 8,
+    "rmse": 0.9
+  },
+  "integrity_notes": [
+    "fixture values are synthetic replay data, not measurements",
+    "post-cutoff holdout truth is validator-owned and absent from miner challenges",
+    "holdout rows are revealed after scoring so the evidence bundle is self-contained",
+    "hashes make the bundle tamper-evident but do not prove timing until anchored or published",
+    "later exact duplicate parameter vectors receive zero credit"
+  ],
+  "kind": "aeroloop-subnet-round-evidence",
+  "miners": [
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+        "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "duplicate_of": null,
+      "errors": [],
+      "mae": 0.0,
+      "metrics": {
+        "bias": 0.0,
+        "by_condition": {},
+        "by_station": {
+          "fixture-a": {
+            "ae": 0.0,
+            "bias": 0.0,
+            "e": 0.0,
+            "mae": 0.0,
+            "n": 4,
+            "rmse": 0.0,
+            "se": 0.0
+          },
+          "fixture-b": {
+            "ae": 0.0,
+            "bias": 0.0,
+            "e": 0.0,
+            "mae": 0.0,
+            "n": 4,
+            "rmse": 0.0,
+            "se": 0.0
+          }
+        },
+        "mae": 0.0,
+        "n": 8,
+        "rmse": 0.0
+      },
+      "miner_id": "reference-heuristic",
+      "model": "deterministic-heuristic-ols-v1",
+      "params": {
+        "bias": 2.9,
+        "humidity_coef": -0.05,
+        "precip_coef": -0.5,
+        "scale": 1.0,
+        "wind_coef": -0.3
+      },
+      "raw_credit": 0.9,
+      "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+      "status": "scored",
+      "weight": 1.0
+    },
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+        "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "duplicate_of": "reference-heuristic",
+      "errors": [
+        "duplicate parameters of reference-heuristic"
+      ],
+      "mae": 0.0,
+      "metrics": {
+        "bias": 0.0,
+        "by_condition": {},
+        "by_station": {
+          "fixture-a": {
+            "ae": 0.0,
+            "bias": 0.0,
+            "e": 0.0,
+            "mae": 0.0,
+            "n": 4,
+            "rmse": 0.0,
+            "se": 0.0
+          },
+          "fixture-b": {
+            "ae": 0.0,
+            "bias": 0.0,
+            "e": 0.0,
+            "mae": 0.0,
+            "n": 4,
+            "rmse": 0.0,
+            "se": 0.0
+          }
+        },
+        "mae": 0.0,
+        "n": 8,
+        "rmse": 0.0
+      },
+      "miner_id": "copycat",
+      "model": "deterministic-heuristic-ols-v1",
+      "params": {
+        "bias": 2.9,
+        "humidity_coef": -0.05,
+        "precip_coef": -0.5,
+        "scale": 1.0,
+        "wind_coef": -0.3
+      },
+      "raw_credit": 0.0,
+      "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+      "status": "scored",
+      "weight": 0.0
+    }
+  ],
+  "protocol_version": "aeroloop-correction/0.1",
+  "synthetic": true,
+  "weights": {
+    "copycat": 0.0,
+    "reference-heuristic": 1.0
+  }
+}

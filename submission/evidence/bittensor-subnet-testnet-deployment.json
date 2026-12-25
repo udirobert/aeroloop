@@ -1,0 +1,476 @@
+{
+  "final_balance": {
+    "cmd": [
+      "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+      "query",
+      "balance",
+      "--coldkey",
+      "5CJURL6ab…Y3bLm",
+      "--network",
+      "test",
+      "--json"
+    ],
+    "elapsed_ms": 2507.4,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "\u03c41.729213039"
+  },
+  "finished_at": "2026-12-25T02:50:05.418+00:00",
+  "miners": [
+    {
+      "chain_ip": "18.194.190.125",
+      "chain_port": 28973,
+      "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "id": "miner-a",
+      "uid": 1,
+      "url": "http://5.tcp.eu.ngrok.io:28973"
+    },
+    {
+      "chain_ip": "18.195.23.59",
+      "chain_port": 28743,
+      "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "id": "miner-b",
+      "uid": 2,
+      "url": "http://4.tcp.eu.ngrok.io:28743"
+    }
+  ],
+  "netuid": 778,
+  "neurons_after_serve": {
+    "cmd": [
+      "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+      "query",
+      "neurons",
+      "--netuid",
+      "778",
+      "--network",
+      "test",
+      "--json"
+    ],
+    "elapsed_ms": 2419.4,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": [
+      {
+        "active": true,
+        "coldkey": "5CJURL6ab…Y3bLm",
+        "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+        "last_update": 8734919,
+        "raw": {
+          "active": true,
+          "axon_info": {
+            "block": 0,
+            "ip": 0,
+            "ip_type": 0,
+            "placeholder1": 0,
+            "placeholder2": 0,
+            "port": 0,
+            "protocol": 0,
+            "version": 0
+          },
+          "coldkey": "5CJURL6ab…Y3bLm",
+          "consensus": 0,
+          "dividends": 0,
+          "emission": 246821377978,
+          "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+          "incentive": 0,
+          "last_update": 8734919,
+          "netuid": 778,
+          "prometheus_info": {
+            "block": 0,
+            "ip": 0,
+            "ip_type": 0,
+            "port": 0,
+            "version": 0
+          },
+          "pruning_score": 65535,
+          "rank": 0,
+          "stake": [
+            [
+              "5CJURL6ab…Y3bLm",
+              187326928872
+            ]
+          ],
+          "trust": 0,
+          "uid": 0,
+          "validator_permit": true,
+          "validator_trust": 0
+        },
+        "total_stake": "187.326928872\u03b1\u2087\u2087\u2088",
+        "uid": 0,
+        "validator_permit": true
+      },
+      {
+        "active": true,
+        "coldkey": "5CJURL6ab…Y3bLm",
+        "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+        "last_update": 8735221,
+        "raw": {
+          "active": true,
+          "axon_info": {
+            "block": 8735224,
+            "ip": 314752637,
+            "ip_type": 4,
+            "placeholder1": 0,
+            "placeholder2": 0,
+            "port": 28973,
+            "protocol": 4,
+            "version": 1
+          },
+          "coldkey": "5CJURL6ab…Y3bLm",
+          "consensus": 0,
+          "dividends": 0,
+          "emission": 0,
+          "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+          "incentive": 0,
+          "last_update": 8735221,
+          "netuid": 778,
+          "prometheus_info": {
+            "block": 0,
+            "ip": 0,
+            "ip_type": 0,
+            "port": 0,
+            "version": 0
+          },
+          "pruning_score": 65535,
+          "rank": 0,
+          "stake": [
+            [
+              "5CJURL6ab…Y3bLm",
+              0
+            ]
+          ],
+          "trust": 0,
+          "uid": 1,
+          "validator_permit": false,
+          "validator_trust": 0
+        },
+        "total_stake": "0.000000000\u03b1\u2087\u2087\u2088",
+        "uid": 1,
+        "validator_permit": false
+      },
+      {
+        "active": true,
+        "coldkey": "5CJURL6ab…Y3bLm",
+        "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+        "last_update": 8735223,
+        "raw": {
+          "active": true,
+          "axon_info": {
+            "block": 8735226,
+            "ip": 314775355,
+            "ip_type": 4,
+            "placeholder1": 0,
+            "placeholder2": 0,
+            "port": 28743,
+            "protocol": 4,
+            "version": 1
+          },
+          "coldkey": "5CJURL6ab…Y3bLm",
+          "consensus": 0,
+          "dividends": 0,
+          "emission": 0,
+          "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+          "incentive": 0,
+          "last_update": 8735223,
+          "netuid": 778,
+          "prometheus_info": {
+            "block": 0,
+            "ip": 0,
+            "ip_type": 0,
+            "port": 0,
+            "version": 0
+          },
+          "pruning_score": 65535,
+          "rank": 0,
+          "stake": [
+            [
+              "5CJURL6ab…Y3bLm",
+              0
+            ]
+          ],
+          "trust": 0,
+          "uid": 2,
+          "validator_permit": false,
+          "validator_trust": 0
+        },
+        "total_stake": "0.000000000\u03b1\u2087\u2087\u2088",
+        "uid": 2,
+        "validator_permit": false
+      }
+    ]
+  },
+  "owner_uid": 0,
+  "owner_validator_permit": true,
+  "started_at": "2026-12-25T02:47:24.189+00:00",
+  "steps": [
+    {
+      "name": "start_call",
+      "result": {
+        "cmd": [
+          "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+          "tx",
+          "start-call",
+          "--netuid",
+          "778",
+          "--network",
+          "test",
+          "-w",
+          "aeroloop-test-owner",
+          "-H",
+          "owner",
+          "--yes",
+          "--json"
+        ],
+        "elapsed_ms": 14274.2,
+        "returncode": 1,
+        "stderr": "",
+        "stdout": {
+          "block_hash": "0x0107b2eb67686293849334a8b93d0c21e8047677ec3e9dc111ac9bd29f8346f3",
+          "error": {
+            "code": "already_exists",
+            "description": "`btcli hparams start` was issued for a subnet whose emissions have already been started. Check with `btcli hparams check-start`; if the subnet is already emitting, no action is needed.",
+            "docs_url": "https://www.bittensor.com/docs/errors/chain/FirstEmissionBlockNumberAlreadySet",
+            "message": "FirstEmissionBlockNumber is already set.",
+            "name": "FirstEmissionBlockNumberAlreadySet",
+            "remediation": "the object or state already exists; treat the goal as met or pick a different target"
+          },
+          "extrinsic_id": "8735219-0006",
+          "fee_tao": 0.000172344,
+          "message": "FirstEmissionBlockNumber is already set.",
+          "success": false
+        }
+      }
+    },
+    {
+      "burn_cost_tao": 0.561230906,
+      "name": "register_miner-a",
+      "result": {
+        "cmd": [
+          "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+          "tx",
+          "burned-register",
+          "--netuid",
+          "778",
+          "--hotkey",
+          "aeroloop-test-owner/miner-a",
+          "--max-burn-tao",
+          "0.589292451",
+          "--network",
+          "test",
+          "-w",
+          "aeroloop-test-owner",
+          "-H",
+          "owner",
+          "--yes",
+          "--json"
+        ],
+        "elapsed_ms": 18759.6,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": {
+          "block_hash": "0x1171adf3ee09088d1a837d5381158db9f4d428e53b07625035d81e8bd8c63db9",
+          "data": {
+            "inner_extrinsic_hash": "0x9a4e22aedb0635572e68e60dd81397bf1746dd468adf6a7d5c7fceb89238ac95",
+            "shield_carrier_extrinsic_hash": "0xb9828cc47421c2d6eb235871310d89ab835da2e3a679abd8cbd1d212b1cf086e",
+            "shield_carrier_fee_rao": 113298,
+            "shield_inner_fee_rao": 1084617,
+            "shielded": true
+          },
+          "extrinsic_id": "8735221-0007",
+          "fee_tao": 0.001197915,
+          "message": "Success",
+          "success": true
+        }
+      }
+    },
+    {
+      "burn_cost_tao": 0.704433067,
+      "name": "register_miner-b",
+      "result": {
+        "cmd": [
+          "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+          "tx",
+          "burned-register",
+          "--netuid",
+          "778",
+          "--hotkey",
+          "aeroloop-test-owner/miner-b",
+          "--max-burn-tao",
+          "0.73965472",
+          "--network",
+          "test",
+          "-w",
+          "aeroloop-test-owner",
+          "-H",
+          "owner",
+          "--yes",
+          "--json"
+        ],
+        "elapsed_ms": 18578.1,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": {
+          "block_hash": "0x048ab652a43e0c2ff6ef64af93754ed2f11599af5bdb1dbbfb0e2fef4f7fc263",
+          "data": {
+            "inner_extrinsic_hash": "0x8bfc381ac7238825a1bfac7a8ca685a32afcab58367d81340da060666f2ffa41",
+            "shield_carrier_extrinsic_hash": "0xf8af0d6989f16f2a9c26c1a5d63c63ad5bc8f59fd3802b37e894857bce3c1a87",
+            "shield_carrier_fee_rao": 113298,
+            "shield_inner_fee_rao": 1084617,
+            "shielded": true
+          },
+          "extrinsic_id": "8735223-0007",
+          "fee_tao": 0.001197915,
+          "message": "Success",
+          "success": true
+        }
+      }
+    },
+    {
+      "name": "serve_axon_miner-a",
+      "result": {
+        "cmd": [
+          "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+          "tx",
+          "serve-axon",
+          "--netuid",
+          "778",
+          "--ip",
+          "18.194.190.125",
+          "--port",
+          "28973",
+          "--protocol",
+          "4",
+          "--version",
+          "1",
+          "--network",
+          "test",
+          "-w",
+          "aeroloop-test-owner",
+          "-H",
+          "miner-a",
+          "--yes",
+          "--json"
+        ],
+        "elapsed_ms": 9253.1,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": {
+          "block_hash": "0xe761f0b01d36897bcea6192a2e08b16d44f8d4c46f51fd4e96178672241b4bef",
+          "extrinsic_id": "8735224-0006",
+          "fee_tao": 0.0,
+          "message": "Success",
+          "success": true
+        }
+      }
+    },
+    {
+      "name": "serve_axon_miner-b",
+      "result": {
+        "cmd": [
+          "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+          "tx",
+          "serve-axon",
+          "--netuid",
+          "778",
+          "--ip",
+          "18.195.23.59",
+          "--port",
+          "28743",
+          "--protocol",
+          "4",
+          "--version",
+          "1",
+          "--network",
+          "test",
+          "-w",
+          "aeroloop-test-owner",
+          "-H",
+          "miner-b",
+          "--yes",
+          "--json"
+        ],
+        "elapsed_ms": 11669.8,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": {
+          "block_hash": "0x3282f6535d9d53512a16549df4e5f8249312999a897bff7cb7e363b5f944d43a",
+          "extrinsic_id": "8735226-0007",
+          "fee_tao": 0.0,
+          "message": "Success",
+          "success": true
+        }
+      }
+    },
+    {
+      "name": "chain_round",
+      "result": {
+        "cmd": [
+          "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/python",
+          "-m",
+          "aeroloop_subnet.chain_round",
+          "--miners",
+          "/Users/udingethe/.local/share/aeroloop-ops/miners-chain.json",
+          "--out",
+          "/Users/udingethe/Dev/products/aeroloop/submission/evidence/bittensor-subnet-testnet-round1.json",
+          "--netuid",
+          "778",
+          "--wallet",
+          "aeroloop-test-owner",
+          "--validator-hotkey",
+          "owner",
+          "--timeout",
+          "20",
+          "--set-weights"
+        ],
+        "elapsed_ms": 30577.5,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": {
+          "chain": {
+            "netuid": 778,
+            "set_weights_result": {
+              "block_hash": "0xb6dfb3fcb155cb656594e4acad23735187880f146b2d1bf15c86b5fdddf48b85",
+              "error": null,
+              "explorer_url": null,
+              "extrinsic_id": "8735228-0006",
+              "fee": "\u03c40.000000000",
+              "message": "Success",
+              "success": true
+            },
+            "uid_weights": {
+              "1": 0.66666667,
+              "2": 0.33333333
+            },
+            "weights_submitted": true
+          },
+          "out": "/Users/udingethe/Dev/products/aeroloop/submission/evidence/bittensor-subnet-testnet-round1.json",
+          "status": "ok",
+          "weights": {
+            "miner-a": 0.66666667,
+            "miner-b": 0.33333333
+          }
+        }
+      }
+    }
+  ],
+  "weights_readback": {
+    "cmd": [
+      "/Users/udingethe/Dev/products/aeroloop/backend/.venv-subnet/bin/btcli",
+      "query",
+      "weights",
+      "--netuid",
+      "778",
+      "--network",
+      "test",
+      "--json"
+    ],
+    "elapsed_ms": 11925.6,
+    "returncode": 1,
+    "stderr": "{\n  \"error\": \"could not reach test: could not connect to any endpoint: no response during the WebSocket handshake with wss://test.finney.opentensor.ai:443 after 10s\",\n  \"help\": \"check the endpoint and network connection, then retry\"\n}\n",
+    "stdout": null
+  },
+  "won": {
+    "event": "manual_netuid",
+    "netuid": 778
+  }
+}

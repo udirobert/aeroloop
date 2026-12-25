@@ -1,0 +1,243 @@
+import asyncio
+import json
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+import agent
+
+from aeroloop_subnet.chain import weights_by_uid
+from aeroloop_subnet.chain_round import _uid_map
+from aeroloop_subnet.client import btauth_header_factory, query_miner, query_miners
+from aeroloop_subnet.fixtures import build_challenge, deterministic_pairs, fixture_document
+from aeroloop_subnet.local_round import run as run_local_round
+from aeroloop_subnet.miner import create_app, solve_challenge
+from aeroloop_subnet.protocol import CorrectionResponse, commitment_hash
+from aeroloop_subnet.validator import evaluate_round, score_response, validate_params
+from aeroloop_subnet.validator_runner import load_miner_config, run_validator_round
+
+
+def test_fixture_hides_holdout_from_challenge():
+    challenge, holdout = build_challenge()
+    tune_timestamps = {row.timestamp for row in challenge.tune}
+    holdout_timestamps = {row["timestamp"] for row in holdout}
+    assert tune_timestamps.isdisjoint(holdout_timestamps)
+    assert all(row.actual is not None for row in challenge.tune)
+    assert len(challenge.tune) == 16
+    assert len(holdout) == 8
+    assert challenge.synthetic is True
+
+
+def test_miner_response_is_committed_and_scores_perfectly_on_fixture():
+    challenge, holdout = build_challenge()
+    response = solve_challenge(challenge)
+
+    assert response.commitment_sha256 == commitment_hash(response)
+    assert set(response.params) == {"scale", "humidity_coef", "wind_coef", "precip_coef", "bias"}
+
+    scored = score_response(challenge, response, holdout)
+    assert scored["status"] == "scored"
+    assert scored["errors"] == []
+    assert scored["metrics"]["n"] == len(holdout)
+    assert scored["metrics"]["mae"] == 0
+
+
+def test_conservative_miner_strategy_differs_from_reference_and_scores():
+    challenge, holdout = build_challenge()
+    reference = solve_challenge(challenge)
+    conservative = solve_challenge(challenge, strategy="conservative")
+
+    assert conservative.model != reference.model
+    assert conservative.params != reference.params
+    scored = score_response(challenge, conservative, holdout)
+    assert scored["status"] == "scored"
+    assert 0 < scored["metrics"]["mae"] < agent._score(challenge.incumbent_params, holdout)["mae"]
+
+
+def test_validate_params_rejects_missing_unknown_nonfinite_and_out_of_bounds():
+    errors = validate_params({
+        "scale": 99.0,
+        "humidity_coef": float("nan"),
+        "wind_coef": 0.0,
+        "precip_coef": 0.0,
+        "unexpected": 1.0,
+    })
+    assert any("missing params" in error for error in errors)
+    assert any("unknown params" in error for error in errors)
+    assert any("outside" in error for error in errors)
+    assert any("not finite" in error for error in errors)
+
+
+def test_validator_round_rewards_first_and_zeroes_copycat():
+    challenge, holdout = build_challenge()
+    first = solve_challenge(challenge)
+    copycat = first.model_copy()
+
+    evidence = evaluate_round(challenge, [("first", first), ("copycat", copycat)], holdout)
+    by_miner = {row["miner_id"]: row for row in evidence["miners"]}
+
+    assert evidence["incumbent"]["mae"] > 0
+    assert by_miner["first"]["weight"] == 1.0
+    assert by_miner["first"]["raw_credit"] > 0
+    assert by_miner["copycat"]["weight"] == 0.0
+    assert by_miner["copycat"]["duplicate_of"] == "first"
+    assert evidence["weights"] == {"first": 1.0, "copycat": 0.0}
+    assert len(evidence["challenge_sha256"]) == 64
+    assert len(evidence["holdout_sha256"]) == 64
+    assert evidence["holdout_reveal"] == holdout
+    assert by_miner["first"]["params"]["bias"] is not None
+    assert "not measurements" in " ".join(evidence["integrity_notes"])
+
+
+def test_validator_rejects_tampered_commitment():
+    challenge, holdout = build_challenge()
+    response = solve_challenge(challenge)
+    tampered = response.model_copy(update={"commitment_sha256": "0" * 64})
+
+    scored = score_response(challenge, tampered, holdout)
+    assert scored["status"] == "invalid"
+    assert scored["commitment_matches"] is False
+    assert any("commitment hash" in error for error in scored["errors"])
+
+
+def test_miner_http_endpoint_round_trip(monkeypatch):
+    monkeypatch.delenv("AEROLOOP_SUBNET_AUTH", raising=False)
+    challenge, _ = build_challenge()
+    with TestClient(create_app()) as client:
+        health = client.get("/health")
+        assert health.status_code == 200
+        assert health.json()["auth"] is False
+
+        posted = client.post("/correct", content=challenge.model_dump_json())
+        assert posted.status_code == 200
+        response = CorrectionResponse.model_validate(posted.json())
+        assert response.challenge_id == challenge.challenge_id
+        assert response.commitment_sha256 == commitment_hash(response)
+
+
+def test_validator_http_client_round_trip(monkeypatch):
+    monkeypatch.delenv("AEROLOOP_SUBNET_AUTH", raising=False)
+    challenge, holdout = build_challenge()
+    transport = httpx.ASGITransport(app=create_app())
+
+    response, latency_ms = asyncio.run(query_miner("http://fixture-miner", challenge, transport=transport))
+    assert latency_ms >= 0
+    scored = score_response(challenge, response, holdout)
+    assert scored["status"] == "scored"
+    assert scored["metrics"]["mae"] == 0
+
+
+def test_validator_fanout_preserves_duplicate_and_transport_error(monkeypatch):
+    monkeypatch.delenv("AEROLOOP_SUBNET_AUTH", raising=False)
+    monkeypatch_challenge, holdout = build_challenge()
+    transport = httpx.ASGITransport(app=create_app())
+    endpoints = {"first": "http://fixture-miner", "copycat": "http://fixture-miner"}
+
+    async def run():
+        return await query_miners(endpoints, monkeypatch_challenge, transport=transport)
+
+    results = asyncio.run(run())
+    evidence = evaluate_round(monkeypatch_challenge, results + [("offline", None)], holdout)
+    by_miner = {row["miner_id"]: row for row in evidence["miners"]}
+    assert by_miner["first"]["weight"] == 1.0
+    assert by_miner["copycat"]["duplicate_of"] == "first"
+    assert by_miner["offline"]["status"] == "transport_error"
+    assert by_miner["offline"]["weight"] == 0.0
+
+
+def test_validator_runner_persists_live_fanout_evidence(tmp_path, monkeypatch):
+    monkeypatch.delenv("AEROLOOP_SUBNET_AUTH", raising=False)
+    miners_path = tmp_path / "miners.json"
+    miners_path.write_text(json.dumps([
+        {"id": "first", "url": "http://fixture-miner"},
+        {"id": "copycat", "url": "http://fixture-miner"},
+    ]))
+    miners = load_miner_config(str(miners_path))
+    challenge, holdout = build_challenge()
+    transport = httpx.ASGITransport(app=create_app())
+
+    evidence = run_validator_round(challenge, holdout, miners, transport=transport)
+    assert evidence["runner"]["kind"] == "live_http_fanout"
+    assert evidence["runner"]["endpoint_count"] == 2
+    assert evidence["weights"] == {"first": 1.0, "copycat": 0.0}
+    assert all(row["endpoint_url"] == "http://fixture-miner" for row in evidence["miners"])
+
+
+def test_empty_holdout_is_unscorable_not_zero_error():
+    challenge, _ = build_challenge()
+    response = solve_challenge(challenge)
+    scored = score_response(challenge, response, [])
+    assert scored["status"] == "invalid"
+    assert any("no scorable holdout rows" in error for error in scored["errors"])
+
+
+def test_evidence_weights_map_to_chain_uids():
+    challenge, holdout = build_challenge()
+    response = solve_challenge(challenge)
+    evidence = evaluate_round(challenge, [("miner-a", response)], holdout)
+
+    assert weights_by_uid(evidence, {"miner-a": 7}) == {7: 1.0}
+    try:
+        weights_by_uid(evidence, {})
+    except ValueError as exc:
+        assert "miner-a" in str(exc)
+    else:
+        raise AssertionError("missing UID mapping should fail closed")
+
+
+def test_chain_round_uid_map_requires_all_miners():
+    assert _uid_map([
+        {"id": "miner-a", "uid": 1},
+        {"id": "miner-b", "uid": "2"},
+    ]) == {"miner-a": 1, "miner-b": 2}
+    try:
+        _uid_map([{"id": "miner-a"}, {"id": "miner-b", "uid": 2}])
+    except ValueError as exc:
+        assert "miner-a" in str(exc)
+    else:
+        raise AssertionError("missing UID should fail closed")
+
+
+def test_btauth_signed_http_round_trip(tmp_path, monkeypatch):
+    bt = pytest.importorskip("bittensor")
+    validator = bt.Wallet(name="validator", hotkey="default", path=str(tmp_path))
+    validator.create_new_coldkey(use_password=False, suppress=True)
+    validator.create_new_hotkey(use_password=False, suppress=True)
+    miner = bt.Wallet(name="miner", hotkey="default", path=str(tmp_path))
+    miner.create_new_coldkey(use_password=False, suppress=True)
+    miner.create_new_hotkey(use_password=False, suppress=True)
+
+    monkeypatch.setenv("AEROLOOP_SUBNET_AUTH", "1")
+    monkeypatch.setenv("AEROLOOP_MINER_HOTKEY", miner.hotkey.ss58_address)
+    monkeypatch.setenv("AEROLOOP_TRUSTED_VALIDATORS", validator.hotkey.ss58_address)
+    challenge, holdout = build_challenge()
+    transport = httpx.ASGITransport(app=create_app())
+    sign = btauth_header_factory(validator, miner.hotkey.ss58_address)
+
+    response, _ = asyncio.run(query_miner(
+        "http://fixture-miner", challenge, transport=transport, header_factory=sign,
+    ))
+    assert score_response(challenge, response, holdout)["status"] == "scored"
+
+    with pytest.raises(httpx.HTTPStatusError) as excinfo:
+        asyncio.run(query_miner("http://fixture-miner", challenge, transport=transport))
+    assert excinfo.value.response.status_code == 401
+
+
+def test_local_round_writes_replayable_evidence(tmp_path):
+    out = tmp_path / "evidence.json"
+    evidence = run_local_round(str(out))
+    loaded = json.loads(out.read_text())
+    assert loaded["kind"] == "aeroloop-subnet-round-evidence"
+    assert loaded["challenge"]["holdout_n"] == 8
+    assert evidence["weights"]["reference-heuristic"] == 1.0
+    assert evidence["weights"]["copycat"] == 0.0
+
+
+def test_fixture_document_is_explicitly_synthetic():
+    doc = fixture_document()
+    assert doc["synthetic"] is True
+    assert doc["challenge"]["data_source"] == "deterministic_fixture"
+    assert len(doc["hidden_holdout"]) == 8
+    assert len(deterministic_pairs()) == 24

@@ -52,6 +52,17 @@ cd backend && pip install -r requirements-dev.txt && python -m pytest -q
 
 # TrueForge harness (Node >= 22.14)
 npm install && npm run typecheck
+
+# Bittensor subnet scaffold (isolated deps; do not merge into the main venv yet)
+cd backend
+uv venv --python 3.14 .venv-subnet
+uv pip install --python .venv-subnet/bin/python -r requirements-subnet.txt -r requirements-dev.txt
+.venv-subnet/bin/python -m pytest -q tests/test_subnet.py
+.venv-subnet/bin/python -m aeroloop_subnet.local_round --out /tmp/aeroloop-subnet-evidence.json
+# live fanout runner needs a miner config JSON: [{"id":"m1","url":"http://127.0.0.1:8917"}]
+.venv-subnet/bin/python -m aeroloop_subnet.validator_runner --miners /path/miners.json --out /tmp/aeroloop-fanout-evidence.json
+# chain-aware round needs miner entries with uid/hotkey/url; add --set-weights only for a permitted validator
+.venv-subnet/bin/python -m aeroloop_subnet.chain_round --miners /path/miners-chain.json --netuid 778 --wallet aeroloop-test-owner --validator-hotkey owner --out /tmp/aeroloop-chain-evidence.json
 ```
 
 Demo loop: `POST /demo-day` (offline, 24h of predictions + delayed truth), then
