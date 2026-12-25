@@ -1,0 +1,50 @@
+{
+  "v01-hidden": {
+    "path": "/work/aeroloop-video/voice108/v01-hidden.wav",
+    "text": "A low-cost air quality sensor can drift for months before anyone trusts it less. AeroLoop turns correction into a subnet commodity.",
+    "duration_s": 8.683,
+    "sample_rate": 24000
+  },
+  "v02-data": {
+    "path": "/work/aeroloop-video/voice108/v02-data.wav",
+    "text": "This round uses a real sensor dot community sensor in the Netherlands and a Dutch national reference monitor. Miners receive one hundred twenty-eight hourly rows. The final sixty-five hours stay with the validator. They never see the answer.",
+    "duration_s": 15.061,
+    "sample_rate": 24000
+  },
+  "v03-live": {
+    "path": "/work/aeroloop-video/voice108/v03-live.wav",
+    "text": "On Bittensor testnet subnet seven seven eight, two authenticated miners run on stable fly dot io endpoints. The validator signs each challenge request. Each miner signs back correction parameters and a commitment hash.",
+    "duration_s": 14.699,
+    "sample_rate": 24000
+  },
+  "v04-score": {
+    "path": "/work/aeroloop-video/voice108/v04-score.wav",
+    "text": "Then the hidden window is revealed only inside scoring. The raw sensor error is eight point nine six four micrograms per cubic metre. The heuristic miner reaches three point three six six. The conservative miner reaches five point eight zero seven.",
+    "duration_s": 15.979,
+    "sample_rate": 24000
+  },
+  "v05-incentive": {
+    "path": "/work/aeroloop-video/voice108/v05-incentive.wav",
+    "text": "But improvement is not enough. Exact and near duplicates are grouped. Zero improvement earns zero. Median window credit stops one lucky period from dominating, and latency is only a small cost signal.",
+    "duration_s": 13.611,
+    "sample_rate": 24000
+  },
+  "v06-chain": {
+    "path": "/work/aeroloop-video/voice108/v06-chain.wav",
+    "text": "The validator maps evidence to miner IDs and commits weights on chain: sixty-three point eight percent and thirty-six point two percent. Commit reveal makes the result publicly verifiable after the timelock.",
+    "duration_s": 13.568,
+    "sample_rate": 24000
+  },
+  "v07-market": {
+    "path": "/work/aeroloop-video/voice108/v07-market.wav",
+    "text": "For construction dust monitoring, this means an independent appendix that shows whether sensor corrections actually worked. First buyers are operators who must defend PM ten data; next are European sensor networks facing tighter compliance.",
+    "duration_s": 15.872,
+    "sample_rate": 24000
+  },
+  "v08-end": {
+    "path": "/work/aeroloop-video/voice108/v08-end.wav",
+    "text": "AeroLoop: verified sensor correction, produced by miners, scored against truth.",
+    "duration_s": 5.269,
+    "sample_rate": 24000
+  }
+}

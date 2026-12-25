@@ -1,0 +1,54 @@
+<html lang="en">
+<body>
+<template>
+<div id="root" data-composition-id="b04-score" data-duration="18" data-fps="30">
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:transparent; color:#e6ede8; font-family:"JetBrains Mono",monospace; }
+    .display { font-family:"Inter",sans-serif; font-weight:900; letter-spacing:-0.035em; }
+    .dim { color:#7d8f8a; } .acc { color:#57e6c9; } .fail { color:#ff5b4d; }
+    .card { background:#12181d; border:1px solid #243330; border-radius:12px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .label { font-size:28px; color:#7d8f8a; letter-spacing:.12em; text-transform:uppercase; }
+  </style>
+
+  <div class="clip" id="stage" data-hold data-start="0" data-duration="18">
+    <div id="title" class="display" style="position:absolute;left:110px;top:82px;font-size:66px">Scored only after the cutoff.</div>
+    <div id="table" class="card" style="position:absolute;left:112px;top:198px;width:1690px;padding:34px 42px">
+      <div class="mrow" style="display:grid;grid-template-columns:430px 250px 1fr;align-items:center;margin:18px 0 34px">
+        <div><div class="label">raw sensor incumbent</div><div style="font-size:28px;margin-top:6px">identity correction</div></div>
+        <div class="display" style="font-size:82px;color:#e6ede8">8.964</div>
+        <div class="bar" style="height:20px;width:900px;background:#5a6a66;transform-origin:left"></div>
+      </div>
+      <div class="mrow" style="display:grid;grid-template-columns:430px 250px 1fr;align-items:center;margin:18px 0 34px">
+        <div><div class="label">miner-a · heuristic</div><div style="font-size:28px;margin-top:6px">window improvements <span class="acc">3.917 / 6.868 / 5.932</span></div></div>
+        <div class="display acc" style="font-size:82px">3.366</div>
+        <div class="bar" style="height:20px;width:338px;background:#57e6c9;transform-origin:left"></div>
+      </div>
+      <div class="mrow" style="display:grid;grid-template-columns:430px 250px 1fr;align-items:center;margin:18px 0">
+        <div><div class="label">miner-b · conservative</div><div style="font-size:28px;margin-top:6px">window improvements <span class="acc">2.259 / 3.811 / 3.359</span></div></div>
+        <div class="display" style="font-size:82px;color:#c5d1cc">5.807</div>
+        <div class="bar" style="height:20px;width:583px;background:#7d8f8a;transform-origin:left"></div>
+      </div>
+    </div>
+    <div id="unit" style="position:absolute;right:132px;top:150px;font-size:28px;color:#7d8f8a">holdout MAE · µg/m³</div>
+    <div id="median" style="position:absolute;left:150px;bottom:112px;font-size:28px">median-window quality credit: <span class="acc">5.932</span> vs <span style="color:#c5d1cc">3.359</span></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+
+    var tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title", {opacity:0,y:22},{opacity:1,y:0,duration:.42,ease:"power3.out"}, .2);
+    tl.fromTo("#unit", {opacity:0},{opacity:1,duration:.3}, .55);
+    tl.fromTo("#table", {opacity:0,y:28},{opacity:1,y:0,duration:.48,ease:"power3.out"}, .8);
+    tl.fromTo(".mrow", {opacity:0,x:-24},{opacity:1,x:0,duration:.42,stagger:.72,ease:"power3.out"}, 1.4);
+    tl.fromTo(".bar", {scaleX:0},{scaleX:1,duration:.75,stagger:.72,ease:"power3.out"}, 1.55);
+    tl.fromTo("#median", {opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:"power3.out"}, 5.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["b04-score"] = tl;
+    tl.seek(0);
+  </script>
+</div>
+</template>
+</body>
+</html>

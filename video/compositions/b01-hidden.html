@@ -1,0 +1,40 @@
+<html lang="en">
+<body>
+<template>
+<div id="root" data-composition-id="b01-hidden" data-duration="11" data-fps="30">
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:transparent; color:#e6ede8; font-family:"JetBrains Mono",monospace; }
+    .display { font-family:"Inter",sans-serif; font-weight:900; letter-spacing:-0.035em; }
+    .dim { color:#7d8f8a; } .acc { color:#57e6c9; } .fail { color:#ff5b4d; }
+    .card { background:#12181d; border:1px solid #243330; border-radius:12px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .label { font-size:28px; color:#7d8f8a; letter-spacing:.12em; text-transform:uppercase; }
+  </style>
+
+  <div class="clip" id="stage" data-hold data-start="0" data-duration="11">
+    <div id="kicker" class="label" style="position:absolute;left:118px;top:78px">AEROLOOP SUBNET · REAL SENSOR ROUND</div>
+    <div id="title" class="display" style="position:absolute;left:116px;top:112px;font-size:74px;line-height:1.02">A sensor can drift for months.</div>
+    <div id="chartwrap" style="position:absolute;left:180px;top:248px;width:1500px;height:574px">
+      <img src="assets/real-pair-chart.svg" style="width:1500px;height:574px;display:block" />
+      <div id="blind" style="position:absolute;left:1002px;top:48px;width:498px;height:466px;background:rgba(3,6,8,.97);border-left:3px solid #ff5b4d;display:flex;align-items:center;justify-content:center">
+        <div style="transform:rotate(-90deg);font-size:28px;letter-spacing:.18em;color:#ff5b4d;white-space:nowrap">VALIDATOR ONLY</div>
+      </div>
+    </div>
+    <div id="stamp" style="position:absolute;right:132px;top:178px;padding:16px 22px;border:3px solid #ff5b4d;color:#ff5b4d;font-size:31px;font-weight:700;letter-spacing:.08em;transform:rotate(3deg)">65 HOURS HELD BACK</div>
+    <div id="bottom" style="position:absolute;left:180px;bottom:112px;font-size:28px;color:#e6ede8">miners receive the tune window <span class="acc">never the answer</span></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+
+    var tl = gsap.timeline({ paused: true });
+    tl.fromTo("#stamp", {opacity:0,scale:1.35},{opacity:1,scale:1,duration:.24,ease:"power4.in"}, 1.7);
+    tl.fromTo("#bottom", {opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:"power3.out"}, 2.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["b01-hidden"] = tl;
+    tl.seek(0);
+  </script>
+</div>
+</template>
+</body>
+</html>

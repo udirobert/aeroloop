@@ -1,0 +1,53 @@
+<html lang="en">
+<body>
+<template>
+<div id="root" data-composition-id="b02-data" data-duration="17" data-fps="30">
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:transparent; color:#e6ede8; font-family:"JetBrains Mono",monospace; }
+    .display { font-family:"Inter",sans-serif; font-weight:900; letter-spacing:-0.035em; }
+    .dim { color:#7d8f8a; } .acc { color:#57e6c9; } .fail { color:#ff5b4d; }
+    .card { background:#12181d; border:1px solid #243330; border-radius:12px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .label { font-size:28px; color:#7d8f8a; letter-spacing:.12em; text-transform:uppercase; }
+  </style>
+
+  <div class="clip" id="stage" data-hold data-start="0" data-duration="17">
+    <div id="title" class="display" style="position:absolute;left:110px;top:82px;font-size:66px">One real pair. One hidden answer.</div>
+    <div id="chart" style="position:absolute;left:86px;top:226px;width:1260px;height:482px;opacity:.96"><img src="assets/real-pair-chart.svg" style="width:1260px;height:482px;display:block" /></div>
+    <div id="split" style="position:absolute;right:104px;top:218px;width:450px">
+      <div class="row" style="border-left:4px solid #57e6c9;padding:8px 0 18px 26px;margin-bottom:30px">
+        <div class="label">visible to miners</div>
+        <div class="display acc" style="font-size:112px;line-height:.95">128</div>
+        <div style="font-size:28px;color:#e6ede8">hourly tune rows</div>
+      </div>
+      <div class="row" style="border-left:4px solid #ff5b4d;padding:8px 0 18px 26px">
+        <div class="label">validator-held</div>
+        <div class="display fail" style="font-size:112px;line-height:.95">65</div>
+        <div style="font-size:28px;color:#e6ede8">post-cutoff holdout rows</div>
+      </div>
+    </div>
+    <div id="sources" class="card" style="position:absolute;left:110px;bottom:96px;width:1170px;padding:22px 28px;font-size:28px;line-height:1.5">
+      <span class="dim">subject</span> sensor.community <b>sc:89661</b><br>
+      <span class="dim">reference</span> RIVM <b>NL49680</b> · PM2.5<br>
+      <span class="acc">real measurement series</span> <span class="dim">· no synthetic values</span>
+    </div>
+    <div id="fixture" style="position:absolute;right:112px;bottom:112px;width:460px;font-size:28px;line-height:1.5;color:#7d8f8a">frozen fixture<br><span style="color:#e6ede8">nl-sc89661-nl49680-pm25</span><br>2026-10-31 → 2026-11-08</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+
+    var tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title", {opacity:0,y:22},{opacity:1,y:0,duration:.45,ease:"power3.out"}, .2);
+    tl.fromTo("#chart", {opacity:0,x:-28},{opacity:.96,x:0,duration:.55,ease:"power3.out"}, .7);
+    tl.fromTo("#split .row", {opacity:0,x:34},{opacity:1,x:0,duration:.45,stagger:.42,ease:"power3.out"}, 1.5);
+    tl.fromTo("#sources", {opacity:0,y:22},{opacity:1,y:0,duration:.42,ease:"power3.out"}, 4.2);
+    tl.fromTo("#fixture", {opacity:0},{opacity:1,duration:.35}, 5.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["b02-data"] = tl;
+    tl.seek(0);
+  </script>
+</div>
+</template>
+</body>
+</html>

@@ -9,51 +9,5 @@
   "media": {
     "autoProxy": true
   },
-  "registryItems": [
-    {
-      "name": "code-diff",
-      "type": "hyperframes:block",
-      "target": "compositions/code-diff.html"
-    },
-    {
-      "name": "count-up",
-      "type": "hyperframes:component",
-      "target": "compositions/components/count-up.html"
-    },
-    {
-      "name": "code-terminal-run",
-      "type": "hyperframes:component",
-      "target": "compositions/components/code-terminal-run.html"
-    },
-    {
-      "name": "grain-overlay",
-      "type": "hyperframes:component",
-      "target": "compositions/components/grain-overlay.html"
-    },
-    {
-      "name": "caption-pill-karaoke",
-      "type": "hyperframes:component",
-      "target": "compositions/components/caption-pill-karaoke.html"
-    },
-    {
-      "name": "particle-text-dissolve",
-      "type": "hyperframes:component",
-      "target": "compositions/components/particle-text-dissolve.html"
-    },
-    {
-      "name": "offset-path-traveler",
-      "type": "hyperframes:component",
-      "target": "compositions/components/offset-path-traveler.html"
-    },
-    {
-      "name": "headline-slam",
-      "type": "hyperframes:component",
-      "target": "compositions/components/headline-slam.html"
-    },
-    {
-      "name": "particle-image-reveal",
-      "type": "hyperframes:component",
-      "target": "compositions/components/particle-image-reveal.html"
-    }
-  ]
+  "registryItems": []
 }

@@ -22,7 +22,6 @@
         position: relative; width: 1920px; height: 1080px;
         font-family: var(--mono); color: var(--ink);
       }
-      /* ledger ground: faint horizontal rules + static grain */
       #ledger {
         position: absolute; inset: 0; pointer-events: none;
         background-image: repeating-linear-gradient(
@@ -34,19 +33,18 @@
         z-index: 60;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
       }
-      /* captions */
       #captions {
         position: absolute; inset: 0; pointer-events: none; z-index: 50;
       }
       .cap {
-        position: absolute; left: 0; right: 0; bottom: 96px;
+        position: absolute; left: 0; right: 0; bottom: 34px;
         display: flex; justify-content: center;
       }
       .cap-in {
         font-family: var(--mono); font-size: 28px; font-weight: 500;
         color: var(--ink); letter-spacing: 0.01em;
-        background: rgba(10,14,17,0.82);
-        padding: 8px 20px; border-radius: 6px;
+        background: rgba(10,14,17,0.84);
+        padding: 7px 19px; border-radius: 6px;
         border-left: 3px solid var(--accent);
       }
       audio { display: none; }
@@ -57,149 +55,50 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="104"
+      data-duration="122"
       data-width="1920"
       data-height="1080"
     >
       <div id="ledger" data-layout-ignore></div>
 
-      <div
-        class="clip"
-        id="host-s00-ghost"
-        data-composition-src="compositions/s00-ghost.html"
-        data-composition-id="s00-ghost"
-        data-start="0"
-        data-duration="20"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s01-hook"
-        data-composition-src="compositions/s01-hook.html"
-        data-composition-id="s01-hook"
-        data-start="20.00"
-        data-duration="10.2"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s02-system"
-        data-composition-src="compositions/s02-system.html"
-        data-composition-id="s02-system"
-        data-start="30.20"
-        data-duration="14.2"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s03-rule"
-        data-composition-src="compositions/s03-rule.html"
-        data-composition-id="s03-rule"
-        data-start="44.40"
-        data-duration="10.0"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s04-break"
-        data-composition-src="compositions/s04-break.html"
-        data-composition-id="s04-break"
-        data-start="54.40"
-        data-duration="10.4"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s05-learn"
-        data-composition-src="compositions/s05-learn.html"
-        data-composition-id="s05-learn"
-        data-start="64.80"
-        data-duration="15.6"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s06-recovery"
-        data-composition-src="compositions/s06-recovery.html"
-        data-composition-id="s06-recovery"
-        data-start="80.40"
-        data-duration="5.6"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s07-proof"
-        data-composition-src="compositions/s07-proof.html"
-        data-composition-id="s07-proof"
-        data-start="86.00"
-        data-duration="9.2"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
-      <div
-        class="clip"
-        id="host-s08-endcard"
-        data-composition-src="compositions/s08-endcard.html"
-        data-composition-id="s08-endcard"
-        data-start="95.20"
-        data-duration="8.8"
-        data-track-index="0"
-        data-track-kind="graphics"
-      ></div>
+      <div class="clip" data-hold id="host-b01-hidden" data-composition-src="compositions/b01-hidden.html" data-composition-id="b01-hidden" data-start="0" data-duration="11" data-track-index="0" data-track-kind="graphics"></div>
+      <div class="clip" data-hold id="host-b02-data" data-composition-src="compositions/b02-data.html" data-composition-id="b02-data" data-start="11" data-duration="17" data-track-index="0" data-track-kind="graphics"></div>
+      <div class="clip" data-hold id="host-b03-live" data-composition-src="compositions/b03-live.html" data-composition-id="b03-live" data-start="28" data-duration="17" data-track-index="0" data-track-kind="graphics"></div>
+      <div class="clip" data-hold id="host-b04-score" data-composition-src="compositions/b04-score.html" data-composition-id="b04-score" data-start="45" data-duration="18" data-track-index="0" data-track-kind="graphics"></div>
+      <div class="clip" data-hold id="host-b05-incentive" data-composition-src="compositions/b05-incentive.html" data-composition-id="b05-incentive" data-start="63" data-duration="16" data-track-index="0" data-track-kind="graphics"></div>
+      <div class="clip" data-hold id="host-b06-chain" data-composition-src="compositions/b06-chain.html" data-composition-id="b06-chain" data-start="79" data-duration="16" data-track-index="0" data-track-kind="graphics"></div>
+      <div class="clip" data-hold id="host-b07-market" data-composition-src="compositions/b07-market.html" data-composition-id="b07-market" data-start="95" data-duration="18" data-track-index="0" data-track-kind="graphics"></div>
+      <div class="clip" data-hold id="host-b08-endcard" data-composition-src="compositions/b08-endcard.html" data-composition-id="b08-endcard" data-start="113" data-duration="9" data-track-index="0" data-track-kind="graphics"></div>
 
       <div id="captions" data-track-kind="captions" data-layout-ignore>
-        <div class="clip cap" id="cap-01" data-start="20.00" data-duration="2.67"><span class="cap-in">In a challenge called &quot;an agent that gets</span></div>
-        <div class="clip cap" id="cap-02" data-start="22.40" data-duration="2.67"><span class="cap-in">better every time it runs&quot;, every</span></div>
-        <div class="clip cap" id="cap-03" data-start="24.80" data-duration="2.59"><span class="cap-in">submission shows a number going up.</span></div>
-        <div class="clip cap" id="cap-04" data-start="27.36" data-duration="2.91"><span class="cap-in">This is the run where ours went down.</span></div>
-        <div class="clip cap" id="cap-05" data-start="30.24" data-duration="3.07"><span class="cap-in">AeroLoop forecasts London PM two point</span></div>
-        <div class="clip cap" id="cap-06" data-start="33.16" data-duration="1.03"><span class="cap-in">five.</span></div>
-        <div class="clip cap" id="cap-07" data-start="33.92" data-duration="2.27"><span class="cap-in">It scores itself against real ground</span></div>
-        <div class="clip cap" id="cap-08" data-start="35.92" data-duration="1.26"><span class="cap-in">monitors —</span></div>
-        <div class="clip cap" id="cap-09" data-start="36.85" data-duration="2.54"><span class="cap-in">and between runs, it rewrites its own</span></div>
-        <div class="clip cap" id="cap-10" data-start="39.12" data-duration="1.15"><span class="cap-in">playbook.</span></div>
-        <div class="clip cap" id="cap-11" data-start="40.16" data-duration="2.27"><span class="cap-in">The skill file lives in git.</span></div>
-        <div class="clip cap" id="cap-12" data-start="42.32" data-duration="2.35"><span class="cap-in">The agent writes the commits.</span></div>
-        <div class="clip cap" id="cap-13" data-start="44.64" data-duration="2.43"><span class="cap-in">On eight tasks it learned the satellite</span></div>
-        <div class="clip cap" id="cap-14" data-start="46.80" data-duration="2.67"><span class="cap-in">model under-reads the street, and settled</span></div>
-        <div class="clip cap" id="cap-15" data-start="49.20" data-duration="3.79"><span class="cap-in">on one rule: multiply by one point two.</span></div>
-        <div class="clip cap" id="cap-16" data-start="52.72" data-duration="2.19"><span class="cap-in">It scored eighty-seven.</span></div>
-        <div class="clip cap" id="cap-17" data-start="54.64" data-duration="2.51"><span class="cap-in">So we froze the playbook and showed it</span></div>
-        <div class="clip cap" id="cap-18" data-start="56.88" data-duration="3.07"><span class="cap-in">twenty-four forecasts it had never seen.</span></div>
-        <div class="clip cap" id="cap-19" data-start="59.76" data-duration="2.19"><span class="cap-in">It scored fifty-five.</span></div>
-        <div class="clip cap" id="cap-20" data-start="61.68" data-duration="2.27"><span class="cap-in">The rule that looked learned was just</span></div>
-        <div class="clip cap" id="cap-21" data-start="63.76" data-duration="1.39"><span class="cap-in">overfit.</span></div>
-        <div class="clip cap" id="cap-22" data-start="64.96" data-duration="2.19"><span class="cap-in">Then the agent did the thing the challenge</span></div>
-        <div class="clip cap" id="cap-23" data-start="66.92" data-duration="1.75"><span class="cap-in">is actually about.</span></div>
-        <div class="clip cap" id="cap-24" data-start="68.48" data-duration="2.83"><span class="cap-in">It read its own failures, diagnosed the</span></div>
-        <div class="clip cap" id="cap-25" data-start="71.12" data-duration="3.03"><span class="cap-in">broken rule, and rewrote its strategy —</span></div>
-        <div class="clip cap" id="cap-26" data-start="73.84" data-duration="3.31"><span class="cap-in">per-station uplifts, a traffic term, a</span></div>
-        <div class="clip cap" id="cap-27" data-start="76.88" data-duration="1.55"><span class="cap-in">wind correction.</span></div>
-        <div class="clip cap" id="cap-28" data-start="78.40" data-duration="1.95"><span class="cap-in">Nobody wrote that fix for it.</span></div>
-        <div class="clip cap" id="cap-29" data-start="80.64" data-duration="3.15"><span class="cap-in">Next run: sixty-three point six.</span></div>
-        <div class="clip cap" id="cap-30" data-start="83.52" data-duration="2.75"><span class="cap-in">On tasks it never tuned against.</span></div>
-        <div class="clip cap" id="cap-31" data-start="86.24" data-duration="2.99"><span class="cap-in">Every run is a real TrueForge session,</span></div>
-        <div class="clip cap" id="cap-32" data-start="88.96" data-duration="2.27"><span class="cap-in">pinned to a commit the agent wrote.</span></div>
-        <div class="clip cap" id="cap-33" data-start="91.44" data-duration="2.43"><span class="cap-in">The playbook it edits is cloned from the</span></div>
-        <div class="clip cap" id="cap-34" data-start="93.60" data-duration="1.75"><span class="cap-in">repo it ships in.</span></div>
-        <div class="clip cap" id="cap-35" data-start="95.36" data-duration="1.19"><span class="cap-in">AeroLoop.</span></div>
-        <div class="clip cap" id="cap-36" data-start="96.40" data-duration="2.59"><span class="cap-in">An agent that gets better every time it</span></div>
-        <div class="clip cap" id="cap-37" data-start="98.84" data-duration="0.79"><span class="cap-in">runs.</span></div>
-        <div class="clip cap" id="cap-38" data-start="99.52" data-duration="2.03"><span class="cap-in">Including the times it doesn&#x27;t.</span></div>
+        <div class="clip cap" id="cap-01" data-start="0.8" data-duration="3.0"><span class="cap-in">The final 65 hours stay hidden.</span></div>
+        <div class="clip cap" id="cap-02" data-start="6.1" data-duration="3.8"><span class="cap-in">Miners only receive the tune window.</span></div>
+        <div class="clip cap" id="cap-03" data-start="11.8" data-duration="4.2"><span class="cap-in">Real sensor.community data. Real RIVM reference truth.</span></div>
+        <div class="clip cap" id="cap-04" data-start="22.3" data-duration="4.3"><span class="cap-in">128 visible rows. 65 validator-held rows.</span></div>
+        <div class="clip cap" id="cap-05" data-start="29.0" data-duration="4.0"><span class="cap-in">Subnet 778 is live on Bittensor testnet.</span></div>
+        <div class="clip cap" id="cap-06" data-start="38.4" data-duration="4.2"><span class="cap-in">Signed challenges. Signed committed responses.</span></div>
+        <div class="clip cap" id="cap-07" data-start="46.2" data-duration="3.2"><span class="cap-in">Raw sensor error: 8.964 µg/m³.</span></div>
+        <div class="clip cap" id="cap-08" data-start="54.2" data-duration="4.7"><span class="cap-in">Best miner: 3.366. Conservative miner: 5.807.</span></div>
+        <div class="clip cap" id="cap-09" data-start="64.2" data-duration="3.2"><span class="cap-in">Zero improvement earns zero.</span></div>
+        <div class="clip cap" id="cap-10" data-start="70.5" data-duration="4.3"><span class="cap-in">Copies are grouped. Median windows resist luck.</span></div>
+        <div class="clip cap" id="cap-11" data-start="80.2" data-duration="4.1"><span class="cap-in">Evidence becomes canonical chain weights.</span></div>
+        <div class="clip cap" id="cap-12" data-start="88.6" data-duration="4.2"><span class="cap-in">Commit-reveal makes the result publicly verifiable.</span></div>
+        <div class="clip cap" id="cap-13" data-start="96.4" data-duration="4.8"><span class="cap-in">The buyer receives an independent verification appendix.</span></div>
+        <div class="clip cap" id="cap-14" data-start="105.0" data-duration="4.9"><span class="cap-in">First: construction dust operators defending PM10 data.</span></div>
+        <div class="clip cap" id="cap-15" data-start="114.0" data-duration="4.5"><span class="cap-in">AeroLoop: verified sensor correction, scored against truth.</span></div>
       </div>
 
       <div id="grain" data-layout-ignore></div>
 
-      <audio id="vo" src="assets/vo.mp3" data-start="0" data-duration="101" data-volume="1"></audio>
-      <audio id="music" src="assets/music.wav" data-start="20.00" data-duration="84" data-volume="0.34"></audio>
-      <audio id="drone" src="assets/drone.wav" data-start="0" data-duration="15" data-volume="0.55" data-layout-ignore></audio>
+      <audio id="v01" src="assets/voice108/v01-hidden.wav" data-start="0.45" data-duration="8.683" data-volume="1"></audio>
+      <audio id="v02" src="assets/voice108/v02-data.wav" data-start="11.45" data-duration="15.061" data-volume="1"></audio>
+      <audio id="v03" src="assets/voice108/v03-live.wav" data-start="28.45" data-duration="14.699" data-volume="1"></audio>
+      <audio id="v04" src="assets/voice108/v04-score.wav" data-start="45.45" data-duration="15.979" data-volume="1"></audio>
+      <audio id="v05" src="assets/voice108/v05-incentive.wav" data-start="63.45" data-duration="13.611" data-volume="1"></audio>
+      <audio id="v06" src="assets/voice108/v06-chain.wav" data-start="79.45" data-duration="13.568" data-volume="1"></audio>
+      <audio id="v07" src="assets/voice108/v07-market.wav" data-start="95.45" data-duration="15.872" data-volume="1"></audio>
+      <audio id="v08" src="assets/voice108/v08-end.wav" data-start="113.45" data-duration="5.269" data-volume="1"></audio>
+      <audio id="music" src="assets/music-bed.m4a" data-start="0" data-duration="122" data-volume="0.20"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
