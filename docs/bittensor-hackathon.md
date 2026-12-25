@@ -312,12 +312,14 @@ in the submission rather than being smoothed over.
 - [x] Keep the service small: one species, a fixed synthetic challenge corpus,
       one clearly-labelled frozen real measurement fixture, and explicit
       limitations.
-- [x] Open a forward-looking real measurement round, collect miner responses
-      before the future scoring window, freeze pretruth evidence, and anchor
-      its SHA-256 as a Bittensor channel commitment before the response
-      deadline and holdout start.
-- [ ] Score that forward round after source publication, commit its weights,
-      and capture post-reveal evidence.
+- [x] Open a first wave of four forward-looking real measurement rounds,
+      collect miner responses before the future scoring window, freeze
+      pretruth evidence, and anchor each SHA-256 as a distinct Bittensor
+      channel commitment before the response deadline and holdout start.
+- [x] Implement equal-round-influence multi-round weight aggregation with
+      before-truth anchor validation.
+- [ ] Score that forward wave after source publication, commit aggregate
+      weights, and capture post-reveal evidence.
 
 ### Phase 4 — submission package
 
@@ -497,80 +499,90 @@ u16 chain quantization/normalization. The public historical fixture caveat
 still applies: this proves real-data scoring and end-to-end operation, not a
 production-secure hidden holdout.
 
-### Forward-looking commit-before-truth round — in progress
+### Forward-looking commit-before-truth rounds — in progress
 
 `backend/aeroloop_subnet/forward_round.py` now implements the intended
 two-phase real measurement round: open a challenge from already-published tune
 rows, collect and freeze miner responses before the future scoring window,
 anchor the frozen evidence, then score only after the holdout truth becomes
-available. The first live forward round is mid-flight:
+available. The first live wave is mid-flight across **four independent
+sensor/reference pairs**, all using the same future scoring window:
 
-| Field | Value |
+| Common field | Value |
 |---|---|
-| round id | `fw-sc89661-nl49680-pm25-2026-12-26` |
-| subject / reference | sensor.community `sc:89661` SDS011 vs RIVM `NL49680`, PM2.5 |
+| species / sensor type | PM2.5, SDS011 low-cost sensors |
 | tune window | 2026-12-18 00:00 through 2026-12-24 23:00 UTC |
-| tune rows | 165 aligned rows; coverage `0.982143` of 168 expected hours |
+| tune rows per round | 165 aligned rows; coverage `0.982143` of 168 expected hours |
 | response deadline | 2026-12-25 20:00 UTC |
 | scoring/holdout window | 2026-12-26 00:00 through 2026-12-26 23:00 UTC |
-| response freeze | 2026-12-25 17:13:11 UTC |
-| pretruth SHA-256 | `3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e` |
-| Bittensor channel commitment | extrinsic `8739570-0006`, block `8739570`, chain timestamp 2026-12-25 17:17:48 UTC |
+| miners | live Fly.io miner-a/heuristic UID 1 and miner-b/conservative UID 2 |
 
-Both live Fly.io miners responded before the deadline:
+| Round | Subject vs RIVM reference | Response freeze UTC | Channel | Anchor extrinsic | Anchor chain time UTC |
+|---|---|---:|---:|---|---|
+| `round1` | `sc:89661` vs `NL49680` | 17:13:11 | 0 | `8739570-0006` | 17:17:48 |
+| `round2-sc83819` | `sc:83819` vs `NL50011` | 17:32:23 | 1 | `8739648-0006` | 17:33:24 |
+| `round3-sc58553` | `sc:58553` vs `NL10937` | 17:32:27 | 2 | `8739650-0006` | 17:33:48 |
+| `round4-sc93588` | `sc:93588` vs `NL01493` | 17:32:30 | 3 | `8739652-0007` | 17:34:12 |
 
-- miner-a `deterministic-heuristic-ols-v1`: scale `0.7601`, bias `3.3124`,
-  validator-measured latency `544 ms`;
-- miner-b `deterministic-conservative-interpolation-v1`: scale `0.88005`,
-  bias `1.6562`, validator-measured latency `460 ms`.
+The important evidence is timing plus immutability. Each chain commitment is
+the raw SHA-256 bytes of that round's `pretruth.json`; every inclusion block is
+before both the response deadline and the start of the scoring window. That
+proves the exact file containing the challenge timing, miner identities,
+response payloads, response hashes, and validator receive-time evidence
+existed before the future holdout window opened. It does **not** by itself
+prove source data quality or that a miner independently invented its response;
+those remain separate parts of the evidence and threat model.
 
-The important evidence is timing plus immutability. The chain commitment is the
-raw SHA-256 bytes of `pretruth.json`; its inclusion block is before both the
-response deadline and the start of the scoring window. That proves the exact
-file containing the challenge timing, miner identities, response payloads,
-response hashes, and validator receive-time evidence existed before the future
-holdout window opened. It does **not** by itself prove source data quality or
-that a miner independently invented its response; those remain separate parts
-of the evidence and threat model.
-
-The round cannot be scored until the 2026-12-26 window has ended and both the
+The rounds cannot be scored until the 2026-12-26 window has ended and both the
 sensor.community archive and RIVM reference data are available. The archive can
 lag real time, so late or sparse publication must fail closed rather than
-silently substituting modelled data. The OpenTimestamps receipt for the same
-pretruth file is also pending and can be upgraded later as a second,
+silently substituting modelled data. The OpenTimestamps receipts for the same
+pretruth files are also pending and can be upgraded later as a second,
 independent timestamp proof.
 
-Relevant artifacts:
+Relevant artifacts live in `submission/forward-rounds/`:
 
-- `submission/forward-rounds/round1/round.json` — round metadata and timing;
-- `submission/forward-rounds/round1/pretruth.json` — immutable frozen response
-  bundle;
-- `submission/forward-rounds/round1/pretruth.json.ots` — pending
-  OpenTimestamps receipt;
-- `submission/forward-rounds/round1/chain-anchor.json` — Bittensor channel
-  commitment submission, readback, inclusion block, timestamp, and verification
-  commands.
+- `round.json` — round metadata and timing;
+- `pretruth.json` — immutable frozen response bundle;
+- `pretruth.json.ots` — pending OpenTimestamps receipt;
+- `chain-anchor.json` — Bittensor channel commitment submission, readback,
+  inclusion block, timestamp, timing proof, and verification commands.
 
 The lifecycle is intentionally one-shot per round directory: `open` refuses to
 overwrite an existing `round.json`, and `collect` refuses to overwrite frozen
-pretruth evidence. For round1, the verifiable remaining commands are anchor
-verification and, after source publication, scoring:
+pretruth evidence. `anchor` is idempotent for the same hash: if the channel
+commitment already matches, it verifies and refreshes the local evidence
+artifact instead of paying for a duplicate transaction.
+
+Because a Bittensor validator publishes one weight vector, the four rounds
+should **not** each overwrite the previous round's weights. After source
+publication, score each round locally without chain mutation, then aggregate
+them into one weight decision:
 
 ```bash
 cd backend
-.venv-subnet/bin/python -m aeroloop_subnet.forward_round anchor \
-  --round-dir ../submission/forward-rounds/round1 --netuid 778
-# after the holdout window and source publication:
-.venv-subnet/bin/python -m aeroloop_subnet.forward_round score \
-  --round-dir ../submission/forward-rounds/round1 --set-weights --netuid 778
+for round in round1 round2-sc83819 round3-sc58553 round4-sc93588; do
+  .venv-subnet/bin/python -m aeroloop_subnet.forward_round score \
+    --round-dir "../submission/forward-rounds/$round"
+done
+.venv-subnet/bin/python -m aeroloop_subnet.forward_aggregate \
+  --round-dir ../submission/forward-rounds/round1 \
+  --round-dir ../submission/forward-rounds/round2-sc83819 \
+  --round-dir ../submission/forward-rounds/round3-sc58553 \
+  --round-dir ../submission/forward-rounds/round4-sc93588 \
+  --miners ~/.local/share/aeroloop-ops/miners-chain.json \
+  --set-weights --netuid 778 \
+  --out ../submission/forward-rounds/aggregate-2026-12-26.json
 ```
 
-For a future round, use a fresh round directory and run `open`, then `collect`,
-then `anchor`, then `score`; the exact CLI arguments are in
-`backend/aeroloop_subnet/forward_round.py`. `anchor` is idempotent for the
-same hash: if the channel commitment already matches, it verifies and
-refreshes the local evidence artifact instead of paying for a duplicate
-transaction.
+`forward_aggregate.py` refuses rounds that lack a qualifying before-truth
+channel commitment, rechecks each `pretruth.json` hash against the scored
+evidence and anchor artifact, treats missing miners as zero for that round,
+normalizes positive raw credit within each round, and averages those shares
+across rounds. Equal round influence prevents a high-error site from dominating
+merely because its error scale is larger. This is still a small two-miner,
+one-window wave: it is a mechanism proof, not statistical evidence of broad
+correction performance.
 
 ### Adversarial incentive matrix
 
@@ -636,7 +648,7 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-real-round1.json` | signed stable-endpoint incentive v0.3 real-measurement round, UID mapping, and weight commit receipt |
 | `submission/evidence/bittensor-subnet-testnet-real-post-reveal-weights.json` | post-reveal real-fixture validator weight row, quantization delta, and commit metadata |
 | `submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json` | adversarial matrix showing v0.3 outcomes for copycat, zero-improvement, invalid, failure, and latency cases |
-| `submission/forward-rounds/round1/` | forward-round metadata, frozen pretruth responses, pending OTS receipt, and Bittensor channel-commitment anchor |
+| `submission/forward-rounds/` | four forward rounds: metadata, frozen pretruth responses, pending OTS receipts, and distinct Bittensor channel-commitment anchors |
 
 ### Remaining technical work before final submission
 
@@ -652,23 +664,25 @@ design it from scratch:
 
 1. wait for the 2026-12-26 holdout window and source publication;
 2. score the already-frozen responses without admitting late data or responses;
-3. commit forward-round weights on NetUID 778;
-4. read back the post-reveal chain row;
-5. append score/reveal artifacts and update HackQuest.
+3. aggregate the four rounds with equal round influence;
+4. commit the aggregate forward-round weights on NetUID 778;
+5. read back the post-reveal chain row;
+6. append score/aggregate/reveal artifacts and update HackQuest.
 
 This is the headline improvement over the historical fixture because the
-channel-committed pretruth hash is anchored before the scoring window opens.
-The first round still has only two miners and one sensor/reference pair, so it
-should be presented as a mechanism proof, not as statistical evidence of broad
+channel-committed pretruth hashes are anchored before the scoring window opens.
+The first wave still has only two miners and one scoring window, so it should
+be presented as a mechanism proof, not as statistical evidence of broad
 correction performance.
 
 #### 2. Multi-window and multi-pair evaluation
 
-Run more than one forward round and, where data availability permits, more
-than one sensor/reference pair or pollutant. Aggregate results across windows
-so a single lucky site or week cannot dominate the evidence. Keep frozen
-fixtures for deterministic replay, but label live-forward evidence separately
-from historical-fixture evidence.
+The first wave now covers four sensor/reference pairs, and
+`forward_aggregate.py` implements equal-round-influence aggregation. Remaining
+work is temporal breadth: run at least one later non-overlapping holdout wave,
+then aggregate across waves as well as pairs. Keep frozen fixtures for
+deterministic replay, but label live-forward evidence separately from
+historical-fixture evidence.
 
 #### 3. Adversarial incentive evidence — initial matrix complete
 
@@ -683,10 +697,10 @@ adds evidence beyond the deterministic matrix.
 
 `forward_round.py` now packages the round lifecycle into explicit `open`,
 `collect`, `anchor`, and `score` commands with immutable pretruth evidence and
-idempotent channel-commitment verification. Remaining work is operational:
-run these phases remotely on a schedule, capture post-reveal chain rows
-automatically, and keep heavy build/test execution off the space-constrained
-development Mac.
+idempotent channel-commitment verification; `forward_aggregate.py` packages
+multi-round weight aggregation. Remaining work is operational: run these
+phases remotely on a schedule, capture post-reveal chain rows automatically,
+and keep heavy build/test execution off the space-constrained development Mac.
 
 #### 5. Protocol-confidence pass — completed for v11 transport
 

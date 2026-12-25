@@ -57,7 +57,7 @@ npm install && npm run typecheck
 cd backend
 uv venv --python 3.14 .venv-subnet
 uv pip install --python .venv-subnet/bin/python -r requirements-subnet.txt -r requirements-dev.txt
-.venv-subnet/bin/python -m pytest -q tests/test_subnet.py tests/test_forward_round.py tests/test_adversarial_matrix.py
+.venv-subnet/bin/python -m pytest -q tests/test_subnet.py tests/test_forward_round.py tests/test_forward_aggregate.py tests/test_adversarial_matrix.py
 .venv-subnet/bin/python -m aeroloop_subnet.local_round --out /tmp/aeroloop-subnet-evidence.json
 .venv-subnet/bin/python -m aeroloop_subnet.adversarial_matrix --out /tmp/aeroloop-adversarial-matrix.json
 # live fanout runner needs a miner config JSON: [{"id":"m1","url":"http://127.0.0.1:8917"}]

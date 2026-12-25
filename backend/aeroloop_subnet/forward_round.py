@@ -351,6 +351,8 @@ def _run_btcli_json(argv: List[str], timeout_s: int = BTCLI_TIMEOUT_S) -> Dict[s
         document = json.loads(result.stdout)
     except json.JSONDecodeError as exc:
         raise RuntimeError(f"btcli did not emit JSON: {result.stdout[:300]}") from exc
+    if document is None:
+        return {}
     if not isinstance(document, dict):
         raise RuntimeError("btcli emitted JSON, but not an object")
     return document
@@ -696,6 +698,8 @@ async def score_round_async(
     evidence["forward_round"] = {
         "kind": ROUND_KIND,
         "round_id": state["round_id"],
+        "subject": state["subject"],
+        "reference": state["reference"],
         "timing": timing,
         "pretruth": state["pretruth"],
         "holdout_source": {

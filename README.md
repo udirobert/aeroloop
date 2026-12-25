@@ -80,12 +80,12 @@ Current testnet proof:
   miner MAEs `3.366` and `5.807`, UID weights `1: 0.63846733`,
   `2: 0.36153267`; weight commit extrinsic `8739043-0007`; post-reveal chain
   row confirmed as UID `1: 0.63846888`, UID `2: 0.36153112` (u16 quantization);
-- a forward-looking commit-before-truth round is now mid-flight for the
-  2026-12-26 UTC scoring window: miner responses were frozen in
-  `submission/forward-rounds/round1/pretruth.json` at 2026-12-25 17:13 UTC,
-  and the file SHA-256 was published as a Bittensor channel commitment in
-  extrinsic `8739570-0006` at chain time 2026-12-25 17:17:48 UTC — before the
-  response deadline and before the holdout window opened;
+- a first wave of four forward-looking commit-before-truth rounds is now
+  mid-flight for the 2026-12-26 UTC scoring window, covering four
+  sensor.community/RIVM pairs. Miner responses were frozen before the response
+  deadline, and each pretruth SHA-256 was published as a distinct Bittensor
+  channel commitment (`8739570-0006`, `8739648-0006`, `8739650-0006`,
+  `8739652-0007`) before the holdout window opened;
 - adversarial incentive evidence now shows exact/near copycats, incumbent
   repetition, poor-holdout responses, malformed commitments, and transport
   failures receiving zero weight, while a slow but valid independent response

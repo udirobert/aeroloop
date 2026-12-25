@@ -1,0 +1,2778 @@
+{
+  "challenge": {
+    "challenge_id": "fw-sc58553-nl10937-pm25-2026-12-26",
+    "created_at": "2026-12-25T17:32:14.616544+00:00",
+    "data_source": "forward-looking sensor.community sc:58553 vs RIVM NL10937; tune rows were published before round opening; scoring rows are collected only after miner responses",
+    "incumbent_params": {
+      "bias": 0.0,
+      "humidity_coef": 0.0,
+      "precip_coef": 0.0,
+      "scale": 1.0,
+      "wind_coef": 0.0
+    },
+    "incumbent_version": "identity-raw-sensor-v0",
+    "protocol_version": "aeroloop-correction/0.1",
+    "species": "PM25",
+    "synthetic": false,
+    "tune": [
+      {
+        "actual": 10.4,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.9484,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T00:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T00:00:00+00:00"
+      },
+      {
+        "actual": 12.6,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.9748,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T01:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T01:00:00+00:00"
+      },
+      {
+        "actual": 13.93,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 13.434166666666668,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T02:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T02:00:00+00:00"
+      },
+      {
+        "actual": 13.93,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 13.2672,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T03:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T03:00:00+00:00"
+      },
+      {
+        "actual": 13.44,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 12.8796,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T04:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T04:00:00+00:00"
+      },
+      {
+        "actual": 13.43,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.897083333333335,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T05:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T05:00:00+00:00"
+      },
+      {
+        "actual": 13.61,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 12.09,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T06:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T06:00:00+00:00"
+      },
+      {
+        "actual": 14.19,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.8568,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T07:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T07:00:00+00:00"
+      },
+      {
+        "actual": 13.3,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.70375,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T08:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T08:00:00+00:00"
+      },
+      {
+        "actual": 11.53,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.3024,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T09:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T09:00:00+00:00"
+      },
+      {
+        "actual": 8.1,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.1124,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T10:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T10:00:00+00:00"
+      },
+      {
+        "actual": 6.36,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.6520833333333336,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T11:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T11:00:00+00:00"
+      },
+      {
+        "actual": 5.35,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.96625,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T12:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T12:00:00+00:00"
+      },
+      {
+        "actual": 4.68,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.6504166666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T13:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T13:00:00+00:00"
+      },
+      {
+        "actual": 4.3,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.4276,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T14:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T14:00:00+00:00"
+      },
+      {
+        "actual": 3.95,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.4283333333333332,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T15:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T15:00:00+00:00"
+      },
+      {
+        "actual": 4.42,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.8796,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T16:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T16:00:00+00:00"
+      },
+      {
+        "actual": 5.73,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.7843999999999998,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T17:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T17:00:00+00:00"
+      },
+      {
+        "actual": 7.33,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.8372,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T18:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T18:00:00+00:00"
+      },
+      {
+        "actual": 7.79,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.7370833333333335,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T19:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T19:00:00+00:00"
+      },
+      {
+        "actual": 8.15,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.6864,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T20:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T20:00:00+00:00"
+      },
+      {
+        "actual": 7.37,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.1975999999999996,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T21:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T21:00:00+00:00"
+      },
+      {
+        "actual": 7.31,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.0633333333333335,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T22:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T22:00:00+00:00"
+      },
+      {
+        "actual": 7.22,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.8539999999999996,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-18T23:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-18T23:00:00+00:00"
+      },
+      {
+        "actual": 6.48,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.364,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T00:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T00:00:00+00:00"
+      },
+      {
+        "actual": 5.97,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.0870833333333336,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T01:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T01:00:00+00:00"
+      },
+      {
+        "actual": 5.49,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.9676,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T02:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T02:00:00+00:00"
+      },
+      {
+        "actual": 4.46,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.2064,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T03:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T03:00:00+00:00"
+      },
+      {
+        "actual": 3.41,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.7966666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T04:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T04:00:00+00:00"
+      },
+      {
+        "actual": 2.47,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.2084000000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T05:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T05:00:00+00:00"
+      },
+      {
+        "actual": 1.73,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 0.778,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T06:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T06:00:00+00:00"
+      },
+      {
+        "actual": 2.83,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.3370833333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T07:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T07:00:00+00:00"
+      },
+      {
+        "actual": 2.06,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 0.8872,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T08:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T08:00:00+00:00"
+      },
+      {
+        "actual": 1.96,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 0.8036,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T09:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T09:00:00+00:00"
+      },
+      {
+        "actual": 2.55,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 0.9645833333333332,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T10:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T10:00:00+00:00"
+      },
+      {
+        "actual": 3.17,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.4716,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T11:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T11:00:00+00:00"
+      },
+      {
+        "actual": 3.72,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.9063999999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T12:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T12:00:00+00:00"
+      },
+      {
+        "actual": 3.6,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.6566666666666665,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T13:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T13:00:00+00:00"
+      },
+      {
+        "actual": 3.23,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.5128,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T14:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T14:00:00+00:00"
+      },
+      {
+        "actual": 2.96,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 1.6088,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T15:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T15:00:00+00:00"
+      },
+      {
+        "actual": 5.12,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.4429166666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T16:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T16:00:00+00:00"
+      },
+      {
+        "actual": 6.78,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.8348,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T17:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T17:00:00+00:00"
+      },
+      {
+        "actual": 5.82,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.6151999999999997,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T18:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T18:00:00+00:00"
+      },
+      {
+        "actual": 6.61,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.8995833333333336,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T19:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T19:00:00+00:00"
+      },
+      {
+        "actual": 9.51,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.7688,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T20:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T20:00:00+00:00"
+      },
+      {
+        "actual": 9.49,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.5992,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T21:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T21:00:00+00:00"
+      },
+      {
+        "actual": 5.75,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.622916666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T22:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T22:00:00+00:00"
+      },
+      {
+        "actual": 4.87,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.7812,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T23:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-19T23:00:00+00:00"
+      },
+      {
+        "actual": 4.14,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.3748,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T00:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T00:00:00+00:00"
+      },
+      {
+        "actual": 4.27,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.29,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T01:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T01:00:00+00:00"
+      },
+      {
+        "actual": 5.2,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.5303999999999998,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T02:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T02:00:00+00:00"
+      },
+      {
+        "actual": 5.78,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 2.8975999999999997,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T03:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T03:00:00+00:00"
+      },
+      {
+        "actual": 6.76,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.344583333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T04:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T04:00:00+00:00"
+      },
+      {
+        "actual": 7.11,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.3816,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T05:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T05:00:00+00:00"
+      },
+      {
+        "actual": 6.59,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.3007999999999997,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T06:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T06:00:00+00:00"
+      },
+      {
+        "actual": 6.14,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.2558333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T07:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T07:00:00+00:00"
+      },
+      {
+        "actual": 6.95,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.6460000000000004,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T08:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T08:00:00+00:00"
+      },
+      {
+        "actual": 7.4,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.966,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T09:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T09:00:00+00:00"
+      },
+      {
+        "actual": 8.24,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.39375,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T10:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "actual": 7.6,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.4395999999999995,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T11:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T11:00:00+00:00"
+      },
+      {
+        "actual": 7.53,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.4592,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T12:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T12:00:00+00:00"
+      },
+      {
+        "actual": 8.11,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.5928,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T13:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T13:00:00+00:00"
+      },
+      {
+        "actual": 8.25,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.87125,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T14:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T14:00:00+00:00"
+      },
+      {
+        "actual": 9.83,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.6251999999999995,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T15:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T15:00:00+00:00"
+      },
+      {
+        "actual": 11.02,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.8536,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T16:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T16:00:00+00:00"
+      },
+      {
+        "actual": 13.48,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.837083333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T17:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T17:00:00+00:00"
+      },
+      {
+        "actual": 13.99,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 15.865599999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T18:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T18:00:00+00:00"
+      },
+      {
+        "actual": 18.11,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 12.5296,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T19:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T19:00:00+00:00"
+      },
+      {
+        "actual": 16.81,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 16.830833333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T20:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T20:00:00+00:00"
+      },
+      {
+        "actual": 13.13,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 32.7032,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T21:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T21:00:00+00:00"
+      },
+      {
+        "actual": 15.79,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 12.0856,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T22:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T22:00:00+00:00"
+      },
+      {
+        "actual": 21.26,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 15.032916666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T23:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-20T23:00:00+00:00"
+      },
+      {
+        "actual": 18.18,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 13.291199999999998,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T00:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T00:00:00+00:00"
+      },
+      {
+        "actual": 15.07,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.4328,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T01:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T01:00:00+00:00"
+      },
+      {
+        "actual": 11.47,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 7.2749999999999995,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T02:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T02:00:00+00:00"
+      },
+      {
+        "actual": 9.48,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 7.1876,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T03:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T03:00:00+00:00"
+      },
+      {
+        "actual": 8.68,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.5424,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T04:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T04:00:00+00:00"
+      },
+      {
+        "actual": 10.93,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.4504,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T05:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T05:00:00+00:00"
+      },
+      {
+        "actual": 12.5,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.375416666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T06:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T06:00:00+00:00"
+      },
+      {
+        "actual": 15.7,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 13.5592,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T07:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T07:00:00+00:00"
+      },
+      {
+        "actual": 14.44,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 12.3024,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T08:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T08:00:00+00:00"
+      },
+      {
+        "actual": 14.27,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.553333333333335,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T09:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T09:00:00+00:00"
+      },
+      {
+        "actual": 14.56,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 12.966666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T10:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T10:00:00+00:00"
+      },
+      {
+        "actual": 17.05,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 17.839,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T11:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T11:00:00+00:00"
+      },
+      {
+        "actual": 17.84,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 18.952916666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T12:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T12:00:00+00:00"
+      },
+      {
+        "actual": 20.11,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 21.36,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T13:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T13:00:00+00:00"
+      },
+      {
+        "actual": 19.97,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 21.6068,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T14:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T14:00:00+00:00"
+      },
+      {
+        "actual": 20.87,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 22.186799999999998,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T15:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T15:00:00+00:00"
+      },
+      {
+        "actual": 19.12,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 19.150833333333335,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T16:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T16:00:00+00:00"
+      },
+      {
+        "actual": 17.92,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 19.2072,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T17:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T17:00:00+00:00"
+      },
+      {
+        "actual": 18.7,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 19.3548,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T18:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T18:00:00+00:00"
+      },
+      {
+        "actual": 16.71,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 17.055416666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T19:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T19:00:00+00:00"
+      },
+      {
+        "actual": 14.88,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 15.355599999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T20:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T20:00:00+00:00"
+      },
+      {
+        "actual": 15.08,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 15.676400000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T21:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T21:00:00+00:00"
+      },
+      {
+        "actual": 17.29,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 18.298750000000002,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T22:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T22:00:00+00:00"
+      },
+      {
+        "actual": 16.83,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 17.506800000000002,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T23:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-21T23:00:00+00:00"
+      },
+      {
+        "actual": 16.68,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 17.270799999999998,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T00:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T00:00:00+00:00"
+      },
+      {
+        "actual": 16.79,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 17.434583333333332,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T01:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T01:00:00+00:00"
+      },
+      {
+        "actual": 16.69,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 17.0316,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T02:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T02:00:00+00:00"
+      },
+      {
+        "actual": 18.82,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 20.0376,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T03:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T03:00:00+00:00"
+      },
+      {
+        "actual": 17.98,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 18.507916666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T04:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T04:00:00+00:00"
+      },
+      {
+        "actual": 16.91,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 16.709600000000002,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T05:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T05:00:00+00:00"
+      },
+      {
+        "actual": 15.88,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 14.3452,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T06:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T06:00:00+00:00"
+      },
+      {
+        "actual": 13.91,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.775416666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T07:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T07:00:00+00:00"
+      },
+      {
+        "actual": 12.01,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.4916,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T08:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T08:00:00+00:00"
+      },
+      {
+        "actual": 11.05,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.0108,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T09:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T09:00:00+00:00"
+      },
+      {
+        "actual": 9.6,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.888333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T10:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T10:00:00+00:00"
+      },
+      {
+        "actual": 8.21,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.9776,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T11:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T11:00:00+00:00"
+      },
+      {
+        "actual": 7.47,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.0768,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T12:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T12:00:00+00:00"
+      },
+      {
+        "actual": 7.53,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.1325,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T13:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T13:00:00+00:00"
+      },
+      {
+        "actual": 8.32,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.2616,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T14:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T14:00:00+00:00"
+      },
+      {
+        "actual": 9.04,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.806799999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T15:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T15:00:00+00:00"
+      },
+      {
+        "actual": 10.65,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.494,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T16:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T16:00:00+00:00"
+      },
+      {
+        "actual": 10.99,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 7.041250000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T17:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T17:00:00+00:00"
+      },
+      {
+        "actual": 12.54,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.450800000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T18:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T18:00:00+00:00"
+      },
+      {
+        "actual": 13.56,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.847999999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T19:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T19:00:00+00:00"
+      },
+      {
+        "actual": 13.39,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.22625,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T20:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T20:00:00+00:00"
+      },
+      {
+        "actual": 13.54,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.9612,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T21:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T21:00:00+00:00"
+      },
+      {
+        "actual": 13.01,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.020000000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T22:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T22:00:00+00:00"
+      },
+      {
+        "actual": 14.5,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.7044,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T23:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-22T23:00:00+00:00"
+      },
+      {
+        "actual": 14.99,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.0944,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T00:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T00:00:00+00:00"
+      },
+      {
+        "actual": 15.08,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 12.176250000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T01:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T01:00:00+00:00"
+      },
+      {
+        "actual": 14.89,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 13.6436,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T02:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T02:00:00+00:00"
+      },
+      {
+        "actual": 13.86,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 14.5716,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T03:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T03:00:00+00:00"
+      },
+      {
+        "actual": 10.73,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.124583333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T04:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T04:00:00+00:00"
+      },
+      {
+        "actual": 8.7,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.175600000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T05:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T05:00:00+00:00"
+      },
+      {
+        "actual": 7.89,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.435599999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T06:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T06:00:00+00:00"
+      },
+      {
+        "actual": 6.88,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.616666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T07:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T07:00:00+00:00"
+      },
+      {
+        "actual": 7.96,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.646,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T08:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T08:00:00+00:00"
+      },
+      {
+        "actual": 8.28,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.8580000000000005,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T09:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T09:00:00+00:00"
+      },
+      {
+        "actual": 8.74,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.005833333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T10:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T10:00:00+00:00"
+      },
+      {
+        "actual": 8.41,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.0512,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T11:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T11:00:00+00:00"
+      },
+      {
+        "actual": 8.38,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.006,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T12:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T12:00:00+00:00"
+      },
+      {
+        "actual": 7.25,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.3036,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T13:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T13:00:00+00:00"
+      },
+      {
+        "actual": 6.54,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.093333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T14:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T14:00:00+00:00"
+      },
+      {
+        "actual": 6.2,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.1256,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T15:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T15:00:00+00:00"
+      },
+      {
+        "actual": 8.95,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.6524,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T16:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T16:00:00+00:00"
+      },
+      {
+        "actual": 10.96,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.784583333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T17:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T17:00:00+00:00"
+      },
+      {
+        "actual": 12.35,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.0172,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T18:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T18:00:00+00:00"
+      },
+      {
+        "actual": 11.47,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.2972,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T19:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T19:00:00+00:00"
+      },
+      {
+        "actual": 5.36,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.569999999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T20:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T20:00:00+00:00"
+      },
+      {
+        "actual": 13.15,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.753599999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T21:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T21:00:00+00:00"
+      },
+      {
+        "actual": 14.71,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 11.388,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T22:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T22:00:00+00:00"
+      },
+      {
+        "actual": 13.52,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.520416666666668,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T23:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-23T23:00:00+00:00"
+      },
+      {
+        "actual": 13.23,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.4672,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T00:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T00:00:00+00:00"
+      },
+      {
+        "actual": 12.92,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.556,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T01:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T01:00:00+00:00"
+      },
+      {
+        "actual": 7.96,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 7.2825,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T02:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T02:00:00+00:00"
+      },
+      {
+        "actual": 4.08,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.4388,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T03:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T03:00:00+00:00"
+      },
+      {
+        "actual": 8.93,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.8524,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T04:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T04:00:00+00:00"
+      },
+      {
+        "actual": 7.49,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.476666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T05:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T05:00:00+00:00"
+      },
+      {
+        "actual": 6.9,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.949199999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T06:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T06:00:00+00:00"
+      },
+      {
+        "actual": 8.64,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.686666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T07:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T07:00:00+00:00"
+      },
+      {
+        "actual": 8.41,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 5.318888888888889,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T10:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T10:00:00+00:00"
+      },
+      {
+        "actual": 6.98,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.900833333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T11:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T11:00:00+00:00"
+      },
+      {
+        "actual": 5.91,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 4.1168000000000005,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T12:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T12:00:00+00:00"
+      },
+      {
+        "actual": 5.1,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 3.7904,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T13:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T13:00:00+00:00"
+      },
+      {
+        "actual": 9.89,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 7.266666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T14:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T14:00:00+00:00"
+      },
+      {
+        "actual": 13.54,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.8016,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T15:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T15:00:00+00:00"
+      },
+      {
+        "actual": 14.24,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.933333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T16:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T16:00:00+00:00"
+      },
+      {
+        "actual": 13.99,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.8936,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T17:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T17:00:00+00:00"
+      },
+      {
+        "actual": 14.74,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.484000000000002,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T18:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T18:00:00+00:00"
+      },
+      {
+        "actual": 13.9,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 10.040833333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T19:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T19:00:00+00:00"
+      },
+      {
+        "actual": 12.4,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 9.3252,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T20:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T20:00:00+00:00"
+      },
+      {
+        "actual": 11.38,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 8.524583333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T21:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T21:00:00+00:00"
+      },
+      {
+        "actual": 8.73,
+        "inputs": {
+          "humidity": 50.0,
+          "pm25_subject": 6.886799999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL10937",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T22:00:00+00:00",
+          "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:58553",
+        "timestamp": "2026-12-24T22:00:00+00:00"
+      }
+    ],
+    "tune_cutoff": "2026-12-24T22:00:00+00:00"
+  },
+  "collection_completed_at": "2026-12-25T17:32:27.769893+00:00",
+  "collection_started_at": "2026-12-25T17:32:27.563492+00:00",
+  "integrity_notes": [
+    "the challenge sent to miners contains only pre-cutoff tune rows",
+    "the future scoring window and response deadline are fixed before response collection",
+    "miner responses must be collected before both the response deadline and the start of the scoring window",
+    "weather fields are neutral placeholders; subject and actual values are measurement series",
+    "this file is written before collection of the future scoring truth",
+    "response hashes commit to the semantic response payload; OpenTimestamps, when present, commits to this file's bytes"
+  ],
+  "kind": "aeroloop-subnet-forward-round-pretruth-v1",
+  "miners": [
+    {
+      "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "id": "miner-a",
+      "uid": 1,
+      "url": "http://5.tcp.eu.ngrok.io:28973"
+    },
+    {
+      "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "id": "miner-b",
+      "uid": 2,
+      "url": "http://4.tcp.eu.ngrok.io:28743"
+    }
+  ],
+  "reference": {
+    "source": "RIVM Luchtmeetnet open API hourly measurements",
+    "station": "NL10937"
+  },
+  "responses": [
+    {
+      "admissible_before_deadline": true,
+      "commitment_sha256": "001bc9738af3d4f6a8641d9543de5517dd7dfe4e257b20d0495ea85fe7f4b9f6",
+      "completion_index": 1,
+      "latency_ms": 203,
+      "miner_id": "miner-a",
+      "received_at_estimate": "2026-12-25T17:32:27.766492+00:00",
+      "received_at_method": "collection_started_utc_plus_validator_measured_latency",
+      "response": {
+        "analysis": {
+          "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+          "pattern_discovered": "Largest systematic bias at station 'sc:58553' (mean error -10.32).",
+          "what_went_wrong": "Mean bias -10.32 ug/m3 across 165 tune-set predictions.",
+          "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+        },
+        "challenge_id": "fw-sc58553-nl10937-pm25-2026-12-26",
+        "commitment_sha256": "001bc9738af3d4f6a8641d9543de5517dd7dfe4e257b20d0495ea85fe7f4b9f6",
+        "kind": "parametric_correction_v1",
+        "model": "deterministic-heuristic-ols-v1",
+        "params": {
+          "bias": 5.1615,
+          "humidity_coef": 0.0,
+          "precip_coef": 0.0,
+          "scale": 1.0,
+          "wind_coef": 0.0
+        },
+        "protocol_version": "aeroloop-correction/0.1"
+      },
+      "response_sha256": "001bc9738af3d4f6a8641d9543de5517dd7dfe4e257b20d0495ea85fe7f4b9f6",
+      "status": "response"
+    },
+    {
+      "admissible_before_deadline": true,
+      "commitment_sha256": "80f173a20ea9ca833ab361daa236f4b3b08c8cebcadc35f0712e2b7241e3e23e",
+      "completion_index": 0,
+      "latency_ms": 173,
+      "miner_id": "miner-b",
+      "received_at_estimate": "2026-12-25T17:32:27.736492+00:00",
+      "received_at_method": "collection_started_utc_plus_validator_measured_latency",
+      "response": {
+        "analysis": {
+          "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+          "pattern_discovered": "Largest systematic bias at station 'sc:58553' (mean error -10.32).",
+          "what_went_wrong": "Mean bias -10.32 ug/m3 across 165 tune-set predictions.",
+          "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+        },
+        "challenge_id": "fw-sc58553-nl10937-pm25-2026-12-26",
+        "commitment_sha256": "80f173a20ea9ca833ab361daa236f4b3b08c8cebcadc35f0712e2b7241e3e23e",
+        "kind": "parametric_correction_v1",
+        "model": "deterministic-conservative-interpolation-v1",
+        "params": {
+          "bias": 2.58075,
+          "humidity_coef": 0.0,
+          "precip_coef": 0.0,
+          "scale": 1.0,
+          "wind_coef": 0.0
+        },
+        "protocol_version": "aeroloop-correction/0.1"
+      },
+      "response_sha256": "80f173a20ea9ca833ab361daa236f4b3b08c8cebcadc35f0712e2b7241e3e23e",
+      "status": "response"
+    }
+  ],
+  "round_id": "fw-sc58553-nl10937-pm25-2026-12-26",
+  "species": "PM25",
+  "status": "responses_collected",
+  "subject": {
+    "source": "sensor.community archive CSV hourly means",
+    "type": "sds011",
+    "uid": "sc:58553"
+  },
+  "synthetic": false,
+  "timing": {
+    "holdout_end": "2026-12-26T23:00:00+00:00",
+    "holdout_start": "2026-12-26T00:00:00+00:00",
+    "response_deadline": "2026-12-25T20:00:00+00:00",
+    "tune_end": "2026-12-24T23:00:00+00:00",
+    "tune_start": "2026-12-18T00:00:00+00:00"
+  },
+  "tune_source": {
+    "coverage": 0.982143,
+    "expected_hours": 168,
+    "first_timestamp": "2026-12-18T00:00:00+00:00",
+    "last_timestamp": "2026-12-24T22:00:00+00:00",
+    "row_count": 165,
+    "sha256": "d15772934a69b0dbc3d8e6046a4e0e8cb7e0072c5d99584375e5179bd7bc3e08"
+  }
+}
