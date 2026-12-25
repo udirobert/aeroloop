@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-25T04:02:15+00:00",
+  "interpretation": {
+    "expected_from_round": {
+      "1": 0.66666667,
+      "2": 0.33333333
+    },
+    "note": "u16 chain quantization accounts for the small difference from the decimal evidence weights.",
+    "uid_weights": {
+      "1": 0.6666700575776688,
+      "2": 0.33332994242233116
+    },
+    "validator_uid": "0"
+  },
+  "netuid": 778,
+  "network": "test",
+  "scheduled_reveal_at": "2026-12-25T04:00:42+00:00",
+  "weight_commit_extrinsic": "8735228-0006",
+  "weights": {
+    "0": {
+      "1": 0.6666700575776688,
+      "2": 0.33332994242233116
+    }
+  }
+}

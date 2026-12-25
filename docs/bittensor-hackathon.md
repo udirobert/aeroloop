@@ -315,7 +315,7 @@ Key transaction evidence:
 | miner-b registration | `8735223-0007` | dynamic burn cost observed before submission: τ0.704433067 |
 | miner-a axon publication | `8735224-0006` | port `28973`, IPv4 endpoint metadata |
 | miner-b axon publication | `8735226-0007` | port `28743`, IPv4 endpoint metadata |
-| validator weight commit | `8735228-0006` | accepted; commit-reveal is enabled, reveal scheduled for 2026-12-25 04:00:42 UTC |
+| validator weight commit | `8735228-0006` | accepted; commit-reveal enabled; post-reveal row confirmed after 2026-12-25 04:00:42 UTC |
 
 The two miner endpoints used for the first proof are authenticated ngrok TCP
 tunnels to local FastAPI miners:
@@ -343,9 +343,11 @@ Result:
 - miner responses were non-duplicate and their response commitments matched
 
 Because commit-reveal weights are enabled on the subnet, the weight transaction
-is visible immediately as a timelocked commit while the public weight row remains
-empty until reveal. This is mechanism-relevant evidence, not a failed weight
-submission: commit-reveal is part of the anti-copying story.
+first appeared as a timelocked commit. After the scheduled reveal, the chain
+weight row was read back as validator UID 0 → UID 1 `0.6666700575776688`, UID 2
+`0.33332994242233116`; the tiny difference from the decimal evidence weights is
+u16 chain quantization. This is mechanism-relevant evidence: commit-reveal is
+part of the anti-copying story.
 
 Replayable artifacts:
 
@@ -356,6 +358,7 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-round1.json` | signed public-endpoint round, scores, response hashes, UID mapping, weight extrinsic receipt |
 | `submission/evidence/bittensor-subnet-testnet-deployment.json` | registration, axon publication, neuron and transaction evidence |
 | `submission/evidence/bittensor-subnet-testnet-chain-readback.json` | chain neuron readback, empty pre-reveal weight matrix, timelocked commit metadata |
+| `submission/evidence/bittensor-subnet-testnet-post-reveal-weights.json` | post-reveal validator weight row and quantization comparison |
 
 ### Remaining technical work before final submission
 
@@ -365,5 +368,4 @@ Replayable artifacts:
    treatment, zero-improvement behavior, and multi-window robustness.
 3. Add a final demo video that shows challenge → signed miner responses →
    validator scoring → weight commit/reveal → replay evidence.
-4. Re-run a round after weights reveal and capture the post-reveal matrix.
-5. Keep the pre-existing/new-work boundary current in the HackQuest submission.
+4. Keep the pre-existing/new-work boundary current in the HackQuest submission.

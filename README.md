@@ -64,11 +64,12 @@ Current testnet proof:
 - validator UID `0`, miner-a UID `1`, miner-b UID `2`;
 - signed `btauth/1` validator fan-out to two public miner endpoints;
 - first scoring round produced UID weights `1: 0.66666667`, `2: 0.33333333`;
-- weight commit extrinsic `8735228-0006` (commit-reveal enabled; public weight
-  row appears after the timelocked reveal);
+- weight commit extrinsic `8735228-0006`; post-reveal chain row confirmed as
+  validator `0` → UID `1: 0.66667006`, UID `2: 0.33332994` (u16 quantization);
 - replay evidence in [`submission/evidence/`](submission/evidence/), especially
-  `bittensor-subnet-testnet-round1.json` and
-  `bittensor-subnet-testnet-chain-readback.json`.
+  `bittensor-subnet-testnet-round1.json`,
+  `bittensor-subnet-testnet-chain-readback.json`, and
+  `bittensor-subnet-testnet-post-reveal-weights.json`.
 
 The first deployment uses ephemeral authenticated ngrok TCP tunnels to two small
 FastAPI miners; replacing them with stable public infrastructure is explicit
