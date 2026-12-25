@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroLoop subnet evidence — Bittensor testnet 778</title>
+  <style>
+    :root{--paper:#FAFBF7;--card:#fff;--ink:#1A2B22;--muted:#5C6B62;--faint:#8A978E;--line:#E3EAE3;--air:#0E7C9E;--beam:#7C5CF6;--moss:#1B7A3D;--moss-bg:#E3F2E6;--pollen:#B7791F;--pollen-bg:#FBF0D3}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.5}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px 300px at 12% 8%,rgba(14,124,158,.08),transparent 70%),radial-gradient(640px 360px at 88% 22%,rgba(124,92,246,.07),transparent 70%),radial-gradient(700px 420px at 50% 95%,rgba(27,122,61,.06),transparent 70%)}
+    header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:13px 24px;background:rgba(250,251,247,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .dot{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a78bfa,#7C5CF6 70%);box-shadow:0 0 12px rgba(124,92,246,.7)}
+    h1{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted)}header a{margin-left:auto;color:var(--air);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 13px;background:#fff}
+    main{position:relative;max-width:1120px;margin:0 auto;padding:28px 24px 64px}.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 40px rgba(26,43,34,.07);margin-bottom:18px}
+    .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}.hero h2{font-size:32px;line-height:1.1;margin:0 0 8px}.hero p{color:var(--muted);max-width:76ch}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+    section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 6px 24px rgba(26,43,34,.05)}section h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .notice{border-radius:12px;padding:12px 14px;margin:8px 0 12px}.notice.pending{background:var(--pollen-bg);border:1px solid #E8CF91}.notice.ok{background:var(--moss-bg);border:1px solid #B8DDC1}.pill{font-size:11px;border-radius:999px;padding:4px 9px;white-space:nowrap}.pill.ok{background:var(--moss-bg);color:var(--moss);border:1px solid #B8DDC1}
+    .rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.round-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.round-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.round-card h3{font-size:15px;margin:0 0 3px}.mono,code{font-family:"SF Mono",ui-monospace,Menlo,monospace}.muted{color:var(--muted);font-size:12px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.facts div{border-top:1px solid var(--line);padding-top:6px}.facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.facts dd{margin:0;font-size:12px}.hash{display:flex;flex-direction:column;gap:3px;margin:10px 0}.hash span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.hash code{font-size:11px;word-break:break-all;background:#F3F6F2;border-radius:8px;padding:7px}
+    table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th{text-align:left;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.08em}th,td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top}a{color:var(--air)}
+    pre{white-space:pre-wrap;background:#111A16;color:#DDF2E5;border-radius:12px;padding:14px;font-size:12px;overflow:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.list li{margin:6px 0}footer{color:var(--faint);font-size:11px;margin-top:22px}
+    @media(max-width:900px){.rounds,.two,.grid{grid-template-columns:1fr}.hero h2{font-size:26px}}
+  </style>
+</head>
+<body>
+<header><span class="dot"></span><h1>AeroLoop subnet evidence</h1><span class="sub">Bittensor testnet NetUID 778</span><a href="/">← AeroLoop dashboard</a></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Commit before truth · independently scored corrections</div>
+    <h2>Environmental sensor correction, with the timing evidence exposed.</h2>
+    <p>Miners corrected real low-cost PM2.5 sensor series using only pre-cutoff data. Their responses were frozen before future reference truth was available, the response bundles were anchored as Bittensor channel commitments, and scoring waits for later archive publication.</p>
+    <div class="grid">
+      <div class="stat"><b>778</b><span>testnet NetUID</span></div>
+      <div class="stat"><b>$round_count</b><span>forward rounds</span></div>
+      <div class="stat"><b>2</b><span>registered miners</span></div>
+      <div class="stat"><b>4–6</b><span>commitment channels</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Chain identities</h2>
+    <table><thead><tr><th>role</th><th>UID</th><th>hotkey</th></tr></thead><tbody>
+      <tr><td>owner / validator</td><td>0</td><td><code>5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT</code></td></tr>
+      <tr><td>miner-a heuristic</td><td>1</td><td><code>5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G</code></td></tr>
+      <tr><td>miner-b conservative</td><td>2</td><td><code>5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ</code></td></tr>
+    </tbody></table>
+    <p class="muted">Registered endpoints: <code>http://137.66.7.96:8918</code> and <code>http://137.66.7.96:8919</code>. Chain-axon comparison is recorded in <a href="$github/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>.</p>
+  </section>
+
+  <section>
+    <h2>Forward commit-before-truth wave</h2>
+    $aggregate_html
+    <div class="rounds">$round_html</div>
+  </section>
+
+  <section>
+    <h2>Adversarial incentive replay</h2>
+    $adversarial_html
+  </section>
+
+  <section>
+    <h2>Verify independently</h2>
+    <div class="two">
+      <div>
+        <h3>Chain query</h3>
+        <pre>btcli --network test --json query neurons --netuid 778
+
+btcli --network test --json query channel-commitment \
+  --netuid 778 --mechid 0 --channel 0 \
+  --hotkey 5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT</pre>
+      </div>
+      <div>
+        <h3>Repository tests</h3>
+        <pre>cd backend
+.venv-subnet/bin/python -m pytest -q \
+  tests/test_subnet.py \
+  tests/test_forward_round.py \
+  tests/test_forward_aggregate.py \
+  tests/test_forward_wave.py \
+  tests/test_adversarial_matrix.py</pre>
+      </div>
+    </div>
+    <ul class="list">
+      <li>Every pretruth hash above must equal the SHA-256 of the corresponding repository file.</li>
+      <li>Every chain commitment must be before both the response deadline and holdout start.</li>
+      <li>OpenTimestamps receipts are secondary pending proofs; the Bittensor channel commitments are the primary timing evidence.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Interpretation and limits</h2>
+    <p>This is a mechanism proof, not a broad accuracy benchmark: two deterministic miners, four Dutch PM2.5 pairs and one scoring day. It demonstrates the crucial subnet behavior — forward commitment, immutable response evidence, multi-pair aggregation, copy/duplicate penalties and delayed-truth scoring — without claiming production-market readiness.</p>
+    <p>The buyer-facing interpretation is independent correction evidence for low-cost PM sensors used in construction/demolition dust monitoring and EU air-quality compliance workflows.</p>
+    <p>Full details and operational caveats: <a href="$github/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="$github/docs/bittensor-hackathon.md">complete hackathon evidence</a></p>
+  </section>
+
+  <footer>Generated at $generated_at from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
+</main>
+</body>
+</html>

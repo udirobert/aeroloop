@@ -1,0 +1,184 @@
+"""Build the static judge-facing Bittensor subnet evidence page."""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from string import Template
+from typing import Any, Dict, List
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+GITHUB_BLOB = "https://github.com/udirobert/aeroloop/blob/main"
+
+
+def esc(value: Any) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def read_json(path: Path) -> Dict[str, Any]:
+    return json.loads(path.read_text())
+
+
+def collect_rounds(repo_root: Path) -> List[Dict[str, Any]]:
+    rounds_dir = repo_root / "submission" / "forward-rounds"
+    rounds: List[Dict[str, Any]] = []
+    for round_dir in sorted(path for path in rounds_dir.iterdir() if path.is_dir()):
+        state = read_json(round_dir / "round.json")
+        pretruth = read_json(round_dir / "pretruth.json")
+        anchor = read_json(round_dir / "chain-anchor.json")
+        responses = []
+        for row in pretruth.get("responses", []):
+            response = row.get("response") or {}
+            params = response.get("params") or {}
+            responses.append({
+                "miner_id": row.get("miner_id"),
+                "latency_ms": row.get("latency_ms"),
+                "status": row.get("status"),
+                "scale": params.get("scale"),
+                "bias": params.get("bias"),
+            })
+        rounds.append({
+            "directory": round_dir.name,
+            "round_id": state["round_id"],
+            "subject": state["subject"]["uid"],
+            "reference": state["reference"]["station"],
+            "species": state["species"],
+            "frozen_at": pretruth["collection_completed_at"],
+            "sha256": anchor["pretruth_sha256"],
+            "channel": anchor["channel"],
+            "extrinsic": anchor["submit_result"]["extrinsic_id"],
+            "chain_timestamp": anchor["timing_proof"]["chain_timestamp"],
+            "before_deadline": anchor["timing_proof"]["before_response_deadline"],
+            "before_holdout": anchor["timing_proof"]["before_holdout_start"],
+            "responses": responses,
+        })
+    return rounds
+
+
+def load_optional_json(path: Path) -> Dict[str, Any] | None:
+    if not path.exists():
+        return None
+    return read_json(path)
+
+
+def render_round(round_row: Dict[str, Any]) -> str:
+    artifact_base = f"{GITHUB_BLOB}/submission/forward-rounds/{round_row['directory']}"
+    response_rows = "\n".join(
+        "<tr>"
+        f"<td>{esc(response['miner_id'])}</td>"
+        f"<td>{esc(response['status'])}</td>"
+        f"<td>{esc(response['latency_ms'])} ms</td>"
+        f"<td><code>{esc(response['scale'])}</code></td>"
+        f"<td><code>{esc(response['bias'])}</code></td>"
+        "</tr>"
+        for response in round_row["responses"]
+    )
+    return f"""
+      <article class="round-card">
+        <div class="round-head">
+          <div>
+            <h3>{esc(round_row['subject'])} vs {esc(round_row['reference'])}</h3>
+            <div class="muted mono">{esc(round_row['round_id'])}</div>
+          </div>
+          <span class="pill ok">before truth</span>
+        </div>
+        <dl class="facts">
+          <div><dt>frozen</dt><dd>{esc(round_row['frozen_at'])}</dd></div>
+          <div><dt>channel</dt><dd>{esc(round_row['channel'])}</dd></div>
+          <div><dt>commitment</dt><dd><code>{esc(round_row['extrinsic'])}</code></dd></div>
+          <div><dt>chain time</dt><dd>{esc(round_row['chain_timestamp'])}</dd></div>
+        </dl>
+        <div class="hash"><span>pretruth SHA-256</span><code>{esc(round_row['sha256'])}</code></div>
+        <table>
+          <thead><tr><th>miner</th><th>status</th><th>latency</th><th>scale</th><th>bias</th></tr></thead>
+          <tbody>{response_rows}</tbody>
+        </table>
+        <a href="{artifact_base}/pretruth.json">pretruth.json</a>
+        · <a href="{artifact_base}/chain-anchor.json">chain-anchor.json</a>
+      </article>
+    """
+
+
+def render_aggregate(aggregate: Dict[str, Any] | None) -> str:
+    if aggregate is None:
+        return """
+        <div class="notice pending"><b>Forward scoring is pending.</b>
+        The validator is deliberately waiting for the 2026-12-26 sensor.community and RIVM archives.
+        <code>aggregate-2026-12-26.json</code> will appear here after scoring, aggregation and weight submission.</div>
+        """
+    weights = "\n".join(
+        f"<tr><td>{esc(miner)}</td><td><code>{esc(weight)}</code></td></tr>"
+        for miner, weight in sorted((aggregate.get("weights") or {}).items())
+    )
+    chain = aggregate.get("chain") or {}
+    result = chain.get("set_weights_result") or {}
+    extrinsic = result.get("extrinsic_id") or "not recorded"
+    return f"""
+      <div class="notice ok"><b>Forward aggregate complete.</b>
+      Commitment extrinsic: <code>{esc(extrinsic)}</code></div>
+      <table><thead><tr><th>miner</th><th>aggregate weight</th></tr></thead><tbody>{weights}</tbody></table>
+      <p><a href="{GITHUB_BLOB}/submission/forward-rounds/aggregate-2026-12-26.json">aggregate evidence JSON</a></p>
+    """
+
+
+def render_adversarial(matrix_doc: Dict[str, Any] | None) -> str:
+    if matrix_doc is None:
+        return "<p class=\"muted\">Adversarial matrix artifact not found.</p>"
+    matrix_url = f"{GITHUB_BLOB}/submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json"
+    rows = "\n".join(
+        "<tr>"
+        f"<td><code>{esc(row.get('case'))}</code></td>"
+        f"<td>{esc(row.get('subject_status'))}</td>"
+        f"<td><code>{esc(row.get('subject_weight'))}</code></td>"
+        f"<td>{esc(row.get('notes'))}</td>"
+        "</tr>"
+        for row in matrix_doc.get("matrix", [])
+    )
+    return f"""
+      <p class="muted">Synthetic replay evidence under <code>{esc(matrix_doc.get('incentive_version'))}</code>;
+      values are not measurements.</p>
+      <table><thead><tr><th>case</th><th>status</th><th>weight</th><th>expected behavior</th></tr></thead>
+      <tbody>{rows}</tbody></table>
+      <p><a href="{matrix_url}">matrix evidence JSON</a></p>
+    """
+
+
+def render_page(repo_root: Path) -> str:
+    rounds = collect_rounds(repo_root)
+    aggregate = load_optional_json(repo_root / "submission" / "forward-rounds" / "aggregate-2026-12-26.json")
+    matrix = load_optional_json(
+        repo_root / "submission" / "evidence" / "bittensor-subnet-incentive-v03-adversarial-matrix.json"
+    )
+    generated_at = datetime.now(timezone.utc).isoformat()
+    round_html = "\n".join(render_round(round_row) for round_row in rounds)
+    template = Template((Path(__file__).with_name("subnet_evidence_template.html")).read_text())
+    return template.substitute(
+        round_count=len(rounds),
+        round_html=round_html,
+        aggregate_html=render_aggregate(aggregate),
+        adversarial_html=render_adversarial(matrix),
+        generated_at=generated_at,
+        github=GITHUB_BLOB,
+    )
+
+
+def build_page(repo_root: str | Path, out: str | Path) -> Path:
+    repo_root = Path(repo_root)
+    out = Path(out)
+    out.write_text(render_page(repo_root))
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo-root", default=str(REPO_ROOT))
+    parser.add_argument("--out", default=str(REPO_ROOT / "frontend" / "subnet-evidence.html"))
+    args = parser.parse_args()
+    out = build_page(args.repo_root, args.out)
+    print(json.dumps({"status": "ok", "out": str(out)}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

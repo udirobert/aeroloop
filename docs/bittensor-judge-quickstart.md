@@ -172,6 +172,8 @@ approaches, and chain timing proofs.
 
 ## Where to go next
 
+- `/static/subnet-evidence.html` on the live dashboard — generated visual
+  evidence page (static snapshot; check its generation time)
 - `docs/bittensor-hackathon.md` — full technical evidence and operational notes
 - `submission/forward-rounds/` — frozen forward-round artifacts
 - `submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json` —

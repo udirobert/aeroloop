@@ -556,7 +556,9 @@ Relevant artifacts live in `submission/forward-rounds/`:
 - `chain-anchor.json` — Bittensor channel commitment submission, readback,
   inclusion block, timestamp, timing proof, and verification commands;
 - `chain-axon-validation-2026-12-25.json` — post-collection chain readback
-  proving the configured miner URLs match the published axons.
+  proving the configured miner URLs match the published axons;
+- `frontend/subnet-evidence.html` — generated static judge page, rebuilt from
+  these artifacts rather than hand-edited.
 
 The lifecycle is intentionally one-shot per round directory: `open` refuses to
 overwrite an existing `round.json`, and `collect` refuses to overwrite frozen
@@ -588,6 +590,15 @@ retries while the sensor/reference archives are still unpublished, refuses to
 aggregate an incomplete wave, and only then calls the aggregate validator. If
 aggregation fails, the retry report preserves which rounds scored rather than
 hiding the operational state behind a generic exception.
+
+After scoring, regenerate the public evidence page so the pending banner is
+replaced by aggregate weights and chain evidence:
+
+```bash
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.subnet_evidence_page \
+  --repo-root .. --out ../frontend/subnet-evidence.html
+```
 
 `forward_aggregate.py` refuses rounds that lack a qualifying before-truth
 channel commitment, rechecks each `pretruth.json` hash against the scored
