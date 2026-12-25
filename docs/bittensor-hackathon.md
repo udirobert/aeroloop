@@ -296,6 +296,11 @@ in the submission rather than being smoothed over.
 - [x] Set weights from replayable scores; because the subnet has commit-reveal
       enabled, the accepted commit and scheduled reveal are the immediate
       readback evidence.
+- [x] Reconfirm the v11 transport model against official documentation: plain
+      HTTP plus `bt.http_auth` is intended; the removed v10 networking stack is
+      not a compatibility target.
+- [x] Publish an adversarial incentive matrix for copycat, zero-improvement,
+      malformed, transport-failure, and latency cases.
 
 ### Phase 3 — testnet deployment
 
@@ -307,6 +312,12 @@ in the submission rather than being smoothed over.
 - [x] Keep the service small: one species, a fixed synthetic challenge corpus,
       one clearly-labelled frozen real measurement fixture, and explicit
       limitations.
+- [x] Open a forward-looking real measurement round, collect miner responses
+      before the future scoring window, freeze pretruth evidence, and anchor
+      its SHA-256 as a Bittensor channel commitment before the response
+      deadline and holdout start.
+- [ ] Score that forward round after source publication, commit its weights,
+      and capture post-reveal evidence.
 
 ### Phase 4 — submission package
 
@@ -486,6 +497,127 @@ u16 chain quantization/normalization. The public historical fixture caveat
 still applies: this proves real-data scoring and end-to-end operation, not a
 production-secure hidden holdout.
 
+### Forward-looking commit-before-truth round — in progress
+
+`backend/aeroloop_subnet/forward_round.py` now implements the intended
+two-phase real measurement round: open a challenge from already-published tune
+rows, collect and freeze miner responses before the future scoring window,
+anchor the frozen evidence, then score only after the holdout truth becomes
+available. The first live forward round is mid-flight:
+
+| Field | Value |
+|---|---|
+| round id | `fw-sc89661-nl49680-pm25-2026-12-26` |
+| subject / reference | sensor.community `sc:89661` SDS011 vs RIVM `NL49680`, PM2.5 |
+| tune window | 2026-12-18 00:00 through 2026-12-24 23:00 UTC |
+| tune rows | 165 aligned rows; coverage `0.982143` of 168 expected hours |
+| response deadline | 2026-12-25 20:00 UTC |
+| scoring/holdout window | 2026-12-26 00:00 through 2026-12-26 23:00 UTC |
+| response freeze | 2026-12-25 17:13:11 UTC |
+| pretruth SHA-256 | `3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e` |
+| Bittensor channel commitment | extrinsic `8739570-0006`, block `8739570`, chain timestamp 2026-12-25 17:17:48 UTC |
+
+Both live Fly.io miners responded before the deadline:
+
+- miner-a `deterministic-heuristic-ols-v1`: scale `0.7601`, bias `3.3124`,
+  validator-measured latency `544 ms`;
+- miner-b `deterministic-conservative-interpolation-v1`: scale `0.88005`,
+  bias `1.6562`, validator-measured latency `460 ms`.
+
+The important evidence is timing plus immutability. The chain commitment is the
+raw SHA-256 bytes of `pretruth.json`; its inclusion block is before both the
+response deadline and the start of the scoring window. That proves the exact
+file containing the challenge timing, miner identities, response payloads,
+response hashes, and validator receive-time evidence existed before the future
+holdout window opened. It does **not** by itself prove source data quality or
+that a miner independently invented its response; those remain separate parts
+of the evidence and threat model.
+
+The round cannot be scored until the 2026-12-26 window has ended and both the
+sensor.community archive and RIVM reference data are available. The archive can
+lag real time, so late or sparse publication must fail closed rather than
+silently substituting modelled data. The OpenTimestamps receipt for the same
+pretruth file is also pending and can be upgraded later as a second,
+independent timestamp proof.
+
+Relevant artifacts:
+
+- `submission/forward-rounds/round1/round.json` — round metadata and timing;
+- `submission/forward-rounds/round1/pretruth.json` — immutable frozen response
+  bundle;
+- `submission/forward-rounds/round1/pretruth.json.ots` — pending
+  OpenTimestamps receipt;
+- `submission/forward-rounds/round1/chain-anchor.json` — Bittensor channel
+  commitment submission, readback, inclusion block, timestamp, and verification
+  commands.
+
+The lifecycle is intentionally one-shot per round directory: `open` refuses to
+overwrite an existing `round.json`, and `collect` refuses to overwrite frozen
+pretruth evidence. For round1, the verifiable remaining commands are anchor
+verification and, after source publication, scoring:
+
+```bash
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.forward_round anchor \
+  --round-dir ../submission/forward-rounds/round1 --netuid 778
+# after the holdout window and source publication:
+.venv-subnet/bin/python -m aeroloop_subnet.forward_round score \
+  --round-dir ../submission/forward-rounds/round1 --set-weights --netuid 778
+```
+
+For a future round, use a fresh round directory and run `open`, then `collect`,
+then `anchor`, then `score`; the exact CLI arguments are in
+`backend/aeroloop_subnet/forward_round.py`. `anchor` is idempotent for the
+same hash: if the channel commitment already matches, it verifies and
+refreshes the local evidence artifact instead of paying for a duplicate
+transaction.
+
+### Adversarial incentive matrix
+
+`backend/aeroloop_subnet/adversarial_matrix.py` now generates a legible
+baseline-vs-case matrix on the deterministic synthetic replay fixture. The
+artifact is `submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json`;
+the values are synthetic replay data, not measurements.
+
+| Case | Result under incentive v0.3 |
+|---|---|
+| exact copycat | duplicate penalty; weight `0.0` |
+| near copycat | duplicate penalty inside normalized threshold; weight `0.0` |
+| incumbent repeat | valid but zero improvement; quality credit and weight `0.0` |
+| poor holdout | valid but worse than incumbent; quality credit and weight `0.0` |
+| malformed commitment | status `invalid`; weight `0.0` |
+| transport failure | status `transport_error`; weight `0.0` |
+| slow valid independent response | latency factor `0.92`; reduced positive weight `0.31506849` |
+
+This does not prove the incentive mechanism is immune to copying or validator
+collusion. It makes the implemented failure/penalty behavior easy for judges
+to inspect and replay, which is the correct near-term evidentiary step.
+
+### Protocol-confidence pass — 2026-12-25
+
+The current transport choice was re-checked against the official Bittensor v11
+documentation. The v11 migration guide states that `Axon`, `Dendrite`,
+`Synapse`, `StreamingSynapse`, and `SubnetsAPI` are gone; applications are
+expected to bring their own HTTP server/client, use `bittensor.http_auth` for
+hotkey-signed requests, publish endpoints with `serve-axon`, and set weights
+through the remaining chain operations. The signed-request guide also makes
+clear that validators and miners communicate over plain HTTP and that
+`btauth/1` binds method, wire path, exact body hash, nonce, sender hotkey, and
+receiver hotkey.
+
+References:
+
+- <https://www.bittensor.com/docs/migration>
+- <https://www.bittensor.com/docs/guides/signed-requests>
+
+Therefore no compatibility adapter for the archived v10 subnet template is
+planned. The remaining protocol-hardening opportunities are application-level:
+shared nonce storage if miner services ever run multiple workers, optional
+drand/timelock composition for copy-resistant data-plane responses, explicit
+caller policy beyond the current single-validator testnet configuration, and
+operational monitoring. Those are separate from the already-correct decision
+not to imitate removed v10 APIs.
+
 Replayable artifacts:
 
 | Artifact | Contents |
@@ -503,6 +635,8 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-fly-round1.json` | signed stable-endpoint incentive v0.2 round with measured latency, credits, UID mapping, and weight commit receipt |
 | `submission/evidence/bittensor-subnet-testnet-real-round1.json` | signed stable-endpoint incentive v0.3 real-measurement round, UID mapping, and weight commit receipt |
 | `submission/evidence/bittensor-subnet-testnet-real-post-reveal-weights.json` | post-reveal real-fixture validator weight row, quantization delta, and commit metadata |
+| `submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json` | adversarial matrix showing v0.3 outcomes for copycat, zero-improvement, invalid, failure, and latency cases |
+| `submission/forward-rounds/round1/` | forward-round metadata, frozen pretruth responses, pending OTS receipt, and Bittensor channel-commitment anchor |
 
 ### Remaining technical work before final submission
 
@@ -510,25 +644,23 @@ The checkpoint entry is complete enough to show the live subnet, but it is not
 yet the strongest final submission. The remaining work is ordered by judging
 impact rather than polish.
 
-#### 1. Forward-looking real rounds — highest priority
+#### 1. Forward-looking real rounds — in progress, highest priority
 
-The frozen sensor.community/RIVM fixture is real measurement data, but because
-it is public historical data it cannot be a production-secure hidden holdout.
-The final mechanism should therefore operate as a time-bounded forward round:
+The two-phase forward-round runner and first live pretruth round now exist, as
+documented above. The remaining work is to complete the round rather than
+design it from scratch:
 
-1. validator selects a sensor/reference pair and issues a challenge before the
-   post-cutoff reference window is available;
-2. miners receive only pre-cutoff tune rows and return signed responses before
-   the response deadline;
-3. the validator stores response payloads, response hashes, receive times, and
-   chain/anchor evidence before truth collection;
-4. after reference publication, the validator downloads the post-cutoff truth,
-   scores the already-received responses, commits weights, observes the reveal,
-   and appends a replayable evidence bundle.
+1. wait for the 2026-12-26 holdout window and source publication;
+2. score the already-frozen responses without admitting late data or responses;
+3. commit forward-round weights on NetUID 778;
+4. read back the post-reveal chain row;
+5. append score/reveal artifacts and update HackQuest.
 
-This converts the current "real but historical" proof into the intended
-commit-before-truth mechanism. The first implementation can use a modest
-hourly horizon; it does not need a long tournament to be meaningful.
+This is the headline improvement over the historical fixture because the
+channel-committed pretruth hash is anchored before the scoring window opens.
+The first round still has only two miners and one sensor/reference pair, so it
+should be presented as a mechanism proof, not as statistical evidence of broad
+correction performance.
 
 #### 2. Multi-window and multi-pair evaluation
 
@@ -538,31 +670,33 @@ so a single lucky site or week cannot dominate the evidence. Keep frozen
 fixtures for deterministic replay, but label live-forward evidence separately
 from historical-fixture evidence.
 
-#### 3. Adversarial incentive evidence
+#### 3. Adversarial incentive evidence — initial matrix complete
 
-Add explicit test/live miner cases for exact copycat, near-copycat,
-zero-improvement incumbent repetition, tune-overfit/poor-holdout behavior,
-slow response, malformed response, and transport failure. Publish a compact
-matrix showing the weight or rejection each case receives. The current v0.3
-rules are implemented; what judges still need is legible evidence of those
-rules firing.
+The first adversarial matrix is now implemented and published as
+`submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json`.
+Remaining work is depth rather than existence: add tune-overfit cases with
+more realistic leakage patterns, multi-copycat collusion groups, validator
+geography sensitivity, and eventually live signed-adversarial miners if that
+adds evidence beyond the deterministic matrix.
 
 #### 4. Repeatable validator operations
 
-Package the validator round runner so it can be executed remotely on a
-schedule without manual local orchestration: collect responses, persist
-pre-truth evidence, collect reference truth later, score, commit weights, and
-capture post-reveal chain rows. Keep heavy build/test execution off the
-space-constrained development Mac.
+`forward_round.py` now packages the round lifecycle into explicit `open`,
+`collect`, `anchor`, and `score` commands with immutable pretruth evidence and
+idempotent channel-commitment verification. Remaining work is operational:
+run these phases remotely on a schedule, capture post-reveal chain rows
+automatically, and keep heavy build/test execution off the space-constrained
+development Mac.
 
-#### 5. Protocol-confidence pass
+#### 5. Protocol-confidence pass — completed for v11 transport
 
-The current implementation follows the documented Bittensor v11 plain HTTP +
-`bt.http_auth` model rather than the removed v10 Axon/Dendrite/Synapse stack.
-Before final submission, re-check current v11 documentation/examples and cite
-them precisely. Only build a further adapter if the current interface is shown
-to diverge from what v11 subnet operators are expected to run; do not migrate
-merely to imitate an archived template.
+The official v11 migration and signed-request documents were re-checked on
+2026-12-25 and are cited above. They confirm that plain HTTP plus
+`bt.http_auth`, operator-owned FastAPI/httpx stacks, `serve-axon` endpoint
+metadata, and chain weight operations are the intended v11 shape. No archived
+v10 Axon/Dendrite/Synapse compatibility adapter is needed. Remaining protocol
+work is optional hardening: multi-worker nonce storage, richer caller policy,
+monitoring, and possible drand/timelock data-plane copy resistance.
 
 #### 6. Judge-facing evidence explorer and GTM refresh
 

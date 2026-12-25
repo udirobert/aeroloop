@@ -80,14 +80,26 @@ Current testnet proof:
   miner MAEs `3.366` and `5.807`, UID weights `1: 0.63846733`,
   `2: 0.36153267`; weight commit extrinsic `8739043-0007`; post-reveal chain
   row confirmed as UID `1: 0.63846888`, UID `2: 0.36153112` (u16 quantization);
+- a forward-looking commit-before-truth round is now mid-flight for the
+  2026-12-26 UTC scoring window: miner responses were frozen in
+  `submission/forward-rounds/round1/pretruth.json` at 2026-12-25 17:13 UTC,
+  and the file SHA-256 was published as a Bittensor channel commitment in
+  extrinsic `8739570-0006` at chain time 2026-12-25 17:17:48 UTC — before the
+  response deadline and before the holdout window opened;
+- adversarial incentive evidence now shows exact/near copycats, incumbent
+  repetition, poor-holdout responses, malformed commitments, and transport
+  failures receiving zero weight, while a slow but valid independent response
+  keeps reduced positive weight;
 - replay evidence in [`submission/evidence/`](submission/evidence/), especially
   `bittensor-subnet-testnet-round1.json`,
   `bittensor-subnet-testnet-post-reveal-weights.json`,
   `bittensor-subnet-testnet-fly-deployment.json`,
   `bittensor-subnet-testnet-fly-round1.json`,
   `bittensor-subnet-real-local-round1.json`,
-  `bittensor-subnet-testnet-real-round1.json`, and
-  `bittensor-subnet-testnet-real-post-reveal-weights.json`.
+  `bittensor-subnet-testnet-real-round1.json`,
+  `bittensor-subnet-testnet-real-post-reveal-weights.json`, and
+  `bittensor-subnet-incentive-v03-adversarial-matrix.json`; forward-round
+  pretruth/anchor artifacts are in [`submission/forward-rounds/`](submission/forward-rounds/).
 
 The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
 replaced with the stable Fly.io deployment above. Details, exact public keys,

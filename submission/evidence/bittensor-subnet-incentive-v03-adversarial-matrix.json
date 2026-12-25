@@ -1,0 +1,1373 @@
+{
+  "baseline": {
+    "latency_ms": 100,
+    "miner_id": "baseline",
+    "model": "deterministic-heuristic-ols-v1",
+    "params": {
+      "bias": 2.9,
+      "humidity_coef": -0.05,
+      "precip_coef": -0.5,
+      "scale": 1.0,
+      "wind_coef": -0.3
+    }
+  },
+  "fixture": {
+    "challenge_id": "fixture-pm25-2026-01-01",
+    "integrity_note": "values are synthetic replay data, not measurements",
+    "kind": "deterministic synthetic replay fixture",
+    "synthetic": true
+  },
+  "generated_at": "2026-12-25T17:15:45.227857+00:00",
+  "incentive_version": "aeroloop-incentive/0.3",
+  "kind": "aeroloop-subnet-adversarial-incentive-matrix",
+  "matrix": [
+    {
+      "baseline_weight": 1.0,
+      "case": "exact_copycat",
+      "duplicate_distance": 0.0,
+      "duplicate_of": "baseline",
+      "duplicate_penalty": true,
+      "errors": [
+        "duplicate or near-duplicate parameters of baseline"
+      ],
+      "latency_factor": 1.0,
+      "latency_ms": 500,
+      "notes": "byte-identical parameters/commitment; baseline is faster, so the copycat receives zero",
+      "subject_mae": 0.0,
+      "subject_quality_credit": 0.9,
+      "subject_raw_credit": 0.0,
+      "subject_status": "scored",
+      "subject_weight": 0.0
+    },
+    {
+      "baseline_weight": 1.0,
+      "case": "near_copycat",
+      "duplicate_distance": 2.236e-05,
+      "duplicate_of": "baseline",
+      "duplicate_penalty": true,
+      "errors": [
+        "duplicate or near-duplicate parameters of baseline"
+      ],
+      "latency_factor": 1.0,
+      "latency_ms": 500,
+      "notes": "epsilon-changed parameter vector inside the normalized duplicate threshold",
+      "subject_mae": 0.0,
+      "subject_quality_credit": 0.9,
+      "subject_raw_credit": 0.0,
+      "subject_status": "scored",
+      "subject_weight": 0.0
+    },
+    {
+      "baseline_weight": 1.0,
+      "case": "incumbent_repeat",
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 1.0,
+      "latency_ms": 100,
+      "notes": "valid response but no improvement over the committed incumbent",
+      "subject_mae": 0.9,
+      "subject_quality_credit": 0.0,
+      "subject_raw_credit": 0.0,
+      "subject_status": "scored",
+      "subject_weight": 0.0
+    },
+    {
+      "baseline_weight": 1.0,
+      "case": "poor_holdout",
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 1.0,
+      "latency_ms": 100,
+      "notes": "valid but worse than the incumbent on post-cutoff rows",
+      "subject_mae": 16.4,
+      "subject_quality_credit": 0.0,
+      "subject_raw_credit": 0.0,
+      "subject_status": "scored",
+      "subject_weight": 0.0
+    },
+    {
+      "baseline_weight": 1.0,
+      "case": "malformed_commitment",
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [
+        "commitment hash does not match canonical response payload"
+      ],
+      "latency_factor": 1.0,
+      "latency_ms": 100,
+      "notes": "response payload is structurally valid but its commitment hash does not match",
+      "subject_mae": null,
+      "subject_quality_credit": 0.0,
+      "subject_raw_credit": 0.0,
+      "subject_status": "invalid",
+      "subject_weight": 0.0
+    },
+    {
+      "baseline_weight": 1.0,
+      "case": "transport_failure",
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [
+        "simulated timeout"
+      ],
+      "latency_factor": 0.91,
+      "latency_ms": 10000,
+      "notes": "unreachable or timed-out miner remains visible with zero credit",
+      "subject_mae": null,
+      "subject_quality_credit": 0.0,
+      "subject_raw_credit": 0.0,
+      "subject_status": "transport_error",
+      "subject_weight": 0.0
+    },
+    {
+      "baseline_weight": 0.68493151,
+      "case": "slow_valid_response",
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 0.92,
+      "latency_ms": 5000,
+      "notes": "valid independent response; latency reduces but does not erase correction-quality credit",
+      "subject_mae": 0.45,
+      "subject_quality_credit": 0.45,
+      "subject_raw_credit": 0.41400000000000003,
+      "subject_status": "scored",
+      "subject_weight": 0.31506849
+    }
+  ],
+  "pair_evidence": {
+    "exact_copycat": {
+      "miners": [
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 0,
+          "credit_before_latency": 0.9,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "baseline",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.9,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 1.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        },
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 1,
+          "credit_before_latency": 0.0,
+          "duplicate_distance": 0.0,
+          "duplicate_of": "baseline",
+          "duplicate_penalty": true,
+          "errors": [
+            "duplicate or near-duplicate parameters of baseline"
+          ],
+          "latency_factor": 1.0,
+          "latency_ms": 500,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "exact_copycat",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.0,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 0.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        }
+      ],
+      "weights": {
+        "baseline": 1.0,
+        "exact_copycat": 0.0
+      }
+    },
+    "incumbent_repeat": {
+      "miners": [
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 0,
+          "credit_before_latency": 0.9,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "baseline",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.9,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 1.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        },
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 1,
+          "credit_before_latency": 0.0,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.9,
+          "metrics": {
+            "bias": -0.9,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 3.5999999999999996,
+                "bias": -0.8999999999999999,
+                "e": -3.5999999999999996,
+                "mae": 0.8999999999999999,
+                "n": 4,
+                "rmse": 0.8999999999999999,
+                "se": 3.2399999999999993
+              },
+              "fixture-b": {
+                "ae": 3.6000000000000014,
+                "bias": -0.9000000000000004,
+                "e": -3.6000000000000014,
+                "mae": 0.9000000000000004,
+                "n": 4,
+                "rmse": 0.9000000000000004,
+                "se": 3.2400000000000024
+              }
+            },
+            "mae": 0.9,
+            "n": 8,
+            "rmse": 0.9
+          },
+          "miner_id": "incumbent_repeat",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.0,
+          "params": {
+            "bias": 2.0,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.0,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.0,
+          "raw_credit": 0.0,
+          "response_sha256": "f702587493b83a8ba1f155a8da8ad024cfdbe51cb6022a4f44472073e00b768e",
+          "status": "scored",
+          "weight": 0.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.0,
+              "incumbent_mae": 0.9,
+              "mae": 0.9,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.0,
+              "incumbent_mae": 0.9,
+              "mae": 0.9,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.0,
+              "incumbent_mae": 0.9,
+              "mae": 0.9,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        }
+      ],
+      "weights": {
+        "baseline": 1.0,
+        "incumbent_repeat": 0.0
+      }
+    },
+    "malformed_commitment": {
+      "miners": [
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 0,
+          "credit_before_latency": 0.9,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "baseline",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.9,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 1.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        },
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": false,
+          "completion_index": 1,
+          "credit_before_latency": 0.0,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [
+            "commitment hash does not match canonical response payload"
+          ],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": null,
+          "metrics": null,
+          "miner_id": "malformed_commitment",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.0,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": null,
+          "quality_credit": 0.0,
+          "raw_credit": 0.0,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "invalid",
+          "weight": 0.0,
+          "window_improvements": []
+        }
+      ],
+      "weights": {
+        "baseline": 1.0,
+        "malformed_commitment": 0.0
+      }
+    },
+    "near_copycat": {
+      "miners": [
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 0,
+          "credit_before_latency": 0.9,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "baseline",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.9,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 1.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        },
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 1,
+          "credit_before_latency": 0.0,
+          "duplicate_distance": 2.236e-05,
+          "duplicate_of": "baseline",
+          "duplicate_penalty": true,
+          "errors": [
+            "duplicate or near-duplicate parameters of baseline"
+          ],
+          "latency_factor": 1.0,
+          "latency_ms": 500,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "near_copycat",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.901,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.901,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.0,
+          "response_sha256": "b8998e3714d217723d4f391b9544bf2f7f0e08e36f9fedbcef7e90c269ba04ac",
+          "status": "scored",
+          "weight": 0.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        }
+      ],
+      "weights": {
+        "baseline": 1.0,
+        "near_copycat": 0.0
+      }
+    },
+    "poor_holdout": {
+      "miners": [
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 0,
+          "credit_before_latency": 0.9,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "baseline",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.9,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 1.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        },
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 1,
+          "credit_before_latency": 0.0,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 16.4,
+          "metrics": {
+            "bias": 16.4,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 66.8,
+                "bias": 16.7,
+                "e": 66.8,
+                "mae": 16.7,
+                "n": 4,
+                "rmse": 16.77050983124842,
+                "se": 1124.9999999999998
+              },
+              "fixture-b": {
+                "ae": 64.4,
+                "bias": 16.1,
+                "e": 64.4,
+                "mae": 16.1,
+                "n": 4,
+                "rmse": 16.164467204334326,
+                "se": 1045.16
+              }
+            },
+            "mae": 16.4,
+            "n": 8,
+            "rmse": 16.47
+          },
+          "miner_id": "poor_holdout",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.0,
+          "params": {
+            "bias": 9.0,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.8,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":9.0,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.8,\"wind_coef\":-0.3}",
+          "quality_credit": 0.0,
+          "raw_credit": 0.0,
+          "response_sha256": "4274f2df8250e6e5179b6ce52b053d8bc46027d4d1e417faa4c213a9c1390082",
+          "status": "scored",
+          "weight": 0.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": -15.200000000000001,
+              "incumbent_mae": 0.9,
+              "mae": 16.1,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": -17.200000000000003,
+              "incumbent_mae": 0.9,
+              "mae": 18.1,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": -14.0,
+              "incumbent_mae": 0.9,
+              "mae": 14.9,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        }
+      ],
+      "weights": {
+        "baseline": 1.0,
+        "poor_holdout": 0.0
+      }
+    },
+    "slow_valid_response": {
+      "miners": [
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 0,
+          "credit_before_latency": 0.9,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "baseline",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.9,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 0.68493151,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        },
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 1,
+          "credit_before_latency": 0.45,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 0.92,
+          "latency_ms": 5000,
+          "latency_score": 0.2,
+          "mae": 0.45,
+          "metrics": {
+            "bias": -0.45,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 1.7999999999999972,
+                "bias": -0.4499999999999993,
+                "e": -1.7999999999999972,
+                "mae": 0.4499999999999993,
+                "n": 4,
+                "rmse": 0.4499999999999993,
+                "se": 0.8099999999999974
+              },
+              "fixture-b": {
+                "ae": 1.7999999999999972,
+                "bias": -0.4499999999999993,
+                "e": -1.7999999999999972,
+                "mae": 0.4499999999999993,
+                "n": 4,
+                "rmse": 0.4499999999999993,
+                "se": 0.8099999999999974
+              }
+            },
+            "mae": 0.45,
+            "n": 8,
+            "rmse": 0.45
+          },
+          "miner_id": "slow_valid_response",
+          "model": "deterministic-conservative-interpolation-v1",
+          "overall_improvement": 0.45,
+          "params": {
+            "bias": 2.45,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.45,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.45,
+          "raw_credit": 0.41400000000000003,
+          "response_sha256": "4c9f3273eb9bf930058cc0bfd9254f3b86fc9d8e42deec06fa3cf4bbf7943d2e",
+          "status": "scored",
+          "weight": 0.31506849,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.45,
+              "incumbent_mae": 0.9,
+              "mae": 0.45,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.45,
+              "incumbent_mae": 0.9,
+              "mae": 0.45,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.45,
+              "incumbent_mae": 0.9,
+              "mae": 0.45,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        }
+      ],
+      "weights": {
+        "baseline": 0.68493151,
+        "slow_valid_response": 0.31506849
+      }
+    },
+    "transport_failure": {
+      "miners": [
+        {
+          "analysis": {
+            "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+            "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+            "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+            "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+          },
+          "commitment_matches": true,
+          "completion_index": 0,
+          "credit_before_latency": 0.9,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [],
+          "latency_factor": 1.0,
+          "latency_ms": 100,
+          "latency_score": 1.0,
+          "mae": 0.0,
+          "metrics": {
+            "bias": 0.0,
+            "by_condition": {},
+            "by_station": {
+              "fixture-a": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              },
+              "fixture-b": {
+                "ae": 0.0,
+                "bias": 0.0,
+                "e": 0.0,
+                "mae": 0.0,
+                "n": 4,
+                "rmse": 0.0,
+                "se": 0.0
+              }
+            },
+            "mae": 0.0,
+            "n": 8,
+            "rmse": 0.0
+          },
+          "miner_id": "baseline",
+          "model": "deterministic-heuristic-ols-v1",
+          "overall_improvement": 0.9,
+          "params": {
+            "bias": 2.9,
+            "humidity_coef": -0.05,
+            "precip_coef": -0.5,
+            "scale": 1.0,
+            "wind_coef": -0.3
+          },
+          "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+          "quality_credit": 0.9,
+          "raw_credit": 0.9,
+          "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+          "status": "scored",
+          "weight": 1.0,
+          "window_improvements": [
+            {
+              "from": "2026-01-01T16:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 2,
+              "to": "2026-01-01T17:00:00+00:00",
+              "window_index": 0
+            },
+            {
+              "from": "2026-01-01T18:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T20:00:00+00:00",
+              "window_index": 1
+            },
+            {
+              "from": "2026-01-01T21:00:00+00:00",
+              "improvement": 0.9,
+              "incumbent_mae": 0.9,
+              "mae": 0.0,
+              "n": 3,
+              "to": "2026-01-01T23:00:00+00:00",
+              "window_index": 2
+            }
+          ]
+        },
+        {
+          "analysis": null,
+          "commitment_matches": false,
+          "completion_index": 1,
+          "credit_before_latency": 0.0,
+          "duplicate_distance": null,
+          "duplicate_of": null,
+          "duplicate_penalty": false,
+          "errors": [
+            "simulated timeout"
+          ],
+          "latency_factor": 0.91,
+          "latency_ms": 10000,
+          "latency_score": 0.1,
+          "mae": null,
+          "metrics": null,
+          "miner_id": "transport_failure",
+          "model": null,
+          "overall_improvement": 0.0,
+          "params": null,
+          "params_fingerprint": null,
+          "quality_credit": 0.0,
+          "raw_credit": 0.0,
+          "response_sha256": null,
+          "status": "transport_error",
+          "weight": 0.0,
+          "window_improvements": []
+        }
+      ],
+      "weights": {
+        "baseline": 1.0,
+        "transport_failure": 0.0
+      }
+    }
+  },
+  "reading_guide": [
+    "subject_weight is the weight received by the adversarial case in a two-miner pair with the baseline",
+    "zero quality credit means no rewardable improvement even if the response is syntactically valid",
+    "duplicate non-winners receive zero regardless of correction quality",
+    "malformed commitments and transport failures fail closed to zero and remain visible",
+    "latency is a small multiplier on valid credit, not a substitute for correction quality"
+  ]
+}
