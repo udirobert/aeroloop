@@ -189,7 +189,7 @@ writeup must name how v1 treats each one:
 - **weight copying** — use chain commit-reveal where available and make miner
   rankings move across windows/sites;
 - **miner copying** — compare response payloads and correction parameter
-  similarity; penalize exact/near duplicates. v0.2 groups exact and close
+  similarity; penalize exact/near duplicates. v0.3 groups exact and close
   parameter vectors, selects one winner by validator-measured latency then
   completion order, and gives non-winners zero credit. This is an anti-copy
   heuristic, not proof of independent invention;
@@ -205,42 +205,46 @@ writeup must name how v1 treats each one:
 - **griefing/spam** — bounded payload sizes, request signing, per-hotkey rate
   limits, and validator-only challenge access.
 
-## Incentive mechanism v0.2
+## Incentive mechanism v0.3
 
 Implemented in `backend/aeroloop_subnet/validator.py` and covered by
 `backend/tests/test_subnet.py`:
 
-1. **Quality credit** is `max(0, incumbent_holdout_mae - miner_holdout_mae)`.
-   Zero improvement receives zero weight; there is no participation reward.
-2. **Invalid, malformed, non-committed, timed-out, or unreachable responses**
+1. **Windowed quality credit** is
+   `max(0, median(incumbent_window_mae - miner_window_mae))` across
+   chronological holdout windows. Using the median makes an isolated lucky
+   window insufficient on its own and reduces single-window overfitting.
+2. **Zero improvement receives zero weight**; there is no participation reward.
+3. **Invalid, malformed, non-committed, timed-out, or unreachable responses**
    receive zero credit and remain visible in the evidence bundle.
-3. **Duplicate detection** uses exact canonical parameter fingerprints plus a
+4. **Duplicate detection** uses exact canonical parameter fingerprints plus a
    near-duplicate distance: RMS parameter distance after normalizing each
    dimension by its bounded width. The current threshold is `0.005`, chosen to
    catch epsilon copies without treating the deliberate half-way conservative
    strategy as a duplicate.
-4. **Duplicate-group winner** is the lowest validator-measured latency, then
+5. **Duplicate-group winner** is the lowest validator-measured latency, then
    completion order, then miner id. Non-winners receive zero credit. The rule
    is deliberately explicit and replayable, but it is still only a heuristic:
    it cannot prove independent invention, and network position can affect
    latency.
-5. **Latency/cost treatment** is deliberately small. Validator-measured latency
+6. **Latency/cost treatment** is deliberately small. Validator-measured latency
    is recorded and treated as a weak compute-cost proxy; valid credit is
    multiplied by `0.9 + 0.1 * min(1, target_latency / measured_latency)` with a
    one-second target. Latency therefore cannot overwhelm a large correction-
    quality difference. Unmeasured offline replay rows are neutral.
-6. **All-zero rounds fail closed** before chain submission: if no miner has
+7. **All-zero rounds fail closed** before chain submission: if no miner has
    positive credit, the runner refuses to pay for or publish an all-zero weight
    vector as validator output.
-7. Every evidence bundle records the incentive version, rule parameters,
-   per-miner MAE, quality credit, duplicate fields, measured latency,
-   completion order, latency multiplier, final credit, and normalized weight.
+8. Every evidence bundle records the incentive version, rule parameters,
+   per-miner MAE, overall improvement, per-window improvements, median quality
+   credit, duplicate fields, measured latency, completion order, latency
+   multiplier, final credit, and normalized weight.
 
-Known v0.2 limitations to address before mainnet-style claims: latency depends
-on validator geography as well as miner cost; one-window scores can overfit;
-multi-window aggregation/EMA is not yet implemented; and the mechanism does not
-yet model explicitly metered inference cost. These limitations should stay in
-the submission rather than being smoothed over.
+Known v0.3 limitations to address before mainnet-style claims: latency depends
+on validator geography as well as miner cost; the median-window rule is robust
+but still not a long-horizon EMA or reputation system; and the mechanism does
+not yet model explicitly metered inference cost. These limitations should stay
+in the submission rather than being smoothed over.
 
 ## Implementation plan
 
@@ -288,7 +292,7 @@ the submission rather than being smoothed over.
 - [x] Publish miner endpoint metadata on testnet.
 - [x] Register miner and validator hotkeys on testnet.
 - [x] Specify and test the duplicate/tie-break rule, cost/latency treatment,
-      and zero-improvement behavior as part of incentive mechanism v0.2.
+      and zero-improvement behavior as part of incentive mechanism v0.3.
 - [x] Set weights from replayable scores; because the subnet has commit-reveal
       enabled, the accepted commit and scheduled reveal are the immediate
       readback evidence.
@@ -301,7 +305,8 @@ the submission rather than being smoothed over.
 - [x] Run one validator scoring round against fixture challenges.
 - [x] Publish weights and provide a reproducible verification path.
 - [x] Keep the service small: one species, a fixed synthetic challenge corpus,
-      and explicit limitations.
+      one clearly-labelled frozen real measurement fixture, and explicit
+      limitations.
 
 ### Phase 4 — submission package
 
@@ -356,6 +361,7 @@ Key transaction evidence:
 | miner-a stable axon update | `8738908-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8918` |
 | miner-b stable axon update | `8738910-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8919` |
 | stable-infrastructure weight commit | `8738913-0006` | incentive v0.2 round through the Fly.io endpoints; timelocked commit accepted |
+| real-fixture weight commit | `8739043-0007` | incentive v0.3 round on the frozen sensor.community/RIVM fixture; timelocked commit accepted |
 
 The first proof used authenticated ngrok TCP tunnels to local FastAPI miners.
 Those endpoints were intentionally ephemeral and have now been replaced.
@@ -409,6 +415,30 @@ weight row was read back as validator UID 0 → UID 1 `0.6666700575776688`, UID 
 u16 chain quantization. This is mechanism-relevant evidence: commit-reveal is
 part of the anti-copying story.
 
+### Real measurement fixture
+
+Alongside the deterministic synthetic fixture, the subnet now has a frozen real
+measurement fixture derived from the existing Netherlands audit corpus:
+
+- subject: sensor.community `sc:89661` SDS011 PM2.5 hourly means;
+- reference: RIVM Luchtmeetnet station `NL49680` PM2.5 hourly measurements;
+- window: 193 contiguous UTC hours from 2026-10-31 23:00 through
+  2026-11-08 23:00;
+- split: 128 tune rows through 2026-11-06 06:00, then 65 post-cutoff holdout
+  rows;
+- incumbent: identity/raw-sensor correction (`scale=1`, `bias=0`), so miners
+  must demonstrate improvement rather than receive participation credit;
+- weather inputs are neutral placeholders because this audit fixture does not
+  include aligned weather data; no weather values are imputed or represented as
+  measurements.
+
+The subject and reference values are real measurement series. However, because
+this is public historical data, it is **not** a secure hidden holdout against a
+miner that knows the fixture: it demonstrates real-data scoring shape and
+replayability, while production-quality rounds still need future or private
+reference windows. That limitation is intentionally explicit in the evidence
+bundle rather than hidden.
+
 ### Stable-infrastructure incentive v0.2 round
 
 After moving the miners to Fly.io and updating both axons, `chain_round.py` ran
@@ -426,6 +456,28 @@ credit was multiplied by its own small latency factor. Correction quality still
 dominated the result. Commit-reveal is enabled, so this is again an accepted
 timelocked commit until the reveal window completes.
 
+### Real-fixture incentive v0.3 round
+
+The first stable-infrastructure round on real measurement data used the frozen
+sensor.community/RIVM fixture above. The raw-sensor incumbent had holdout MAE
+`8.964`; both miners improved materially, and the median-window credit rule
+produced the following result:
+
+- UID 1 / miner-a / heuristic: MAE `3.366`, window improvements
+  `3.917 / 6.868 / 5.932`, latency `476 ms`, weight `0.63846733`
+- UID 2 / miner-b / conservative: MAE `5.807`, window improvements
+  `2.259 / 3.811 / 3.359`, latency `493 ms`, weight `0.36153267`
+- weight commit extrinsic: `8739043-0007`
+- signed `btauth/1` fan-out succeeded against both Fly.io endpoints, and both
+  response commitments matched
+
+Because both miners were below the one-second latency target, the latency
+multiplier was neutral at this rounding precision; the weight difference came
+from correction quality. Commit-reveal is enabled, so the transaction is the
+accepted timelocked commit until the chain reveal window completes. The public
+historical fixture caveat still applies: this proves real-data scoring and
+end-to-end operation, not a production-secure hidden holdout.
+
 Replayable artifacts:
 
 | Artifact | Contents |
@@ -437,14 +489,18 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-chain-readback.json` | chain neuron readback, empty pre-reveal weight matrix, timelocked commit metadata |
 | `submission/evidence/bittensor-subnet-testnet-post-reveal-weights.json` | post-reveal validator weight row and quantization comparison |
 | `submission/evidence/bittensor-subnet-incentive-v02-local.json` | replay of incentive v0.2 rules, duplicate penalty, latency fields, and fail-closed credit inputs |
+| `submission/evidence/bittensor-subnet-incentive-v03-local.json` | replay of incentive v0.3 median-window rules on the synthetic fixture |
+| `submission/evidence/bittensor-subnet-real-local-round1.json` | offline real-measurement fixture replay with per-window evidence |
 | `submission/evidence/bittensor-subnet-testnet-fly-deployment.json` | stable Fly.io machine/IP proof, endpoint health, axon update extrinsics, and neuron readback |
 | `submission/evidence/bittensor-subnet-testnet-fly-round1.json` | signed stable-endpoint incentive v0.2 round with measured latency, credits, UID mapping, and weight commit receipt |
+| `submission/evidence/bittensor-subnet-testnet-real-round1.json` | signed stable-endpoint incentive v0.3 real-measurement round, UID mapping, and weight commit receipt |
 
 ### Remaining technical work before final submission
 
-1. Extend incentive v0.2 with multi-window aggregation/EMA, a real sensor/
-   reference challenge round, and a more direct cost model; keep the documented
-   latency-geography limitation explicit.
-2. Add a final demo video that shows challenge → signed miner responses →
+1. Capture the post-reveal chain row for the real-fixture incentive v0.3
+   weight commit and append it to the evidence set.
+2. Extend incentive v0.3 with longer-horizon aggregation/reputation and a more
+   direct cost model; keep the documented latency-geography limitation explicit.
+3. Add a final demo video that shows challenge → signed miner responses →
    validator scoring → weight commit/reveal → replay evidence.
-3. Keep the pre-existing/new-work boundary current in the HackQuest submission.
+4. Keep the pre-existing/new-work boundary current in the HackQuest submission.

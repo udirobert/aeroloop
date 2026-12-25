@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import math
 from datetime import datetime, timezone
+from statistics import median
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 import agent
@@ -121,6 +122,47 @@ def _normalized_param_distance(a: Mapping[str, Any], b: Mapping[str, Any]) -> fl
     return math.sqrt(sum(terms) / len(terms))
 
 
+def _window_scores(params: Mapping[str, Any], windows: List[List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    scores = []
+    for index, window in enumerate(windows):
+        metrics = agent._score(dict(params), window)
+        scores.append({
+            "window_index": index,
+            "n": metrics.get("n", 0),
+            "from": window[0]["timestamp"] if window else None,
+            "to": window[-1]["timestamp"] if window else None,
+            "mae": metrics.get("mae"),
+        })
+    return scores
+
+
+def _window_improvements(
+    params: Mapping[str, Any],
+    windows: List[List[Dict[str, Any]]],
+    incumbent_windows: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    out = []
+    for miner_window, incumbent_window in zip(_window_scores(params, windows), incumbent_windows):
+        miner_mae = miner_window.get("mae")
+        incumbent_mae = incumbent_window.get("mae")
+        improvement = None
+        if _finite(miner_mae) and _finite(incumbent_mae):
+            improvement = float(incumbent_mae) - float(miner_mae)
+        out.append({
+            **miner_window,
+            "incumbent_mae": incumbent_mae,
+            "improvement": improvement,
+        })
+    return out
+
+
+def _robust_window_credit(window_improvements: List[Dict[str, Any]]) -> float:
+    values = [row["improvement"] for row in window_improvements if row.get("improvement") is not None]
+    if not values:
+        return 0.0
+    return max(0.0, float(median(values)))
+
+
 def _duplicate_groups(rows: List[Dict[str, Any]]) -> List[List[int]]:
     """Group exact and near-duplicate parameter vectors with a tiny union-find."""
     eligible = [
@@ -170,17 +212,20 @@ def evaluate_round(
     responses: Iterable[Tuple[Any, ...]],
     holdout: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
-    """Score a round and derive inspectable v0.2 incentive weights.
+    """Score a round and derive inspectable v0.3 incentive weights.
 
-    Quality credit is the improvement in holdout MAE over the committed
-    incumbent; no improvement means no credit. Exact duplicates and very close
-    parameter vectors are grouped, with one winner selected by measured
-    completion latency, then completion order, then miner id. Non-winners in a
-    duplicate group receive zero credit. A small latency multiplier makes
-    responsiveness visible without overwhelming correction quality.
+    Quality credit is the median per-window improvement in holdout MAE over the
+    committed incumbent, clipped at zero. This makes an isolated lucky window
+    insufficient on its own. Exact duplicates and very close parameter vectors
+    are grouped, with one winner selected by measured completion latency, then
+    completion order, then miner id. Non-winners in a duplicate group receive
+    zero credit. A small latency multiplier makes responsiveness visible
+    without overwhelming correction quality.
     """
     incumbent = agent._score(challenge.incumbent_params, holdout)
     incumbent_mae = float(incumbent.get("mae", float("nan")))
+    windows = agent.holdout_windows(holdout)
+    incumbent_windows = _window_scores(challenge.incumbent_params, windows)
     miners: List[Dict[str, Any]] = []
 
     for position, item in enumerate(responses):
@@ -205,6 +250,8 @@ def evaluate_round(
                 "latency_ms": latency_ms,
                 "latency_score": _latency_score(latency_ms),
                 "completion_index": completion_index,
+                "overall_improvement": 0.0,
+                "window_improvements": [],
                 "quality_credit": 0.0,
                 "raw_credit": 0.0,
             })
@@ -212,11 +259,15 @@ def evaluate_round(
 
         scored = score_response(challenge, response, holdout)
         mae = None
+        overall_improvement = 0.0
+        window_improvements: List[Dict[str, Any]] = []
         quality_credit = 0.0
         fingerprint = None
         if scored["status"] == "scored" and scored["metrics"]:
             mae = float(scored["metrics"]["mae"])
-            quality_credit = max(0.0, incumbent_mae - mae) if math.isfinite(incumbent_mae) else 0.0
+            overall_improvement = max(0.0, incumbent_mae - mae) if math.isfinite(incumbent_mae) else 0.0
+            window_improvements = _window_improvements(response.params, windows, incumbent_windows)
+            quality_credit = _robust_window_credit(window_improvements)
             fingerprint = _params_fingerprint(response.params)
         miners.append({
             "miner_id": miner_id,
@@ -236,6 +287,8 @@ def evaluate_round(
             "latency_ms": latency_ms,
             "latency_score": _latency_score(latency_ms),
             "completion_index": completion_index,
+            "overall_improvement": overall_improvement,
+            "window_improvements": window_improvements,
             "quality_credit": quality_credit,
             "raw_credit": 0.0,
         })
@@ -275,7 +328,7 @@ def evaluate_round(
     return {
         "kind": "aeroloop-subnet-round-evidence",
         "protocol_version": challenge.protocol_version,
-        "incentive_version": "aeroloop-incentive/0.2",
+        "incentive_version": "aeroloop-incentive/0.3",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "synthetic": challenge.synthetic,
         "data_source": challenge.data_source,
@@ -293,8 +346,10 @@ def evaluate_round(
             "incumbent_params": challenge.incumbent_params,
         },
         "incumbent": incumbent,
+        "incumbent_windows": incumbent_windows,
         "incentive_rules": {
-            "quality_credit": "max(0, incumbent_holdout_mae - miner_holdout_mae)",
+            "quality_credit": "max(0, median(incumbent_window_mae - miner_window_mae))",
+            "holdout_window_count": len(windows),
             "zero_improvement": "zero quality credit; no participation weight",
             "duplicate_distance_threshold": NEAR_DUPLICATE_DISTANCE,
             "duplicate_distance_metric": "RMS parameter distance normalized by each parameter's bounded width",
@@ -314,12 +369,25 @@ def evaluate_round(
         ).hexdigest(),
         "holdout_reveal": holdout,
         "integrity_notes": [
-            "fixture values are synthetic replay data, not measurements",
             "post-cutoff holdout truth is validator-owned and absent from miner challenges",
             "holdout rows are revealed after scoring so the evidence bundle is self-contained",
             "hashes make the bundle tamper-evident but do not prove timing until anchored or published",
             "exact and near-duplicate parameter vectors receive one grouped credit; non-winners receive zero",
             "zero improvement over the incumbent receives zero weight rather than a participation reward",
+            (
+                "quality credit uses median improvement across chronological holdout windows "
+                "to reduce single-window overfitting"
+            ),
             "validator-measured latency is evidence and a weak cost proxy, not a trusted miner-reported value",
-        ],
+        ] + (
+            ["fixture values are synthetic replay data, not measurements"]
+            if challenge.synthetic else
+            [
+                "fixture values are real measurement series, not modelled or synthetic values",
+                (
+                    "this public historical fixture demonstrates scoring shape but is not a secure hidden holdout; "
+                    "production rounds need future or private reference windows because public history can be looked up"
+                ),
+            ]
+        ),
     }

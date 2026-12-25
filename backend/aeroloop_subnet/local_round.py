@@ -7,11 +7,12 @@ from pathlib import Path
 
 from .fixtures import build_challenge
 from .miner import solve_challenge
+from .real_fixture import build_real_challenge
 from .validator import evaluate_round
 
 
-def run(out: str | None = None) -> dict:
-    challenge, holdout = build_challenge()
+def run(out: str | None = None, fixture: str = "synthetic") -> dict:
+    challenge, holdout = build_real_challenge() if fixture == "real" else build_challenge()
     first = solve_challenge(challenge)
     copycat = first.model_copy()
     evidence = evaluate_round(
@@ -29,8 +30,9 @@ def run(out: str | None = None) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=None, help="write evidence JSON to this path")
+    parser.add_argument("--fixture", choices=["synthetic", "real"], default="synthetic")
     args = parser.parse_args()
-    result = run(args.out)
+    result = run(args.out, fixture=args.fixture)
     print(json.dumps({
         "status": "ok",
         "challenge_id": result["challenge"]["challenge_id"],

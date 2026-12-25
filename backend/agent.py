@@ -394,7 +394,7 @@ def heuristic_params(current: Dict[str, Any], tune_errors: List[Dict[str, Any]])
     ys: List[float] = []
     for e in tune_errors:
         feats = e.get("inputs") or {}
-        pm = feats.get("pm25_model")
+        pm = prediction.subject_pm25(feats)
         if pm is None:
             continue
         humidity = feats.get("humidity") or 50.0
@@ -479,7 +479,9 @@ TABPFN_FEATURES = ["pm25_model", "no2_model", "humidity", "wind_speed", "tempera
 
 
 def _vec(inputs: Dict[str, Any]) -> List[float]:
-    return [float(inputs.get(f) or 0.0) for f in TABPFN_FEATURES]
+    return [float(prediction.subject_pm25(inputs) or 0.0)] + [
+        float(inputs.get(f) or 0.0) for f in TABPFN_FEATURES[1:]
+    ]
 
 
 def _tabpfn_predict(

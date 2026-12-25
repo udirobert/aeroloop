@@ -19,16 +19,21 @@ def baseline_v1(features: Dict[str, Any]) -> float:
     return round(float(pm) * correction, 2)
 
 
-def improved_v2(features: Dict[str, Any], params: Dict[str, Any]) -> float:
-    """v2: scale*model PM2.5 + weather + bias correction.
+def subject_pm25(features: Dict[str, Any]) -> Any:
+    """PM2.5 series being corrected: measured sensor subject or model estimate."""
+    return features.get("pm25_subject", features.get("pm25_model"))
 
-    pred = scale*pm25_model + humidity_coef*(humidity-50)
+
+def improved_v2(features: Dict[str, Any], params: Dict[str, Any]) -> float:
+    """v2: scale*subject PM2.5 + weather + bias correction.
+
+    pred = scale*pm25_subject + humidity_coef*(humidity-50)
          + wind_coef*(wind-5) + precip_coef*precipitation + bias
 
-    params can be rewritten by the agent, e.g.:
-      {"humidity_coef": -0.05, "wind_coef": -0.3, "road_coef": 1.2, "bias": 2.0}
+    `pm25_model` remains the backwards-compatible key for modelled input;
+    `pm25_subject` is used when the subject is a measured sensor series.
     """
-    pm = features.get("pm25_model")
+    pm = subject_pm25(features)
     if pm is None:
         return 0.0
     humidity = features.get("humidity") or 50.0

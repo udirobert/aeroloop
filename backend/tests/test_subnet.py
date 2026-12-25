@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import agent
+import prediction
 
 from aeroloop_subnet.chain import weights_by_uid
 from aeroloop_subnet.chain_round import _uid_map
@@ -14,7 +15,8 @@ from aeroloop_subnet.fixtures import build_challenge, deterministic_pairs, fixtu
 from aeroloop_subnet.local_round import run as run_local_round
 from aeroloop_subnet.miner import create_app, solve_challenge
 from aeroloop_subnet.protocol import CorrectionResponse, commitment_hash, with_commitment
-from aeroloop_subnet.validator import evaluate_round, score_response, validate_params
+from aeroloop_subnet.real_fixture import IDENTITY_INCUMBENT_PARAMS, build_real_challenge
+from aeroloop_subnet.validator import _robust_window_credit, evaluate_round, score_response, validate_params
 from aeroloop_subnet.validator_runner import load_miner_config, run_validator_round
 
 
@@ -27,6 +29,50 @@ def test_fixture_hides_holdout_from_challenge():
     assert len(challenge.tune) == 16
     assert len(holdout) == 8
     assert challenge.synthetic is True
+
+
+def test_real_fixture_hides_holdout_and_uses_measured_subject_key():
+    challenge, holdout = build_real_challenge()
+    tune_timestamps = {row.timestamp for row in challenge.tune}
+    holdout_timestamps = {row["timestamp"] for row in holdout}
+    assert tune_timestamps.isdisjoint(holdout_timestamps)
+    assert challenge.synthetic is False
+    assert "sensor.community" in challenge.data_source
+    assert "Luchtmeetnet" in challenge.data_source
+    assert len(challenge.tune) == 128
+    assert len(holdout) == 65
+    assert all("pm25_subject" in row.inputs for row in challenge.tune)
+    assert all("pm25_model" not in row.inputs for row in challenge.tune)
+    assert all(row.actual is not None and row.actual >= 0 for row in challenge.tune)
+
+
+def test_parametric_correction_supports_measured_subject_series():
+    features = {
+        "pm25_subject": 10.0,
+        "humidity": 50.0,
+        "wind_speed": 5.0,
+        "precipitation": 0.0,
+    }
+    assert prediction.predict("v2-improved", features, IDENTITY_INCUMBENT_PARAMS) == 10.0
+
+
+def test_real_fixture_heuristic_improves_on_identity_incumbent_holdout():
+    challenge, holdout = build_real_challenge()
+    response = solve_challenge(challenge)
+    scored = score_response(challenge, response, holdout)
+    incumbent = agent._score(challenge.incumbent_params, holdout)
+
+    assert scored["status"] == "scored"
+    assert scored["metrics"]["mae"] < incumbent["mae"] * 0.5
+    assert incumbent["mae"] > 1.0
+
+
+def test_median_window_credit_rejects_isolated_single_window_improvement():
+    def rows(values):
+        return [{"improvement": value} for value in values]
+    assert _robust_window_credit(rows([5.0, 0.0, 0.0])) == 0.0
+    assert _robust_window_credit(rows([5.0, 4.0, -1.0])) == 4.0
+    assert _robust_window_credit(rows([-1.0, -2.0, -3.0])) == 0.0
 
 
 def test_miner_response_is_committed_and_scores_perfectly_on_fixture():

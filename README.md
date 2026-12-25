@@ -66,19 +66,27 @@ Current testnet proof:
 - first scoring round produced UID weights `1: 0.66666667`, `2: 0.33333333`;
   weight commit extrinsic `8735228-0006`; post-reveal chain row confirmed as
   validator `0` → UID `1: 0.66667006`, UID `2: 0.33332994` (u16 quantization);
-- incentive mechanism v0.2 now specifies zero-improvement behavior, exact and
-  near-duplicate grouping, deterministic duplicate-winner selection, and a small
+- incentive mechanism v0.3 now specifies zero-improvement behavior, median
+  improvement across chronological holdout windows, exact and near-duplicate
+  grouping, deterministic duplicate-winner selection, and a small
   validator-measured latency multiplier;
 - stable authenticated miners now run on Fly.io at dedicated IPv4
   `137.66.7.96`: miner-a on port `8918`, miner-b on port `8919`; axon updates
   `8738908-0006` and `8738910-0006`;
 - first stable-infrastructure incentive v0.2 round produced UID weights
   `1: 0.66645332`, `2: 0.33354668`; weight commit extrinsic `8738913-0006`;
+- first real measurement incentive v0.3 round used sensor.community `sc:89661`
+  vs RIVM `NL49680`: 128 tune rows, 65 held-out rows, incumbent MAE `8.964`,
+  miner MAEs `3.366` and `5.807`, UID weights `1: 0.63846733`,
+  `2: 0.36153267`; weight commit extrinsic `8739043-0007` (timelocked until
+  the chain reveal window);
 - replay evidence in [`submission/evidence/`](submission/evidence/), especially
   `bittensor-subnet-testnet-round1.json`,
   `bittensor-subnet-testnet-post-reveal-weights.json`,
-  `bittensor-subnet-testnet-fly-deployment.json`, and
-  `bittensor-subnet-testnet-fly-round1.json`.
+  `bittensor-subnet-testnet-fly-deployment.json`,
+  `bittensor-subnet-testnet-fly-round1.json`,
+  `bittensor-subnet-real-local-round1.json`, and
+  `bittensor-subnet-testnet-real-round1.json`.
 
 The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
 replaced with the stable Fly.io deployment above. Details, exact public keys,

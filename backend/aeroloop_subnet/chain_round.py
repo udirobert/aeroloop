@@ -8,6 +8,7 @@ from typing import Any, Dict, List
 
 from .chain import set_weights_from_evidence, weights_by_uid
 from .fixtures import build_challenge
+from .real_fixture import build_real_challenge
 from .validator_runner import (
     header_factories_from_wallet,
     load_miner_config,
@@ -76,6 +77,7 @@ def main() -> None:
     parser.add_argument("--validator-hotkey", default="owner")
     parser.add_argument("--wallet-path", default="~/.bittensor/wallets")
     parser.add_argument("--timeout", type=float, default=10.0)
+    parser.add_argument("--fixture", choices=["synthetic", "real"], default="synthetic")
     parser.add_argument("--set-weights", action="store_true")
     parser.add_argument("--no-auth", action="store_true", help="debug only; testnet miners should require auth")
     args = parser.parse_args()
@@ -92,7 +94,7 @@ def main() -> None:
         )
         header_factories = header_factories_from_wallet(wallet, miners)
 
-    challenge, holdout = build_challenge()
+    challenge, holdout = build_real_challenge() if args.fixture == "real" else build_challenge()
     evidence = run_validator_round(
         challenge,
         holdout,
