@@ -353,36 +353,36 @@ Key transaction evidence:
 | miner-a axon publication | `8735224-0006` | port `28973`, IPv4 endpoint metadata |
 | miner-b axon publication | `8735226-0007` | port `28743`, IPv4 endpoint metadata |
 | validator weight commit | `8735228-0006` | accepted; commit-reveal enabled; post-reveal row confirmed after 2026-12-25 04:00:42 UTC |
+| miner-a stable axon update | `8738908-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8918` |
+| miner-b stable axon update | `8738910-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8919` |
+| stable-infrastructure weight commit | `8738913-0006` | incentive v0.2 round through the Fly.io endpoints; timelocked commit accepted |
 
-The two miner endpoints used for the first proof are authenticated ngrok TCP
-tunnels to local FastAPI miners:
+The first proof used authenticated ngrok TCP tunnels to local FastAPI miners.
+Those endpoints were intentionally ephemeral and have now been replaced.
 
-- miner-a: `http://5.tcp.eu.ngrok.io:28973` (chain-published as IPv4 `18.194.190.125:28973`)
-- miner-b: `http://4.tcp.eu.ngrok.io:28743` (chain-published as IPv4 `18.195.23.59:28743`)
+Current stable miner endpoints:
 
-These endpoints are intentionally ephemeral hackathon infrastructure, not the
-final production deployment. They prove external signed validator → miner
-connectivity and chain endpoint publication. Before final submission they should
-be replaced with a stable host, or the document must clearly state that the
-proof used time-limited tunnels.
+- miner-a: `http://137.66.7.96:8918` — `/health` reports `auth: true`, strategy `heuristic`
+- miner-b: `http://137.66.7.96:8919` — `/health` reports `auth: true`, strategy `conservative`
 
-### Stable miner infrastructure plan
+### Stable miner infrastructure
 
-A Fly.io replacement is prepared but not yet deployed because it creates
-billable always-on resources:
+The Fly.io replacement is deployed as `aeroloop-subnet-miners` in `iad`:
 
 - `backend/Dockerfile.subnet-miners` builds a small two-miner image;
 - `backend/subnet_miners_entrypoint.sh` runs miner-a on port `8918` and miner-b
   on port `8919`, each with its own public hotkey and the validator hotkey as
   the only trusted signed caller;
 - `fly.subnet.toml` exposes both as raw TCP services and keeps one shared-cpu
-  512MB machine running. `flyctl config validate -c fly.subnet.toml` passes.
+  512MB machine running. `flyctl config validate -c fly.subnet.toml` passes;
+- the initial Fly deploy created a second high-availability machine, but it was
+  immediately scaled down to the approved one-machine deployment.
 
 Multiple non-80/443 services require a dedicated IPv4 on Fly.io. The list-price
 estimate before any free-plan allowance is approximately **$5.69 per 30 days**:
 one always-on shared-cpu-1x/512MB machine at $3.69 plus one dedicated IPv4 at
-$2.00, excluding small egress/use variations. This requires explicit owner
-approval before deployment.
+$2.00, excluding small egress/use variations. The owner explicitly approved
+those billable resources before deployment.
 
 Daytona is useful for heavy build/test work but is not the right primary miner
 endpoint: its public previews are host-routed HTTP(S) URLs, while Bittensor axon
@@ -409,6 +409,23 @@ weight row was read back as validator UID 0 → UID 1 `0.6666700575776688`, UID 
 u16 chain quantization. This is mechanism-relevant evidence: commit-reveal is
 part of the anti-copying story.
 
+### Stable-infrastructure incentive v0.2 round
+
+After moving the miners to Fly.io and updating both axons, `chain_round.py` ran
+again through the stable endpoints. This is the first round using incentive
+v0.2 with validator-measured latency recorded in evidence:
+
+- UID 1 / miner-a: MAE `0.0`, latency `1792 ms`, weight `0.66645332`
+- UID 2 / miner-b: MAE `0.45`, latency `1763 ms`, weight `0.33354668`
+- weight commit extrinsic: `8738913-0006`
+- signed `btauth/1` fan-out succeeded against both dedicated-IP endpoints
+
+The small difference from the original 2/3-vs-1/3 split is intentional: both
+responses were slightly above the one-second latency target, so each quality
+credit was multiplied by its own small latency factor. Correction quality still
+dominated the result. Commit-reveal is enabled, so this is again an accepted
+timelocked commit until the reveal window completes.
+
 Replayable artifacts:
 
 | Artifact | Contents |
@@ -420,13 +437,14 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-chain-readback.json` | chain neuron readback, empty pre-reveal weight matrix, timelocked commit metadata |
 | `submission/evidence/bittensor-subnet-testnet-post-reveal-weights.json` | post-reveal validator weight row and quantization comparison |
 | `submission/evidence/bittensor-subnet-incentive-v02-local.json` | replay of incentive v0.2 rules, duplicate penalty, latency fields, and fail-closed credit inputs |
+| `submission/evidence/bittensor-subnet-testnet-fly-deployment.json` | stable Fly.io machine/IP proof, endpoint health, axon update extrinsics, and neuron readback |
+| `submission/evidence/bittensor-subnet-testnet-fly-round1.json` | signed stable-endpoint incentive v0.2 round with measured latency, credits, UID mapping, and weight commit receipt |
 
 ### Remaining technical work before final submission
 
-1. Replace ngrok TCP tunnels with stable public miner infrastructure.
-2. Extend incentive v0.2 with multi-window aggregation/EMA, a real sensor/
+1. Extend incentive v0.2 with multi-window aggregation/EMA, a real sensor/
    reference challenge round, and a more direct cost model; keep the documented
    latency-geography limitation explicit.
-3. Add a final demo video that shows challenge → signed miner responses →
+2. Add a final demo video that shows challenge → signed miner responses →
    validator scoring → weight commit/reveal → replay evidence.
-4. Keep the pre-existing/new-work boundary current in the HackQuest submission.
+3. Keep the pre-existing/new-work boundary current in the HackQuest submission.

@@ -64,21 +64,26 @@ Current testnet proof:
 - validator UID `0`, miner-a UID `1`, miner-b UID `2`;
 - signed `btauth/1` validator fan-out to two public miner endpoints;
 - first scoring round produced UID weights `1: 0.66666667`, `2: 0.33333333`;
-- weight commit extrinsic `8735228-0006`; post-reveal chain row confirmed as
+  weight commit extrinsic `8735228-0006`; post-reveal chain row confirmed as
   validator `0` → UID `1: 0.66667006`, UID `2: 0.33332994` (u16 quantization);
 - incentive mechanism v0.2 now specifies zero-improvement behavior, exact and
   near-duplicate grouping, deterministic duplicate-winner selection, and a small
   validator-measured latency multiplier;
+- stable authenticated miners now run on Fly.io at dedicated IPv4
+  `137.66.7.96`: miner-a on port `8918`, miner-b on port `8919`; axon updates
+  `8738908-0006` and `8738910-0006`;
+- first stable-infrastructure incentive v0.2 round produced UID weights
+  `1: 0.66645332`, `2: 0.33354668`; weight commit extrinsic `8738913-0006`;
 - replay evidence in [`submission/evidence/`](submission/evidence/), especially
   `bittensor-subnet-testnet-round1.json`,
-  `bittensor-subnet-testnet-chain-readback.json`, and
-  `bittensor-subnet-testnet-post-reveal-weights.json`.
+  `bittensor-subnet-testnet-post-reveal-weights.json`,
+  `bittensor-subnet-testnet-fly-deployment.json`, and
+  `bittensor-subnet-testnet-fly-round1.json`.
 
-The first deployment uses ephemeral authenticated ngrok TCP tunnels to two small
-FastAPI miners; replacing them with stable public infrastructure is explicit
-remaining work. Details, exact public keys, transaction table, limitations, and
-the pre-existing vs new-work disclosure are in
-[`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).
+The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
+replaced with the stable Fly.io deployment above. Details, exact public keys,
+transaction table, limitations, and the pre-existing vs new-work disclosure are
+in [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).
 
 ## Docs
 

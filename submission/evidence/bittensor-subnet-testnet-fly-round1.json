@@ -1,0 +1,345 @@
+{
+  "chain": {
+    "netuid": 778,
+    "set_weights_result": {
+      "block_hash": "0x5f644731ba929a84b4ad91a7913a047445ec960765ea1afd0d5722cc9ff47c03",
+      "error": null,
+      "explorer_url": null,
+      "extrinsic_id": "8738913-0006",
+      "fee": "\u03c40.000000000",
+      "message": "Success",
+      "success": true
+    },
+    "uid_weights": {
+      "1": 0.66645332,
+      "2": 0.33354668
+    },
+    "weights_submitted": true
+  },
+  "challenge": {
+    "challenge_id": "fixture-pm25-2026-01-01",
+    "holdout_n": 8,
+    "holdout_window": {
+      "from": "2026-01-01T16:00:00+00:00",
+      "to": "2026-01-01T23:00:00+00:00"
+    },
+    "incumbent_params": {
+      "bias": 2.0,
+      "humidity_coef": -0.05,
+      "precip_coef": -0.5,
+      "scale": 1.0,
+      "wind_coef": -0.3
+    },
+    "incumbent_version": "v2-improved",
+    "species": "PM25",
+    "tune_cutoff": "2026-01-01T15:00:00+00:00",
+    "tune_n": 16
+  },
+  "challenge_sha256": "b479492ec2381c3d031006af4a5673c795728ac102301bd1318467449e9e048a",
+  "data_source": "deterministic_fixture",
+  "generated_at": "2026-12-25T15:06:14.535164+00:00",
+  "holdout_reveal": [
+    {
+      "actual": 13.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 12.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T16:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T16:00:00+00:00"
+    },
+    {
+      "actual": 14.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 13.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T17:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T17:00:00+00:00"
+    },
+    {
+      "actual": 15.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 14.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T18:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T18:00:00+00:00"
+    },
+    {
+      "actual": 16.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 15.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T19:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T19:00:00+00:00"
+    },
+    {
+      "actual": 17.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 16.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T20:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T20:00:00+00:00"
+    },
+    {
+      "actual": 11.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 10.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T21:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T21:00:00+00:00"
+    },
+    {
+      "actual": 12.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 11.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T22:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-a",
+      "timestamp": "2026-01-01T22:00:00+00:00"
+    },
+    {
+      "actual": 13.5,
+      "inputs": {
+        "humidity": 60.0,
+        "no2_model": 20.0,
+        "pm25_model": 12.0,
+        "precipitation": 0.0,
+        "temperature": 12.0,
+        "timestamp": "2026-01-01T23:00:00+00:00",
+        "wind_speed": 8.0
+      },
+      "station_id": "fixture-b",
+      "timestamp": "2026-01-01T23:00:00+00:00"
+    }
+  ],
+  "holdout_sha256": "83545aeaea48286b645538017ad60b29728644b14b20d8b69190830fe685d566",
+  "incentive_rules": {
+    "duplicate_distance_metric": "RMS parameter distance normalized by each parameter's bounded width",
+    "duplicate_distance_threshold": 0.005,
+    "duplicate_group_winner": "lowest validator-measured latency, then completion order, then miner id",
+    "duplicate_penalty": "non-winners in an exact/near-duplicate group receive zero credit",
+    "latency_rule": "valid credit is multiplied by 0.9 + 0.1 * min(1, target_latency / measured_latency); unmeasured offline rows are neutral",
+    "latency_target_ms": 1000.0,
+    "latency_weight": 0.1,
+    "quality_credit": "max(0, incumbent_holdout_mae - miner_holdout_mae)",
+    "zero_improvement": "zero quality credit; no participation weight"
+  },
+  "incentive_version": "aeroloop-incentive/0.2",
+  "incumbent": {
+    "bias": -0.9,
+    "by_condition": {},
+    "by_station": {
+      "fixture-a": {
+        "ae": 3.5999999999999996,
+        "bias": -0.8999999999999999,
+        "e": -3.5999999999999996,
+        "mae": 0.8999999999999999,
+        "n": 4,
+        "rmse": 0.8999999999999999,
+        "se": 3.2399999999999993
+      },
+      "fixture-b": {
+        "ae": 3.6000000000000014,
+        "bias": -0.9000000000000004,
+        "e": -3.6000000000000014,
+        "mae": 0.9000000000000004,
+        "n": 4,
+        "rmse": 0.9000000000000004,
+        "se": 3.2400000000000024
+      }
+    },
+    "mae": 0.9,
+    "n": 8,
+    "rmse": 0.9
+  },
+  "integrity_notes": [
+    "fixture values are synthetic replay data, not measurements",
+    "post-cutoff holdout truth is validator-owned and absent from miner challenges",
+    "holdout rows are revealed after scoring so the evidence bundle is self-contained",
+    "hashes make the bundle tamper-evident but do not prove timing until anchored or published",
+    "exact and near-duplicate parameter vectors receive one grouped credit; non-winners receive zero",
+    "zero improvement over the incumbent receives zero weight rather than a participation reward",
+    "validator-measured latency is evidence and a weak cost proxy, not a trusted miner-reported value"
+  ],
+  "kind": "aeroloop-subnet-round-evidence",
+  "miners": [
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+        "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "completion_index": 1,
+      "credit_before_latency": 0.9,
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "endpoint_url": "http://137.66.7.96:8918",
+      "errors": [],
+      "latency_factor": 0.95580357,
+      "latency_ms": 1792,
+      "latency_score": 0.5580357142857143,
+      "mae": 0.0,
+      "metrics": {
+        "bias": 0.0,
+        "by_condition": {},
+        "by_station": {
+          "fixture-a": {
+            "ae": 0.0,
+            "bias": 0.0,
+            "e": 0.0,
+            "mae": 0.0,
+            "n": 4,
+            "rmse": 0.0,
+            "se": 0.0
+          },
+          "fixture-b": {
+            "ae": 0.0,
+            "bias": 0.0,
+            "e": 0.0,
+            "mae": 0.0,
+            "n": 4,
+            "rmse": 0.0,
+            "se": 0.0
+          }
+        },
+        "mae": 0.0,
+        "n": 8,
+        "rmse": 0.0
+      },
+      "miner_id": "miner-a",
+      "model": "deterministic-heuristic-ols-v1",
+      "params": {
+        "bias": 2.9,
+        "humidity_coef": -0.05,
+        "precip_coef": -0.5,
+        "scale": 1.0,
+        "wind_coef": -0.3
+      },
+      "params_fingerprint": "{\"bias\":2.9,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+      "quality_credit": 0.9,
+      "raw_credit": 0.860223213,
+      "receiver_hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "response_sha256": "2b1cf95cf26516ab2c1a89435806664f6c7d310009fef114b1021ed1b58cf0f3",
+      "status": "scored",
+      "weight": 0.66645332
+    },
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'fixture-a' (mean error -0.90).",
+        "what_went_wrong": "Mean bias -0.90 ug/m3 across 16 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "completion_index": 0,
+      "credit_before_latency": 0.45,
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "endpoint_url": "http://137.66.7.96:8919",
+      "errors": [],
+      "latency_factor": 0.9567215,
+      "latency_ms": 1763,
+      "latency_score": 0.5672149744753261,
+      "mae": 0.45,
+      "metrics": {
+        "bias": -0.45,
+        "by_condition": {},
+        "by_station": {
+          "fixture-a": {
+            "ae": 1.7999999999999972,
+            "bias": -0.4499999999999993,
+            "e": -1.7999999999999972,
+            "mae": 0.4499999999999993,
+            "n": 4,
+            "rmse": 0.4499999999999993,
+            "se": 0.8099999999999974
+          },
+          "fixture-b": {
+            "ae": 1.7999999999999972,
+            "bias": -0.4499999999999993,
+            "e": -1.7999999999999972,
+            "mae": 0.4499999999999993,
+            "n": 4,
+            "rmse": 0.4499999999999993,
+            "se": 0.8099999999999974
+          }
+        },
+        "mae": 0.45,
+        "n": 8,
+        "rmse": 0.45
+      },
+      "miner_id": "miner-b",
+      "model": "deterministic-conservative-interpolation-v1",
+      "params": {
+        "bias": 2.45,
+        "humidity_coef": -0.05,
+        "precip_coef": -0.5,
+        "scale": 1.0,
+        "wind_coef": -0.3
+      },
+      "params_fingerprint": "{\"bias\":2.45,\"humidity_coef\":-0.05,\"precip_coef\":-0.5,\"scale\":1.0,\"wind_coef\":-0.3}",
+      "quality_credit": 0.45,
+      "raw_credit": 0.430524675,
+      "receiver_hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "response_sha256": "4c9f3273eb9bf930058cc0bfd9254f3b86fc9d8e42deec06fa3cf4bbf7943d2e",
+      "status": "scored",
+      "weight": 0.33354668
+    }
+  ],
+  "protocol_version": "aeroloop-correction/0.1",
+  "runner": {
+    "auth": true,
+    "endpoint_count": 2,
+    "kind": "live_http_fanout",
+    "timeout_seconds": 20.0
+  },
+  "synthetic": true,
+  "weights": {
+    "miner-a": 0.66645332,
+    "miner-b": 0.33354668
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "axon_transactions": {
+    "miner-a": {
+      "block_hash": "0x73f72c4edf497487270181e77484f4245c43864022b2d0fdfde543652a47bdd5",
+      "extrinsic_id": "8738908-0006",
+      "fee_tao": 0.0,
+      "message": "Success",
+      "success": true
+    },
+    "miner-b": {
+      "block_hash": "0x270ac8b76ba28e677bdd3460813224e84e725219e821de0a36de564e47938172",
+      "extrinsic_id": "8738910-0006",
+      "fee_tao": 0.0,
+      "message": "Success",
+      "success": true
+    }
+  },
+  "chain_neuron_axon_readback": [
+    {
+      "block": 8738908,
+      "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "ip": "137.66.7.96",
+      "ip_type": 4,
+      "port": 8918,
+      "protocol": 4,
+      "uid": 1
+    },
+    {
+      "block": 8738910,
+      "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "ip": "137.66.7.96",
+      "ip_type": 4,
+      "port": 8919,
+      "protocol": 4,
+      "uid": 2
+    }
+  ],
+  "config_files": [
+    "fly.subnet.toml",
+    "backend/Dockerfile.subnet-miners",
+    "backend/subnet_miners_entrypoint.sh"
+  ],
+  "endpoints": [
+    {
+      "health": {
+        "auth": true,
+        "protocol_version": "aeroloop-correction/0.1",
+        "status": "ok",
+        "strategy": "heuristic"
+      },
+      "miner_id": "miner-a",
+      "port": 8918,
+      "uid": 1,
+      "url": "http://137.66.7.96:8918"
+    },
+    {
+      "health": {
+        "auth": true,
+        "protocol_version": "aeroloop-correction/0.1",
+        "status": "ok",
+        "strategy": "conservative"
+      },
+      "miner_id": "miner-b",
+      "port": 8919,
+      "uid": 2,
+      "url": "http://137.66.7.96:8919"
+    }
+  ],
+  "first_stable_round": {
+    "evidence_path": "submission/evidence/bittensor-subnet-testnet-fly-round1.json",
+    "incentive_version": "aeroloop-incentive/0.2",
+    "miner_summaries": [
+      {
+        "latency_factor": 0.95580357,
+        "latency_ms": 1792,
+        "mae": 0.0,
+        "miner_id": "miner-a",
+        "raw_credit": 0.860223213,
+        "receiver_hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+        "weight": 0.66645332
+      },
+      {
+        "latency_factor": 0.9567215,
+        "latency_ms": 1763,
+        "mae": 0.45,
+        "miner_id": "miner-b",
+        "raw_credit": 0.430524675,
+        "receiver_hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+        "weight": 0.33354668
+      }
+    ],
+    "uid_weights": {
+      "1": 0.66645332,
+      "2": 0.33354668
+    },
+    "weight_commit_reveal_note": "commit-reveal is enabled; this transaction is the accepted timelocked commit, with public weights visible after the chain reveal window",
+    "weight_extrinsic": "8738913-0006",
+    "weights": {
+      "miner-a": 0.66645332,
+      "miner-b": 0.33354668
+    }
+  },
+  "generated_at": "2026-12-25T15:07:50.795199+00:00",
+  "infrastructure": {
+    "app": "aeroloop-subnet-miners",
+    "cost_note": "one shared-cpu-1x/512MB machine plus one dedicated IPv4; list-price estimate about $5.69 per 30 days before free-plan allowance and small usage variations",
+    "dedicated_ipv4": "137.66.7.96",
+    "deployment_note": "fly deploy initially created a second HA machine; it was immediately scaled down to the approved one-machine deployment",
+    "machine_count_after_scale_down": 1,
+    "machines": [
+      {
+        "created_at": "2026-12-25T15:03:46Z",
+        "guest": {
+          "cpu_kind": "shared",
+          "cpus": 1,
+          "memory_mb": 512
+        },
+        "id": "811655da5546d8",
+        "image_digest": "sha256:d3e85d3bd7db926691910e24b7d4931614d814efe8e505f815ae6290061f778a",
+        "region": "iad",
+        "state": "started"
+      }
+    ],
+    "provider": "fly.io",
+    "region": "iad"
+  },
+  "kind": "aeroloop-subnet-stable-miner-deployment",
+  "netuid": 778,
+  "network": "Bittensor testnet"
+}
