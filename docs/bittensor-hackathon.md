@@ -310,12 +310,17 @@ in the submission rather than being smoothed over.
 
 ### Phase 4 — submission package
 
-- [ ] Open-source README with architecture, setup, security notes, NetUID, and
+- [x] Open-source README with architecture, setup, security notes, NetUID, and
       pre-existing/new-work disclosure.
-- [ ] Demo video showing challenge → miner responses → validator scoring →
-      on-chain weights → verification appendix.
-- [ ] Short go-to-market pitch focused first on UK construction/demolition
+- [x] Checkpoint demo video showing challenge → miner responses → validator
+      scoring → on-chain weights → verification appendix. Published unlisted as
+      <https://youtu.be/V6N_Encld28>; refresh it only if the substantive round
+      design improves before final submission.
+- [x] Initial go-to-market framing focused first on UK construction/demolition
       dust monitoring, then EU sensor operators under Directive 2024/2881.
+- [ ] Final buyer/GTM sharpen-up: make the buyer, pain, budget owner, pricing
+      hypothesis, and why-subnet argument legible without reading the whole
+      technical evidence trail.
 - [ ] Final integrity pass: no synthetic data represented as measurement, no
       unsupported certification claims, no secrets or private keys in the repo.
 
@@ -501,8 +506,75 @@ Replayable artifacts:
 
 ### Remaining technical work before final submission
 
-1. Extend incentive v0.3 with longer-horizon aggregation/reputation and a more
-   direct cost model; keep the documented latency-geography limitation explicit.
-2. Finish the final demo video that shows challenge → signed miner responses →
-   validator scoring → weight commit/reveal → replay evidence.
-3. Keep the pre-existing/new-work boundary current in the HackQuest submission.
+The checkpoint entry is complete enough to show the live subnet, but it is not
+yet the strongest final submission. The remaining work is ordered by judging
+impact rather than polish.
+
+#### 1. Forward-looking real rounds — highest priority
+
+The frozen sensor.community/RIVM fixture is real measurement data, but because
+it is public historical data it cannot be a production-secure hidden holdout.
+The final mechanism should therefore operate as a time-bounded forward round:
+
+1. validator selects a sensor/reference pair and issues a challenge before the
+   post-cutoff reference window is available;
+2. miners receive only pre-cutoff tune rows and return signed responses before
+   the response deadline;
+3. the validator stores response payloads, response hashes, receive times, and
+   chain/anchor evidence before truth collection;
+4. after reference publication, the validator downloads the post-cutoff truth,
+   scores the already-received responses, commits weights, observes the reveal,
+   and appends a replayable evidence bundle.
+
+This converts the current "real but historical" proof into the intended
+commit-before-truth mechanism. The first implementation can use a modest
+hourly horizon; it does not need a long tournament to be meaningful.
+
+#### 2. Multi-window and multi-pair evaluation
+
+Run more than one forward round and, where data availability permits, more
+than one sensor/reference pair or pollutant. Aggregate results across windows
+so a single lucky site or week cannot dominate the evidence. Keep frozen
+fixtures for deterministic replay, but label live-forward evidence separately
+from historical-fixture evidence.
+
+#### 3. Adversarial incentive evidence
+
+Add explicit test/live miner cases for exact copycat, near-copycat,
+zero-improvement incumbent repetition, tune-overfit/poor-holdout behavior,
+slow response, malformed response, and transport failure. Publish a compact
+matrix showing the weight or rejection each case receives. The current v0.3
+rules are implemented; what judges still need is legible evidence of those
+rules firing.
+
+#### 4. Repeatable validator operations
+
+Package the validator round runner so it can be executed remotely on a
+schedule without manual local orchestration: collect responses, persist
+pre-truth evidence, collect reference truth later, score, commit weights, and
+capture post-reveal chain rows. Keep heavy build/test execution off the
+space-constrained development Mac.
+
+#### 5. Protocol-confidence pass
+
+The current implementation follows the documented Bittensor v11 plain HTTP +
+`bt.http_auth` model rather than the removed v10 Axon/Dendrite/Synapse stack.
+Before final submission, re-check current v11 documentation/examples and cite
+them precisely. Only build a further adapter if the current interface is shown
+to diverge from what v11 subnet operators are expected to run; do not migrate
+merely to imitate an archived template.
+
+#### 6. Judge-facing evidence explorer and GTM refresh
+
+Add one public page or document that lets a judge move from NetUID 778 to live
+endpoint health, round artifacts, weight commits, post-reveal chain rows, and
+the buyer-facing use case in a few clicks. Then refresh the final video and
+HackQuest text after the stronger round evidence exists. The commercial wedge
+should remain narrow: defensible low-cost PM sensor correction for
+construction/demolition dust compliance first, EU air-quality operators second.
+
+#### 7. Final freeze
+
+Before final submission: rerun lint/tests, verify Fly.io health and chain
+endpoints, confirm evidence hashes and artifact links, update HackQuest, and
+record final `isSubmit` state only after explicit owner approval.
