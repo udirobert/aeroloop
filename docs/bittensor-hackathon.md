@@ -361,7 +361,7 @@ Key transaction evidence:
 | miner-a stable axon update | `8738908-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8918` |
 | miner-b stable axon update | `8738910-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8919` |
 | stable-infrastructure weight commit | `8738913-0006` | incentive v0.2 round through the Fly.io endpoints; timelocked commit accepted |
-| real-fixture weight commit | `8739043-0007` | incentive v0.3 round on the frozen sensor.community/RIVM fixture; timelocked commit accepted |
+| real-fixture weight commit | `8739043-0007` | incentive v0.3 round on the frozen sensor.community/RIVM fixture; post-reveal row confirmed after 2026-12-25 16:00:39 UTC |
 
 The first proof used authenticated ngrok TCP tunnels to local FastAPI miners.
 Those endpoints were intentionally ephemeral and have now been replaced.
@@ -473,10 +473,13 @@ produced the following result:
 
 Because both miners were below the one-second latency target, the latency
 multiplier was neutral at this rounding precision; the weight difference came
-from correction quality. Commit-reveal is enabled, so the transaction is the
-accepted timelocked commit until the chain reveal window completes. The public
-historical fixture caveat still applies: this proves real-data scoring and
-end-to-end operation, not a production-secure hidden holdout.
+from correction quality. Commit-reveal is enabled, so the transaction first
+appeared as a timelocked commit. After the scheduled reveal, the chain weight
+row was read back as validator UID 0 → UID 1 `0.6384688827403453`, UID 2
+`0.36153111725965476`; the tiny difference from the decimal evidence weights is
+u16 chain quantization/normalization. The public historical fixture caveat
+still applies: this proves real-data scoring and end-to-end operation, not a
+production-secure hidden holdout.
 
 Replayable artifacts:
 
@@ -494,13 +497,12 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-fly-deployment.json` | stable Fly.io machine/IP proof, endpoint health, axon update extrinsics, and neuron readback |
 | `submission/evidence/bittensor-subnet-testnet-fly-round1.json` | signed stable-endpoint incentive v0.2 round with measured latency, credits, UID mapping, and weight commit receipt |
 | `submission/evidence/bittensor-subnet-testnet-real-round1.json` | signed stable-endpoint incentive v0.3 real-measurement round, UID mapping, and weight commit receipt |
+| `submission/evidence/bittensor-subnet-testnet-real-post-reveal-weights.json` | post-reveal real-fixture validator weight row, quantization delta, and commit metadata |
 
 ### Remaining technical work before final submission
 
-1. Capture the post-reveal chain row for the real-fixture incentive v0.3
-   weight commit and append it to the evidence set.
-2. Extend incentive v0.3 with longer-horizon aggregation/reputation and a more
+1. Extend incentive v0.3 with longer-horizon aggregation/reputation and a more
    direct cost model; keep the documented latency-geography limitation explicit.
-3. Add a final demo video that shows challenge → signed miner responses →
+2. Finish the final demo video that shows challenge → signed miner responses →
    validator scoring → weight commit/reveal → replay evidence.
-4. Keep the pre-existing/new-work boundary current in the HackQuest submission.
+3. Keep the pre-existing/new-work boundary current in the HackQuest submission.

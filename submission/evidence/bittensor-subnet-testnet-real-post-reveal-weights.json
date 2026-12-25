@@ -1,0 +1,29 @@
+{
+  "chain_weight_row": {
+    "1": 0.6384688827403453,
+    "2": 0.36153111725965476
+  },
+  "commit_block": 8739043,
+  "commit_extrinsic": "8739043-0007",
+  "commit_metadata_before_reveal": {
+    "commit_block": 8739043,
+    "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+    "reveal_round": 35137025,
+    "reveals_at": "2026-12-25T16:00:39+00:00"
+  },
+  "expected_uid_weights": {
+    "1": 0.63846733,
+    "2": 0.36153267
+  },
+  "kind": "aeroloop-subnet-post-reveal-weight-readback",
+  "matches_expected_within_0_005": true,
+  "netuid": 778,
+  "note": "btcli normalizes max-upscaled u16 chain rows to fractions; small deltas are chain quantization/normalization, not scoring changes.",
+  "observed_at": "2026-12-25T16:01:53.286337+00:00",
+  "quantization_delta": {
+    "1": 1.5527403453008404e-06,
+    "2": -1.5527403452453292e-06
+  },
+  "round_evidence_sha256": "35811b77f726daf3b0d206e3f5f0058131d94c05554bea234007079ca2b7536b",
+  "validator_uid": 0
+}

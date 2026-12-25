@@ -78,15 +78,16 @@ Current testnet proof:
 - first real measurement incentive v0.3 round used sensor.community `sc:89661`
   vs RIVM `NL49680`: 128 tune rows, 65 held-out rows, incumbent MAE `8.964`,
   miner MAEs `3.366` and `5.807`, UID weights `1: 0.63846733`,
-  `2: 0.36153267`; weight commit extrinsic `8739043-0007` (timelocked until
-  the chain reveal window);
+  `2: 0.36153267`; weight commit extrinsic `8739043-0007`; post-reveal chain
+  row confirmed as UID `1: 0.63846888`, UID `2: 0.36153112` (u16 quantization);
 - replay evidence in [`submission/evidence/`](submission/evidence/), especially
   `bittensor-subnet-testnet-round1.json`,
   `bittensor-subnet-testnet-post-reveal-weights.json`,
   `bittensor-subnet-testnet-fly-deployment.json`,
   `bittensor-subnet-testnet-fly-round1.json`,
-  `bittensor-subnet-real-local-round1.json`, and
-  `bittensor-subnet-testnet-real-round1.json`.
+  `bittensor-subnet-real-local-round1.json`,
+  `bittensor-subnet-testnet-real-round1.json`, and
+  `bittensor-subnet-testnet-real-post-reveal-weights.json`.
 
 The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
 replaced with the stable Fly.io deployment above. Details, exact public keys,
