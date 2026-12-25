@@ -571,19 +571,23 @@ them into one weight decision:
 
 ```bash
 cd backend
-for round in round1 round2f-sc83819 round3f-sc58553 round4f-sc93588; do
-  .venv-subnet/bin/python -m aeroloop_subnet.forward_round score \
-    --round-dir "../submission/forward-rounds/$round"
-done
-.venv-subnet/bin/python -m aeroloop_subnet.forward_aggregate \
+.venv-subnet/bin/python -m aeroloop_subnet.forward_wave \
   --round-dir ../submission/forward-rounds/round1 \
   --round-dir ../submission/forward-rounds/round2f-sc83819 \
   --round-dir ../submission/forward-rounds/round3f-sc58553 \
   --round-dir ../submission/forward-rounds/round4f-sc93588 \
-  --miners ~/.local/share/aeroloop-ops/miners-chain.json \
+  --miners ~/.local/share/aeroloop-ops/miners-fly.json \
   --set-weights --netuid 778 \
-  --out ../submission/forward-rounds/aggregate-2026-12-26.json
+  --out ../submission/forward-rounds/aggregate-2026-12-26.json \
+  --report-out ../submission/forward-rounds/aggregate-2026-12-26.report.json \
+  --max-attempts 8 --retry-delay-seconds 1800
 ```
+
+`forward_wave.py` scores individual rounds locally without chain mutation,
+retries while the sensor/reference archives are still unpublished, refuses to
+aggregate an incomplete wave, and only then calls the aggregate validator. If
+aggregation fails, the retry report preserves which rounds scored rather than
+hiding the operational state behind a generic exception.
 
 `forward_aggregate.py` refuses rounds that lack a qualifying before-truth
 channel commitment, rechecks each `pretruth.json` hash against the scored

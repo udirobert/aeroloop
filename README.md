@@ -102,9 +102,12 @@ Current testnet proof:
   pretruth/anchor artifacts are in [`submission/forward-rounds/`](submission/forward-rounds/).
 
 The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
-replaced with the stable Fly.io deployment above. Details, exact public keys,
-transaction table, limitations, and the pre-existing vs new-work disclosure are
-in [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).
+replaced with the stable Fly.io deployment above. The shortest judge-oriented
+verification path is
+[`docs/bittensor-judge-quickstart.md`](docs/bittensor-judge-quickstart.md).
+Details, exact public keys, transaction table, limitations, and the pre-existing
+vs new-work disclosure are in
+[`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).
 
 ## Docs
 
@@ -113,6 +116,7 @@ in [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).
 | [`docs/vision.md`](docs/vision.md) | North star: market, evidence, roadmap |
 | [`docs/architecture.md`](docs/architecture.md) | Modules, data flow, endpoints, integrity rules |
 | [`docs/verification.md`](docs/verification.md) | Commitment/Merkle/anchor scheme — how to verify a prediction |
+| [`docs/bittensor-judge-quickstart.md`](docs/bittensor-judge-quickstart.md) | Shortest judge path: live identities, forward-round hashes, verification commands, proven vs pending claims |
 | [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md) | 2026 Bittensor Global Hackathon: Track 1 subnet decision, mechanism design, disclosure boundary, critical path |
 | [`docs/mozilla-incubator-plan.md`](docs/mozilla-incubator-plan.md) | Mozilla Human-Scale AI application plan |
 | [`docs/history.md`](docs/history.md) | Hackathon provenance: Ghost/TrueForge arcs |
