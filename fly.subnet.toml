@@ -1,0 +1,39 @@
+app = "aeroloop-subnet-miners"
+primary_region = "iad"
+kill_signal = "SIGINT"
+kill_timeout = "5s"
+
+[build]
+  dockerfile = "backend/Dockerfile.subnet-miners"
+
+[env]
+  PYTHONUNBUFFERED = "1"
+  AEROLOOP_SUBNET_AUTH = "1"
+  AEROLOOP_TRUSTED_VALIDATORS = "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT"
+  AEROLOOP_MINER_A_HOTKEY = "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G"
+  AEROLOOP_MINER_B_HOTKEY = "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ"
+
+[[services]]
+  internal_port = 8918
+  protocol = "tcp"
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 8918
+
+[[services]]
+  internal_port = 8919
+  protocol = "tcp"
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 8919
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

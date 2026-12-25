@@ -53,20 +53,31 @@ async def query_miners(
     timeout: float = 10.0,
     transport: Optional[httpx.AsyncBaseTransport] = None,
     header_factories: Optional[Mapping[str, HeaderFactory]] = None,
-) -> List[Tuple[str, Union[CorrectionResponse, Exception]]]:
+) -> List[Tuple[str, Union[CorrectionResponse, Exception], Optional[int], int]]:
     """Fan one challenge out to miners concurrently.
 
-    Returns `(miner_id, response_or_exception)` pairs so validator evidence can
-    preserve non-responses instead of silently dropping them.
+    Returns `(miner_id, response_or_exception, latency_ms, completion_index)`
+    tuples so validator evidence can preserve non-responses and make the timing
+    used by incentive rules explicit instead of silently dropping it.
     """
+    completion_counter = 0
+
+    def next_completion_index() -> int:
+        nonlocal completion_counter
+        index = completion_counter
+        completion_counter += 1
+        return index
+
     async def one(miner_id: str, base_url: str):
+        started = time.monotonic()
         try:
             factory = header_factories.get(miner_id) if header_factories else None
-            response, _ = await query_miner(
+            response, latency_ms = await query_miner(
                 base_url, challenge, timeout=timeout, transport=transport, header_factory=factory,
             )
-            return miner_id, response
+            return miner_id, response, latency_ms, next_completion_index()
         except Exception as exc:
-            return miner_id, exc
+            latency_ms = round((time.monotonic() - started) * 1000)
+            return miner_id, exc, latency_ms, next_completion_index()
 
     return await asyncio.gather(*(one(miner_id, url) for miner_id, url in endpoints.items()))

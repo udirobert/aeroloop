@@ -1,0 +1,22 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY backend/requirements-subnet.txt /app/requirements-subnet.txt
+RUN pip install --no-cache-dir -r /app/requirements-subnet.txt
+
+COPY backend/agent.py /app/agent.py
+COPY backend/db.py /app/db.py
+COPY backend/evaluation.py /app/evaluation.py
+COPY backend/prediction.py /app/prediction.py
+COPY backend/reppo.py /app/reppo.py
+COPY backend/aeroloop_subnet /app/aeroloop_subnet
+COPY backend/subnet_miners_entrypoint.sh /app/subnet_miners_entrypoint.sh
+
+RUN chmod +x /app/subnet_miners_entrypoint.sh
+
+EXPOSE 8918 8919
+ENTRYPOINT ["/app/subnet_miners_entrypoint.sh"]

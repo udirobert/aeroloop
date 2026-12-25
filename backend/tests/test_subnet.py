@@ -13,7 +13,7 @@ from aeroloop_subnet.client import btauth_header_factory, query_miner, query_min
 from aeroloop_subnet.fixtures import build_challenge, deterministic_pairs, fixture_document
 from aeroloop_subnet.local_round import run as run_local_round
 from aeroloop_subnet.miner import create_app, solve_challenge
-from aeroloop_subnet.protocol import CorrectionResponse, commitment_hash
+from aeroloop_subnet.protocol import CorrectionResponse, commitment_hash, with_commitment
 from aeroloop_subnet.validator import evaluate_round, score_response, validate_params
 from aeroloop_subnet.validator_runner import load_miner_config, run_validator_round
 
@@ -90,6 +90,80 @@ def test_validator_round_rewards_first_and_zeroes_copycat():
     assert "not measurements" in " ".join(evidence["integrity_notes"])
 
 
+def test_near_duplicate_parameters_are_zeroed_even_when_not_exact():
+    challenge, holdout = build_challenge()
+    first = solve_challenge(challenge)
+    near_params = dict(first.params)
+    near_params["bias"] += 0.001
+    near = with_commitment(first.model_copy(update={"params": near_params, "commitment_sha256": ""}))
+
+    evidence = evaluate_round(challenge, [("first", first), ("near-copy", near)], holdout)
+    by_miner = {row["miner_id"]: row for row in evidence["miners"]}
+
+    assert by_miner["first"]["weight"] == 1.0
+    assert by_miner["near-copy"]["weight"] == 0.0
+    assert by_miner["near-copy"]["duplicate_of"] == "first"
+    assert by_miner["near-copy"]["duplicate_penalty"] is True
+    assert by_miner["near-copy"]["duplicate_distance"] is not None
+
+
+def test_duplicate_group_winner_uses_measured_latency_before_completion_order():
+    challenge, holdout = build_challenge()
+    response = solve_challenge(challenge)
+
+    evidence = evaluate_round(
+        challenge,
+        [("slow-first", response, 5000, 0), ("fast-copy", response, 100, 1)],
+        holdout,
+    )
+    by_miner = {row["miner_id"]: row for row in evidence["miners"]}
+
+    assert by_miner["fast-copy"]["weight"] == 1.0
+    assert by_miner["slow-first"]["weight"] == 0.0
+    assert by_miner["slow-first"]["duplicate_of"] == "fast-copy"
+
+
+def test_zero_improvement_receives_zero_weight_not_participation_credit():
+    challenge, holdout = build_challenge()
+    response = solve_challenge(challenge)
+    incumbent_response = with_commitment(response.model_copy(update={
+        "params": dict(challenge.incumbent_params),
+        "commitment_sha256": "",
+    }))
+
+    evidence = evaluate_round(challenge, [("incumbent-copy", incumbent_response)], holdout)
+    row = evidence["miners"][0]
+
+    assert row["mae"] == evidence["incumbent"]["mae"]
+    assert row["quality_credit"] == 0.0
+    assert row["raw_credit"] == 0.0
+    assert row["weight"] == 0.0
+    assert evidence["weights"] == {"incumbent-copy": 0.0}
+
+
+def test_latency_is_small_visible_credit_multiplier_not_quality_override():
+    challenge, holdout = build_challenge()
+    fast = solve_challenge(challenge)
+    far_params = dict(fast.params)
+    far_params["precip_coef"] = 4.0  # far away in parameter space, but precipitation is zero in this fixture
+    slow = with_commitment(fast.model_copy(update={"params": far_params, "commitment_sha256": ""}))
+
+    evidence = evaluate_round(
+        challenge,
+        [("fast", fast, 100, 0), ("slow", slow, 5000, 1)],
+        holdout,
+    )
+    by_miner = {row["miner_id"]: row for row in evidence["miners"]}
+
+    assert by_miner["fast"]["duplicate_of"] is None
+    assert by_miner["slow"]["duplicate_of"] is None
+    assert by_miner["fast"]["quality_credit"] == pytest.approx(by_miner["slow"]["quality_credit"])
+    assert by_miner["fast"]["latency_factor"] == 1.0
+    assert by_miner["slow"]["latency_factor"] == pytest.approx(0.92)
+    assert by_miner["slow"]["raw_credit"] == pytest.approx(by_miner["fast"]["raw_credit"] * 0.92)
+    assert evidence["incentive_rules"]["latency_weight"] == 0.1
+
+
 def test_validator_rejects_tampered_commitment():
     challenge, holdout = build_challenge()
     response = solve_challenge(challenge)
@@ -140,8 +214,10 @@ def test_validator_fanout_preserves_duplicate_and_transport_error(monkeypatch):
     results = asyncio.run(run())
     evidence = evaluate_round(monkeypatch_challenge, results + [("offline", None)], holdout)
     by_miner = {row["miner_id"]: row for row in evidence["miners"]}
-    assert by_miner["first"]["weight"] == 1.0
-    assert by_miner["copycat"]["duplicate_of"] == "first"
+    duplicate_rows = [by_miner["first"], by_miner["copycat"]]
+    winner = next(row for row in duplicate_rows if row["weight"] == 1.0)
+    loser = next(row for row in duplicate_rows if row["weight"] == 0.0)
+    assert loser["duplicate_of"] == winner["miner_id"]
     assert by_miner["offline"]["status"] == "transport_error"
     assert by_miner["offline"]["weight"] == 0.0
 
@@ -160,8 +236,13 @@ def test_validator_runner_persists_live_fanout_evidence(tmp_path, monkeypatch):
     evidence = run_validator_round(challenge, holdout, miners, transport=transport)
     assert evidence["runner"]["kind"] == "live_http_fanout"
     assert evidence["runner"]["endpoint_count"] == 2
-    assert evidence["weights"] == {"first": 1.0, "copycat": 0.0}
+    assert sorted(evidence["weights"].values()) == [0.0, 1.0]
+    by_miner = {row["miner_id"]: row for row in evidence["miners"]}
+    winner = next(row for row in by_miner.values() if row["weight"] == 1.0)
+    loser = next(row for row in by_miner.values() if row["weight"] == 0.0)
+    assert loser["duplicate_of"] == winner["miner_id"]
     assert all(row["endpoint_url"] == "http://fixture-miner" for row in evidence["miners"])
+    assert all(row["latency_ms"] is not None for row in evidence["miners"])
 
 
 def test_empty_holdout_is_unscorable_not_zero_error():
@@ -184,6 +265,23 @@ def test_evidence_weights_map_to_chain_uids():
         assert "miner-a" in str(exc)
     else:
         raise AssertionError("missing UID mapping should fail closed")
+
+
+def test_all_zero_evidence_weights_fail_closed_before_chain_submission():
+    challenge, holdout = build_challenge()
+    response = solve_challenge(challenge)
+    incumbent_response = with_commitment(response.model_copy(update={
+        "params": dict(challenge.incumbent_params),
+        "commitment_sha256": "",
+    }))
+    evidence = evaluate_round(challenge, [("miner-a", incumbent_response)], holdout)
+
+    try:
+        weights_by_uid(evidence, {"miner-a": 1})
+    except ValueError as exc:
+        assert "all-zero" in str(exc)
+    else:
+        raise AssertionError("all-zero evidence weights should fail closed")
 
 
 def test_chain_round_uid_map_requires_all_miners():

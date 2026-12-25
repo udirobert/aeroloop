@@ -189,10 +189,10 @@ writeup must name how v1 treats each one:
 - **weight copying** — use chain commit-reveal where available and make miner
   rankings move across windows/sites;
 - **miner copying** — compare response payloads and correction parameter
-  similarity; penalize exact/near duplicates. The scaffold currently implements
-  only the simplest exact-duplicate, input-order demonstration; before testnet
-  weight-setting we need a deliberately specified tie-break/penalty rule rather
-  than treating it as final incentive design;
+  similarity; penalize exact/near duplicates. v0.2 groups exact and close
+  parameter vectors, selects one winner by validator-measured latency then
+  completion order, and gives non-winners zero credit. This is an anti-copy
+  heuristic, not proof of independent invention;
 - **data poisoning** — empirically qualify reference sites, filter physically
   impossible values, preserve rejected/suspect rows rather than silently
   repairing them;
@@ -204,6 +204,43 @@ writeup must name how v1 treats each one:
   truth; label source and trust boundary in every artifact;
 - **griefing/spam** — bounded payload sizes, request signing, per-hotkey rate
   limits, and validator-only challenge access.
+
+## Incentive mechanism v0.2
+
+Implemented in `backend/aeroloop_subnet/validator.py` and covered by
+`backend/tests/test_subnet.py`:
+
+1. **Quality credit** is `max(0, incumbent_holdout_mae - miner_holdout_mae)`.
+   Zero improvement receives zero weight; there is no participation reward.
+2. **Invalid, malformed, non-committed, timed-out, or unreachable responses**
+   receive zero credit and remain visible in the evidence bundle.
+3. **Duplicate detection** uses exact canonical parameter fingerprints plus a
+   near-duplicate distance: RMS parameter distance after normalizing each
+   dimension by its bounded width. The current threshold is `0.005`, chosen to
+   catch epsilon copies without treating the deliberate half-way conservative
+   strategy as a duplicate.
+4. **Duplicate-group winner** is the lowest validator-measured latency, then
+   completion order, then miner id. Non-winners receive zero credit. The rule
+   is deliberately explicit and replayable, but it is still only a heuristic:
+   it cannot prove independent invention, and network position can affect
+   latency.
+5. **Latency/cost treatment** is deliberately small. Validator-measured latency
+   is recorded and treated as a weak compute-cost proxy; valid credit is
+   multiplied by `0.9 + 0.1 * min(1, target_latency / measured_latency)` with a
+   one-second target. Latency therefore cannot overwhelm a large correction-
+   quality difference. Unmeasured offline replay rows are neutral.
+6. **All-zero rounds fail closed** before chain submission: if no miner has
+   positive credit, the runner refuses to pay for or publish an all-zero weight
+   vector as validator output.
+7. Every evidence bundle records the incentive version, rule parameters,
+   per-miner MAE, quality credit, duplicate fields, measured latency,
+   completion order, latency multiplier, final credit, and normalized weight.
+
+Known v0.2 limitations to address before mainnet-style claims: latency depends
+on validator geography as well as miner cost; one-window scores can overfit;
+multi-window aggregation/EMA is not yet implemented; and the mechanism does not
+yet model explicitly metered inference cost. These limitations should stay in
+the submission rather than being smoothed over.
 
 ## Implementation plan
 
@@ -250,8 +287,8 @@ writeup must name how v1 treats each one:
       `submission/evidence/bittensor-subnet-live-fanout-round1.json`.
 - [x] Publish miner endpoint metadata on testnet.
 - [x] Register miner and validator hotkeys on testnet.
-- [ ] Specify and test the duplicate/tie-break rule, cost/latency treatment,
-      and zero-improvement behavior as part of the incentive mechanism.
+- [x] Specify and test the duplicate/tie-break rule, cost/latency treatment,
+      and zero-improvement behavior as part of incentive mechanism v0.2.
 - [x] Set weights from replayable scores; because the subnet has commit-reveal
       enabled, the accepted commit and scheduled reveal are the immediate
       readback evidence.
@@ -329,6 +366,29 @@ connectivity and chain endpoint publication. Before final submission they should
 be replaced with a stable host, or the document must clearly state that the
 proof used time-limited tunnels.
 
+### Stable miner infrastructure plan
+
+A Fly.io replacement is prepared but not yet deployed because it creates
+billable always-on resources:
+
+- `backend/Dockerfile.subnet-miners` builds a small two-miner image;
+- `backend/subnet_miners_entrypoint.sh` runs miner-a on port `8918` and miner-b
+  on port `8919`, each with its own public hotkey and the validator hotkey as
+  the only trusted signed caller;
+- `fly.subnet.toml` exposes both as raw TCP services and keeps one shared-cpu
+  512MB machine running. `flyctl config validate -c fly.subnet.toml` passes.
+
+Multiple non-80/443 services require a dedicated IPv4 on Fly.io. The list-price
+estimate before any free-plan allowance is approximately **$5.69 per 30 days**:
+one always-on shared-cpu-1x/512MB machine at $3.69 plus one dedicated IPv4 at
+$2.00, excluding small egress/use variations. This requires explicit owner
+approval before deployment.
+
+Daytona is useful for heavy build/test work but is not the right primary miner
+endpoint: its public previews are host-routed HTTP(S) URLs, while Bittensor axon
+metadata publishes numeric IP/port endpoints rather than hostnames. Its sandbox
+lifecycle is also pause/timeout-oriented unless deliberately configured.
+
 ### First live round
 
 `chain_round.py` issued a deterministic synthetic correction challenge to both
@@ -359,13 +419,14 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-deployment.json` | registration, axon publication, neuron and transaction evidence |
 | `submission/evidence/bittensor-subnet-testnet-chain-readback.json` | chain neuron readback, empty pre-reveal weight matrix, timelocked commit metadata |
 | `submission/evidence/bittensor-subnet-testnet-post-reveal-weights.json` | post-reveal validator weight row and quantization comparison |
+| `submission/evidence/bittensor-subnet-incentive-v02-local.json` | replay of incentive v0.2 rules, duplicate penalty, latency fields, and fail-closed credit inputs |
 
 ### Remaining technical work before final submission
 
 1. Replace ngrok TCP tunnels with stable public miner infrastructure.
-2. Harden the incentive mechanism beyond the current exact-duplicate/input-order
-   demonstration: explicit tie-breaks, near-duplicate similarity, latency/cost
-   treatment, zero-improvement behavior, and multi-window robustness.
+2. Extend incentive v0.2 with multi-window aggregation/EMA, a real sensor/
+   reference challenge round, and a more direct cost model; keep the documented
+   latency-geography limitation explicit.
 3. Add a final demo video that shows challenge → signed miner responses →
    validator scoring → weight commit/reveal → replay evidence.
 4. Keep the pre-existing/new-work boundary current in the HackQuest submission.

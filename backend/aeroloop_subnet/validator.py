@@ -4,11 +4,16 @@ from __future__ import annotations
 import hashlib
 import math
 from datetime import datetime, timezone
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple, Union
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 import agent
 
 from .protocol import CorrectionChallenge, CorrectionResponse, PARAM_KEYS, canonical_json, commitment_hash
+
+
+NEAR_DUPLICATE_DISTANCE = 0.005
+LATENCY_TARGET_MS = 1000.0
+LATENCY_WEIGHT = 0.1
 
 
 def _finite(value: Any) -> bool:
@@ -72,24 +77,114 @@ def _params_fingerprint(params: Mapping[str, Any]) -> str:
     return canonical_json({key: round(float(params[key]), 4) for key in PARAM_KEYS if key in params})
 
 
+def _unpack_response_item(item: Tuple[Any, ...], position: int) -> Tuple[str, Any, Optional[int], int]:
+    """Accept legacy pairs and live fan-out tuples with latency/completion metadata."""
+    if len(item) == 2:
+        miner_id, response = item
+        return str(miner_id), response, None, position
+    if len(item) == 3:
+        miner_id, response, latency_ms = item
+        return str(miner_id), response, latency_ms, position
+    miner_id, response, latency_ms, completion_index = item[:4]
+    return str(miner_id), response, latency_ms, int(completion_index)
+
+
+def _latency_score(latency_ms: Optional[int]) -> Optional[float]:
+    """Responsiveness score in [0, 1]; unmeasured offline rows remain unscored."""
+    if latency_ms is None:
+        return None
+    if not _finite(latency_ms) or latency_ms < 0:
+        return 0.0
+    return min(1.0, LATENCY_TARGET_MS / max(1.0, float(latency_ms)))
+
+
+def _latency_factor(latency_ms: Optional[int]) -> float:
+    """Small reward for responsiveness without overwhelming correction quality.
+
+    Latency is a validator-side measurement and a weak compute-cost proxy. It
+    can move at most LATENCY_WEIGHT of a valid response's credit. Rows without
+    a measurement (legacy offline evidence) receive a neutral factor.
+    """
+    score = _latency_score(latency_ms)
+    if score is None:
+        return 1.0
+    return (1.0 - LATENCY_WEIGHT) + LATENCY_WEIGHT * score
+
+
+def _normalized_param_distance(a: Mapping[str, Any], b: Mapping[str, Any]) -> float:
+    """RMS parameter distance after normalizing each dimension by its bounds width."""
+    terms = []
+    for key in PARAM_KEYS:
+        lo, hi = agent.PARAM_BOUNDS[key]
+        width = float(hi - lo)
+        terms.append(((float(a[key]) - float(b[key])) / width) ** 2)
+    return math.sqrt(sum(terms) / len(terms))
+
+
+def _duplicate_groups(rows: List[Dict[str, Any]]) -> List[List[int]]:
+    """Group exact and near-duplicate parameter vectors with a tiny union-find."""
+    eligible = [
+        index for index, row in enumerate(rows)
+        if row["status"] == "scored" and row["params"] is not None
+    ]
+    parent = {index: index for index in eligible}
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for pos, left in enumerate(eligible):
+        for right in eligible[pos + 1:]:
+            left_row = rows[left]
+            right_row = rows[right]
+            exact = left_row["params_fingerprint"] == right_row["params_fingerprint"]
+            distance = _normalized_param_distance(left_row["params"], right_row["params"])
+            if exact or distance <= NEAR_DUPLICATE_DISTANCE:
+                union(left, right)
+
+    groups: Dict[int, List[int]] = {}
+    for index in eligible:
+        groups.setdefault(find(index), []).append(index)
+    return list(groups.values())
+
+
+def _duplicate_winner_key(row: Mapping[str, Any]) -> Tuple[Any, ...]:
+    latency = row.get("latency_ms")
+    return (
+        latency is None,
+        float(latency) if latency is not None else 0.0,
+        int(row.get("completion_index", 10**9)),
+        str(row["miner_id"]),
+    )
+
+
 def evaluate_round(
     challenge: CorrectionChallenge,
-    responses: Iterable[Tuple[str, Union[CorrectionResponse, Exception, None]]],
+    responses: Iterable[Tuple[Any, ...]],
     holdout: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
-    """Score a round and derive simple v0.1 weights.
+    """Score a round and derive inspectable v0.2 incentive weights.
 
-    Raw credit is improvement in holdout MAE over the committed incumbent.
-    Exact duplicate parameter vectors are first-seen-wins: later copies receive
-    zero credit. This is intentionally small and inspectable, not a final
-    production incentive mechanism.
+    Quality credit is the improvement in holdout MAE over the committed
+    incumbent; no improvement means no credit. Exact duplicates and very close
+    parameter vectors are grouped, with one winner selected by measured
+    completion latency, then completion order, then miner id. Non-winners in a
+    duplicate group receive zero credit. A small latency multiplier makes
+    responsiveness visible without overwhelming correction quality.
     """
     incumbent = agent._score(challenge.incumbent_params, holdout)
     incumbent_mae = float(incumbent.get("mae", float("nan")))
     miners: List[Dict[str, Any]] = []
-    seen: Dict[str, str] = {}
 
-    for miner_id, response in responses:
+    for position, item in enumerate(responses):
+        miner_id, response, latency_ms, completion_index = _unpack_response_item(item, position)
         if not isinstance(response, CorrectionResponse):
             detail = "no response" if response is None else str(response)
             miners.append({
@@ -100,28 +195,29 @@ def evaluate_round(
                 "response_sha256": None,
                 "commitment_matches": False,
                 "duplicate_of": None,
+                "duplicate_distance": None,
+                "duplicate_penalty": False,
+                "params_fingerprint": None,
                 "params": None,
                 "analysis": None,
                 "mae": None,
                 "metrics": None,
+                "latency_ms": latency_ms,
+                "latency_score": _latency_score(latency_ms),
+                "completion_index": completion_index,
+                "quality_credit": 0.0,
                 "raw_credit": 0.0,
             })
             continue
 
         scored = score_response(challenge, response, holdout)
         mae = None
-        raw_credit = 0.0
-        duplicate_of = None
+        quality_credit = 0.0
+        fingerprint = None
         if scored["status"] == "scored" and scored["metrics"]:
             mae = float(scored["metrics"]["mae"])
-            raw_credit = max(0.0, incumbent_mae - mae) if math.isfinite(incumbent_mae) else 0.0
+            quality_credit = max(0.0, incumbent_mae - mae) if math.isfinite(incumbent_mae) else 0.0
             fingerprint = _params_fingerprint(response.params)
-            duplicate_of = seen.get(fingerprint)
-            if duplicate_of is not None:
-                raw_credit = 0.0
-                scored["errors"].append(f"duplicate parameters of {duplicate_of}")
-            else:
-                seen[fingerprint] = miner_id
         miners.append({
             "miner_id": miner_id,
             "model": response.model,
@@ -129,13 +225,44 @@ def evaluate_round(
             "errors": scored["errors"],
             "response_sha256": scored["response_sha256"],
             "commitment_matches": scored["commitment_matches"],
-            "duplicate_of": duplicate_of,
+            "duplicate_of": None,
+            "duplicate_distance": None,
+            "duplicate_penalty": False,
+            "params_fingerprint": fingerprint,
             "params": dict(response.params),
             "analysis": dict(response.analysis),
             "mae": mae,
             "metrics": scored["metrics"],
-            "raw_credit": raw_credit,
+            "latency_ms": latency_ms,
+            "latency_score": _latency_score(latency_ms),
+            "completion_index": completion_index,
+            "quality_credit": quality_credit,
+            "raw_credit": 0.0,
         })
+
+    for group in _duplicate_groups(miners):
+        if len(group) < 2:
+            continue
+        winner_index = min(group, key=lambda index: _duplicate_winner_key(miners[index]))
+        winner = miners[winner_index]
+        for index in group:
+            if index == winner_index:
+                continue
+            row = miners[index]
+            row["duplicate_of"] = winner["miner_id"]
+            row["duplicate_distance"] = round(
+                _normalized_param_distance(row["params"], winner["params"]), 8
+            )
+            row["duplicate_penalty"] = True
+            row["errors"].append(
+                f"duplicate or near-duplicate parameters of {winner['miner_id']}"
+            )
+
+    for row in miners:
+        duplicate_adjusted = 0.0 if row["duplicate_penalty"] else row["quality_credit"]
+        row["credit_before_latency"] = duplicate_adjusted
+        row["latency_factor"] = round(_latency_factor(row["latency_ms"]), 8)
+        row["raw_credit"] = duplicate_adjusted * row["latency_factor"]
 
     total_credit = sum(m["raw_credit"] for m in miners)
     weights: Dict[str, float] = {}
@@ -148,6 +275,7 @@ def evaluate_round(
     return {
         "kind": "aeroloop-subnet-round-evidence",
         "protocol_version": challenge.protocol_version,
+        "incentive_version": "aeroloop-incentive/0.2",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "synthetic": challenge.synthetic,
         "data_source": challenge.data_source,
@@ -165,6 +293,20 @@ def evaluate_round(
             "incumbent_params": challenge.incumbent_params,
         },
         "incumbent": incumbent,
+        "incentive_rules": {
+            "quality_credit": "max(0, incumbent_holdout_mae - miner_holdout_mae)",
+            "zero_improvement": "zero quality credit; no participation weight",
+            "duplicate_distance_threshold": NEAR_DUPLICATE_DISTANCE,
+            "duplicate_distance_metric": "RMS parameter distance normalized by each parameter's bounded width",
+            "duplicate_group_winner": "lowest validator-measured latency, then completion order, then miner id",
+            "duplicate_penalty": "non-winners in an exact/near-duplicate group receive zero credit",
+            "latency_target_ms": LATENCY_TARGET_MS,
+            "latency_weight": LATENCY_WEIGHT,
+            "latency_rule": (
+                "valid credit is multiplied by 0.9 + 0.1 * min(1, target_latency / measured_latency); "
+                "unmeasured offline rows are neutral"
+            ),
+        },
         "miners": miners,
         "weights": weights,
         "holdout_sha256": hashlib.sha256(
@@ -176,6 +318,8 @@ def evaluate_round(
             "post-cutoff holdout truth is validator-owned and absent from miner challenges",
             "holdout rows are revealed after scoring so the evidence bundle is self-contained",
             "hashes make the bundle tamper-evident but do not prove timing until anchored or published",
-            "later exact duplicate parameter vectors receive zero credit",
+            "exact and near-duplicate parameter vectors receive one grouped credit; non-winners receive zero",
+            "zero improvement over the incumbent receives zero weight rather than a participation reward",
+            "validator-measured latency is evidence and a weak cost proxy, not a trusted miner-reported value",
         ],
     }

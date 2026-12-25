@@ -66,6 +66,9 @@ Current testnet proof:
 - first scoring round produced UID weights `1: 0.66666667`, `2: 0.33333333`;
 - weight commit extrinsic `8735228-0006`; post-reveal chain row confirmed as
   validator `0` → UID `1: 0.66667006`, UID `2: 0.33332994` (u16 quantization);
+- incentive mechanism v0.2 now specifies zero-improvement behavior, exact and
+  near-duplicate grouping, deterministic duplicate-winner selection, and a small
+  validator-measured latency multiplier;
 - replay evidence in [`submission/evidence/`](submission/evidence/), especially
   `bittensor-subnet-testnet-round1.json`,
   `bittensor-subnet-testnet-chain-readback.json`, and

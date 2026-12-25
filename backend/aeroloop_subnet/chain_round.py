@@ -104,8 +104,8 @@ def main() -> None:
     chain_evidence: Dict[str, Any] = {"netuid": args.netuid, "weights_submitted": False}
     if args.set_weights:
         uid_map = _uid_map(miners)
-        chain_evidence["uid_weights"] = weights_by_uid(evidence, uid_map)
         try:
+            chain_evidence["uid_weights"] = weights_by_uid(evidence, uid_map)
             result = set_weights_from_evidence(
                 evidence,
                 uid_map,
