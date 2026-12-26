@@ -44,6 +44,40 @@ gh run download "$RUN_ID" --repo udirobert/aeroloop --name pilot-778-dec-2026 --
 Then read `status.json` (per-wave status, attempts, last error, next action)
 and the `review/wave-*/` exports inside the downloaded directory.
 
+## Report and leaderboard
+
+From `backend/`, run the following offline in the subnet environment:
+
+```bash
+.venv-subnet/bin/python -m aeroloop_subnet.pilot_page
+.venv-subnet/bin/python -m aeroloop_subnet.subnet_evidence_page
+```
+
+The first command generates `frontend/pm10-report.html`, including the
+leaderboard. The second rebuilds the evidence explorer linking to it. The
+historical comparison uses only the three pinned PM10 bundles' tune rows:
+fit the starter's median offset separately per site on 19–22 December, then
+compare raw hourly readings and corrected predictions on 23–24 December 2026
+UTC. The competition miners saw those days, so their corrections are **not**
+tested on them. MAE is the mean absolute difference from RIVM over matched
+hours. Corrected values use the starter's non-negative, two-decimal output.
+An alert means an hourly value at or above 190 µg/m³; without a corresponding
+reference event we cannot evaluate missed alarms. The report is not a
+fitness certificate or proof of UK site performance.
+
+The builder never imports Actions artifacts automatically. After checking
+the run, checksum, underlying observations and every score, stage a **complete**
+approved `review/wave-1/` or `review/wave-2/` directory under
+`submission/reviewed-waves/` (not under the frozen inputs). Each must contain
+the exported `aggregate.json` and each `<round>/score.json`. Do not stage
+the database or publish unreviewed diagnostic logs. Run the builder again.
+It checks the timing, coverage and sensor identities, replays the validator
+against the saved reveals and compares the recomputed aggregate. This
+verifies internal consistency, not the origin of the archived measurements.
+Incomplete or inconsistent reviews fail the build; never deploy a stale page
+after a failure. Without a reviewed export the corresponding wave remains
+unranked. Proposed weights are not proof of a chain transaction.
+
 ## What the scheduler does
 
 `aeroloop_subnet.validator_scheduler` reads a plan file
@@ -211,3 +245,28 @@ cd /opt/aeroloop-scheduler/backend
 
 Exported proposals remain **staging for manual review** — nothing is
 submitted or published automatically.
+
+## Proposed daily challenges (January 2027 — NOT active)
+
+`aeroloop_subnet.daily_challenges` proposes a recurring cohort for 5–11
+January 2027 on the three enrolled SDS011/RIVM pairs. This is **proposed, not
+active**: nothing is enrolled, scheduled or fetched without an approved
+operator trigger.
+
+- Calendar: seven days, six rounds per day (3 sensors × PM2.5 + PM10).
+- Training: one common six-day window, 28 December–2 January inclusive, after
+  the wave-2 holdout ends — shared across the whole cohort so no pilot or
+  campaign holdout ever enters a fit.
+- Timing: preparation may start at 03:00 UTC on the day before each holdout
+  and must finish before the 20:00 response deadline (exclusive).
+- `python -m aeroloop_subnet.daily_challenges` prints the proposed calendar
+  (read-only); `--prepare` is the single external daily trigger, run only
+  after approval. It stages batches under `data/review/daily-challenges/`
+  atomically — never inside frozen wave source directories — and refuses
+  symlinked staging, existing batches and missed deadlines.
+- Each `open_round` call requalifies ≥75% aligned coverage per round; any
+  failure stops the whole batch and leaves no partial directory.
+- Still manual and separate afterwards: roster approval, exact chain
+  discovery, authenticated collection, unused-channel allocation, anchoring
+  before the deadline, and a distinct validator plan after freezing. No
+  GitHub workflow or existing wave directories are modified by this.

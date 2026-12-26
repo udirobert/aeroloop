@@ -58,6 +58,12 @@ For the 2026 Bittensor Global Hackathon, AeroLoop is being entered in **Track 1:
 Build a Subnet** as a correction/validation subnet for environmental sensor
 series. The subnet is live on Bittensor testnet as **NetUID `778`**.
 
+The [PM10 verification report](frontend/pm10-report.html) compares the raw
+readings and a standalone median-offset baseline at three Dutch sites.
+It includes hourly CSVs and a separate [miner leaderboard](frontend/pm10-report.html#leaderboard).
+This is a historical replay, not evidence of performance at a UK construction
+site. See the [reproduction and review steps](docs/bittensor-validator-ops.md#report-and-leaderboard).
+
 Current testnet proof:
 
 - subnet registration extrinsic `8734919-0006`; activation `8734920-0006`;
