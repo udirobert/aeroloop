@@ -1,0 +1,19 @@
+[Unit]
+Description=AeroLoop frozen forward-wave scoring (no signing)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=aeroloop-scheduler
+StateDirectoryMode=0700
+WorkingDirectory=/opt/aeroloop-scheduler/backend
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DATABASE_PATH=/var/lib/aeroloop-scheduler/unused.db ANCHORS_DIR=/var/lib/aeroloop-scheduler/anchors
+ExecStart=/opt/aeroloop-scheduler/.venv/bin/python -m aeroloop_subnet.validator_scheduler --tick --db /var/lib/aeroloop-scheduler/waves.db
+TimeoutStartSec=30min
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+UMask=0077

@@ -92,3 +92,84 @@ the next tick resumes from the last checkpoint.
 - `AWAITING_APPROVAL` is where the operator inspects the exported proposal and
   decides whether to run the separately-approved weight-submission step.
   The scheduler itself holds no wallet and performs no chain operations.
+
+## Dedicated Linux worker (prepared, NOT activated)
+
+The scheduler is packaged for a dedicated Linux host that runs it under
+systemd — a oneshot service plus a 15-minute timer. **Pick one trigger:
+either the timer or your own cron, never both at once.** Nothing in this
+repository is enabled; the units and packaging exist so an operator can
+review and install them deliberately after approval. No remote host is
+allocated yet.
+
+- `ops/aeroloop-scheduler.service` — `Type=oneshot`, `DynamicUser=yes`, state
+  under `/var/lib/aeroloop-scheduler`, hardening (`ProtectSystem=strict`,
+  `ProtectHome=yes`, `PrivateTmp`, `NoNewPrivileges`). Runs `--tick` only; it
+  holds **no wallet and no coldkeys** and performs no signing or chain writes.
+- `ops/aeroloop-scheduler.timer` — `OnCalendar=*-*-* *:00,15,30,45:00 UTC`,
+  `Persistent=true`.
+- `backend/requirements-scheduler.txt` — only the four direct deps
+  (fastapi, pydantic, httpx, openai); **no Bittensor SDK**.
+
+### Build the package (source checkout only)
+
+```bash
+bash scripts/package-scheduler.sh /tmp/worker.tar.gz
+```
+
+The script allowlists the scheduler modules, both systemd units and the frozen
+wave inputs named by `pilot-waves.json` (rosters plus `round.json`,
+`pretruth.json`, `chain-anchor.json` per round; the `chain-recovery.json`
+receipt is packed only where it exists — the one recovered wave-2 commitment),
+and re-verifies every `pretruth.json` against its pinned SHA-256 before packing.
+It refuses symlinks, non-regular files and existing archives, and prints the
+archive size and SHA-256 — record that digest before copying.
+
+### Installation (operator only, after approval — do not run from this repo)
+
+These steps are the operator's checklist on the worker, not commands to run
+here:
+
+```bash
+# on the worker, as root — verify the archive BEFORE unpacking
+set -eu
+printf '%s  worker.tar.gz\n' "${EXPECTED_SHA256:?set this to the recorded digest}" | sha256sum --check -
+umask 022
+mkdir /opt/aeroloop-scheduler          # fresh path: no overlay onto an old release
+tar -xzf worker.tar.gz -C /opt/aeroloop-scheduler
+cd /opt/aeroloop-scheduler
+python3 -m venv .venv && .venv/bin/pip install -r backend/requirements-scheduler.txt
+(cd backend && ../.venv/bin/python -m aeroloop_subnet.validator_scheduler --dry-run)   # sanity check
+install -m 0644 ops/aeroloop-scheduler.service ops/aeroloop-scheduler.timer /etc/systemd/system/
+systemd-analyze verify /etc/systemd/system/aeroloop-scheduler.service /etc/systemd/system/aeroloop-scheduler.timer
+systemctl daemon-reload
+systemctl enable --now aeroloop-scheduler.timer
+```
+
+`/opt/aeroloop-scheduler` (including `.venv`) must be readable by the
+`DynamicUser` the unit allocates. Check the timer and runs with
+`systemctl list-timers aeroloop-scheduler.timer` and
+`journalctl -u aeroloop-scheduler.service`; stop it with
+`systemctl stop aeroloop-scheduler.timer && systemctl disable aeroloop-scheduler.timer`.
+To upgrade, stop the timer and wait for any active service run to finish
+before replacing the release at the same path — keep
+`/var/lib/aeroloop-scheduler` (the state directory) untouched.
+
+### Inspecting state on the worker
+
+The service runs with `ProtectSystem=strict`, so the DB lives in
+`/var/lib/aeroloop-scheduler/` (mode 0700, dynamic-user owned) — an authorised
+operator with read access to that directory inspects it from `backend/`:
+
+```bash
+cd /opt/aeroloop-scheduler/backend
+# read-only status and exclusive export (operator, on the worker)
+../.venv/bin/python -m aeroloop_subnet.validator_scheduler \
+  --status --db /var/lib/aeroloop-scheduler/waves.db
+../.venv/bin/python -m aeroloop_subnet.validator_scheduler \
+  --export wave-1 --db /var/lib/aeroloop-scheduler/waves.db \
+  --out /var/lib/aeroloop-scheduler/review/wave-1
+```
+
+Exported proposals remain **staging for manual review** — nothing is
+submitted or published automatically.
