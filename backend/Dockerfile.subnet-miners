@@ -18,5 +18,5 @@ COPY backend/subnet_miners_entrypoint.sh /app/subnet_miners_entrypoint.sh
 
 RUN chmod +x /app/subnet_miners_entrypoint.sh
 
-EXPOSE 8918 8919
+EXPOSE 8918 8919 8920
 ENTRYPOINT ["/app/subnet_miners_entrypoint.sh"]

@@ -17,17 +17,28 @@ AEROLOOP_MINER_STRATEGY="conservative" \
 uvicorn aeroloop_subnet.miner:create_app --factory --host 0.0.0.0 --port 8919 &
 pid_b=$!
 
+pids="$pid_a $pid_b"
+if [ -n "${AEROLOOP_MINER_C_HOTKEY:-}" ]; then
+  AEROLOOP_MINER_HOTKEY="$AEROLOOP_MINER_C_HOTKEY" \
+  AEROLOOP_MINER_STRATEGY="robust" \
+  uvicorn aeroloop_subnet.miner:create_app --factory --host 0.0.0.0 --port 8920 &
+  pid_c=$!
+  pids="$pids $pid_c"
+fi
+
 shutdown() {
-  kill "$pid_a" "$pid_b" 2>/dev/null || true
+  # shellcheck disable=SC2086
+  kill $pids 2>/dev/null || true
 }
 trap shutdown TERM INT
 
-while kill -0 "$pid_a" 2>/dev/null && kill -0 "$pid_b" 2>/dev/null; do
+while :; do
+  for pid in $pids; do
+    if ! kill -0 "$pid" 2>/dev/null; then
+      echo "one miner process exited; stopping the miner set" >&2
+      shutdown
+      exit 1
+    fi
+  done
   sleep 2
 done
-
-echo "one miner process exited; stopping the pair" >&2
-shutdown
-wait "$pid_a" 2>/dev/null || true
-wait "$pid_b" 2>/dev/null || true
-exit 1
