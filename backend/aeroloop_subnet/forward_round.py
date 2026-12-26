@@ -52,6 +52,7 @@ MIN_HOLDOUT_ROWS = 6
 MIN_WINDOW_COVERAGE = 0.75
 OTS_TIMEOUT_S = 60
 BTCLI_TIMEOUT_S = 120
+OPEN_METEO_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
 
 def utcnow() -> datetime:
@@ -89,6 +90,54 @@ def window_coverage(rows: List[Dict[str, Any]], start: datetime, end: datetime) 
     return len(rows) / max(1, expected_hours(start, end))
 
 
+async def fetch_open_meteo_archive(
+    lat: float,
+    lon: float,
+    start: datetime,
+    end: datetime,
+    client: Optional[httpx.AsyncClient] = None,
+) -> Dict[str, Dict[str, float]]:
+    """Hourly historical weather keyed by UTC hour ISO timestamp.
+
+    Open-Meteo archive values are observational/reanalysis weather inputs, not
+    air-quality measurements. They are used only as correction covariates.
+    """
+    own = client is None
+    client = client or httpx.AsyncClient(timeout=60)
+    try:
+        response = await client.get(OPEN_METEO_ARCHIVE_URL, params={
+            "latitude": lat,
+            "longitude": lon,
+            "hourly": "relative_humidity_2m,wind_speed_10m,precipitation",
+            "timezone": "UTC",
+            "start_date": start.date().isoformat(),
+            "end_date": end.date().isoformat(),
+        })
+        response.raise_for_status()
+        hourly = response.json().get("hourly") or {}
+    finally:
+        if own:
+            await client.aclose()
+
+    times = hourly.get("time") or []
+    humidity = hourly.get("relative_humidity_2m") or []
+    wind = hourly.get("wind_speed_10m") or []
+    precipitation = hourly.get("precipitation") or []
+    rows: Dict[str, Dict[str, float]] = {}
+    for index, raw_time in enumerate(times):
+        try:
+            values = {
+                "humidity": float(humidity[index]),
+                "wind_speed": float(wind[index]),
+                "precipitation": float(precipitation[index]),
+            }
+        except (IndexError, TypeError, ValueError):
+            continue
+        timestamp = parse_time(raw_time + "+00:00").replace(minute=0, second=0, microsecond=0).isoformat()
+        rows[timestamp] = values
+    return rows
+
+
 async def fetch_pair_rows(
     subject_uid: str,
     subject_type: str,
@@ -96,6 +145,7 @@ async def fetch_pair_rows(
     species: str,
     start: datetime,
     end: datetime,
+    include_weather: bool = False,
 ) -> List[Dict[str, Any]]:
     """Fetch aligned hourly measured subject/reference rows for [start, end]."""
     if species not in {"PM25", "PM10"}:
@@ -110,6 +160,19 @@ async def fetch_pair_rows(
         end,
     )
     reference = await lm.fetch_measurements(reference_station, species, start, end)
+    weather: Dict[str, Dict[str, float]] = {}
+    weather_metadata: Dict[str, Any] = {}
+    if include_weather:
+        station = await lm.fetch_station(reference_station)
+        if station.get("lat") is None or station.get("lon") is None:
+            raise ValueError(f"reference station {reference_station} has no coordinates for weather lookup")
+        weather = await fetch_open_meteo_archive(station["lat"], station["lon"], start, end)
+        weather_metadata = {
+            "weather_source": "Open-Meteo historical archive",
+            "weather_location": "RIVM reference station coordinates",
+            "weather_latitude": station["lat"],
+            "weather_longitude": station["lon"],
+        }
     subject = {
         source_hour_to_iso(row["timestamp"]): row["value"]
         for row in sensor_rows
@@ -118,19 +181,27 @@ async def fetch_pair_rows(
     reference_iso = {source_hour_to_iso(key): value for key, value in reference.items()}
     rows: List[Dict[str, Any]] = []
     for timestamp in sorted(set(subject) & set(reference_iso)):
+        if include_weather:
+            weather_values = weather.get(timestamp)
+            if weather_values is None:
+                continue
+            weather_inputs = dict(weather_values)
+            weather_note = "hourly Open-Meteo archive values at the reference-station coordinates"
+        else:
+            weather_inputs = {"humidity": 50.0, "wind_speed": 5.0, "precipitation": 0.0}
+            weather_note = "neutral placeholders; aligned weather is not part of this audit fixture"
         rows.append({
             "station_id": subject_uid,
             "timestamp": timestamp,
             "inputs": {
                 measurement_field: subject[timestamp],
-                "humidity": 50.0,
-                "wind_speed": 5.0,
-                "precipitation": 0.0,
+                **weather_inputs,
                 "reference_station": reference_station,
                 "subject_source": "archive.sensor.community",
                 "subject_type": "low-cost sensor hourly mean",
+                **weather_metadata,
                 "timestamp": timestamp,
-                "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+                "weather_fields_note": weather_note,
             },
             "actual": reference_iso[timestamp],
         })
@@ -225,6 +296,7 @@ async def open_round(
     response_deadline: datetime,
     holdout_start: datetime,
     holdout_end: datetime,
+    real_weather: bool = False,
 ) -> Dict[str, Any]:
     if round_state_path(round_dir).exists():
         raise ValueError(
@@ -234,7 +306,10 @@ async def open_round(
         raise ValueError("require response_deadline < holdout_start < holdout_end")
     if not tune_start <= tune_end < response_deadline:
         raise ValueError("require tune_start <= tune_end < response_deadline")
-    rows = await fetch_pair_rows(subject_uid, subject_type, reference_station, species, tune_start, tune_end)
+    rows = await fetch_pair_rows(
+        subject_uid, subject_type, reference_station, species, tune_start, tune_end,
+        include_weather=real_weather,
+    )
     coverage = window_coverage(rows, tune_start, tune_end)
     if coverage < MIN_WINDOW_COVERAGE:
         raise ValueError(
@@ -287,11 +362,24 @@ async def open_round(
             "last_timestamp": rows[-1]["timestamp"],
             "sha256": sha256_text(tune_canonical),
         },
+        "weather": {
+            "mode": "open-meteo-reference-coordinates" if real_weather else "neutral-placeholder",
+            "note": (
+                "hourly Open-Meteo archive covariates at reference-station coordinates"
+                if real_weather
+                else "neutral placeholders; subject and actual values are measurement series"
+            ),
+        },
         "integrity_notes": [
             "the challenge sent to miners contains only pre-cutoff tune rows",
             "the future scoring window and response deadline are fixed before response collection",
             "miner responses must be collected before both the response deadline and the start of the scoring window",
-            "weather fields are neutral placeholders; subject and actual values are measurement series",
+            (
+                "weather fields are Open-Meteo archive covariates at reference-station coordinates; "
+                "subject and actual values are measurement series"
+                if real_weather
+                else "weather fields are neutral placeholders; subject and actual values are measurement series"
+            ),
         ],
     }
     save_round(round_dir, state)
@@ -747,6 +835,7 @@ async def _fetch_holdout_for_state(state: Dict[str, Any]) -> List[Dict[str, Any]
         state["species"],
         parse_time(timing["holdout_start"]),
         parse_time(timing["holdout_end"]),
+        include_weather=(state.get("weather") or {}).get("mode") == "open-meteo-reference-coordinates",
     )
 
 
@@ -873,6 +962,11 @@ def _add_open_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--response-deadline", required=True)
     parser.add_argument("--holdout-start", required=True)
     parser.add_argument("--holdout-end", required=True)
+    parser.add_argument(
+        "--real-weather",
+        action="store_true",
+        help="use Open-Meteo archive covariates at reference-station coordinates",
+    )
 
 
 def main() -> None:
@@ -930,6 +1024,7 @@ def main() -> None:
             response_deadline=parse_time(args.response_deadline),
             holdout_start=parse_time(args.holdout_start),
             holdout_end=parse_time(args.holdout_end),
+            real_weather=args.real_weather,
         ))
         print(json.dumps({
             "status": "open",

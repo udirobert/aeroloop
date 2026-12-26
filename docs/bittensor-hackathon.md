@@ -536,8 +536,14 @@ The forward-round implementation now supports both `pm25_subject` and
 `pm10_subject` measurement keys and rejects mixed-species input rows. The wave
 above remains PM2.5 because it was frozen before that support landed; a later
 wave should include PM10 explicitly because construction/demolition dust
-monitoring is the first buyer wedge. Weather inputs remain neutral placeholders
-until aligned weather series are added to the round builder.
+monitoring is the first buyer wedge. The round builder can now also use
+`--real-weather`: hourly Open-Meteo archive covariates at the RIVM reference
+station's coordinates, with incomplete weather hours excluded rather than
+imputed. The current frozen wave still uses neutral weather placeholders; a
+later wave should use real weather covariates. The deterministic miners
+currently fit scale/bias while freezing weather coefficients, so real weather
+is initially evidence/schema hardening rather than a claim that the current
+miners exploit those covariates.
 
 The important evidence is timing plus immutability. Each chain commitment is
 the raw SHA-256 bytes of that round's `pretruth.json`; every inclusion block is

@@ -307,3 +307,69 @@ def test_build_forward_challenge_rejects_mixed_species_subject_keys():
         assert "must not mix" in str(exc)
     else:
         raise AssertionError("mixed species subject keys should be rejected")
+
+
+def test_fetch_pair_rows_can_align_real_open_meteo_weather(monkeypatch):
+    def fake_sensor_history(sensor_id, sensor_type, start, end):
+        return [
+            {"uid": "sc:1", "timestamp": "2026-01-01 00:00:00", "species": "PM25", "value": 10.0, "flags": {}},
+            {"uid": "sc:1", "timestamp": "2026-01-01 01:00:00", "species": "PM25", "value": 11.0, "flags": {}},
+        ]
+
+    async def fake_reference(number, formula, start, end, client=None):
+        return {
+            "2026-01-01 00:00:00": 11.5,
+            "2026-01-01 01:00:00": 12.5,
+        }
+
+    async def fake_station(number, client=None):
+        return {"code": number, "lat": 52.1, "lon": 5.1}
+
+    async def fake_weather(lat, lon, start, end, client=None):
+        assert (lat, lon) == (52.1, 5.1)
+        return {
+            "2026-01-01T00:00:00+00:00": {"humidity": 81.0, "wind_speed": 4.2, "precipitation": 0.1},
+        }
+
+    monkeypatch.setattr(fr.sc, "fetch_sensor_history", fake_sensor_history)
+    monkeypatch.setattr(fr.lm, "fetch_measurements", fake_reference)
+    monkeypatch.setattr(fr.lm, "fetch_station", fake_station)
+    monkeypatch.setattr(fr, "fetch_open_meteo_archive", fake_weather)
+
+    rows = asyncio.run(fr.fetch_pair_rows(
+        "sc:1", "sds011", "NLTEST", "PM25",
+        datetime(2026, 1, 1, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 1, tzinfo=timezone.utc),
+        include_weather=True,
+    ))
+
+    assert len(rows) == 1  # the incomplete weather hour is excluded rather than imputed
+    assert rows[0]["inputs"]["humidity"] == 81.0
+    assert rows[0]["inputs"]["wind_speed"] == 4.2
+    assert rows[0]["inputs"]["precipitation"] == 0.1
+    assert rows[0]["inputs"]["weather_source"] == "Open-Meteo historical archive"
+    assert "Open-Meteo" in rows[0]["inputs"]["weather_fields_note"]
+
+
+def test_holdout_fetch_preserves_round_weather_mode(monkeypatch):
+    seen = []
+
+    async def fake_fetch(*args, **kwargs):
+        seen.append(kwargs.get("include_weather"))
+        return []
+
+    monkeypatch.setattr(fr, "fetch_pair_rows", fake_fetch)
+    state = {
+        "subject": {"uid": "sc:1", "type": "sds011"},
+        "reference": {"station": "NLTEST"},
+        "species": "PM25",
+        "weather": {"mode": "open-meteo-reference-coordinates"},
+        "timing": {
+            "holdout_start": "2099-01-02T00:00:00+00:00",
+            "holdout_end": "2099-01-02T23:00:00+00:00",
+        },
+    }
+
+    asyncio.run(fr._fetch_holdout_for_state(state))
+
+    assert seen == [True]
