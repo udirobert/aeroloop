@@ -378,6 +378,8 @@ Key transaction evidence:
 | validator weight commit | `8735228-0006` | accepted; commit-reveal enabled; post-reveal row confirmed after 2026-12-25 04:00:42 UTC |
 | miner-a stable axon update | `8738908-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8918` |
 | miner-b stable axon update | `8738910-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8919` |
+| miner-c registration | `8741928-0007` | robust Huber miner registered as UID 3 after the floating burn cost decayed |
+| miner-c stable axon publication | `8741952-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8920` |
 | stable-infrastructure weight commit | `8738913-0006` | incentive v0.2 round through the Fly.io endpoints; timelocked commit accepted |
 | real-fixture weight commit | `8739043-0007` | incentive v0.3 round on the frozen sensor.community/RIVM fixture; post-reveal row confirmed after 2026-12-25 16:00:39 UTC |
 
@@ -388,17 +390,24 @@ Current stable miner endpoints:
 
 - miner-a: `http://137.66.7.96:8918` — `/health` reports `auth: true`, strategy `heuristic`
 - miner-b: `http://137.66.7.96:8919` — `/health` reports `auth: true`, strategy `conservative`
+- miner-c: `http://137.66.7.96:8920` — `/health` reports `auth: true`, strategy `robust`
+
+Miner-c is UID 3 and is ready for later waves. It is deliberately **not** part
+of the frozen 2026-12-26 wave because that wave's two-miner responses were
+already committed before miner-c existed.
 
 ### Stable miner infrastructure
 
 The Fly.io replacement is deployed as `aeroloop-subnet-miners` in `iad`:
 
-- `backend/Dockerfile.subnet-miners` builds a small two-miner image;
-- `backend/subnet_miners_entrypoint.sh` runs miner-a on port `8918` and miner-b
-  on port `8919`, each with its own public hotkey and the validator hotkey as
-  the only trusted signed caller;
-- `fly.subnet.toml` exposes both as raw TCP services and keeps one shared-cpu
-  512MB machine running. `flyctl config validate -c fly.subnet.toml` passes;
+- `backend/Dockerfile.subnet-miners` builds a small multi-miner image;
+- `backend/subnet_miners_entrypoint.sh` runs miner-a on port `8918`, miner-b
+  on port `8919`, and miner-c on port `8920` when its hotkey is configured,
+  each with its own public hotkey and the validator hotkey as the only trusted
+  signed caller;
+- `fly.subnet.toml` exposes all three as raw TCP services and keeps one
+  shared-cpu 512MB machine running. `flyctl config validate -c fly.subnet.toml`
+  passes;
 - the initial Fly deploy created a second high-availability machine, but it was
   immediately scaled down to the approved one-machine deployment.
 
@@ -412,6 +421,10 @@ Daytona is useful for heavy build/test work but is not the right primary miner
 endpoint: its public previews are host-routed HTTP(S) URLs, while Bittensor axon
 metadata publishes numeric IP/port endpoints rather than hostnames. Its sandbox
 lifecycle is also pause/timeout-oriented unless deliberately configured.
+
+`submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json` captures
+miner-c's registration, axon publication, Fly deployment image, health response
+and chain-axon validation.
 
 ### First live round
 

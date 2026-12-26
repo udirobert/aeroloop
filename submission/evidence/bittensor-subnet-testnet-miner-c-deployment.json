@@ -1,0 +1,72 @@
+{
+  "chain_axon_validation": {
+    "checked_at": "2026-12-26T01:17:25.216898+00:00",
+    "netuid": 778,
+    "network": "test",
+    "rows": [
+      {
+        "axon_block": 8738908,
+        "chain_axon": "137.66.7.96:8918",
+        "configured_url": "http://137.66.7.96:8918",
+        "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+        "matches_chain_axon": true,
+        "miner_id": "miner-a",
+        "uid": 1
+      },
+      {
+        "axon_block": 8738910,
+        "chain_axon": "137.66.7.96:8919",
+        "configured_url": "http://137.66.7.96:8919",
+        "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+        "matches_chain_axon": true,
+        "miner_id": "miner-b",
+        "uid": 2
+      },
+      {
+        "axon_block": 8741952,
+        "chain_axon": "137.66.7.96:8920",
+        "configured_url": "http://137.66.7.96:8920",
+        "hotkey": "5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL",
+        "matches_chain_axon": true,
+        "miner_id": "miner-c",
+        "uid": 3
+      }
+    ]
+  },
+  "deployment": {
+    "fly_app": "aeroloop-subnet-miners",
+    "health": {
+      "auth": true,
+      "protocol_version": "aeroloop-correction/0.1",
+      "status": "ok",
+      "strategy": "robust"
+    },
+    "image": "registry.fly.io/aeroloop-subnet-miners:deployment-01MAQYEY8V2C7QE08Q2SZQ7DQD"
+  },
+  "kind": "aeroloop-subnet-testnet-miner-c-deployment",
+  "miner": {
+    "endpoint": "http://137.66.7.96:8920",
+    "hotkey": "5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL",
+    "id": "miner-c",
+    "strategy": "deterministic-robust-huber-v1",
+    "uid": 3
+  },
+  "netuid": 778,
+  "network": "test",
+  "notes": [
+    "miner-c is registered and serving for future waves; it is intentionally absent from the frozen two-miner 2026-12-26 wave",
+    "the testnet hotkey is a public chain identity, not a secret",
+    "the miner image deploy was built remotely on Fly.io rather than on the constrained local Mac"
+  ],
+  "observed_at": "2026-12-26T01:17:55.695805+00:00",
+  "registration": {
+    "block_hash": "0x2b8b19aee07c522b9e8b565fb4389535e227ee4ad2bff1206a9939898820777f",
+    "extrinsic_id": "8741928-0007",
+    "success": true
+  },
+  "serve_axon": {
+    "block_hash": "0xcdd92d32343c3d9397bbcce992609d7b80c563d7d37a1a7f891512ea27d6d05f",
+    "extrinsic_id": "8741952-0006",
+    "success": true
+  }
+}

@@ -14,7 +14,9 @@ scores corrections against later published reference measurements.
 
 The current testnet wave uses real sensor.community and RIVM measurements. It
 is a mechanism proof with two deterministic miners and four sensor/reference
-pairs, not a statistically broad accuracy benchmark.
+pairs, not a statistically broad accuracy benchmark. A third robust miner is
+now registered for later waves, but it is intentionally absent from this wave
+because the two-miner responses were frozen first.
 
 ## Live chain identities
 
@@ -23,16 +25,18 @@ pairs, not a statistically broad accuracy benchmark.
 | subnet owner / validator | 0 | `5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT` |
 | miner-a, heuristic OLS | 1 | `5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G` |
 | miner-b, conservative interpolation | 2 | `5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ` |
+| miner-c, robust Huber (future waves) | 3 | `5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL` |
 
 Registered chain endpoints are plain-HTTP testnet services:
 
 ```bash
 curl http://137.66.7.96:8918/health
 curl http://137.66.7.96:8919/health
+curl http://137.66.7.96:8920/health
 ```
 
-At the last check both returned `200` with authentication enabled and distinct
-`heuristic` / `conservative` strategies.
+At the last check all three returned `200` with authentication enabled and
+distinct `heuristic` / `conservative` / `robust` strategies.
 
 Chain readback:
 
@@ -41,7 +45,10 @@ btcli --network test --json query neurons --netuid 778
 ```
 
 `submission/forward-rounds/chain-axon-validation-2026-12-25.json` records the
-comparison between those configured endpoints and the chain axon metadata.
+comparison for the two miners in the frozen wave.
+`submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json` records
+miner-c registration `8741928-0007`, axon publication `8741952-0006`, health
+and chain-axon validation.
 
 ## Forward commit-before-truth wave
 
