@@ -81,3 +81,25 @@ def test_subject_measurement_supports_pm10_rows():
 
     assert prediction.improved_v2(feats, params) == 12.0
     assert prediction.subject_measurement(feats) == 20.0
+
+
+def test_robust_heuristic_downweights_sparse_outlier():
+    current = {"scale": 1.0, "humidity_coef": 0.0, "wind_coef": 0.0,
+               "precip_coef": 0.0, "bias": 0.0}
+    errs = []
+    for i in range(48):
+        pm = 8.0 + (i % 12)
+        actual = 1.5 * pm + 3.0
+        if i == 20:
+            actual += 80.0  # short reference/subject mismatch spike
+        feats = {"pm25_subject": pm, "humidity": 50.0, "wind_speed": 5.0,
+                 "precipitation": 0.0}
+        errs.append({"station_id": "s", "timestamp": str(i), "inputs": feats,
+                     "predicted": 0.0, "actual": actual, "error": 0.0})
+
+    ordinary = agent.heuristic_params(current, errs)
+    robust = agent.robust_heuristic_params(current, errs)
+
+    assert robust["scale"] == pytest.approx(1.5, abs=0.03)
+    assert robust["bias"] == pytest.approx(3.0, abs=0.5)
+    assert abs(ordinary["bias"] - 3.0) > abs(robust["bias"] - 3.0)

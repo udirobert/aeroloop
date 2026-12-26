@@ -421,6 +421,75 @@ def heuristic_params(current: Dict[str, Any], tune_errors: List[Dict[str, Any]])
     return _clamp(new)
 
 
+def robust_heuristic_params(
+    current: Dict[str, Any],
+    tune_errors: List[Dict[str, Any]],
+    iterations: int = 8,
+) -> Dict[str, float]:
+    """Deterministic robust fallback: Huber-reweighted scale/bias fit on tune only.
+
+    Environmental sensor/reference pairs can contain isolated spikes or short
+    local emission events. Ordinary least squares lets those points dominate;
+    this variant starts from OLS, estimates a median absolute residual scale,
+    and iteratively downweights large residuals. Other coefficients remain
+    frozen at the incumbent values, matching `heuristic_params`.
+    """
+    xs: List[float] = []
+    ys: List[float] = []
+    for e in tune_errors:
+        feats = e.get("inputs") or {}
+        pm = prediction.subject_pm25(feats)
+        if pm is None:
+            continue
+        humidity = feats.get("humidity") or 50.0
+        wind = feats.get("wind_speed") or 5.0
+        precip = feats.get("precipitation") or 0.0
+        adj = (current.get("humidity_coef", 0.0) * (humidity - 50.0)
+               + current.get("wind_coef", 0.0) * (wind - 5.0)
+               + current.get("precip_coef", 0.0) * precip)
+        xs.append(float(pm))
+        ys.append(e["actual"] - adj)
+    if len(xs) < 3:
+        return heuristic_params(current, tune_errors)
+
+    def weighted_fit(weights: List[float]) -> tuple[float, float]:
+        total = sum(weights)
+        if total <= 0:
+            return 1.0, 0.0
+        mx = sum(w * x for w, x in zip(weights, xs)) / total
+        my = sum(w * y for w, y in zip(weights, ys)) / total
+        sxx = sum(w * (x - mx) ** 2 for w, x in zip(weights, xs))
+        if sxx == 0:
+            return 1.0, my - mx
+        scale = sum(w * (x - mx) * (y - my) for w, x, y in zip(weights, xs, ys)) / sxx
+        return scale, my - scale * mx
+
+    weights = [1.0] * len(xs)
+    scale, bias = weighted_fit(weights)
+    def median(values: List[float]) -> float:
+        ordered = sorted(values)
+        middle = len(ordered) // 2
+        if len(ordered) % 2:
+            return ordered[middle]
+        return (ordered[middle - 1] + ordered[middle]) / 2.0
+
+    for _ in range(max(1, iterations)):
+        residuals = [y - (scale * x + bias) for x, y in zip(xs, ys)]
+        centre = median(residuals)
+        mad = median(abs(residual - centre) for residual in residuals)
+        width = max(1.345 * 1.4826 * mad, 1e-6)
+        weights = []
+        for residual in residuals:
+            distance = abs(residual - centre)
+            weights.append(1.0 if distance <= width else width / distance)
+        scale, bias = weighted_fit(weights)
+
+    new = dict(current)
+    new["scale"] = scale
+    new["bias"] = bias
+    return _clamp(new)
+
+
 def _split(matched: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Chronological split: tune on the past, hold out the future."""
     ordered = sorted(matched, key=lambda m: m["timestamp"])

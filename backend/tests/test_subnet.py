@@ -385,3 +385,11 @@ def test_fixture_document_is_explicitly_synthetic():
     assert doc["challenge"]["data_source"] == "deterministic_fixture"
     assert len(doc["hidden_holdout"]) == 8
     assert len(deterministic_pairs()) == 24
+
+
+def test_robust_miner_uses_huber_strategy():
+    challenge, _holdout = build_challenge()
+    response = solve_challenge(challenge, strategy="robust")
+    assert response.model == "deterministic-robust-huber-v1"
+    assert response.challenge_id == challenge.challenge_id
+    assert set(response.params) >= {"scale", "bias"}

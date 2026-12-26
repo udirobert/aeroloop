@@ -30,6 +30,9 @@ def solve_challenge(
             for key in params
         }
         model = "deterministic-conservative-interpolation-v1"
+    elif strategy == "robust":
+        params = agent.robust_heuristic_params(challenge.incumbent_params, tune_errors)
+        model = "deterministic-robust-huber-v1"
     elif strategy != "heuristic":
         raise ValueError(f"unsupported miner strategy {strategy!r}")
     analysis = agent._fallback_analysis(tune_errors)
