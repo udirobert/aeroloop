@@ -316,9 +316,13 @@ in the submission rather than being smoothed over.
       collect miner responses before the future scoring window, freeze
       pretruth evidence, and anchor each SHA-256 as a distinct Bittensor
       channel commitment before the response deadline and holdout start.
+- [x] Open a second six-round mixed PM2.5/PM10 wave with all three miners and
+      real weather covariates, collect every response through chain-validated
+      axons before the deadline, and anchor channels 10–15 before the
+      2026-12-27 holdout window.
 - [x] Implement equal-round-influence multi-round weight aggregation with
       before-truth anchor validation.
-- [ ] Score that forward wave after source publication, commit aggregate
+- [ ] Score both forward waves after source publication, commit aggregate
       weights, and capture post-reveal evidence.
 
 ### Phase 4 — submission package
@@ -348,7 +352,7 @@ Do not build these during the hackathon unless the core testnet loop is done:
 - a full replacement of the existing AeroLoop backend;
 - VOISSS or other Track 3 work.
 
-## Testnet deployment status — 2026-12-25
+## Testnet deployment status — 2026-12-26
 
 **AeroLoop is live on Bittensor testnet as NetUID `778`.**
 
@@ -359,6 +363,7 @@ Public chain identities:
 | subnet owner / validator | 0 | `5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT` |
 | miner-a / heuristic | 1 | `5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G` |
 | miner-b / conservative | 2 | `5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ` |
+| miner-c / adaptive robust | 3 | `5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL` |
 
 Owner coldkey (public address only):
 
@@ -378,7 +383,7 @@ Key transaction evidence:
 | validator weight commit | `8735228-0006` | accepted; commit-reveal enabled; post-reveal row confirmed after 2026-12-25 04:00:42 UTC |
 | miner-a stable axon update | `8738908-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8918` |
 | miner-b stable axon update | `8738910-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8919` |
-| miner-c registration | `8741928-0007` | robust Huber miner registered as UID 3 after the floating burn cost decayed |
+| miner-c registration | `8741928-0007` | adaptive robust miner registered as UID 3 after the floating burn cost decayed |
 | miner-c stable axon publication | `8741952-0006` | Fly.io dedicated IPv4 `137.66.7.96`, port `8920` |
 | stable-infrastructure weight commit | `8738913-0006` | incentive v0.2 round through the Fly.io endpoints; timelocked commit accepted |
 | real-fixture weight commit | `8739043-0007` | incentive v0.3 round on the frozen sensor.community/RIVM fixture; post-reveal row confirmed after 2026-12-25 16:00:39 UTC |
@@ -425,6 +430,9 @@ lifecycle is also pause/timeout-oriented unless deliberately configured.
 `submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json` captures
 miner-c's registration, axon publication, Fly deployment image, health response
 and chain-axon validation.
+`submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json`
+captures the later adaptive-weather image digest and a frozen wave-2 response
+proving the deployed model string.
 
 ### First live round
 
@@ -604,7 +612,7 @@ cd backend
   --round-dir ../submission/forward-rounds/round2f-sc83819 \
   --round-dir ../submission/forward-rounds/round3f-sc58553 \
   --round-dir ../submission/forward-rounds/round4f-sc93588 \
-  --miners ~/.local/share/aeroloop-ops/miners-fly.json \
+  --miners ../submission/forward-rounds/miners-wave1.json \
   --set-weights --netuid 778 \
   --out ../submission/forward-rounds/aggregate-2026-12-26.json \
   --report-out ../submission/forward-rounds/aggregate-2026-12-26.report.json \
@@ -616,6 +624,26 @@ retries while the sensor/reference archives are still unpublished, refuses to
 aggregate an incomplete wave, and only then calls the aggregate validator. If
 aggregation fails, the retry report preserves which rounds scored rather than
 hiding the operational state behind a generic exception.
+
+The equivalent wave-2 command uses all three registered miners and writes
+separate artifacts:
+
+```bash
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.forward_wave \
+  --round-dir ../submission/forward-rounds-wave2/pm10-sc58553 \
+  --round-dir ../submission/forward-rounds-wave2/pm10-sc83819 \
+  --round-dir ../submission/forward-rounds-wave2/pm10-sc89661 \
+  --round-dir ../submission/forward-rounds-wave2/pm25-sc58553 \
+  --round-dir ../submission/forward-rounds-wave2/pm25-sc83819 \
+  --round-dir ../submission/forward-rounds-wave2/pm25-sc89661 \
+  --miners ../submission/forward-rounds-wave2/miners-wave2.json \
+  --set-weights --netuid 778 \
+  --out ../submission/forward-rounds-wave2/aggregate-2026-12-27.json \
+  --report-out ../submission/forward-rounds-wave2/aggregate-2026-12-27.report.json \
+  --max-attempts 8 --retry-delay-seconds 1800
+```
+
 
 After scoring, regenerate the public evidence page so the pending banner is
 replaced by aggregate weights and chain evidence:
@@ -646,6 +674,73 @@ across rounds. Equal round influence prevents a high-error site from dominating
 merely because its error scale is larger. This is still a small two-miner,
 one-window wave: it is a mechanism proof, not statistical evidence of broad
 correction performance.
+
+
+### Second mixed-species forward wave — frozen and anchored
+
+A second wave is now frozen in `submission/forward-rounds-wave2/`. It broadens
+the mechanism evidence beyond the first wave in three ways:
+
+1. **species breadth:** three PM2.5 rounds and three PM10 rounds, using the
+   species-specific `pm25_subject` / `pm10_subject` measurement keys;
+2. **miner diversity:** miner-c joins heuristic miner-a and conservative
+   miner-b as an adaptive robust weather-aware strategy;
+3. **covariate realism:** rows carry hourly Open-Meteo archive humidity, wind
+   and precipitation at the RIVM reference-station coordinates rather than
+   neutral placeholders. These weather values are exogenous model inputs, not
+   pollution-target measurements.
+
+The three sensor.community/RIVM pairs are reused across species:
+
+- `sc:89661` / `NL49680`
+- `sc:83819` / `NL50011`
+- `sc:58553` / `NL10937`
+
+Each round has 141 aligned tune rows covering `0.979167` of the expected hours
+from 2026-12-19 00:00 through 2026-12-24 23:00 UTC. The response deadline is
+2026-12-26 20:00 UTC; the future scoring window is 2026-12-27 00:00 through
+23:00 UTC. All six collections completed between 01:34:45 and 01:35:53 UTC on
+2026-12-26, so every response was frozen more than 18 hours before the deadline.
+
+All 18 miner responses were valid and admissible. Every wave-2 pretruth bundle
+embeds fresh chain-axon validation showing that the configured URLs matched
+chain-published axons for all three miners at collection time. The model strings
+are `deterministic-heuristic-ols-v1`,
+`deterministic-conservative-interpolation-v1`, and
+`deterministic-adaptive-robust-weather-v1`.
+
+Miner-c's adaptive strategy is deliberately conservative about weather. It fits
+scale/bias-only and weather-aware Huber candidates on the earlier tune rows,
+uses only the later tune rows to select an interpolation weight, then refits on
+all tune rows. It never uses the future holdout. In this wave its final weather
+coefficients are nonzero only in the PM10 `sc:58553` response; in the other
+five rounds the internal validation step preferred the scale/bias-only or
+near-scale/bias-only branch. That behavior is evidence against simply adding
+weather terms because they are available: the miner must demonstrate within
+the tune split that those terms generalise.
+
+| Directory | Species | Pair | pretruth SHA-256 | Channel | Chain evidence |
+|---|---|---|---|---:|---|
+| `pm10-sc58553` | PM10 | `sc:58553` / `NL10937` | `a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8` | 10 | `8742063-0008` |
+| `pm10-sc83819` | PM10 | `sc:83819` / `NL50011` | `9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4` | 11 | `8742065-0007` |
+| `pm10-sc89661` | PM10 | `sc:89661` / `NL49680` | `d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741` | 12 | `8742067-0006` |
+| `pm25-sc58553` | PM25 | `sc:58553` / `NL10937` | `8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec` | 13 | block `8742073` |
+| `pm25-sc83819` | PM25 | `sc:83819` / `NL50011` | `5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f` | 14 | `8742081-0007` |
+| `pm25-sc89661` | PM25 | `sc:89661` / `NL49680` | `2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16` | 15 | `8742083-0006` |
+
+Every anchor readback matches the exact SHA-256 of the corresponding immutable
+`pretruth.json`, and every inclusion timestamp is before both the response
+deadline and holdout start. For `pm25-sc58553`, the first submission succeeded
+but the immediate post-submit block-info read hit a transient endpoint timeout;
+the later readback artifact therefore records the inclusion block and exact
+hash but not the original extrinsic id. The anchor implementation now treats
+that block-info lookup as retryable operational metadata rather than losing the
+commitment artifact, with a regression test.
+
+`submission/forward-rounds-wave2/wave-manifest.json` summarises the wave,
+including miner identities, timing, channels, hashes and the operational caveat
+above. This wave is also unscored until the 2026-12-27 archives are available;
+it must not be represented as accuracy evidence yet.
 
 ### Adversarial incentive matrix
 
@@ -711,7 +806,8 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-real-round1.json` | signed stable-endpoint incentive v0.3 real-measurement round, UID mapping, and weight commit receipt |
 | `submission/evidence/bittensor-subnet-testnet-real-post-reveal-weights.json` | post-reveal real-fixture validator weight row, quantization delta, and commit metadata |
 | `submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json` | adversarial matrix showing v0.3 outcomes for copycat, zero-improvement, invalid, failure, and latency cases |
-| `submission/forward-rounds/` | four forward rounds: metadata, frozen pretruth responses, pending OTS receipts, and distinct Bittensor channel-commitment anchors |
+| `submission/forward-rounds/` | four wave-1 forward rounds: metadata, frozen pretruth responses, pending OTS receipts, and distinct Bittensor channel-commitment anchors |
+| `submission/forward-rounds-wave2/` | six mixed-species wave-2 rounds with three miners, real weather covariates, embedded chain-axon validation, frozen pretruth responses, and channel anchors |
 
 ### Remaining technical work before final submission
 
@@ -740,12 +836,13 @@ correction performance.
 
 #### 2. Multi-window and multi-pair evaluation
 
-The first wave now covers four sensor/reference pairs, and
+The first wave covers four PM2.5 sensor/reference pairs; the second wave adds
+PM10, a third miner and real weather covariates for the next holdout day.
 `forward_aggregate.py` implements equal-round-influence aggregation. Remaining
-work is temporal breadth: run at least one later non-overlapping holdout wave,
-then aggregate across waves as well as pairs. Keep frozen fixtures for
-deterministic replay, but label live-forward evidence separately from
-historical-fixture evidence.
+work is temporal breadth: run later non-overlapping holdout waves, then
+aggregate across waves as well as pairs. Keep frozen fixtures for deterministic
+replay, but label live-forward evidence separately from historical-fixture
+evidence.
 
 #### 3. Adversarial incentive evidence — initial matrix complete
 

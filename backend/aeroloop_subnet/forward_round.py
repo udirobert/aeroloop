@@ -624,8 +624,14 @@ def anchor_pretruth_to_channel(
 
     matches = _commitment_hex(readback) == digest
     block_info: Optional[Dict[str, Any]] = None
+    block_info_error: Optional[str] = None
     if matches and readback.get("block") is not None:
-        block_info = _run_btcli_json(base + ["query", "block-info", "--block", str(readback["block"])])
+        try:
+            block_info = _run_btcli_json(base + ["query", "block-info", "--block", str(readback["block"])])
+        except RuntimeError as exc:
+            block_info_error = str(exc)
+            if isinstance(previous.get("block_info"), dict):
+                block_info = previous["block_info"]
     elif isinstance(previous.get("block_info"), dict):
         block_info = previous["block_info"]
 
@@ -663,6 +669,7 @@ def anchor_pretruth_to_channel(
         "submit_result": submit_result,
         "readback": readback,
         "block_info": block_info,
+        "block_info_error": block_info_error,
         "timing_proof": timing_proof,
         "readback_matches_pretruth_sha256": matches,
         "verification": {

@@ -373,3 +373,43 @@ def test_holdout_fetch_preserves_round_weather_mode(monkeypatch):
     asyncio.run(fr._fetch_holdout_for_state(state))
 
     assert seen == [True]
+
+
+def test_anchor_pretruth_records_commitment_when_block_info_readback_is_transiently_unavailable(
+    tmp_path, monkeypatch
+):
+    asyncio.run(open_fixture_round(tmp_path, monkeypatch))
+    transport = httpx.ASGITransport(app=create_app())
+    fr.collect_responses(
+        tmp_path,
+        [{"id": "first", "url": "http://miner", "uid": 1}],
+        transport=transport,
+        now=datetime(2098, 12, 31, tzinfo=timezone.utc),
+    )
+    digest = fr.sha256_file(tmp_path / "pretruth.json")
+    committed = False
+
+    def fake_btcli(argv, timeout_s=fr.BTCLI_TIMEOUT_S):
+        nonlocal committed
+        if "set-channel-commitment" in argv:
+            if "--dry-run" in argv:
+                return {"ok": True, "violations": [], "fee_tao": 0.001}
+            committed = True
+            return {"success": True, "extrinsic_id": "123-0001", "block_hash": "0xabc", "fee_tao": 0.001}
+        if "channel-commitment" in argv:
+            return {"block": 123, "data": "0x" + digest if committed else None, "fields": [], "revealed": []}
+        if "block-info" in argv:
+            raise RuntimeError("btcli failed (1): websocket handshake timed out")
+        raise AssertionError(f"unexpected btcli argv: {argv}")
+
+    monkeypatch.setattr(fr, "_default_btcli_bin", lambda: "/tmp/btcli")
+    monkeypatch.setattr(fr, "_run_btcli_json", fake_btcli)
+
+    artifact = fr.anchor_pretruth_to_channel(tmp_path, netuid=778, hotkey_ss58="validator-hotkey")
+
+    assert artifact["status"] == "submitted"
+    assert artifact["readback_matches_pretruth_sha256"] is True
+    assert artifact["block_info"] is None
+    assert "websocket handshake" in artifact["block_info_error"]
+    assert artifact["timing_proof"] == {}
+    assert (tmp_path / "chain-anchor.json").exists()

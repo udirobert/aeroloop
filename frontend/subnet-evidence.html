@@ -27,12 +27,12 @@
   <div class="hero">
     <div class="eyebrow">Commit before truth · independently scored corrections</div>
     <h2>Environmental sensor correction, with the timing evidence exposed.</h2>
-    <p>Miners corrected real low-cost PM2.5 sensor series using only pre-cutoff data. Their responses were frozen before future reference truth was available, the response bundles were anchored as Bittensor channel commitments, and scoring waits for later archive publication.</p>
+    <p>Miners corrected real low-cost PM2.5 and PM10 sensor series using only pre-cutoff data. Their responses were frozen before future reference truth was available, the response bundles were anchored as Bittensor channel commitments, and scoring waits for later archive publication.</p>
     <div class="grid">
       <div class="stat"><b>778</b><span>testnet NetUID</span></div>
-      <div class="stat"><b>4</b><span>forward rounds</span></div>
-      <div class="stat"><b>2</b><span>registered miners</span></div>
-      <div class="stat"><b>4–6</b><span>commitment channels</span></div>
+      <div class="stat"><b>10</b><span>forward rounds</span></div>
+      <div class="stat"><b>3</b><span>registered miners</span></div>
+      <div class="stat"><b>10</b><span>commitment channels</span></div>
     </div>
   </div>
 
@@ -42,23 +42,24 @@
       <tr><td>owner / validator</td><td>0</td><td><code>5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT</code></td></tr>
       <tr><td>miner-a heuristic</td><td>1</td><td><code>5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G</code></td></tr>
       <tr><td>miner-b conservative</td><td>2</td><td><code>5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ</code></td></tr>
+      <tr><td>miner-c adaptive weather-aware robust</td><td>3</td><td><code>5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL</code></td></tr>
     </tbody></table>
-    <p class="muted">Registered endpoints: <code>http://137.66.7.96:8918</code> and <code>http://137.66.7.96:8919</code>. Chain-axon comparison is recorded in <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>.</p>
+    <p class="muted">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison is recorded in <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence is in <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
   </section>
 
   <section>
-    <h2>Forward commit-before-truth wave</h2>
+    <h2>Forward commit-before-truth waves</h2>
     
         <div class="notice pending"><b>Forward scoring is pending.</b>
         The validator is deliberately waiting for the 2026-12-26 sensor.community and RIVM archives.
         <code>aggregate-2026-12-26.json</code> will appear here after scoring, aggregation and weight submission.</div>
         
-    <div class="rounds">
-      <article class="round-card">
+    <div class="rounds"><article class="round-card">
         <div class="round-head">
           <div>
-            <h3>sc:89661 vs NL49680</h3>
+            <h3>PM25 · sc:89661 vs NL49680</h3>
             <div class="muted mono">fw-sc89661-nl49680-pm25-2026-12-26</div>
+            <div class="muted">wave 1 · PM2.5 · holdout 2026-12-26</div>
           </div>
           <span class="pill ok">before truth</span>
         </div>
@@ -70,20 +71,19 @@
         </dl>
         <div class="hash"><span>pretruth SHA-256</span><code>3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e</code></div>
         <table>
-          <thead><tr><th>miner</th><th>status</th><th>latency</th><th>scale</th><th>bias</th></tr></thead>
-          <tbody><tr><td>miner-a</td><td>response</td><td>544 ms</td><td><code>0.7601</code></td><td><code>3.3124</code></td></tr>
-<tr><td>miner-b</td><td>response</td><td>460 ms</td><td><code>0.88005</code></td><td><code>1.6562</code></td></tr></tbody>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>544 ms</td><td><code>0.7601</code></td><td><code>3.3124</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>460 ms</td><td><code>0.88005</code></td><td><code>1.6562</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
         </table>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round1/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round1/chain-anchor.json">chain-anchor.json</a>
       </article>
-    
-
-      <article class="round-card">
+<article class="round-card">
         <div class="round-head">
           <div>
-            <h3>sc:83819 vs NL50011</h3>
+            <h3>PM25 · sc:83819 vs NL50011</h3>
             <div class="muted mono">fw-sc83819-nl50011-pm25-2026-12-26-fly</div>
+            <div class="muted">wave 1 · PM2.5 · holdout 2026-12-26</div>
           </div>
           <span class="pill ok">before truth</span>
         </div>
@@ -95,20 +95,19 @@
         </dl>
         <div class="hash"><span>pretruth SHA-256</span><code>f7ad9ca4a877b6ebb0fb64d0aa9b08480f70aec95daf6f317aff344f1b23321d</code></div>
         <table>
-          <thead><tr><th>miner</th><th>status</th><th>latency</th><th>scale</th><th>bias</th></tr></thead>
-          <tbody><tr><td>miner-a</td><td>response</td><td>544 ms</td><td><code>1.4767</code></td><td><code>2.6752</code></td></tr>
-<tr><td>miner-b</td><td>response</td><td>468 ms</td><td><code>1.23835</code></td><td><code>1.3376</code></td></tr></tbody>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>544 ms</td><td><code>1.4767</code></td><td><code>2.6752</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>468 ms</td><td><code>1.23835</code></td><td><code>1.3376</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
         </table>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round2f-sc83819/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round2f-sc83819/chain-anchor.json">chain-anchor.json</a>
       </article>
-    
-
-      <article class="round-card">
+<article class="round-card">
         <div class="round-head">
           <div>
-            <h3>sc:58553 vs NL10937</h3>
+            <h3>PM25 · sc:58553 vs NL10937</h3>
             <div class="muted mono">fw-sc58553-nl10937-pm25-2026-12-26-fly</div>
+            <div class="muted">wave 1 · PM2.5 · holdout 2026-12-26</div>
           </div>
           <span class="pill ok">before truth</span>
         </div>
@@ -120,20 +119,19 @@
         </dl>
         <div class="hash"><span>pretruth SHA-256</span><code>a39377a27df1193f9b011067976cbbde72db577c478736dfa48147cb2d3be62e</code></div>
         <table>
-          <thead><tr><th>miner</th><th>status</th><th>latency</th><th>scale</th><th>bias</th></tr></thead>
-          <tbody><tr><td>miner-a</td><td>response</td><td>480 ms</td><td><code>0.7657</code></td><td><code>3.9945</code></td></tr>
-<tr><td>miner-b</td><td>response</td><td>451 ms</td><td><code>0.88285</code></td><td><code>1.99725</code></td></tr></tbody>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>480 ms</td><td><code>0.7657</code></td><td><code>3.9945</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>451 ms</td><td><code>0.88285</code></td><td><code>1.99725</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
         </table>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round3f-sc58553/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round3f-sc58553/chain-anchor.json">chain-anchor.json</a>
       </article>
-    
-
-      <article class="round-card">
+<article class="round-card">
         <div class="round-head">
           <div>
-            <h3>sc:93588 vs NL01493</h3>
+            <h3>PM25 · sc:93588 vs NL01493</h3>
             <div class="muted mono">fw-sc93588-nl01493-pm25-2026-12-26-fly</div>
+            <div class="muted">wave 1 · PM2.5 · holdout 2026-12-26</div>
           </div>
           <span class="pill ok">before truth</span>
         </div>
@@ -145,14 +143,163 @@
         </dl>
         <div class="hash"><span>pretruth SHA-256</span><code>3651a445aaddea37d4a1eb50df9de81e50c28ffe4580d96fc2653ab10f969d86</code></div>
         <table>
-          <thead><tr><th>miner</th><th>status</th><th>latency</th><th>scale</th><th>bias</th></tr></thead>
-          <tbody><tr><td>miner-a</td><td>response</td><td>504 ms</td><td><code>0.5002</code></td><td><code>1.2916</code></td></tr>
-<tr><td>miner-b</td><td>response</td><td>501 ms</td><td><code>0.7501</code></td><td><code>0.6458</code></td></tr></tbody>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>504 ms</td><td><code>0.5002</code></td><td><code>1.2916</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>501 ms</td><td><code>0.7501</code></td><td><code>0.6458</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
         </table>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round4f-sc93588/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round4f-sc93588/chain-anchor.json">chain-anchor.json</a>
       </article>
-    </div>
+<article class="round-card">
+        <div class="round-head">
+          <div>
+            <h3>PM10 · sc:58553 vs NL10937</h3>
+            <div class="muted mono">fw2-pm10-sc58553-nl10937-2026-12-27</div>
+            <div class="muted">wave 2 · PM2.5+PM10 · holdout 2026-12-27</div>
+          </div>
+          <span class="pill ok">before truth</span>
+        </div>
+        <dl class="facts">
+          <div><dt>frozen</dt><dd>2026-12-26T01:34:45.191807+00:00</dd></div>
+          <div><dt>channel</dt><dd>10</dd></div>
+          <div><dt>commitment</dt><dd><code>8742063-0008</code></dd></div>
+          <div><dt>chain time</dt><dd>2026-12-26T01:36:24+00:00</dd></div>
+        </dl>
+        <div class="hash"><span>pretruth SHA-256</span><code>a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8</code></div>
+        <table>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>524 ms</td><td><code>0.5</code></td><td><code>8.242</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>543 ms</td><td><code>0.75</code></td><td><code>4.121</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>576 ms</td><td><code>0.5</code></td><td><code>1.5544</code></td><td><code>0.179</code></td><td><code>-0.181</code></td><td><code>-1.6367</code></td></tr></tbody>
+        </table>
+        <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc58553/pretruth.json">pretruth.json</a>
+        · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc58553/chain-anchor.json">chain-anchor.json</a>
+      </article>
+<article class="round-card">
+        <div class="round-head">
+          <div>
+            <h3>PM10 · sc:83819 vs NL50011</h3>
+            <div class="muted mono">fw2-pm10-sc83819-nl50011-2026-12-27</div>
+            <div class="muted">wave 2 · PM2.5+PM10 · holdout 2026-12-27</div>
+          </div>
+          <span class="pill ok">before truth</span>
+        </div>
+        <dl class="facts">
+          <div><dt>frozen</dt><dd>2026-12-26T01:34:57.863846+00:00</dd></div>
+          <div><dt>channel</dt><dd>11</dd></div>
+          <div><dt>commitment</dt><dd><code>8742065-0007</code></dd></div>
+          <div><dt>chain time</dt><dd>2026-12-26T01:36:48+00:00</dd></div>
+        </dl>
+        <div class="hash"><span>pretruth SHA-256</span><code>9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4</code></div>
+        <table>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>570 ms</td><td><code>0.54</code></td><td><code>6.8145</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>496 ms</td><td><code>0.77</code></td><td><code>3.40725</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>505 ms</td><td><code>0.5717</code></td><td><code>5.9335</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
+        </table>
+        <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc83819/pretruth.json">pretruth.json</a>
+        · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc83819/chain-anchor.json">chain-anchor.json</a>
+      </article>
+<article class="round-card">
+        <div class="round-head">
+          <div>
+            <h3>PM10 · sc:89661 vs NL49680</h3>
+            <div class="muted mono">fw2-pm10-sc89661-nl49680-2026-12-27</div>
+            <div class="muted">wave 2 · PM2.5+PM10 · holdout 2026-12-27</div>
+          </div>
+          <span class="pill ok">before truth</span>
+        </div>
+        <dl class="facts">
+          <div><dt>frozen</dt><dd>2026-12-26T01:35:10.293039+00:00</dd></div>
+          <div><dt>channel</dt><dd>12</dd></div>
+          <div><dt>commitment</dt><dd><code>8742067-0006</code></dd></div>
+          <div><dt>chain time</dt><dd>2026-12-26T01:37:12+00:00</dd></div>
+        </dl>
+        <div class="hash"><span>pretruth SHA-256</span><code>d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741</code></div>
+        <table>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>618 ms</td><td><code>0.5</code></td><td><code>7.3977</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>495 ms</td><td><code>0.75</code></td><td><code>3.69885</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>547 ms</td><td><code>0.5</code></td><td><code>6.1893</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
+        </table>
+        <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc89661/pretruth.json">pretruth.json</a>
+        · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc89661/chain-anchor.json">chain-anchor.json</a>
+      </article>
+<article class="round-card">
+        <div class="round-head">
+          <div>
+            <h3>PM25 · sc:58553 vs NL10937</h3>
+            <div class="muted mono">fw2-pm25-sc58553-nl10937-2026-12-27</div>
+            <div class="muted">wave 2 · PM2.5+PM10 · holdout 2026-12-27</div>
+          </div>
+          <span class="pill ok">before truth</span>
+        </div>
+        <dl class="facts">
+          <div><dt>frozen</dt><dd>2026-12-26T01:35:18.599748+00:00</dd></div>
+          <div><dt>channel</dt><dd>13</dd></div>
+          <div><dt>commitment</dt><dd><code>not recorded</code></dd></div>
+          <div><dt>chain time</dt><dd>2026-12-26T01:38:24+00:00</dd></div>
+        </dl>
+        <div class="hash"><span>pretruth SHA-256</span><code>8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec</code></div>
+        <table>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>546 ms</td><td><code>0.7564</code></td><td><code>4.1144</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>510 ms</td><td><code>0.8782</code></td><td><code>2.0572</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>534 ms</td><td><code>0.8273</code></td><td><code>3.5607</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
+        </table>
+        <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc58553/pretruth.json">pretruth.json</a>
+        · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc58553/chain-anchor.json">chain-anchor.json</a>
+      </article>
+<article class="round-card">
+        <div class="round-head">
+          <div>
+            <h3>PM25 · sc:83819 vs NL50011</h3>
+            <div class="muted mono">fw2-pm25-sc83819-nl50011-2026-12-27</div>
+            <div class="muted">wave 2 · PM2.5+PM10 · holdout 2026-12-27</div>
+          </div>
+          <span class="pill ok">before truth</span>
+        </div>
+        <dl class="facts">
+          <div><dt>frozen</dt><dd>2026-12-26T01:35:43.055198+00:00</dd></div>
+          <div><dt>channel</dt><dd>14</dd></div>
+          <div><dt>commitment</dt><dd><code>8742081-0007</code></dd></div>
+          <div><dt>chain time</dt><dd>2026-12-26T01:40:00.001000+00:00</dd></div>
+        </dl>
+        <div class="hash"><span>pretruth SHA-256</span><code>5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f</code></div>
+        <table>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>1131 ms</td><td><code>1.4526</code></td><td><code>3.0154</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>620 ms</td><td><code>1.2263</code></td><td><code>1.5077</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>727 ms</td><td><code>1.4318</code></td><td><code>2.3814</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
+        </table>
+        <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc83819/pretruth.json">pretruth.json</a>
+        · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc83819/chain-anchor.json">chain-anchor.json</a>
+      </article>
+<article class="round-card">
+        <div class="round-head">
+          <div>
+            <h3>PM25 · sc:89661 vs NL49680</h3>
+            <div class="muted mono">fw2-pm25-sc89661-nl49680-2026-12-27</div>
+            <div class="muted">wave 2 · PM2.5+PM10 · holdout 2026-12-27</div>
+          </div>
+          <span class="pill ok">before truth</span>
+        </div>
+        <dl class="facts">
+          <div><dt>frozen</dt><dd>2026-12-26T01:35:53.821692+00:00</dd></div>
+          <div><dt>channel</dt><dd>15</dd></div>
+          <div><dt>commitment</dt><dd><code>8742083-0006</code></dd></div>
+          <div><dt>chain time</dt><dd>2026-12-26T01:40:24.003000+00:00</dd></div>
+        </dl>
+        <div class="hash"><span>pretruth SHA-256</span><code>2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16</code></div>
+        <table>
+          <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+          <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>672 ms</td><td><code>0.7853</code></td><td><code>3.539</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>671 ms</td><td><code>0.8926499999999999</code></td><td><code>1.7695</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+<tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>675 ms</td><td><code>0.8418</code></td><td><code>2.3862</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
+        </table>
+        <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc89661/pretruth.json">pretruth.json</a>
+        · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc89661/chain-anchor.json">chain-anchor.json</a>
+      </article></div>
   </section>
 
   <section>
@@ -203,12 +350,12 @@ btcli --network test --json query channel-commitment \
 
   <section>
     <h2>Interpretation and limits</h2>
-    <p>This is a mechanism proof, not a broad accuracy benchmark: two deterministic miners, four Dutch PM2.5 pairs and one scoring day. It demonstrates the crucial subnet behavior — forward commitment, immutable response evidence, multi-pair aggregation, copy/duplicate penalties and delayed-truth scoring — without claiming production-market readiness.</p>
+    <p>This is a mechanism proof, not a broad accuracy benchmark: wave 1 has two miners and four Dutch PM2.5 pairs; wave 2 adds miner-c, three PM10 rounds and real weather covariates, but still uses one scoring day. It demonstrates the crucial subnet behavior — forward commitment, immutable response evidence, multi-pair aggregation, copy/duplicate penalties and delayed-truth scoring — without claiming production-market readiness.</p>
     <p>The buyer-facing interpretation is independent correction evidence for low-cost PM sensors used in construction/demolition dust monitoring and EU air-quality compliance workflows.</p>
     <p>Full details and operational caveats: <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-hackathon.md">complete hackathon evidence</a></p>
   </section>
 
-  <footer>Generated at 2026-12-25T20:08:43.534146+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
+  <footer>Generated at 2026-12-26T01:46:44.377317+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
 </main>
 </body>
 </html>

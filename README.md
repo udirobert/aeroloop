@@ -61,8 +61,8 @@ series. The subnet is live on Bittensor testnet as **NetUID `778`**.
 Current testnet proof:
 
 - subnet registration extrinsic `8734919-0006`; activation `8734920-0006`;
-- validator UID `0`, miner-a UID `1`, miner-b UID `2`;
-- signed `btauth/1` validator fan-out to two public miner endpoints;
+- validator UID `0`, miner-a UID `1`, miner-b UID `2`, miner-c UID `3`;
+- signed `btauth/1` validator fan-out to public miner endpoints;
 - first scoring round produced UID weights `1: 0.66666667`, `2: 0.33333333`;
   weight commit extrinsic `8735228-0006`; post-reveal chain row confirmed as
   validator `0` → UID `1: 0.66667006`, UID `2: 0.33332994` (u16 quantization);
@@ -71,8 +71,9 @@ Current testnet proof:
   grouping, deterministic duplicate-winner selection, and a small
   validator-measured latency multiplier;
 - stable authenticated miners now run on Fly.io at dedicated IPv4
-  `137.66.7.96`: miner-a on port `8918`, miner-b on port `8919`; axon updates
-  `8738908-0006` and `8738910-0006`;
+  `137.66.7.96`: miner-a on port `8918`, miner-b on port `8919`, miner-c on
+  port `8920`; stable axon updates `8738908-0006`, `8738910-0006`, and
+  `8741952-0006`;
 - first stable-infrastructure incentive v0.2 round produced UID weights
   `1: 0.66645332`, `2: 0.33354668`; weight commit extrinsic `8738913-0006`;
 - first real measurement incentive v0.3 round used sensor.community `sc:89661`
@@ -80,12 +81,17 @@ Current testnet proof:
   miner MAEs `3.366` and `5.807`, UID weights `1: 0.63846733`,
   `2: 0.36153267`; weight commit extrinsic `8739043-0007`; post-reveal chain
   row confirmed as UID `1: 0.63846888`, UID `2: 0.36153112` (u16 quantization);
-- a first wave of four forward-looking commit-before-truth rounds is now
-  mid-flight for the 2026-12-26 UTC scoring window, covering four
+- a first wave of four forward-looking commit-before-truth rounds is frozen
+  for the 2026-12-26 UTC scoring window, covering four PM2.5
   sensor.community/RIVM pairs. Miner responses were frozen before the response
   deadline, and each pretruth SHA-256 was published as a distinct Bittensor
   channel commitment (`8739570-0006`, `8739712-0006`, `8739708-0007`,
   `8739710-0006`) before the holdout window opened;
+- a second six-round wave is frozen for the 2026-12-27 UTC scoring window:
+  three PM2.5 and three PM10 pairs, all three miners, and real Open-Meteo
+  weather covariates. Responses were collected through the registered axons
+  before the deadline and anchored on channels 10–15 in blocks `8742063`,
+  `8742065`, `8742067`, `8742073`, `8742081`, and `8742083`;
 - adversarial incentive evidence now shows exact/near copycats, incumbent
   repetition, poor-holdout responses, malformed commitments, and transport
   failures receiving zero weight, while a slow but valid independent response
@@ -99,7 +105,8 @@ Current testnet proof:
   `bittensor-subnet-testnet-real-round1.json`,
   `bittensor-subnet-testnet-real-post-reveal-weights.json`, and
   `bittensor-subnet-incentive-v03-adversarial-matrix.json`; forward-round
-  pretruth/anchor artifacts are in [`submission/forward-rounds/`](submission/forward-rounds/).
+  pretruth/anchor artifacts are in [`submission/forward-rounds/`](submission/forward-rounds/)
+  and [`submission/forward-rounds-wave2/`](submission/forward-rounds-wave2/).
 
 The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
 replaced with the stable Fly.io deployment above. The shortest judge-oriented

@@ -1,0 +1,161 @@
+{
+  "created_at": "2026-12-26T01:33:37.757381+00:00",
+  "integrity_notes": [
+    "all six pretruth bundles were collected through the chain-registered Fly.io axons before the response deadline",
+    "all pretruth SHA-256 values were committed to distinct Bittensor channels before the response deadline and holdout window",
+    "pm25-sc58553 is already_present because its first submission succeeded but the immediate block-info readback hit a transient endpoint timeout; the chain readback artifact preserves block 8742073 and matching hash"
+  ],
+  "kind": "aeroloop-subnet-forward-wave2-manifest",
+  "miners": [
+    {
+      "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "id": "miner-a",
+      "uid": 1,
+      "url": "http://137.66.7.96:8918"
+    },
+    {
+      "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "id": "miner-b",
+      "uid": 2,
+      "url": "http://137.66.7.96:8919"
+    },
+    {
+      "hotkey": "5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL",
+      "id": "miner-c",
+      "uid": 3,
+      "url": "http://137.66.7.96:8920"
+    }
+  ],
+  "notes": [
+    "planned channels are operational metadata until each anchor transaction is recorded in the round chain-anchor.json artifact"
+  ],
+  "rounds": [
+    {
+      "anchor_before_holdout_start": true,
+      "anchor_before_response_deadline": true,
+      "anchor_block": 8742063,
+      "anchor_chain_timestamp": "2026-12-26T01:36:24+00:00",
+      "anchor_channel": 10,
+      "anchor_extrinsic_id": "8742063-0008",
+      "anchor_status": "submitted",
+      "collection_completed_at": "2026-12-26T01:34:45.191807+00:00",
+      "directory": "pm10-sc58553",
+      "planned_channel": 10,
+      "pretruth_sha256": "a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8",
+      "reference_station": "NL10937",
+      "round_id": "fw2-pm10-sc58553-nl10937-2026-12-27",
+      "species": "PM10",
+      "subject_uid": "sc:58553",
+      "tune_coverage": 0.979167,
+      "tune_rows": 141
+    },
+    {
+      "anchor_before_holdout_start": true,
+      "anchor_before_response_deadline": true,
+      "anchor_block": 8742065,
+      "anchor_chain_timestamp": "2026-12-26T01:36:48+00:00",
+      "anchor_channel": 11,
+      "anchor_extrinsic_id": "8742065-0007",
+      "anchor_status": "submitted",
+      "collection_completed_at": "2026-12-26T01:34:57.863846+00:00",
+      "directory": "pm10-sc83819",
+      "planned_channel": 11,
+      "pretruth_sha256": "9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4",
+      "reference_station": "NL50011",
+      "round_id": "fw2-pm10-sc83819-nl50011-2026-12-27",
+      "species": "PM10",
+      "subject_uid": "sc:83819",
+      "tune_coverage": 0.979167,
+      "tune_rows": 141
+    },
+    {
+      "anchor_before_holdout_start": true,
+      "anchor_before_response_deadline": true,
+      "anchor_block": 8742067,
+      "anchor_chain_timestamp": "2026-12-26T01:37:12+00:00",
+      "anchor_channel": 12,
+      "anchor_extrinsic_id": "8742067-0006",
+      "anchor_status": "submitted",
+      "collection_completed_at": "2026-12-26T01:35:10.293039+00:00",
+      "directory": "pm10-sc89661",
+      "planned_channel": 12,
+      "pretruth_sha256": "d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741",
+      "reference_station": "NL49680",
+      "round_id": "fw2-pm10-sc89661-nl49680-2026-12-27",
+      "species": "PM10",
+      "subject_uid": "sc:89661",
+      "tune_coverage": 0.979167,
+      "tune_rows": 141
+    },
+    {
+      "anchor_before_holdout_start": true,
+      "anchor_before_response_deadline": true,
+      "anchor_block": 8742073,
+      "anchor_chain_timestamp": "2026-12-26T01:38:24+00:00",
+      "anchor_channel": 13,
+      "anchor_extrinsic_id": null,
+      "anchor_status": "already_present",
+      "collection_completed_at": "2026-12-26T01:35:18.599748+00:00",
+      "directory": "pm25-sc58553",
+      "planned_channel": 13,
+      "pretruth_sha256": "8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec",
+      "reference_station": "NL10937",
+      "round_id": "fw2-pm25-sc58553-nl10937-2026-12-27",
+      "species": "PM25",
+      "subject_uid": "sc:58553",
+      "tune_coverage": 0.979167,
+      "tune_rows": 141
+    },
+    {
+      "anchor_before_holdout_start": true,
+      "anchor_before_response_deadline": true,
+      "anchor_block": 8742081,
+      "anchor_chain_timestamp": "2026-12-26T01:40:00.001000+00:00",
+      "anchor_channel": 14,
+      "anchor_extrinsic_id": "8742081-0007",
+      "anchor_status": "submitted",
+      "collection_completed_at": "2026-12-26T01:35:43.055198+00:00",
+      "directory": "pm25-sc83819",
+      "planned_channel": 14,
+      "pretruth_sha256": "5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f",
+      "reference_station": "NL50011",
+      "round_id": "fw2-pm25-sc83819-nl50011-2026-12-27",
+      "species": "PM25",
+      "subject_uid": "sc:83819",
+      "tune_coverage": 0.979167,
+      "tune_rows": 141
+    },
+    {
+      "anchor_before_holdout_start": true,
+      "anchor_before_response_deadline": true,
+      "anchor_block": 8742083,
+      "anchor_chain_timestamp": "2026-12-26T01:40:24.003000+00:00",
+      "anchor_channel": 15,
+      "anchor_extrinsic_id": "8742083-0006",
+      "anchor_status": "submitted",
+      "collection_completed_at": "2026-12-26T01:35:53.821692+00:00",
+      "directory": "pm25-sc89661",
+      "planned_channel": 15,
+      "pretruth_sha256": "2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16",
+      "reference_station": "NL49680",
+      "round_id": "fw2-pm25-sc89661-nl49680-2026-12-27",
+      "species": "PM25",
+      "subject_uid": "sc:89661",
+      "tune_coverage": 0.979167,
+      "tune_rows": 141
+    }
+  ],
+  "status": "responses_collected_and_chain_anchored",
+  "timing": {
+    "holdout_end": "2026-12-27T23:00:00+00:00",
+    "holdout_start": "2026-12-27T00:00:00+00:00",
+    "response_deadline": "2026-12-26T20:00:00+00:00",
+    "tune_end": "2026-12-24T23:00:00+00:00",
+    "tune_start": "2026-12-19T00:00:00+00:00"
+  },
+  "updated_at": "2026-12-26T01:41:00.587203+00:00",
+  "weather": {
+    "mode": "open-meteo-reference-coordinates",
+    "note": "hourly Open-Meteo archive covariates at RIVM reference-station coordinates; miners commit correction parameters, not future predictions"
+  }
+}

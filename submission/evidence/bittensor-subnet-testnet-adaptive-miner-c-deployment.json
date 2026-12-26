@@ -1,0 +1,50 @@
+{
+  "deployed_strategy": {
+    "model": "deterministic-adaptive-robust-weather-v1",
+    "summary": "deterministic multivariate Huber fit with internal chronological tune-only validation selecting how much weather correction to use"
+  },
+  "deployment": {
+    "fly_app": "aeroloop-subnet-miners",
+    "health": {
+      "auth": true,
+      "protocol_version": "aeroloop-correction/0.1",
+      "status": "ok",
+      "strategy": "robust"
+    },
+    "image": "registry.fly.io/aeroloop-subnet-miners:deployment-01MAQZN9AE7N1KD9YETHSNFRGV",
+    "image_digest": "sha256:819136c49f8efbe3c42f944534d89debabf1425b275a65eeee1b9fe06b04262c",
+    "local_git_commit": "49c7fc1"
+  },
+  "frozen_wave2_evidence": {
+    "admissible_before_deadline": true,
+    "model": "deterministic-adaptive-robust-weather-v1",
+    "params": {
+      "bias": 2.3862,
+      "humidity_coef": 0.0,
+      "precip_coef": 0.0,
+      "scale": 0.8418,
+      "wind_coef": 0.0
+    },
+    "pretruth_file": "submission/forward-rounds-wave2/pm25-sc89661/pretruth.json",
+    "response_sha256": "928af8a0cf9f1563c834033bae3be8dec1e7abcb76aa9a13f29c8a181d420626",
+    "response_status": "response",
+    "round_dir": "submission/forward-rounds-wave2/pm25-sc89661",
+    "round_id": "fw2-pm25-sc89661-nl49680-2026-12-27"
+  },
+  "kind": "aeroloop-subnet-testnet-adaptive-miner-c-deployment",
+  "miner": {
+    "endpoint": "http://137.66.7.96:8920",
+    "hotkey": "5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL",
+    "id": "miner-c",
+    "strategy_env": "robust",
+    "uid": 3
+  },
+  "netuid": 778,
+  "network": "test",
+  "notes": [
+    "this supplements rather than rewrites the earlier miner-c registration artifact, which was accurate before the adaptive robust image was deployed",
+    "the frozen wave-2 response proves the deployed endpoint returned the adaptive model string before the response deadline",
+    "the testnet hotkey is a public chain identity, not a secret"
+  ],
+  "observed_at": "2026-12-26T01:45:54.469610+00:00"
+}

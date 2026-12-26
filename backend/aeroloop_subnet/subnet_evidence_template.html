@@ -27,12 +27,12 @@
   <div class="hero">
     <div class="eyebrow">Commit before truth · independently scored corrections</div>
     <h2>Environmental sensor correction, with the timing evidence exposed.</h2>
-    <p>Miners corrected real low-cost PM2.5 sensor series using only pre-cutoff data. Their responses were frozen before future reference truth was available, the response bundles were anchored as Bittensor channel commitments, and scoring waits for later archive publication.</p>
+    <p>Miners corrected real low-cost PM2.5 and PM10 sensor series using only pre-cutoff data. Their responses were frozen before future reference truth was available, the response bundles were anchored as Bittensor channel commitments, and scoring waits for later archive publication.</p>
     <div class="grid">
       <div class="stat"><b>778</b><span>testnet NetUID</span></div>
       <div class="stat"><b>$round_count</b><span>forward rounds</span></div>
       <div class="stat"><b>3</b><span>registered miners</span></div>
-      <div class="stat"><b>4–6</b><span>commitment channels</span></div>
+      <div class="stat"><b>$channel_count</b><span>commitment channels</span></div>
     </div>
   </div>
 
@@ -42,13 +42,13 @@
       <tr><td>owner / validator</td><td>0</td><td><code>5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT</code></td></tr>
       <tr><td>miner-a heuristic</td><td>1</td><td><code>5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G</code></td></tr>
       <tr><td>miner-b conservative</td><td>2</td><td><code>5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ</code></td></tr>
-      <tr><td>miner-c robust · future waves</td><td>3</td><td><code>5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL</code></td></tr>
+      <tr><td>miner-c adaptive weather-aware robust</td><td>3</td><td><code>5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL</code></td></tr>
     </tbody></table>
-    <p class="muted">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after this wave was frozen and is not part of its response bundles. Frozen-wave chain-axon comparison is recorded in <a href="$github/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence is in <a href="$github/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a>.</p>
+    <p class="muted">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison is recorded in <a href="$github/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence is in <a href="$github/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="$github/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
   </section>
 
   <section>
-    <h2>Forward commit-before-truth wave</h2>
+    <h2>Forward commit-before-truth waves</h2>
     $aggregate_html
     <div class="rounds">$round_html</div>
   </section>
@@ -89,7 +89,7 @@ btcli --network test --json query channel-commitment \
 
   <section>
     <h2>Interpretation and limits</h2>
-    <p>This is a mechanism proof, not a broad accuracy benchmark: two miners in the frozen wave, four Dutch PM2.5 pairs and one scoring day. It demonstrates the crucial subnet behavior — forward commitment, immutable response evidence, multi-pair aggregation, copy/duplicate penalties and delayed-truth scoring — without claiming production-market readiness.</p>
+    <p>This is a mechanism proof, not a broad accuracy benchmark: wave 1 has two miners and four Dutch PM2.5 pairs; wave 2 adds miner-c, three PM10 rounds and real weather covariates, but still uses one scoring day. It demonstrates the crucial subnet behavior — forward commitment, immutable response evidence, multi-pair aggregation, copy/duplicate penalties and delayed-truth scoring — without claiming production-market readiness.</p>
     <p>The buyer-facing interpretation is independent correction evidence for low-cost PM sensors used in construction/demolition dust monitoring and EU air-quality compliance workflows.</p>
     <p>Full details and operational caveats: <a href="$github/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="$github/docs/bittensor-hackathon.md">complete hackathon evidence</a></p>
   </section>

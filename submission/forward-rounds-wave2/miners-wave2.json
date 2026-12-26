@@ -1,0 +1,20 @@
+[
+  {
+    "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+    "id": "miner-a",
+    "uid": 1,
+    "url": "http://137.66.7.96:8918"
+  },
+  {
+    "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+    "id": "miner-b",
+    "uid": 2,
+    "url": "http://137.66.7.96:8919"
+  },
+  {
+    "hotkey": "5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL",
+    "id": "miner-c",
+    "uid": 3,
+    "url": "http://137.66.7.96:8920"
+  }
+]
