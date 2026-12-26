@@ -600,6 +600,18 @@ cd backend
   --repo-root .. --out ../frontend/subnet-evidence.html
 ```
 
+Then capture the timelocked commit metadata and post-reveal chain row. `--wait`
+polls until the revealed row matches the submitted aggregate within chain u16
+quantization tolerance, or exits nonzero after the timeout:
+
+```bash
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.post_reveal \
+  --evidence ../submission/forward-rounds/aggregate-2026-12-26.json \
+  --out ../submission/forward-rounds/aggregate-2026-12-26-post-reveal.json \
+  --netuid 778 --wait --timeout-minutes 360 --poll-seconds 300
+```
+
 `forward_aggregate.py` refuses rounds that lack a qualifying before-truth
 channel commitment, rechecks each `pretruth.json` hash against the scored
 evidence and anchor artifact, treats missing miners as zero for that round,

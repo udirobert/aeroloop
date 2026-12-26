@@ -107,8 +107,9 @@ Every row should print three `True` values.
 ## What is not yet claimed
 
 - The forward wave is **not yet scored**. Scoring deliberately waits until the
-  2026-12-26 archives are published. `aggregate-2026-12-26.json` will be the
-  artifact to inspect after that step.
+  2026-12-26 archives are published. `aggregate-2026-12-26.json` and
+  `aggregate-2026-12-26-post-reveal.json` will be the artifacts to inspect
+  after that step.
 - Two deterministic miners are enough to test the mechanism, not enough to
   represent a competitive mining market.
 - Four PM2.5 pairs in the Netherlands are enough to prove multi-pair evidence,

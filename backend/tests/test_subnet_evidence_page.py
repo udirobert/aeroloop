@@ -55,3 +55,23 @@ def test_subnet_evidence_page_writes_output(tmp_path):
 
     assert result == out
     assert "Bittensor testnet NetUID 778" in out.read_text()
+
+
+def test_subnet_evidence_page_includes_post_reveal_when_present(tmp_path):
+    write_round(tmp_path, "round-test")
+    forward = tmp_path / "submission" / "forward-rounds"
+    (forward / "aggregate-2026-12-26.json").write_text(json.dumps({
+        "weights": {"miner-a": 1.0},
+        "chain": {"set_weights_result": {"extrinsic_id": "900-0001"}},
+    }))
+    (forward / "aggregate-2026-12-26-post-reveal.json").write_text(json.dumps({
+        "matches_expected_within_0_005": True,
+        "chain_weight_row": {"1": 1.0},
+    }))
+
+    html = render_page(tmp_path)
+
+    assert "Forward aggregate complete" in html
+    assert "Post-reveal chain readback" in html
+    assert "900-0001" in html
+    assert "aggregate-2026-12-26-post-reveal.json" in html

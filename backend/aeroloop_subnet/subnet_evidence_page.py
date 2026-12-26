@@ -101,7 +101,7 @@ def render_round(round_row: Dict[str, Any]) -> str:
     """
 
 
-def render_aggregate(aggregate: Dict[str, Any] | None) -> str:
+def render_aggregate(aggregate: Dict[str, Any] | None, post_reveal: Dict[str, Any] | None) -> str:
     if aggregate is None:
         return """
         <div class="notice pending"><b>Forward scoring is pending.</b>
@@ -115,11 +115,23 @@ def render_aggregate(aggregate: Dict[str, Any] | None) -> str:
     chain = aggregate.get("chain") or {}
     result = chain.get("set_weights_result") or {}
     extrinsic = result.get("extrinsic_id") or "not recorded"
+    reveal_html = ""
+    post_reveal_url = f"{GITHUB_BLOB}/submission/forward-rounds/aggregate-2026-12-26-post-reveal.json"
+    if post_reveal is not None:
+        reveal_html = f"""
+        <div class="notice {'ok' if post_reveal.get('matches_expected_within_0_005') else 'pending'}">
+          <b>Post-reveal chain readback.</b>
+          match: <code>{esc(post_reveal.get('matches_expected_within_0_005'))}</code>;
+          row: <code>{esc(json.dumps(post_reveal.get('chain_weight_row'), sort_keys=True))}</code>
+        </div>
+        <p><a href="{post_reveal_url}">post-reveal evidence JSON</a></p>
+        """
     return f"""
       <div class="notice ok"><b>Forward aggregate complete.</b>
       Commitment extrinsic: <code>{esc(extrinsic)}</code></div>
       <table><thead><tr><th>miner</th><th>aggregate weight</th></tr></thead><tbody>{weights}</tbody></table>
       <p><a href="{GITHUB_BLOB}/submission/forward-rounds/aggregate-2026-12-26.json">aggregate evidence JSON</a></p>
+      {reveal_html}
     """
 
 
@@ -148,6 +160,9 @@ def render_adversarial(matrix_doc: Dict[str, Any] | None) -> str:
 def render_page(repo_root: Path) -> str:
     rounds = collect_rounds(repo_root)
     aggregate = load_optional_json(repo_root / "submission" / "forward-rounds" / "aggregate-2026-12-26.json")
+    post_reveal = load_optional_json(
+        repo_root / "submission" / "forward-rounds" / "aggregate-2026-12-26-post-reveal.json"
+    )
     matrix = load_optional_json(
         repo_root / "submission" / "evidence" / "bittensor-subnet-incentive-v03-adversarial-matrix.json"
     )
@@ -157,7 +172,7 @@ def render_page(repo_root: Path) -> str:
     return template.substitute(
         round_count=len(rounds),
         round_html=round_html,
-        aggregate_html=render_aggregate(aggregate),
+        aggregate_html=render_aggregate(aggregate, post_reveal),
         adversarial_html=render_adversarial(matrix),
         generated_at=generated_at,
         github=GITHUB_BLOB,
