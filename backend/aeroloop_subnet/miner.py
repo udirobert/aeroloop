@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from typing import Optional
+from typing import Callable, Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import ValidationError
@@ -92,7 +92,11 @@ async def verify_signed_request(request: Request) -> Optional[str]:
     return caller.hotkey_ss58
 
 
-def create_app() -> FastAPI:
+def create_app(
+    *,
+    solver: Optional[Callable[[CorrectionChallenge], CorrectionResponse]] = None,
+    strategy_name: Optional[str] = None,
+) -> FastAPI:
     app = FastAPI(title="AeroLoop correction miner", version=PROTOCOL_VERSION)
 
     @app.get("/health")
@@ -101,7 +105,7 @@ def create_app() -> FastAPI:
             "status": "ok",
             "protocol_version": PROTOCOL_VERSION,
             "auth": auth_enabled(),
-            "strategy": miner_strategy(),
+            "strategy": strategy_name or miner_strategy(),
         }
 
     @app.post("/correct", response_model=CorrectionResponse)
@@ -110,6 +114,8 @@ def create_app() -> FastAPI:
         body = await request.body()
         try:
             challenge = CorrectionChallenge.model_validate_json(body)
+            if solver is not None:
+                return solver(challenge)
             return solve_challenge(challenge, strategy=miner_strategy())
         except ValidationError as exc:
             raise HTTPException(status_code=422, detail=exc.errors()) from exc

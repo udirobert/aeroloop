@@ -4,40 +4,65 @@ import json
 import pytest
 
 from aeroloop_subnet.forward_aggregate import aggregate_forward_scores
+from aeroloop_subnet.forward_proof import CHAIN_ANCHOR_KIND, PRETRUTH_KIND
+
+TIMING = {
+    "response_deadline": "2026-12-25T20:00:00+00:00",
+    "holdout_start": "2026-12-26T00:00:00+00:00",
+}
+IDENTITY = {"network": "test", "netuid": 778, "mechid": 0, "channel": 0, "hotkey": "validator"}
+CHAIN_TS = "2026-12-25T17:00:00+00:00"
 
 
 def write_score(root, name, round_id, miner_rows, anchor=True):
     round_dir = root / name
     round_dir.mkdir()
+    common = {
+        "round_id": round_id,
+        "timing": TIMING,
+        "subject": {"uid": "sc:1"},
+        "reference": {"station": "NLTEST"},
+    }
     pretruth = round_dir / "pretruth.json"
-    pretruth.write_text(json.dumps({"round_id": round_id, "frozen": True}) + "\n")
+    pretruth.write_text(json.dumps({"kind": PRETRUTH_KIND, **common}) + "\n")
     digest = hashlib.sha256(pretruth.read_bytes()).hexdigest()
     commitment = {
+        **IDENTITY,
+        "block": 123,
         "extrinsic_id": "123-0001",
-        "before_response_deadline": True,
-        "before_holdout_start": True,
-        "chain_timestamp": "2026-12-25T17:00:00+00:00",
+        "chain_timestamp": CHAIN_TS,
+        "before_response_deadline": anchor,
+        "before_holdout_start": anchor,
+        "readback_matches_pretruth_sha256": anchor,
     }
     anchor_doc = {
-        "kind": "aeroloop-forward-round-bittensor-channel-commitment-v1",
+        "kind": CHAIN_ANCHOR_KIND,
+        "status": "submitted",
+        **IDENTITY,
+        "round_id": round_id,
         "pretruth_sha256": digest,
         "readback_matches_pretruth_sha256": anchor,
-        "readback": {"data": "0x" + digest},
+        "readback": {"block": 123, "data": "0x" + digest},
+        "block_info": {
+            "number": 123,
+            "hash": "0xabc",
+            "timestamp": CHAIN_TS,
+            "extrinsics": ["Timestamp.set", "Commitments.set_commitment_to"],
+        },
         "timing_proof": {
+            **TIMING,
+            "chain_timestamp": CHAIN_TS,
             "before_response_deadline": anchor,
             "before_holdout_start": anchor,
         },
-        "submit_result": {"extrinsic_id": "123-0001"} if anchor else {},
+        "submit_result": {"success": True, "block_hash": "0xabc", "extrinsic_id": "123-0001"} if anchor else {},
     }
     (round_dir / "chain-anchor.json").write_text(json.dumps(anchor_doc) + "\n")
     evidence = {
         "kind": "aeroloop-subnet-round-evidence",
         "synthetic": False,
         "forward_round": {
-            "round_id": round_id,
-            "subject": {"uid": "sc:1"},
-            "reference": {"station": "NLTEST"},
-            "timing": {"holdout_start": "2026-12-26T00:00:00+00:00"},
+            **common,
             "commit_before_truth": True,
             "pretruth": {
                 "sha256": digest,

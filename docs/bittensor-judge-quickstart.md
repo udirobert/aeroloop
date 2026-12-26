@@ -90,18 +90,23 @@ on chain before both cutoff points.
 | `submission/forward-rounds-wave2/pm10-sc58553` | PM10 | `sc:58553` / `NL10937` | `a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8` | 10 | `8742063-0008` |
 | `submission/forward-rounds-wave2/pm10-sc83819` | PM10 | `sc:83819` / `NL50011` | `9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4` | 11 | `8742065-0007` |
 | `submission/forward-rounds-wave2/pm10-sc89661` | PM10 | `sc:89661` / `NL49680` | `d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741` | 12 | `8742067-0006` |
-| `submission/forward-rounds-wave2/pm25-sc58553` | PM25 | `sc:58553` / `NL10937` | `8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec` | 13 | block `8742073` |
+| `submission/forward-rounds-wave2/pm25-sc58553` | PM25 | `sc:58553` / `NL10937` | `8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec` | 13 | `8742073-0007` (recovered) |
 | `submission/forward-rounds-wave2/pm25-sc83819` | PM25 | `sc:83819` / `NL50011` | `5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f` | 14 | `8742081-0007` |
 | `submission/forward-rounds-wave2/pm25-sc89661` | PM25 | `sc:89661` / `NL49680` | `2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16` | 15 | `8742083-0006` |
 
 For `pm25-sc58553`, the first commitment transaction succeeded, but the
-immediate post-submit block-info read hit a transient endpoint timeout. The
-subsequent channel readback is preserved in `chain-anchor.json`, including
-inclusion block `8742073`, timestamp `2026-12-26T01:38:24+00:00`, and exact
-hash match; the original extrinsic id is therefore not recorded locally. That
-operational failure mode is now covered by a regression test and the anchor
-code records transient block-info failures without losing the commitment
-artifact.
+immediate post-submit block-info read hit a transient endpoint timeout, so the
+original extrinsic id was never recorded locally. The subsequent channel
+readback is preserved unchanged in `chain-anchor.json`, including inclusion
+block `8742073`, timestamp `2026-12-26T01:38:24+00:00`, and exact hash match.
+The extrinsic id was recovered **independently** afterwards: the block's
+extrinsics were scanned for the `Commitments.set_commitment_to` call whose
+decoded target matches the recorded netuid, mechanism, channel, hotkey and
+`Raw32` hash field, and its `Commitments.Commitment` +
+`System.ExtrinsicSuccess` events confirm it succeeded at index 7 — that is
+extrinsic `8742073-0007`. The recovery receipt lives in the separate
+`chain-recovery.json` artifact; the original evidence files are preserved
+byte-for-byte (`round.json` still records `extrinsic_id: null`).
 
 Wave 2 uses hourly Open-Meteo archive covariates at the RIVM reference-station
 coordinates. These weather fields are exogenous inputs, not measurements of the
@@ -122,6 +127,28 @@ btcli --network test --json query channel-commitment \
 The commitment data is the raw SHA-256 bytes of `pretruth.json`, hex encoded.
 Each round directory also contains `chain-anchor.json` with the submission or
 readback evidence, inclusion block timestamp, and boolean timing proof.
+
+The packaged verifier checks every round offline — file hashes, artifact
+kinds, timing proofs, exact extrinsic index inside the recorded block, and the
+recovery receipt where present:
+
+```bash
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.forward_proof \
+  ../submission/forward-rounds/*/round.json \
+  ../submission/forward-rounds-wave2/*/round.json
+```
+
+Each line prints the round id, its resolved extrinsic id, and whether the
+receipt was `submitted` or `recovered`. A read-only chain recheck — no keys,
+no wallet, no writes — replays the same evidence against live testnet block
+data:
+
+```bash
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.forward_proof \
+  --check-chain ../submission/forward-rounds-wave2/pm25-sc58553/round.json
+```
 
 A local consistency check across both waves:
 

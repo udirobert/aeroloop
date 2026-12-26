@@ -9,7 +9,6 @@ scale is larger.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,7 +16,7 @@ from typing import Any, Dict, List, Optional
 
 from .chain import set_weights_from_evidence, weights_by_uid
 from .chain_round import _exception_fields, _extrinsic_fields, _uid_map
-from .forward_round import CHAIN_ANCHOR_KIND
+from .forward_proof import verified_commitment
 from .validator_runner import load_miner_config, write_evidence
 
 AGGREGATE_KIND = "aeroloop-subnet-forward-aggregate-v1"
@@ -31,14 +30,6 @@ def _read_json(path: Path) -> Dict[str, Any]:
     return doc
 
 
-def _sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def _hex_no_prefix(value: Any) -> str:
-    return str(value or "").lower().removeprefix("0x")
-
-
 def validate_forward_score(round_dir: str | Path, evidence: Dict[str, Any]) -> List[str]:
     """Return integrity errors for one scored forward-round evidence bundle."""
     errors: List[str] = []
@@ -50,42 +41,10 @@ def validate_forward_score(round_dir: str | Path, evidence: Dict[str, Any]) -> L
     if not anchor.get("extrinsic_id"):
         errors.append("missing Bittensor channel-commitment extrinsic")
 
-    pretruth_file = Path(round_dir) / "pretruth.json"
-    pretruth_digest = None
-    if not pretruth_file.exists():
-        errors.append("pretruth.json is missing")
-    else:
-        pretruth_digest = _sha256_file(pretruth_file)
-        if pretruth_digest != pretruth.get("sha256"):
-            errors.append("pretruth.json hash differs from scored evidence")
-
-    anchor_file = Path(round_dir) / "chain-anchor.json"
-    if not anchor_file.exists():
-        errors.append("chain-anchor.json is missing")
-    elif pretruth_digest:
-        try:
-            artifact = _read_json(anchor_file)
-        except (OSError, json.JSONDecodeError, ValueError) as exc:
-            errors.append(f"chain-anchor.json is unreadable: {exc}")
-            return errors
-        if artifact.get("kind") != CHAIN_ANCHOR_KIND:
-            errors.append("chain-anchor.json has an unexpected kind")
-        if artifact.get("pretruth_sha256") != pretruth_digest:
-            errors.append("chain-anchor.json hash differs from pretruth.json")
-        if artifact.get("readback_matches_pretruth_sha256") is not True:
-            errors.append("chain commitment readback does not match pretruth.json")
-        if _hex_no_prefix((artifact.get("readback") or {}).get("data")) != pretruth_digest:
-            errors.append("chain commitment readback data differs from pretruth.json sha256")
-        timing = artifact.get("timing_proof") or {}
-        if timing.get("before_response_deadline") is not True:
-            errors.append("channel commitment is not proven before the response deadline")
-        if timing.get("before_holdout_start") is not True:
-            errors.append("channel commitment is not proven before the holdout start")
-        artifact_extrinsic = (artifact.get("submit_result") or {}).get("extrinsic_id")
-        if not artifact_extrinsic:
-            errors.append("chain-anchor.json is missing its submission extrinsic")
-        elif anchor.get("extrinsic_id") and anchor.get("extrinsic_id") != artifact_extrinsic:
-            errors.append("scored evidence and chain-anchor.json name different commitment extrinsics")
+    try:
+        verified_commitment(round_dir, forward)
+    except (OSError, ValueError) as exc:
+        errors.append(str(exc))
     return errors
 
 

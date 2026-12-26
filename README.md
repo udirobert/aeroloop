@@ -111,7 +111,9 @@ Current testnet proof:
 The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
 replaced with the stable Fly.io deployment above. The shortest judge-oriented
 verification path is
-[`docs/bittensor-judge-quickstart.md`](docs/bittensor-judge-quickstart.md).
+[`docs/bittensor-judge-quickstart.md`](docs/bittensor-judge-quickstart.md), and
+[`docs/bittensor-miner-quickstart.md`](docs/bittensor-miner-quickstart.md) shows
+how to run an independent miner from a fresh clone.
 Details, exact public keys, transaction table, limitations, and the pre-existing
 vs new-work disclosure are in
 [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).

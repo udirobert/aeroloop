@@ -613,7 +613,6 @@ cd backend
   --round-dir ../submission/forward-rounds/round3f-sc58553 \
   --round-dir ../submission/forward-rounds/round4f-sc93588 \
   --miners ../submission/forward-rounds/miners-wave1.json \
-  --set-weights --netuid 778 \
   --out ../submission/forward-rounds/aggregate-2026-12-26.json \
   --report-out ../submission/forward-rounds/aggregate-2026-12-26.report.json \
   --max-attempts 8 --retry-delay-seconds 1800
@@ -623,7 +622,10 @@ cd backend
 retries while the sensor/reference archives are still unpublished, refuses to
 aggregate an incomplete wave, and only then calls the aggregate validator. If
 aggregation fails, the retry report preserves which rounds scored rather than
-hiding the operational state behind a generic exception.
+hiding the operational state behind a generic exception. These commands are
+local-only by default; adding `--set-weights --netuid 778` submits the
+aggregate weight vector to testnet and is a separate, explicitly
+operator-approved chain action, not part of the scoring pass.
 
 The equivalent wave-2 command uses all three registered miners and writes
 separate artifacts:
@@ -638,7 +640,6 @@ cd backend
   --round-dir ../submission/forward-rounds-wave2/pm25-sc83819 \
   --round-dir ../submission/forward-rounds-wave2/pm25-sc89661 \
   --miners ../submission/forward-rounds-wave2/miners-wave2.json \
-  --set-weights --netuid 778 \
   --out ../submission/forward-rounds-wave2/aggregate-2026-12-27.json \
   --report-out ../submission/forward-rounds-wave2/aggregate-2026-12-27.report.json \
   --max-attempts 8 --retry-delay-seconds 1800
@@ -724,7 +725,7 @@ the tune split that those terms generalise.
 | `pm10-sc58553` | PM10 | `sc:58553` / `NL10937` | `a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8` | 10 | `8742063-0008` |
 | `pm10-sc83819` | PM10 | `sc:83819` / `NL50011` | `9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4` | 11 | `8742065-0007` |
 | `pm10-sc89661` | PM10 | `sc:89661` / `NL49680` | `d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741` | 12 | `8742067-0006` |
-| `pm25-sc58553` | PM25 | `sc:58553` / `NL10937` | `8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec` | 13 | block `8742073` |
+| `pm25-sc58553` | PM25 | `sc:58553` / `NL10937` | `8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec` | 13 | `8742073-0007` (recovered) |
 | `pm25-sc83819` | PM25 | `sc:83819` / `NL50011` | `5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f` | 14 | `8742081-0007` |
 | `pm25-sc89661` | PM25 | `sc:89661` / `NL49680` | `2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16` | 15 | `8742083-0006` |
 
@@ -733,14 +734,23 @@ Every anchor readback matches the exact SHA-256 of the corresponding immutable
 deadline and holdout start. For `pm25-sc58553`, the first submission succeeded
 but the immediate post-submit block-info read hit a transient endpoint timeout;
 the later readback artifact therefore records the inclusion block and exact
-hash but not the original extrinsic id. The anchor implementation now treats
+hash but not the original extrinsic id. The extrinsic id was later recovered
+independently: scanning block `8742073` for the `Commitments.set_commitment_to`
+call whose decoded target matches the recorded netuid, mechanism, channel,
+hotkey and `Raw32` hash, confirmed by `Commitments.Commitment` and
+`System.ExtrinsicSuccess` events at index 7, yields `8742073-0007`. That
+receipt is stored separately in `chain-recovery.json`; the original
+`chain-anchor.json`, `pretruth.json` and `round.json` artifacts are preserved
+byte-for-byte (`round.json` still records `extrinsic_id: null`). The anchor
+implementation now treats
 that block-info lookup as retryable operational metadata rather than losing the
 commitment artifact, with a regression test.
 
 `submission/forward-rounds-wave2/wave-manifest.json` summarises the wave,
 including miner identities, timing, channels, hashes and the operational caveat
-above. This wave is also unscored until the 2026-12-27 archives are available;
-it must not be represented as accuracy evidence yet.
+above. Wave 2 remains unscored pending delayed-truth scoring against the
+published 2026-12-27 archives; it must not be represented as accuracy evidence
+yet.
 
 ### Adversarial incentive matrix
 

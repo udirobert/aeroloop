@@ -29,6 +29,7 @@ from sensors import sensor_community as sc
 from .chain import set_weights_from_evidence, weights_by_uid
 from .chain_round import _exception_fields, _extrinsic_fields, _uid_map
 from .client import query_miners
+from .forward_proof import CHAIN_ANCHOR_KIND, PRETRUTH_KIND, parse_time, verified_commitment
 from .protocol import (
     PROTOCOL_VERSION,
     CorrectionChallenge,
@@ -42,8 +43,6 @@ from .validator import evaluate_round
 from .validator_runner import header_factories_from_wallet, load_miner_config, write_evidence
 
 ROUND_KIND = "aeroloop-subnet-forward-round-v1"
-PRETRUTH_KIND = "aeroloop-subnet-forward-round-pretruth-v1"
-CHAIN_ANCHOR_KIND = "aeroloop-forward-round-bittensor-channel-commitment-v1"
 DEFAULT_SUBJECT_UID = "sc:89661"
 DEFAULT_SUBJECT_TYPE = "sds011"
 DEFAULT_REFERENCE_STATION = "NL49680"
@@ -61,13 +60,6 @@ def utcnow() -> datetime:
 
 def iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).isoformat()
-
-
-def parse_time(value: str) -> datetime:
-    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    if dt.tzinfo is None:
-        raise ValueError(f"timestamp must include a timezone: {value}")
-    return dt.astimezone(timezone.utc)
 
 
 def source_hour_to_iso(value: str) -> str:
@@ -875,6 +867,9 @@ async def score_round_async(
     if now <= parse_time(timing["holdout_end"]):
         raise ValueError("scoring window has not finished yet")
 
+    pretruth = dict(state["pretruth"])
+    if "bittensor_channel_commitment" in pretruth or set_weights:
+        pretruth["bittensor_channel_commitment"] = verified_commitment(round_dir, state)
     pretruth_doc = _read_json(pretruth_path(round_dir))
     state["pretruth_responses"] = pretruth_doc["responses"]
     holdout = await _fetch_holdout_for_state(state)
@@ -896,7 +891,7 @@ async def score_round_async(
         "subject": state["subject"],
         "reference": state["reference"],
         "timing": timing,
-        "pretruth": state["pretruth"],
+        "pretruth": pretruth,
         "holdout_source": {
             "row_count": len(holdout),
             "expected_hours": expected_hours(holdout_start, holdout_end),
@@ -905,7 +900,7 @@ async def score_round_async(
         },
         "commit_before_truth": True,
     }
-    anchor = state.get("pretruth", {}).get("bittensor_channel_commitment") or {}
+    anchor = pretruth.get("bittensor_channel_commitment") or {}
     anchor_note = (
         "the pretruth.json SHA-256 is published as a Bittensor channel commitment in "
         f"extrinsic {anchor.get('extrinsic_id')} at chain timestamp {anchor.get('chain_timestamp')}"

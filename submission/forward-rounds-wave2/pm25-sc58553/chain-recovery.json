@@ -1,0 +1,28 @@
+{
+  "block_hash": "0x8dae9c6f2927d793b67366f9cf464c59d5a7ec0cc80dea4f9e31bfb39d65a853",
+  "block_number": 8742073,
+  "call": "Commitments.set_commitment_to",
+  "chain_timestamp": "2026-12-26T01:38:24+00:00",
+  "events": [
+    "Commitments.Commitment",
+    "System.ExtrinsicSuccess"
+  ],
+  "extrinsic_id": "8742073-0007",
+  "extrinsic_index": 7,
+  "kind": "aeroloop-forward-round-bittensor-recovery-v1",
+  "network": "test",
+  "round_id": "fw2-pm25-sc58553-nl10937-2026-12-27",
+  "target": {
+    "channel": 13,
+    "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+    "info": {
+      "fields": [
+        {
+          "Raw32": "0x8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec"
+        }
+      ]
+    },
+    "mecid": 0,
+    "netuid": 778
+  }
+}
