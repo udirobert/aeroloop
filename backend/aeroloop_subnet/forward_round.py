@@ -98,8 +98,9 @@ async def fetch_pair_rows(
     end: datetime,
 ) -> List[Dict[str, Any]]:
     """Fetch aligned hourly measured subject/reference rows for [start, end]."""
-    if species != "PM25":
-        raise ValueError("forward rounds currently support PM25 because the correction model uses pm25_subject")
+    if species not in {"PM25", "PM10"}:
+        raise ValueError("forward rounds support PM25 and PM10")
+    measurement_field = "pm25_subject" if species == "PM25" else "pm10_subject"
     sensor_id = int(subject_uid.split(":", 1)[1])
     sensor_rows = await asyncio.to_thread(
         sc.fetch_sensor_history,
@@ -121,7 +122,7 @@ async def fetch_pair_rows(
             "station_id": subject_uid,
             "timestamp": timestamp,
             "inputs": {
-                "pm25_subject": subject[timestamp],
+                measurement_field: subject[timestamp],
                 "humidity": 50.0,
                 "wind_speed": 5.0,
                 "precipitation": 0.0,
@@ -147,6 +148,14 @@ def build_forward_challenge(
 ) -> CorrectionChallenge:
     if len(rows) < 6:
         raise ValueError(f"need at least 6 aligned tune rows, got {len(rows)}")
+    measurement_field = "pm25_subject" if species == "PM25" else "pm10_subject"
+    wrong_field = "pm10_subject" if species == "PM25" else "pm25_subject"
+    for row in rows:
+        inputs = row.get("inputs") or {}
+        if measurement_field not in inputs:
+            raise ValueError(f"{species} forward rows must contain {measurement_field}")
+        if wrong_field in inputs:
+            raise ValueError(f"{species} forward rows must not mix in {wrong_field}")
     return CorrectionChallenge(
         protocol_version=PROTOCOL_VERSION,
         challenge_id=round_id,
@@ -858,7 +867,7 @@ def _add_open_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--subject-uid", default=DEFAULT_SUBJECT_UID)
     parser.add_argument("--subject-type", default=DEFAULT_SUBJECT_TYPE)
     parser.add_argument("--reference-station", default=DEFAULT_REFERENCE_STATION)
-    parser.add_argument("--species", default="PM25", choices=["PM25"])
+    parser.add_argument("--species", default="PM25", choices=["PM25", "PM10"])
     parser.add_argument("--tune-start", required=True)
     parser.add_argument("--tune-end", required=True)
     parser.add_argument("--response-deadline", required=True)

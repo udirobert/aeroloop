@@ -73,3 +73,11 @@ def test_ols_heuristic_uses_incumbent_coefs():
 def test_prompt_mentions_scale():
     assert "scale" in agent.SYSTEM_PROMPT
     assert "scale*pm25_model" in agent.SYSTEM_PROMPT
+
+
+def test_subject_measurement_supports_pm10_rows():
+    feats = {"pm10_subject": 20.0, "humidity": 50.0, "wind_speed": 5.0, "precipitation": 0.0}
+    params = {"scale": 0.5, "humidity_coef": 0.0, "wind_coef": 0.0, "precip_coef": 0.0, "bias": 2.0}
+
+    assert prediction.improved_v2(feats, params) == 12.0
+    assert prediction.subject_measurement(feats) == 20.0

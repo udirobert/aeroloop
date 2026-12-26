@@ -532,6 +532,13 @@ neurons back from chain and shows both configured URLs match the axon metadata
 published in blocks `8738908` and `8738910`, before response collection. New
 collections can enforce this before fan-out with `collect --verify-chain-axons`.
 
+The forward-round implementation now supports both `pm25_subject` and
+`pm10_subject` measurement keys and rejects mixed-species input rows. The wave
+above remains PM2.5 because it was frozen before that support landed; a later
+wave should include PM10 explicitly because construction/demolition dust
+monitoring is the first buyer wedge. Weather inputs remain neutral placeholders
+until aligned weather series are added to the round builder.
+
 The important evidence is timing plus immutability. Each chain commitment is
 the raw SHA-256 bytes of that round's `pretruth.json`; every inclusion block is
 before both the response deadline and the start of the scoring window. That

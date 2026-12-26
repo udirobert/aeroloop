@@ -19,19 +19,28 @@ def baseline_v1(features: Dict[str, Any]) -> float:
     return round(float(pm) * correction, 2)
 
 
+def subject_measurement(features: Dict[str, Any]) -> Any:
+    """Measured subject series being corrected, or its backwards-compatible model input."""
+    for key in ("pm25_subject", "pm10_subject", "pm25_model", "pm10_model"):
+        if features.get(key) is not None:
+            return features.get(key)
+    return None
+
+
 def subject_pm25(features: Dict[str, Any]) -> Any:
-    """PM2.5 series being corrected: measured sensor subject or model estimate."""
-    return features.get("pm25_subject", features.get("pm25_model"))
+    """Backwards-compatible name for the single-species subject measurement helper."""
+    return subject_measurement(features)
 
 
 def improved_v2(features: Dict[str, Any], params: Dict[str, Any]) -> float:
-    """v2: scale*subject PM2.5 + weather + bias correction.
+    """v2: scale*subject measurement + weather + bias correction.
 
-    pred = scale*pm25_subject + humidity_coef*(humidity-50)
+    pred = scale*subject + humidity_coef*(humidity-50)
          + wind_coef*(wind-5) + precip_coef*precipitation + bias
 
-    `pm25_model` remains the backwards-compatible key for modelled input;
-    `pm25_subject` is used when the subject is a measured sensor series.
+    `pm25_model` remains the backwards-compatible key for modelled input.
+    Measured subject rows use `pm25_subject` or `pm10_subject`; a challenge
+    contains only one species, so the helper does not mix measurements.
     """
     pm = subject_pm25(features)
     if pm is None:

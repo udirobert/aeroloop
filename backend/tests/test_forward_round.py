@@ -93,6 +93,30 @@ def test_fetch_pair_rows_intersects_hourly_measurement_series(monkeypatch):
     assert rows[0]["inputs"]["weather_fields_note"].startswith("neutral placeholders")
 
 
+def test_fetch_pair_rows_uses_pm10_subject_key_for_pm10_rounds(monkeypatch):
+    def fake_sensor_history(sensor_id, sensor_type, start, end):
+        return [
+            {"uid": "sc:1", "timestamp": "2026-01-01 00:00:00", "species": "PM10", "value": 30.0, "flags": {}},
+        ]
+
+    async def fake_reference(number, formula, start, end, client=None):
+        assert formula == "PM10"
+        return {"2026-01-01 00:00:00": 33.0}
+
+    monkeypatch.setattr(fr.sc, "fetch_sensor_history", fake_sensor_history)
+    monkeypatch.setattr(fr.lm, "fetch_measurements", fake_reference)
+
+    rows = asyncio.run(fr.fetch_pair_rows(
+        "sc:1", "sds011", "NLTEST", "PM10",
+        datetime(2026, 1, 1, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, tzinfo=timezone.utc),
+    ))
+
+    assert rows[0]["inputs"]["pm10_subject"] == 30.0
+    assert "pm25_subject" not in rows[0]["inputs"]
+    assert rows[0]["actual"] == 33.0
+
+
 def test_open_round_contains_only_pre_cutoff_tune_rows(tmp_path, monkeypatch):
     state = asyncio.run(open_fixture_round(tmp_path, monkeypatch))
 
@@ -264,3 +288,22 @@ def test_chain_axon_validation_matches_configured_urls_to_neuron_metadata(monkey
     miners[1]["url"] = "http://4.tcp.eu.ngrok.io:28743"
     with pytest.raises(ValueError, match="does not match chain axon"):
         fr.validate_miners_match_chain_axons(miners, netuid=778)
+
+
+def test_build_forward_challenge_rejects_mixed_species_subject_keys():
+    rows = measured_rows(datetime(2026, 1, 1, tzinfo=timezone.utc), 6)
+    rows[0]["inputs"]["pm10_subject"] = 99.0
+
+    try:
+        fr.build_forward_challenge(
+            rows,
+            round_id="mixed",
+            created_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+            species="PM25",
+            subject_uid="sc:1",
+            reference_station="NLTEST",
+        )
+    except ValueError as exc:
+        assert "must not mix" in str(exc)
+    else:
+        raise AssertionError("mixed species subject keys should be rejected")
