@@ -390,6 +390,6 @@ def test_fixture_document_is_explicitly_synthetic():
 def test_robust_miner_uses_huber_strategy():
     challenge, _holdout = build_challenge()
     response = solve_challenge(challenge, strategy="robust")
-    assert response.model == "deterministic-robust-huber-v1"
+    assert response.model == "deterministic-adaptive-robust-weather-v1"
     assert response.challenge_id == challenge.challenge_id
     assert set(response.params) >= {"scale", "bias"}

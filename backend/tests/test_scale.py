@@ -103,3 +103,82 @@ def test_robust_heuristic_downweights_sparse_outlier():
     assert robust["scale"] == pytest.approx(1.5, abs=0.03)
     assert robust["bias"] == pytest.approx(3.0, abs=0.5)
     assert abs(ordinary["bias"] - 3.0) > abs(robust["bias"] - 3.0)
+
+
+def test_robust_weather_recovers_scale_weather_coefficients_and_bias():
+    current = {"scale": 1.0, "humidity_coef": 0.0, "wind_coef": 0.0,
+               "precip_coef": 0.0, "bias": 0.0}
+    import random
+
+    rng = random.Random(7)
+    errs = []
+    for i in range(96):
+        pm = rng.uniform(5.0, 35.0)
+        humidity = rng.uniform(35.0, 95.0)
+        wind = rng.uniform(0.5, 25.0)
+        precip = rng.choice([0.0, 0.0, 0.0, 0.2, 0.8, 1.5])
+        actual = 1.2 * pm - 0.05 * (humidity - 50.0) - 0.2 * (wind - 5.0) + 0.5 * precip + 2.0
+        if i == 30:
+            actual += 60.0
+        feats = {"pm25_subject": pm, "humidity": humidity, "wind_speed": wind, "precipitation": precip}
+        errs.append({"station_id": "s", "timestamp": str(i), "inputs": feats,
+                     "predicted": 0.0, "actual": actual, "error": 0.0})
+
+    fitted = agent.robust_weather_params(current, errs)
+
+    assert fitted["scale"] == pytest.approx(1.2, abs=0.04)
+    assert fitted["humidity_coef"] == pytest.approx(-0.05, abs=0.02)
+    assert fitted["wind_coef"] == pytest.approx(-0.2, abs=0.03)
+    assert fitted["precip_coef"] == pytest.approx(0.5, abs=0.15)
+    base = agent.robust_heuristic_params(current, errs)
+    fitted_mae = sum(
+        abs(prediction.predict("v2-improved", row["inputs"], fitted) - row["actual"])
+        for row in errs
+    ) / len(errs)
+    base_mae = sum(
+        abs(prediction.predict("v2-improved", row["inputs"], base) - row["actual"])
+        for row in errs
+    ) / len(errs)
+    assert fitted_mae < base_mae * 0.5
+
+
+def test_robust_weather_falls_back_when_weather_is_constant():
+    current = {"scale": 1.0, "humidity_coef": 0.0, "wind_coef": 0.0,
+               "precip_coef": 0.0, "bias": 0.0}
+    errs = []
+    for i in range(24):
+        pm = 8.0 + i
+        feats = {"pm25_subject": pm, "humidity": 50.0, "wind_speed": 5.0, "precipitation": 0.0}
+        errs.append({"station_id": "s", "timestamp": str(i), "inputs": feats,
+                     "predicted": 0.0, "actual": 1.5 * pm + 3.0, "error": 0.0})
+
+    fitted = agent.robust_weather_params(current, errs)
+
+    assert fitted["scale"] == pytest.approx(1.5, abs=0.01)
+    assert fitted["bias"] == pytest.approx(3.0, abs=0.01)
+    assert fitted["humidity_coef"] == 0.0
+
+
+def test_adaptive_robust_weather_returns_valid_deterministic_params():
+    import random
+
+    current = {"scale": 1.0, "humidity_coef": 0.0, "wind_coef": 0.0,
+               "precip_coef": 0.0, "bias": 0.0}
+    rng = random.Random(11)
+    errs = []
+    for i in range(72):
+        pm = rng.uniform(5.0, 35.0)
+        humidity = rng.uniform(35.0, 95.0)
+        wind = rng.uniform(0.5, 25.0)
+        precip = rng.choice([0.0, 0.2, 0.8, 1.5])
+        actual = 1.2 * pm - 0.05 * (humidity - 50.0) - 0.2 * (wind - 5.0) + 0.5 * precip + 2.0
+        feats = {"pm25_subject": pm, "humidity": humidity, "wind_speed": wind, "precipitation": precip}
+        errs.append({"station_id": "s", "timestamp": f"2026-01-01T{i:02d}:00:00+00:00", "inputs": feats,
+                     "predicted": 0.0, "actual": actual, "error": 0.0})
+
+    first = agent.adaptive_robust_weather_params(current, errs)
+    second = agent.adaptive_robust_weather_params(current, list(reversed(errs)))
+
+    assert first == second
+    assert set(first) == {"scale", "humidity_coef", "wind_coef", "precip_coef", "bias"}
+    assert 0.5 <= first["scale"] <= 3.0

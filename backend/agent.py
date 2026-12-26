@@ -490,6 +490,166 @@ def robust_heuristic_params(
     return _clamp(new)
 
 
+def _solve_linear_system(matrix: List[List[float]], rhs: List[float]) -> List[float]:
+    """Small dense linear solver with partial pivoting, avoiding a numpy dependency."""
+    n = len(rhs)
+    rows = [list(matrix[i]) + [rhs[i]] for i in range(n)]
+    for col in range(n):
+        pivot = max(range(col, n), key=lambda row: abs(rows[row][col]))
+        if abs(rows[pivot][col]) < 1e-12:
+            raise ValueError("singular linear system")
+        rows[col], rows[pivot] = rows[pivot], rows[col]
+        pivot_value = rows[col][col]
+        for row in range(col + 1, n):
+            factor = rows[row][col] / pivot_value
+            for k in range(col, n + 1):
+                rows[row][k] -= factor * rows[col][k]
+    out = [0.0] * n
+    for row in range(n - 1, -1, -1):
+        remainder = sum(rows[row][k] * out[k] for k in range(row + 1, n))
+        out[row] = (rows[row][n] - remainder) / rows[row][row]
+    return out
+
+
+def robust_weather_params(
+    current: Dict[str, Any],
+    tune_errors: List[Dict[str, Any]],
+    iterations: int = 8,
+) -> Dict[str, float]:
+    """Huber-reweighted multivariate fit of scale, weather coefficients and bias.
+
+    This remains deterministic and tune-only. If weather covariates are constant
+    placeholders, or the multivariate system is degenerate, it falls back to the
+    scale/bias-only robust fit used by `robust_heuristic_params`.
+    """
+    rows: List[List[float]] = []
+    ys: List[float] = []
+    for e in tune_errors:
+        feats = e.get("inputs") or {}
+        pm = prediction.subject_pm25(feats)
+        if pm is None:
+            continue
+        rows.append([
+            float(pm),
+            float(feats.get("humidity") or 50.0) - 50.0,
+            float(feats.get("wind_speed") or 5.0) - 5.0,
+            float(feats.get("precipitation") or 0.0),
+            1.0,
+        ])
+        ys.append(float(e["actual"]))
+    if len(rows) < 8:
+        return robust_heuristic_params(current, tune_errors, iterations=iterations)
+    weather_columns = [column for column in zip(*rows)][1:4]
+    if not any(max(column) - min(column) > 1e-9 for column in weather_columns):
+        return robust_heuristic_params(current, tune_errors, iterations=iterations)
+
+    def median(values: List[float]) -> float:
+        ordered = sorted(values)
+        middle = len(ordered) // 2
+        if len(ordered) % 2:
+            return ordered[middle]
+        return (ordered[middle - 1] + ordered[middle]) / 2.0
+
+    def weighted_fit(weights: List[float]) -> List[float]:
+        size = 5
+        matrix = [[0.0] * size for _ in range(size)]
+        rhs = [0.0] * size
+        for weight, features, actual in zip(weights, rows, ys):
+            for i in range(size):
+                rhs[i] += weight * features[i] * actual
+                for j in range(size):
+                    matrix[i][j] += weight * features[i] * features[j]
+        # Ridge toward the incumbent keeps rare but nearly collinear weather
+        # covariates stable and makes large intercept/scale trade-offs explicit.
+        prior = [
+            float(current.get("scale", 1.0)),
+            float(current.get("humidity_coef", 0.0)),
+            float(current.get("wind_coef", 0.0)),
+            float(current.get("precip_coef", 0.0)),
+            float(current.get("bias", 0.0)),
+        ]
+        ridge = 5.0
+        for i in range(size):
+            matrix[i][i] += ridge
+            rhs[i] += ridge * prior[i]
+        return _solve_linear_system(matrix, rhs)
+
+    weights = [1.0] * len(rows)
+    coefs = weighted_fit(weights)
+    try:
+        for _ in range(max(1, iterations)):
+            residuals = [
+                actual - sum(coef * value for coef, value in zip(coefs, features))
+                for features, actual in zip(rows, ys)
+            ]
+            centre = median(residuals)
+            mad = median(abs(residual - centre) for residual in residuals)
+            width = max(1.345 * 1.4826 * mad, 1e-6)
+            weights = []
+            for residual in residuals:
+                distance = abs(residual - centre)
+                weights.append(1.0 if distance <= width else width / distance)
+            coefs = weighted_fit(weights)
+    except (ValueError, ZeroDivisionError):
+        return robust_heuristic_params(current, tune_errors, iterations=iterations)
+
+    new = dict(current)
+    new.update({
+        "scale": coefs[0],
+        "humidity_coef": coefs[1],
+        "wind_coef": coefs[2],
+        "precip_coef": coefs[3],
+        "bias": coefs[4],
+    })
+    return _clamp(new)
+
+
+def adaptive_robust_weather_params(
+    current: Dict[str, Any],
+    tune_errors: List[Dict[str, Any]],
+) -> Dict[str, float]:
+    """Tune-only adaptive robust fit with internal chronological validation.
+
+    The miner first fits scale/bias-only and weather-aware robust candidates on
+    the earlier part of the tune split. It then chooses how much of the
+    weather-aware correction to use on the later part of the same tune split.
+    Only after that interpolation weight is selected does it refit both
+    candidates on all tune rows. Future holdout data is never used.
+    """
+    ordered = sorted(tune_errors, key=lambda row: row.get("timestamp", ""))
+    if len(ordered) < 24:
+        return robust_heuristic_params(current, tune_errors)
+    cut = max(8, int(len(ordered) * 2 / 3))
+    if len(ordered) - cut < 6:
+        return robust_heuristic_params(current, tune_errors)
+    train = ordered[:cut]
+    validation = ordered[cut:]
+
+    def interpolate(base: Dict[str, float], full: Dict[str, float], alpha: float) -> Dict[str, float]:
+        return _clamp({key: base[key] + (full[key] - base[key]) * alpha for key in base})
+
+    def validation_mae(params: Dict[str, float]) -> float:
+        total = 0.0
+        for row in validation:
+            predicted = prediction.predict("v2-improved", row["inputs"], params)
+            total += abs(predicted - row["actual"])
+        return total / max(1, len(validation))
+
+    base_train = robust_heuristic_params(current, train)
+    full_train = robust_weather_params(current, train)
+    candidates = [0.0, 0.25, 0.5, 0.75, 1.0]
+    scores = [
+        (validation_mae(interpolate(base_train, full_train, alpha)), alpha)
+        for alpha in candidates
+    ]
+    # Ties prefer the smaller alpha: weather terms must earn their complexity.
+    alpha = min(scores, key=lambda item: (round(item[0], 9), item[1]))[1]
+
+    base = robust_heuristic_params(current, ordered)
+    full = robust_weather_params(current, ordered)
+    return interpolate(base, full, alpha)
+
+
 def _split(matched: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Chronological split: tune on the past, hold out the future."""
     ordered = sorted(matched, key=lambda m: m["timestamp"])

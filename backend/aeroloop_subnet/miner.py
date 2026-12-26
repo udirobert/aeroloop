@@ -31,8 +31,8 @@ def solve_challenge(
         }
         model = "deterministic-conservative-interpolation-v1"
     elif strategy == "robust":
-        params = agent.robust_heuristic_params(challenge.incumbent_params, tune_errors)
-        model = "deterministic-robust-huber-v1"
+        params = agent.adaptive_robust_weather_params(challenge.incumbent_params, tune_errors)
+        model = "deterministic-adaptive-robust-weather-v1"
     elif strategy != "heuristic":
         raise ValueError(f"unsupported miner strategy {strategy!r}")
     analysis = agent._fallback_analysis(tune_errors)
