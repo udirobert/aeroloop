@@ -6,6 +6,44 @@ frozen plans**: it never opens rounds, never collects responses, never signs
 anything, and never touches the chain. Collection, signing and weight
 submission stay separate, manual, operator-approved steps.
 
+## GitHub Actions pilot (alternative to a Linux host)
+
+Use exactly one scheduler. Do not install the systemd timer or cron as well.
+The `Frozen wave review` workflow is for `udirobert/aeroloop` on `main` only.
+It checks out `0f35437e014ee53260f10a0b0f0556da1d5f9ff3` so later work cannot
+silently change the pilot inputs. Standard Linux runner, read-only Actions and
+contents permissions, no wallet, SDK, repository writes, or deployment.
+**The artifacts and logs are public**: scores, errors and unsigned proposals
+are review material, not submitted weights. Artifacts expire after 30 days.
+Only use this option if public staging is approved.
+
+The one-time manual dispatch on 26 December 2026 UTC establishes a checkpoint
+before any holdout closes. Scheduled attempts are at :17 past 00, 01, 02, 04,
+07, 11, 16 and 21 UTC on 27–29 December. Actual start times depend on runner
+availability; GitHub can delay or drop a trigger. No scoring outside
+26–29 December 2026. The internal retry delay is a minimum, not a polling
+interval. Each tick restores the most recent pilot artifact only after
+checking workflow origin, branch and checksum. Missing checkpoints after
+bootstrap require manual review. Inspect the latest successful upload even if
+its job needs manual review. Disable the workflow once both waves are
+terminal, and download the last artifact to a new private review folder before
+expiry. A changed runner checkout path will require manual review because
+source paths are pinned in database fingerprints.
+
+Activation is a **separate approved push plus manual dispatch** — this document
+only describes the option; nothing is live until the operator approves it.
+
+### Operator inspection (GitHub Actions)
+
+```bash
+gh run list --workflow frozen-waves.yml --repo udirobert/aeroloop
+gh run download "$RUN_ID" --repo udirobert/aeroloop --name pilot-778-dec-2026 --dir data/review/"$RUN_ID"
+(cd data/review/"$RUN_ID" && shasum -a 256 -c waves.sha256)
+```
+
+Then read `status.json` (per-wave status, attempts, last error, next action)
+and the `review/wave-*/` exports inside the downloaded directory.
+
 ## What the scheduler does
 
 `aeroloop_subnet.validator_scheduler` reads a plan file
@@ -23,9 +61,9 @@ proof, roster, timing, weather, pin). Once the holdout window has closed it
 runs one isolated scoring attempt **on temporary copies** — source bundles are
 never written to. Results land in a dedicated SQLite file.
 
-> **Note:** the scheduler is not running anywhere yet — no cron is active. It
-> needs a source checkout that includes `submission/` (the frozen bundles it
-> reads); the default Fly image is not a scheduler host.
+> **Note:** the presence of workflow or timer files does not prove activation.
+> Check the latest Actions run or the host's timer and journal. Both require
+> the frozen bundles under `submission/`; the default Fly image omits them.
 
 ### Statuses
 

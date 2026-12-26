@@ -1,0 +1,107 @@
+name: Frozen wave review
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Spread the eight attempts across the archive publication day.
+    - cron: '17 0,1,2,4,7,11,16,21 27,28,29 12 *'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: frozen-wave-review-2026
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.repository == 'udirobert/aeroloop' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ARTIFACT: pilot-778-dec-2026
+    steps:
+      - name: Restrict execution to this pilot
+        id: window
+        run: |
+          echo "STATE=$RUNNER_TEMP/pilot-state" >> "$GITHUB_ENV"
+          case "$(date -u +%F)" in
+            2026-12-2[6-9]) echo 'active=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'Outside the December 2026 pilot window.' ;;
+          esac
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: 0f35437e014ee53260f10a0b0f0556da1d5f9ff3
+          persist-credentials: false
+          sparse-checkout: |
+            backend
+            submission/forward-rounds
+            submission/forward-rounds-wave2
+
+      - name: Restore only a checkpoint from this workflow on main
+        if: steps.window.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$STATE"
+          api="repos/$GITHUB_REPOSITORY/actions"
+          latest=$(gh api "$api/artifacts?name=$ARTIFACT&per_page=100" | jq -ce '.artifacts | max_by(.id) // {}')
+          if [[ "$latest" == '{}' ]]; then
+            # A missing checkpoint must never silently restart an experiment.
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$(date -u +%F)" == 2026-12-26 ]] ||
+              { echo 'Missing pilot checkpoint; operator review required.'; exit 1; }
+          else
+            run=$(jq -er '.workflow_run.id' <<< "$latest")
+            gh api "$api/runs/$run" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repo and .head_branch == "main" and
+              .path == ".github/workflows/frozen-waves.yml" and
+              (.event == "schedule" or .event == "workflow_dispatch")'
+            prior="$RUNNER_TEMP/previous"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$prior"
+            (cd "$prior" && sha256sum --check waves.sha256)
+            cp "$prior/waves.db" "$STATE/waves.db"
+            test -s "$STATE/waves.db"
+          fi
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.window.outputs.active == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Run one wallet-free tick
+        if: steps.window.outputs.active == 'true'
+        id: tick
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check -r requirements-scheduler.txt
+          runner=(python -m aeroloop_subnet.validator_scheduler)
+          rc=0
+          "${runner[@]}" --tick --db "$STATE/waves.db" || rc=$?
+          "${runner[@]}" --status --db "$STATE/waves.db" > "$STATE/status.json" || rc=$?
+          jq -e '.waves | map(.id) | sort == ["wave-1","wave-2"]' "$STATE/status.json"
+          jq -r '.waves[] | [.id,.status,.attempts,.scored_rounds,.next_attempt] | @tsv' \
+            "$STATE/status.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          (cd "$STATE" && sha256sum waves.db > waves.sha256)
+          echo 'checkpoint=true' >> "$GITHUB_OUTPUT"
+          for wave in wave-1 wave-2; do
+            "${runner[@]}" --export "$wave" --db "$STATE/waves.db" --out "$STATE/review/$wave"
+          done
+          exit "$rc"
+
+      - name: Preserve checkpoints including manual review states
+        if: ${{ !cancelled() && steps.tick.outputs.checkpoint == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pilot-778-dec-2026
+          path: |
+            ${{ runner.temp }}/pilot-state/waves.db
+            ${{ runner.temp }}/pilot-state/waves.sha256
+            ${{ runner.temp }}/pilot-state/status.json
+            ${{ runner.temp }}/pilot-state/review
+          if-no-files-found: error
+          retention-days: 30
