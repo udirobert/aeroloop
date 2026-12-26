@@ -8,6 +8,45 @@ of this at mainnet.
 
 All commands run from the repository root unless a snippet shows `cd backend`.
 
+## Try the six practice cases
+
+You can try the competition starter against six historical cases on a clean
+checkout with Python 3.14 and uv. No Bittensor SDK, wallet or test TAO:
+
+```bash
+cd backend
+uv venv --python 3.14 .venv-trial
+uv pip install --python .venv-trial/bin/python -r requirements-miner-trial.txt
+.venv-trial/bin/python -m aeroloop_subnet.miner_trial
+```
+
+Add `--json` for per-case results. Edit only `fit()` and `MODEL` in
+`backend/miner_starter.py`, leaving the `solve()` protocol checks intact.
+
+This is **historical only**: six sensor/species combinations of Sensor.Community
+hourly means against RIVM reference stations (modelled weather is a separate
+dimension). The fit window is 19–22 December 2026 UTC and the practice test is
+23–24 December UTC. Both are public tune data, not competition holdouts.
+After the install step no network access is needed; no credentials, hardware
+beyond a CPU, or registration are required, and there are no guarantees of
+acceptance or reward.
+
+Columns: **MAE gain** is raw minus corrected MAE in µg/m³. Positive means you
+beat the raw sensor. **Quality credit** is the non-negative median of three
+window improvements versus the v0.3 identity incumbent, before duplicates or
+latency are considered; it is not an actual award. Do not tune your strategy
+against the test slice. Use only the fit window for model selection.
+
+The starter improved all 3 PM2.5 cases and worsened all 3 PM10 cases. Can your
+model beat the raw PM10 sensor?
+
+Interested but no endpoint yet? Comment on
+[issue #1](https://github.com/udirobert/aeroloop/issues/1) with your preferred
+pollutant and approach. No wallet details or IP needed for an enquiry. That is
+an informal enquiry only. Official enrolment still goes through the intake
+issue and signed preflight below. To actually host a miner, use the separate
+subnet environment in step 1.
+
 ## 1. Isolated environment
 
 ```bash

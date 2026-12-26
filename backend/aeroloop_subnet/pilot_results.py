@@ -51,11 +51,11 @@ def _errors(values: list[float], reference: list[float]) -> dict:
     }
 
 
-def historical_site(frozen: dict) -> dict:
-    """A retrospective split of published tune data, not a score for the frozen responses."""
+def historical_split(frozen: dict) -> tuple[CorrectionChallenge, list]:
+    """Split the public December tune data, never the competition holdout."""
     challenge = CorrectionChallenge.model_validate(frozen["challenge"])
-    if challenge.synthetic or challenge.species != "PM10" or frozen["species"] != "PM10":
-        raise ValueError("expected measured PM10")
+    if challenge.synthetic or challenge.species != frozen["species"]:
+        raise ValueError("expected matching measured series")
     start = parse_time("2026-12-19T00:00:00Z")
     split = start + timedelta(days=4)
     tune = frozen["challenge"]["tune"]
@@ -65,14 +65,24 @@ def historical_site(frozen: dict) -> dict:
     _hours(test, frozen, split, 48)
     training = CorrectionChallenge.model_validate({
         **frozen["challenge"], "tune": train, "tune_cutoff": train[-1]["timestamp"],
+        "challenge_id": "practice-" + frozen["round_id"],
+        "data_source": "Public historical replay: Sensor.Community and RIVM, not a live challenge",
     })
+    return training, test
+
+
+def historical_site(frozen: dict) -> dict:
+    """A retrospective PM10 replay, not a score for the frozen responses."""
+    training, test = historical_split(frozen)
+    if training.species != "PM10":
+        raise ValueError("expected measured PM10")
     params = fit(training)
     raw = [row["inputs"]["pm10_subject"] for row in test]
     ref = [row["actual"] for row in test]
     corrected = [improved_v2(row["inputs"], params) for row in test]
     return {
         "sensor": frozen["subject"]["uid"], "station": frozen["reference"]["station"],
-        "training_hours": len(train), "bias": params["bias"],
+        "training_hours": len(training.tune), "bias": params["bias"],
         "raw": _errors(raw, ref), "corrected": _errors(corrected, ref),
         "events": sum(v >= ACTION_LEVEL for v in ref), "peak": max(ref),
         "hours": [[row["timestamp"], r, c, v] for row, r, c, v in zip(test, raw, corrected, ref, strict=True)],

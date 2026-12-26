@@ -64,6 +64,11 @@ It includes hourly CSVs and a separate [miner leaderboard](frontend/pm10-report.
 This is a historical replay, not evidence of performance at a UK construction
 site. See the [reproduction and review steps](docs/bittensor-validator-ops.md#report-and-leaderboard).
 
+Try the [six-case CPU challenge](docs/bittensor-miner-quickstart.md#try-the-six-practice-cases)
+without a wallet or test TAO. The starter improved PM2.5 at all three sites
+but worsened PM10 at all three in the historical replay. Can your strategy
+beat the raw sensor?
+
 Current testnet proof:
 
 - subnet registration extrinsic `8734919-0006`; activation `8734920-0006`;

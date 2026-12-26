@@ -777,6 +777,58 @@ This does not prove the incentive mechanism is immune to copying or validator
 collusion. It makes the implemented failure/penalty behavior easy for judges
 to inspect and replay, which is the correct near-term evidentiary step.
 
+### Operator stress test (synthetic, not active)
+
+The pair matrix assumes the baseline responds first. The
+[nine-case comparison](../submission/evidence/incentive-comparison-v1.json)
+asks what happens when that assumption fails. Reproduce from `backend/`:
+
+```bash
+.venv-subnet/bin/python -m aeroloop_subnet.incentive_lab
+```
+
+These are hypothetical normalised shares, **not** measurements, payouts or
+forward scores. The fixture has 12 synthetic test hours in three windows.
+The baseline is the unadjusted synthetic input. Operator A normally adds 1.5,
+B adds 0.75. Times are simulated, not observations about any miner's location.
+The v0.3 column sums each operator's hotkey shares after scoring.
+
+| Scenario | v0.3 | Offline alternative |
+|---|---:|---:|
+| Control, A's share | 66.67% | 66.67% |
+| A takes 5 seconds instead of 200 ms | 64.79% | 66.67% |
+| C returns A's exact answer faster, A's share | 0% | 33.33% |
+| A enters three different offsets, A's combined share | 83.87% | 66.67% |
+| Different rain coefficients on dry hours, A + C | 80% | 66.67% |
+| C links two otherwise distinct parameter groups, C's share | 100% | 26% |
+| A misses the round | 0% | 0% |
+| Nobody improves, total credit | 0 | 0 |
+| A improves two windows but worsens overall MAE, A's share | 40% | 0% |
+
+In the last case the reference offset flips from +1.5 to -1.5 for four hours.
+A's +2.5 adjustment improves two windows by 0.5 each but worsens the third
+by 2.5. Overall MAE rises from 1.5 to 2.0. The published v0.3 rule uses the
+median, so this still earns credit. An absent response gets no credit:
+A's mean share across the control and missed rounds is 33.33% under both rules.
+
+The offline alternative takes the smaller of positive median-window gain
+and positive whole-period gain. Keep only the best result per known operator
+(miner ID breaks ties), without a network speed multiplier. In descending
+quality order, compare each representative only to group leaders. Group
+nearby parameters using the existing threshold or identical predictions at
+the scorer's precision. Divide each member's credit by group size before
+normalisation. Identical results split one credit budget, not proof of who
+invented a strategy. An invalid or missing answer earns nothing.
+
+**Recommendation:** evaluate the whole-period guard first for a future
+cohort. Do not adopt the rest without further trials. Even legitimate
+strategies can coincide in dry weather. In the bridge case B gets 44% to
+A's 30% despite A's lower error. Known ownership prevents stacking credit,
+but selecting the best of several entries still offers extra chances and
+concealed ownership defeats the cap. A future one-entry policy would need
+an agreed roster before collection. No test here establishes resistance to
+collusion or validator weight copying. Both frozen waves remain on v0.3.
+
 ### Protocol-confidence pass — 2026-12-25
 
 The current transport choice was re-checked against the official Bittensor v11

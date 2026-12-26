@@ -43,6 +43,30 @@ For the next checkpoint, distinguish enquiries, passed preflights, registered
 operators and actual participation in scored rounds. Only report milestones
 that have occurred.
 
+Interested operators can also try the
+[six practice cases](bittensor-miner-quickstart.md#try-the-six-practice-cases)
+and comment on [issue #1](https://github.com/udirobert/aeroloop/issues/1) with
+their preferred species and approach only. Do not count issue #1 interest as
+enrolment.
+
+### Proposed updates (not posted)
+
+Both drafts are for after release and remain subject to approval.
+
+```text
+X reply from @trustfallxyz:
+
+> Our CPU starter beat raw PM2.5 at 3/3 sites but lost on PM10 at all three. Can you do better? Try six historical cases offline, no wallet needed. Future rounds: testnet only, no rewards promised. https://github.com/udirobert/aeroloop/issues/1
+```
+
+```text
+HackQuest progress outline (not a final submission):
+
+- Link the six-case practice guide and the PM10 report.
+- Separate historical results from pending forward rounds.
+- Invite operators to comment on issue #1 before setting up an endpoint.
+```
+
 ## Operator checklist
 
 1. Target **3–5 independent operators**; enrol **at least two** independent

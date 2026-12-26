@@ -1,0 +1,3 @@
+# Shared CPU-only dependencies, no wallet or Bittensor SDK.
+-r requirements-scheduler.txt
+uvicorn==0.30.0
