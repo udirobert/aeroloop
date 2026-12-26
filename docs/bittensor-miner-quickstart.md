@@ -106,7 +106,7 @@ cd backend
 
 The validator address above is the AeroLoop validator hotkey on NetUID 778;
 confirm it still resolves to **UID 0** with the `query neurons` command in
-step 6 before trusting it.
+step 7 before trusting it.
 
 Rules that keep you safe:
 
@@ -118,7 +118,44 @@ Rules that keep you safe:
 - Serve a **numeric public IP** — the axon record stores an IPv4 integer, not
   a hostname.
 
-## 6. Register and publish the axon (testnet, dry-run first)
+## 6. Preflight (operator-run, synthetic only)
+
+Before enrolment the validator operator runs a tune-only synthetic preflight —
+no holdout data is sent and nothing is scored. It checks the `/health`
+protocol, both PM2.5 and PM10 challenge handling, parameter bounds and
+commitment hashes. It can run **before** you register or spend any test TAO,
+so prove compatibility first.
+
+Miners can exercise the same check locally with two terminals — no keys, no
+auth variables on the client side. Terminal 1:
+
+```bash
+cd backend
+AEROLOOP_SUBNET_AUTH=0 .venv-subnet/bin/python -m miner_starter --port 8917
+```
+
+Terminal 2, once `/health` answers:
+
+```bash
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.miner_preflight --url http://127.0.0.1:8917
+```
+
+Unsigned checks are localhost-only. For a public endpoint the operator runs
+the signed variant (which also proves unsigned traffic is refused with
+401/403), using their own validator wallet:
+
+```bash
+.venv-subnet/bin/python -m aeroloop_subnet.miner_preflight \
+  --url "http://$PUBLIC_IP:8917" \
+  --receiver "<miner hotkey SS58>" --wallet "$VALIDATOR_WALLET" \
+  --validator-hotkey "$VALIDATOR_HOTKEY"
+```
+
+Passing preflight means **synthetic protocol compatibility only** — it is not
+proof of endpoint ownership, not an accuracy result, and not wave eligibility.
+
+## 7. Register and publish the axon (testnet, dry-run first)
 
 Use a dedicated testnet wallet for this subnet. Registration burns test TAO
 and serving the axon costs a transaction fee; the exact cost varies with the
@@ -163,10 +200,33 @@ Again, rerun without `--dry-run` only after you have read the dry-run output
 and accepted the fee. Recheck `query neurons` afterwards to confirm the axon
 record.
 
-## 7. Hand your endpoint to the validator
+## 8. Discovery (operator-run, read-only)
 
-Send exactly these public fields — and nothing else — as a GitHub issue on the
-project repository:
+The operator builds the eligible-miner list from chain axon metadata plus an
+explicitly approved handoff file:
+
+```bash
+# live, read-only chain query (operator only)
+.venv-subnet/bin/python -m aeroloop_subnet.miner_discovery --approved approved.json --out miners.json
+
+# or offline against a saved neurons dump
+.venv-subnet/bin/python -m aeroloop_subnet.miner_discovery \
+  --neurons neurons.json --approved approved.json --out miners.json
+```
+
+`approved.json` is a JSON array of operator-reviewed handoff objects like
+the example in step 9. Only neurons whose UID, hotkey and canonical
+`http://<global IPv4>:<port>` axon match an approved row exactly become
+`eligible`; everything else lands in `review` with a reason, and any drift,
+duplicate or missing approved row fails the run without writing a partial
+config. `--out` only ever creates a new file. Discovered addresses are never
+probed — eligibility still requires the signed preflight above.
+
+## 9. Hand your endpoint to the validator
+
+Use the [miner pilot issue template](../.github/ISSUE_TEMPLATE/miner-pilot.md)
+to request preflight before registration with `"uid": "pending"`. Update the
+same issue once registered. Example public fields:
 
 ```json
 {"id": "miner-d", "uid": 4, "url": "http://203.0.113.10:8917", "hotkey": "<your hotkey SS58>"}

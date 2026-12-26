@@ -37,3 +37,4 @@ connectors/registry/
 
 # deployment-local secrets (Fly admin token etc.)
 .env.local
+/data/review/

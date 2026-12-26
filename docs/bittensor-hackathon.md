@@ -323,7 +323,11 @@ in the submission rather than being smoothed over.
 - [x] Implement equal-round-influence multi-round weight aggregation with
       before-truth anchor validation.
 - [ ] Score both forward waves after source publication, commit aggregate
-      weights, and capture post-reveal evidence.
+      weights, and capture post-reveal evidence. Scheduling runs through the
+      restartable SQLite wave scheduler described in
+      [`docs/bittensor-validator-ops.md`](bittensor-validator-ops.md):
+      `--tick` stages scores for manual review; weight commitment remains a
+      separate operator-approved step.
 
 ### Phase 4 — submission package
 

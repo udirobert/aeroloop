@@ -1,0 +1,30 @@
+[
+  {
+    "id": "wave-1",
+    "source": "../../submission/forward-rounds",
+    "miners": "miners-wave1.json",
+    "holdout_day": "2026-12-26",
+    "weather": "neutral-placeholder",
+    "rounds": {
+      "round1": "3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e",
+      "round2f-sc83819": "f7ad9ca4a877b6ebb0fb64d0aa9b08480f70aec95daf6f317aff344f1b23321d",
+      "round3f-sc58553": "a39377a27df1193f9b011067976cbbde72db577c478736dfa48147cb2d3be62e",
+      "round4f-sc93588": "3651a445aaddea37d4a1eb50df9de81e50c28ffe4580d96fc2653ab10f969d86"
+    }
+  },
+  {
+    "id": "wave-2",
+    "source": "../../submission/forward-rounds-wave2",
+    "miners": "miners-wave2.json",
+    "holdout_day": "2026-12-27",
+    "weather": "open-meteo-reference-coordinates",
+    "rounds": {
+      "pm10-sc58553": "a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8",
+      "pm10-sc83819": "9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4",
+      "pm10-sc89661": "d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741",
+      "pm25-sc58553": "8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec",
+      "pm25-sc83819": "5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f",
+      "pm25-sc89661": "2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16"
+    }
+  }
+]

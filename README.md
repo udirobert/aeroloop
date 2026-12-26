@@ -113,7 +113,10 @@ replaced with the stable Fly.io deployment above. The shortest judge-oriented
 verification path is
 [`docs/bittensor-judge-quickstart.md`](docs/bittensor-judge-quickstart.md), and
 [`docs/bittensor-miner-quickstart.md`](docs/bittensor-miner-quickstart.md) shows
-how to run an independent miner from a fresh clone.
+how to run an independent miner from a fresh clone. Pilot intake is via the
+[miner-pilot issue template](.github/ISSUE_TEMPLATE/miner-pilot.md);
+operator-side scheduling of frozen waves is in
+[`docs/bittensor-validator-ops.md`](docs/bittensor-validator-ops.md).
 Details, exact public keys, transaction table, limitations, and the pre-existing
 vs new-work disclosure are in
 [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md).
