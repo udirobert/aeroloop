@@ -3,8 +3,10 @@ name: Frozen wave review
 on:
   workflow_dispatch:
   schedule:
-    # Spread the eight attempts across the archive publication day.
-    - cron: '17 0,1,2,4,7,11,16,21 27,28,29 12 *'
+    # Attempt twice an hour across the archive publication days. Scheduled
+    # runs are frequently delayed or dropped, so cadence matters more than
+    # exact timing; every tick is cheap and idempotent.
+    - cron: '7,37 * 27,28,29 12 *'
 
 permissions:
   actions: read
