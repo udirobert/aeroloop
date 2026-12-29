@@ -1,0 +1,2925 @@
+{
+  "challenge": {
+    "challenge_id": "fw2-pm25-sc83819-nl50011-2026-12-27",
+    "created_at": "2026-12-26T01:22:54.332374+00:00",
+    "data_source": "forward-looking sensor.community sc:83819 vs RIVM NL50011; tune rows were published before round opening; scoring rows are collected only after miner responses",
+    "incumbent_params": {
+      "bias": 0.0,
+      "humidity_coef": 0.0,
+      "precip_coef": 0.0,
+      "scale": 1.0,
+      "wind_coef": 0.0
+    },
+    "incumbent_version": "identity-raw-sensor-v0",
+    "protocol_version": "aeroloop-correction/0.1",
+    "species": "PM25",
+    "synthetic": false,
+    "tune": [
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 83.0,
+          "pm25_subject": 0.54,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T00:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 18.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T00:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 0.6625,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T01:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 17.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T01:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 88.0,
+          "pm25_subject": 0.4083333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T02:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 17.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T02:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 88.0,
+          "pm25_subject": 0.3,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T03:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 17.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T03:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 85.0,
+          "pm25_subject": 0.3183333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T04:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 18.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T04:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 82.0,
+          "pm25_subject": 0.2333333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T05:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 19.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T05:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 77.0,
+          "pm25_subject": 0.31583333333333335,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T06:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 19.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T06:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 82.0,
+          "pm25_subject": 0.435,
+          "precipitation": 0.2,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T07:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T07:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 92.0,
+          "pm25_subject": 0.4027272727272727,
+          "precipitation": 0.8,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T08:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T08:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 0.29083333333333333,
+          "precipitation": 0.7,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T09:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T09:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 92.0,
+          "pm25_subject": 0.29833333333333334,
+          "precipitation": 0.6,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T10:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 22.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T10:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 87.0,
+          "pm25_subject": 0.20583333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T11:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T11:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 84.0,
+          "pm25_subject": 0.20833333333333334,
+          "precipitation": 0.6,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T12:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T12:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 81.0,
+          "pm25_subject": 0.1708333333333333,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T13:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T13:00:00+00:00"
+      },
+      {
+        "actual": 1.0,
+        "inputs": {
+          "humidity": 81.0,
+          "pm25_subject": 0.30416666666666664,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T14:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T14:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 80.0,
+          "pm25_subject": 0.53,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T15:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 16.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T15:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 82.0,
+          "pm25_subject": 0.43166666666666664,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T16:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 18.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T16:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 0.49499999999999994,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T17:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T17:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 75.0,
+          "pm25_subject": 0.5841666666666666,
+          "precipitation": 0.2,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T18:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 18.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T18:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 78.0,
+          "pm25_subject": 0.6516666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T19:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 14.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T19:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 82.0,
+          "pm25_subject": 0.6433333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T20:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 14.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T20:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 0.8374999999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T21:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T21:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 89.0,
+          "pm25_subject": 0.7999999999999999,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T22:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T22:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 0.6916666666666665,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-19T23:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 15.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-19T23:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 89.0,
+          "pm25_subject": 0.6775000000000001,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T00:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 15.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T00:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 90.0,
+          "pm25_subject": 0.7808333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T01:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T01:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 91.0,
+          "pm25_subject": 1.0158333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T02:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T02:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 92.0,
+          "pm25_subject": 0.85,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T03:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T03:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 0.9066666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T04:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T04:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 0.8666666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T05:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T05:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 91.0,
+          "pm25_subject": 0.9741666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T06:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T06:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 92.0,
+          "pm25_subject": 0.9333333333333332,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T07:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T07:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 90.0,
+          "pm25_subject": 0.935,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T08:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 15.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T08:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 0.9741666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T09:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 16.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T09:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 81.0,
+          "pm25_subject": 0.7091666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T10:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 16.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 73.0,
+          "pm25_subject": 0.7166666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T11:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 14.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T11:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 81.0,
+          "pm25_subject": 0.7466666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T12:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T12:00:00+00:00"
+      },
+      {
+        "actual": 3.0,
+        "inputs": {
+          "humidity": 83.0,
+          "pm25_subject": 0.7833333333333333,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T13:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T13:00:00+00:00"
+      },
+      {
+        "actual": 2.0,
+        "inputs": {
+          "humidity": 87.0,
+          "pm25_subject": 0.3175,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T14:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T14:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 91.0,
+          "pm25_subject": 1.2783333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T15:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 9.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T15:00:00+00:00"
+      },
+      {
+        "actual": 7.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 2.6758333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T16:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 7.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T16:00:00+00:00"
+      },
+      {
+        "actual": 8.0,
+        "inputs": {
+          "humidity": 92.0,
+          "pm25_subject": 2.4716666666666667,
+          "precipitation": 0.2,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T17:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 5.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T17:00:00+00:00"
+      },
+      {
+        "actual": 10.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 2.4825,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T18:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 4.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T18:00:00+00:00"
+      },
+      {
+        "actual": 10.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 3.5241666666666664,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T19:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 2.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T19:00:00+00:00"
+      },
+      {
+        "actual": 9.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 3.7175,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T20:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 2.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T20:00:00+00:00"
+      },
+      {
+        "actual": 9.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 3.8383333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T21:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 4.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T21:00:00+00:00"
+      },
+      {
+        "actual": 9.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 3.8074999999999997,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T22:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 4.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T22:00:00+00:00"
+      },
+      {
+        "actual": 10.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 3.44,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-20T23:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 4.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-20T23:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 3.885,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T00:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 1.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T00:00:00+00:00"
+      },
+      {
+        "actual": 11.0,
+        "inputs": {
+          "humidity": 98.0,
+          "pm25_subject": 4.28,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T01:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 4.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T01:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 98.0,
+          "pm25_subject": 5.742727272727273,
+          "precipitation": 0.2,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T02:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 3.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T02:00:00+00:00"
+      },
+      {
+        "actual": 13.0,
+        "inputs": {
+          "humidity": 99.0,
+          "pm25_subject": 6.2124999999999995,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T03:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 5.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T03:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 98.0,
+          "pm25_subject": 6.908333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T04:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 7.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T04:00:00+00:00"
+      },
+      {
+        "actual": 15.0,
+        "inputs": {
+          "humidity": 99.0,
+          "pm25_subject": 7.8066666666666675,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T05:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 6.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T05:00:00+00:00"
+      },
+      {
+        "actual": 15.0,
+        "inputs": {
+          "humidity": 100.0,
+          "pm25_subject": 7.5325,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T06:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 6.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T06:00:00+00:00"
+      },
+      {
+        "actual": 20.0,
+        "inputs": {
+          "humidity": 100.0,
+          "pm25_subject": 13.019166666666665,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T07:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 8.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T07:00:00+00:00"
+      },
+      {
+        "actual": 21.0,
+        "inputs": {
+          "humidity": 100.0,
+          "pm25_subject": 14.703333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T08:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 9.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T08:00:00+00:00"
+      },
+      {
+        "actual": 18.0,
+        "inputs": {
+          "humidity": 100.0,
+          "pm25_subject": 12.024166666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T09:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T09:00:00+00:00"
+      },
+      {
+        "actual": 18.0,
+        "inputs": {
+          "humidity": 100.0,
+          "pm25_subject": 11.765,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T10:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T10:00:00+00:00"
+      },
+      {
+        "actual": 20.0,
+        "inputs": {
+          "humidity": 99.0,
+          "pm25_subject": 12.833000000000002,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T11:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T11:00:00+00:00"
+      },
+      {
+        "actual": 23.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 14.548333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T12:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T12:00:00+00:00"
+      },
+      {
+        "actual": 22.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 13.7525,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T13:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T13:00:00+00:00"
+      },
+      {
+        "actual": 18.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 11.939166666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T14:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T14:00:00+00:00"
+      },
+      {
+        "actual": 21.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 13.046666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T15:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T15:00:00+00:00"
+      },
+      {
+        "actual": 21.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 13.2025,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T16:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T16:00:00+00:00"
+      },
+      {
+        "actual": 20.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 13.164166666666667,
+          "precipitation": 0.3,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T17:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T17:00:00+00:00"
+      },
+      {
+        "actual": 16.0,
+        "inputs": {
+          "humidity": 97.0,
+          "pm25_subject": 9.9375,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T18:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 8.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T18:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 98.0,
+          "pm25_subject": 8.7725,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T19:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 8.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T19:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 97.0,
+          "pm25_subject": 7.409166666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T20:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T20:00:00+00:00"
+      },
+      {
+        "actual": 8.0,
+        "inputs": {
+          "humidity": 98.0,
+          "pm25_subject": 4.653333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T21:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T21:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 97.0,
+          "pm25_subject": 3.2558333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T22:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T22:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 97.0,
+          "pm25_subject": 2.6008333333333336,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-21T23:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-21T23:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 2.5783333333333336,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T00:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T00:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 2.6141666666666667,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T01:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T01:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 2.3858333333333333,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T02:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T02:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 2.1350000000000002,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T03:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T03:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.309090909090909,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T04:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 12.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T04:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.231666666666667,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T05:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T05:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.4183333333333334,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T06:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T06:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 97.0,
+          "pm25_subject": 2.2558333333333334,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T07:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T07:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.361666666666667,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T08:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T08:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.6525,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T09:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T09:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.7641666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T10:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T10:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 3.0527272727272727,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T11:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T11:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.890833333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T12:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 9.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T12:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 92.0,
+          "pm25_subject": 2.6941666666666664,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T13:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 8.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T13:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 90.0,
+          "pm25_subject": 2.078333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T14:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 9.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T14:00:00+00:00"
+      },
+      {
+        "actual": 4.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 1.4091666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T15:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 7.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T15:00:00+00:00"
+      },
+      {
+        "actual": 7.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 1.8616666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T16:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 5.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T16:00:00+00:00"
+      },
+      {
+        "actual": 7.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 1.915,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T17:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 6.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T17:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 2.1558333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T18:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 6.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T18:00:00+00:00"
+      },
+      {
+        "actual": 7.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 3.6374999999999997,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T19:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 6.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T19:00:00+00:00"
+      },
+      {
+        "actual": 8.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 5.319166666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T20:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 7.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T20:00:00+00:00"
+      },
+      {
+        "actual": 9.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 5.589166666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T21:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 7.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T21:00:00+00:00"
+      },
+      {
+        "actual": 11.0,
+        "inputs": {
+          "humidity": 97.0,
+          "pm25_subject": 7.871666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T22:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 6.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T22:00:00+00:00"
+      },
+      {
+        "actual": 10.0,
+        "inputs": {
+          "humidity": 98.0,
+          "pm25_subject": 7.658333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-22T23:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.6
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-22T23:00:00+00:00"
+      },
+      {
+        "actual": 13.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 9.070833333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T00:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 10.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T00:00:00+00:00"
+      },
+      {
+        "actual": 11.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 8.059166666666668,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T01:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 11.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T01:00:00+00:00"
+      },
+      {
+        "actual": 15.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 9.5975,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T02:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T02:00:00+00:00"
+      },
+      {
+        "actual": 10.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 4.086666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T03:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 16.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T03:00:00+00:00"
+      },
+      {
+        "actual": 11.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 4.83,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T04:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 16.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T04:00:00+00:00"
+      },
+      {
+        "actual": 13.0,
+        "inputs": {
+          "humidity": 94.0,
+          "pm25_subject": 5.45,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T05:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 14.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T05:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 4.280833333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T06:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 13.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T06:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 4.604166666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T07:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 15.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T07:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 4.0025,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T08:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 15.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T08:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 2.965,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T09:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 16.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T09:00:00+00:00"
+      },
+      {
+        "actual": 9.0,
+        "inputs": {
+          "humidity": 84.0,
+          "pm25_subject": 2.455833333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T10:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 19.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T10:00:00+00:00"
+      },
+      {
+        "actual": 8.0,
+        "inputs": {
+          "humidity": 82.0,
+          "pm25_subject": 2.138333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T11:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 17.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T11:00:00+00:00"
+      },
+      {
+        "actual": 7.0,
+        "inputs": {
+          "humidity": 90.0,
+          "pm25_subject": 2.4941666666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T12:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 18.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T12:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 95.0,
+          "pm25_subject": 2.1,
+          "precipitation": 0.5,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T13:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 19.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T13:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 2.235,
+          "precipitation": 0.3,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T14:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T14:00:00+00:00"
+      },
+      {
+        "actual": 5.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 2.6358333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T15:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 22.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T15:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 92.0,
+          "pm25_subject": 3.2099999999999995,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T16:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T16:00:00+00:00"
+      },
+      {
+        "actual": 8.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 4.11,
+          "precipitation": 0.2,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T17:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 22.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T17:00:00+00:00"
+      },
+      {
+        "actual": 9.0,
+        "inputs": {
+          "humidity": 90.0,
+          "pm25_subject": 4.138333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T18:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 23.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T18:00:00+00:00"
+      },
+      {
+        "actual": 11.0,
+        "inputs": {
+          "humidity": 88.0,
+          "pm25_subject": 3.97,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T19:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 23.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T19:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 88.0,
+          "pm25_subject": 4.325,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T20:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 23.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T20:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 89.0,
+          "pm25_subject": 4.217272727272728,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T21:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 24.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T21:00:00+00:00"
+      },
+      {
+        "actual": 16.0,
+        "inputs": {
+          "humidity": 87.0,
+          "pm25_subject": 5.019166666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T22:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 25.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T22:00:00+00:00"
+      },
+      {
+        "actual": 18.0,
+        "inputs": {
+          "humidity": 87.0,
+          "pm25_subject": 4.9783333333333335,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-23T23:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 25.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-23T23:00:00+00:00"
+      },
+      {
+        "actual": 17.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 5.1625000000000005,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T00:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 23.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T00:00:00+00:00"
+      },
+      {
+        "actual": 17.0,
+        "inputs": {
+          "humidity": 87.0,
+          "pm25_subject": 4.95,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T01:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 23.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T01:00:00+00:00"
+      },
+      {
+        "actual": 16.0,
+        "inputs": {
+          "humidity": 87.0,
+          "pm25_subject": 5.031666666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T02:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 23.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T02:00:00+00:00"
+      },
+      {
+        "actual": 16.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 5.120833333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T03:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 23.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T03:00:00+00:00"
+      },
+      {
+        "actual": 16.0,
+        "inputs": {
+          "humidity": 85.0,
+          "pm25_subject": 5.363333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T04:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 25.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T04:00:00+00:00"
+      },
+      {
+        "actual": 15.0,
+        "inputs": {
+          "humidity": 86.0,
+          "pm25_subject": 5.645,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T05:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 24.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T05:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 4.79,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T06:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 22.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T06:00:00+00:00"
+      },
+      {
+        "actual": 12.0,
+        "inputs": {
+          "humidity": 96.0,
+          "pm25_subject": 4.676666666666667,
+          "precipitation": 0.5,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T07:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 22.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T07:00:00+00:00"
+      },
+      {
+        "actual": 15.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 4.1925,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T10:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T10:00:00+00:00"
+      },
+      {
+        "actual": 15.0,
+        "inputs": {
+          "humidity": 91.0,
+          "pm25_subject": 4.5841666666666665,
+          "precipitation": 0.7,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T11:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 17.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T11:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 88.0,
+          "pm25_subject": 3.9908333333333332,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T12:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 16.2
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T12:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 85.0,
+          "pm25_subject": 3.8008333333333333,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T13:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 19.0
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T13:00:00+00:00"
+      },
+      {
+        "actual": 13.0,
+        "inputs": {
+          "humidity": 81.0,
+          "pm25_subject": 3.355,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T14:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.7
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T14:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 75.0,
+          "pm25_subject": 3.5258333333333334,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T15:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T15:00:00+00:00"
+      },
+      {
+        "actual": 16.0,
+        "inputs": {
+          "humidity": 81.0,
+          "pm25_subject": 4.174166666666666,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T16:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T16:00:00+00:00"
+      },
+      {
+        "actual": 15.0,
+        "inputs": {
+          "humidity": 82.0,
+          "pm25_subject": 3.904166666666667,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T17:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.3
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T17:00:00+00:00"
+      },
+      {
+        "actual": 11.0,
+        "inputs": {
+          "humidity": 82.0,
+          "pm25_subject": 3.2175,
+          "precipitation": 0.0,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T18:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 21.1
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T18:00:00+00:00"
+      },
+      {
+        "actual": 8.0,
+        "inputs": {
+          "humidity": 88.0,
+          "pm25_subject": 3.3816666666666664,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T19:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 20.9
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T19:00:00+00:00"
+      },
+      {
+        "actual": 6.0,
+        "inputs": {
+          "humidity": 93.0,
+          "pm25_subject": 3.139090909090909,
+          "precipitation": 0.4,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T20:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 22.4
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T20:00:00+00:00"
+      },
+      {
+        "actual": 9.0,
+        "inputs": {
+          "humidity": 97.0,
+          "pm25_subject": 6.858333333333333,
+          "precipitation": 0.3,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T21:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 19.8
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T21:00:00+00:00"
+      },
+      {
+        "actual": 14.0,
+        "inputs": {
+          "humidity": 98.0,
+          "pm25_subject": 9.470833333333333,
+          "precipitation": 0.1,
+          "reference_station": "NL50011",
+          "subject_source": "archive.sensor.community",
+          "subject_type": "low-cost sensor hourly mean",
+          "timestamp": "2026-12-24T22:00:00+00:00",
+          "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+          "weather_latitude": 51.303331,
+          "weather_location": "RIVM reference station coordinates",
+          "weather_longitude": 5.771363,
+          "weather_source": "Open-Meteo historical archive",
+          "wind_speed": 19.5
+        },
+        "station_id": "sc:83819",
+        "timestamp": "2026-12-24T22:00:00+00:00"
+      }
+    ],
+    "tune_cutoff": "2026-12-24T22:00:00+00:00"
+  },
+  "created_at": "2026-12-26T01:22:54.332374+00:00",
+  "integrity_notes": [
+    "the challenge sent to miners contains only pre-cutoff tune rows",
+    "the future scoring window and response deadline are fixed before response collection",
+    "miner responses must be collected before both the response deadline and the start of the scoring window",
+    "weather fields are Open-Meteo archive covariates at reference-station coordinates; subject and actual values are measurement series"
+  ],
+  "kind": "aeroloop-subnet-forward-round-v1",
+  "miners": [
+    {
+      "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
+      "id": "miner-a",
+      "uid": 1,
+      "url": "http://137.66.7.96:8918"
+    },
+    {
+      "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+      "id": "miner-b",
+      "uid": 2,
+      "url": "http://137.66.7.96:8919"
+    },
+    {
+      "hotkey": "5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL",
+      "id": "miner-c",
+      "uid": 3,
+      "url": "http://137.66.7.96:8920"
+    }
+  ],
+  "pretruth": {
+    "bittensor_channel_commitment": {
+      "before_holdout_start": true,
+      "before_response_deadline": true,
+      "block": 8742081,
+      "chain_timestamp": "2026-12-26T01:40:00.001000+00:00",
+      "channel": 14,
+      "extrinsic_id": "8742081-0007",
+      "file": "../submission/forward-rounds-wave2/pm25-sc83819/chain-anchor.json",
+      "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+      "mechid": 0,
+      "netuid": 778,
+      "network": "test",
+      "readback_matches_pretruth_sha256": true
+    },
+    "collection_completed_at": "2026-12-26T01:35:43.055198+00:00",
+    "file": "../submission/forward-rounds-wave2/pm25-sc83819/pretruth.json",
+    "ots": {
+      "ots_file": "../submission/forward-rounds-wave2/pm25-sc83819/pretruth.json.ots",
+      "output": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com",
+      "status": "pending"
+    },
+    "sha256": "5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f"
+  },
+  "reference": {
+    "source": "RIVM Luchtmeetnet open API hourly measurements",
+    "station": "NL50011"
+  },
+  "round_id": "fw2-pm25-sc83819-nl50011-2026-12-27",
+  "species": "PM25",
+  "status": "responses_collected",
+  "subject": {
+    "source": "sensor.community archive CSV hourly means",
+    "type": "sds011",
+    "uid": "sc:83819"
+  },
+  "synthetic": false,
+  "timing": {
+    "holdout_end": "2026-12-27T23:00:00+00:00",
+    "holdout_start": "2026-12-27T00:00:00+00:00",
+    "response_deadline": "2026-12-26T20:00:00+00:00",
+    "tune_end": "2026-12-24T23:00:00+00:00",
+    "tune_start": "2026-12-19T00:00:00+00:00"
+  },
+  "tune_source": {
+    "coverage": 0.979167,
+    "expected_hours": 144,
+    "first_timestamp": "2026-12-19T00:00:00+00:00",
+    "last_timestamp": "2026-12-24T22:00:00+00:00",
+    "row_count": 141,
+    "sha256": "11965452cbebf60b9fa7f1cc9dd82985ebbc29b28ffddd73ed69ab17eb5c2312"
+  },
+  "weather": {
+    "mode": "open-meteo-reference-coordinates",
+    "note": "hourly Open-Meteo archive covariates at reference-station coordinates"
+  }
+}

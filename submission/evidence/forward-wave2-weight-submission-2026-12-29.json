@@ -1,0 +1,316 @@
+{
+  "aggregation_rule": {
+    "across_rounds": "normalize positive raw credit within each round, assign zero for missing/non-positive participation, then take the unweighted mean across rounds",
+    "final_weights": "normalize mean round shares across miners",
+    "why_equal_round_influence": "equal round influence prevents a high-error site or window from dominating only because its error scale is larger",
+    "within_round": "use raw_credit after median-window quality, duplicate, validity, and latency rules"
+  },
+  "chain": {
+    "netuid": 778,
+    "set_weights_result": {
+      "block_hash": "0xe87c79a40c03fb8c246c6db22ebb6d1c004e8f264930153cfd8df03df05ca827",
+      "error": null,
+      "explorer_url": null,
+      "extrinsic_id": "8767765-0006",
+      "fee": "\u03c40.000000000",
+      "message": "Success",
+      "success": true
+    },
+    "uid_weights": {
+      "1": 0.29090547,
+      "2": 0.39022243,
+      "3": 0.3188721
+    },
+    "weights_submitted": true
+  },
+  "generated_at": "2026-12-29T15:17:56.605954+00:00",
+  "incentive_version": "aeroloop-incentive/0.3+forward-multi-round/0.1",
+  "integrity_notes": [
+    "every input round was independently validated as commit-before-truth before aggregation",
+    "pretruth hashes were rechecked against the files on disk before aggregation",
+    "rounds without a qualifying Bittensor channel commitment are refused rather than silently included",
+    "equal round influence is an aggregation choice, not a claim that all sites have equal physical difficulty"
+  ],
+  "kind": "aeroloop-subnet-forward-aggregate-v1",
+  "miners": [
+    {
+      "mean_round_share": 0.24242122,
+      "miner_id": "miner-a",
+      "positive_round_fraction": 0.66666667,
+      "positive_rounds": 4,
+      "round_raw_credits": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm10-sc83819-nl50011-2026-12-27": 1.498,
+        "fw2-pm10-sc89661-nl49680-2026-12-27": 4.439,
+        "fw2-pm25-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm25-sc83819-nl50011-2026-12-27": 2.70826348,
+        "fw2-pm25-sc89661-nl49680-2026-12-27": 2.253
+      },
+      "round_shares": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm10-sc83819-nl50011-2026-12-27": 0.26285313,
+        "fw2-pm10-sc89661-nl49680-2026-12-27": 0.44874646,
+        "fw2-pm25-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm25-sc83819-nl50011-2026-12-27": 0.37230759,
+        "fw2-pm25-sc89661-nl49680-2026-12-27": 0.37062017
+      },
+      "round_statuses": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": "scored",
+        "fw2-pm10-sc83819-nl50011-2026-12-27": "scored",
+        "fw2-pm10-sc89661-nl49680-2026-12-27": "scored",
+        "fw2-pm25-sc58553-nl10937-2026-12-27": "scored",
+        "fw2-pm25-sc83819-nl50011-2026-12-27": "scored",
+        "fw2-pm25-sc89661-nl49680-2026-12-27": "scored"
+      }
+    },
+    {
+      "mean_round_share": 0.32518536,
+      "miner_id": "miner-b",
+      "positive_round_fraction": 0.83333333,
+      "positive_rounds": 5,
+      "round_raw_credits": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm10-sc83819-nl50011-2026-12-27": 2.231,
+        "fw2-pm10-sc89661-nl49680-2026-12-27": 2.221,
+        "fw2-pm25-sc58553-nl10937-2026-12-27": 1.036,
+        "fw2-pm25-sc83819-nl50011-2026-12-27": 1.741,
+        "fw2-pm25-sc89661-nl49680-2026-12-27": 1.655
+      },
+      "round_shares": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm10-sc83819-nl50011-2026-12-27": 0.39147219,
+        "fw2-pm10-sc89661-nl49680-2026-12-27": 0.22452487,
+        "fw2-pm25-sc58553-nl10937-2026-12-27": 0.82352941,
+        "fw2-pm25-sc83819-nl50011-2026-12-27": 0.23933695,
+        "fw2-pm25-sc89661-nl49680-2026-12-27": 0.27224873
+      },
+      "round_statuses": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": "scored",
+        "fw2-pm10-sc83819-nl50011-2026-12-27": "scored",
+        "fw2-pm10-sc89661-nl49680-2026-12-27": "scored",
+        "fw2-pm25-sc58553-nl10937-2026-12-27": "scored",
+        "fw2-pm25-sc83819-nl50011-2026-12-27": "scored",
+        "fw2-pm25-sc89661-nl49680-2026-12-27": "scored"
+      }
+    },
+    {
+      "mean_round_share": 0.26572675,
+      "miner_id": "miner-c",
+      "positive_round_fraction": 0.83333333,
+      "positive_rounds": 5,
+      "round_raw_credits": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm10-sc83819-nl50011-2026-12-27": 1.97,
+        "fw2-pm10-sc89661-nl49680-2026-12-27": 3.232,
+        "fw2-pm25-sc58553-nl10937-2026-12-27": 0.222,
+        "fw2-pm25-sc83819-nl50011-2026-12-27": 2.825,
+        "fw2-pm25-sc89661-nl49680-2026-12-27": 2.171
+      },
+      "round_shares": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": 0.0,
+        "fw2-pm10-sc83819-nl50011-2026-12-27": 0.34567468,
+        "fw2-pm10-sc89661-nl49680-2026-12-27": 0.32672867,
+        "fw2-pm25-sc58553-nl10937-2026-12-27": 0.17647059,
+        "fw2-pm25-sc83819-nl50011-2026-12-27": 0.38835547,
+        "fw2-pm25-sc89661-nl49680-2026-12-27": 0.35713111
+      },
+      "round_statuses": {
+        "fw2-pm10-sc58553-nl10937-2026-12-27": "scored",
+        "fw2-pm10-sc83819-nl50011-2026-12-27": "scored",
+        "fw2-pm10-sc89661-nl49680-2026-12-27": "scored",
+        "fw2-pm25-sc58553-nl10937-2026-12-27": "scored",
+        "fw2-pm25-sc83819-nl50011-2026-12-27": "scored",
+        "fw2-pm25-sc89661-nl49680-2026-12-27": "scored"
+      }
+    }
+  ],
+  "round_count": 6,
+  "rounds": [
+    {
+      "anchor_chain_timestamp": "2026-12-26T01:36:24+00:00",
+      "anchor_extrinsic": "8742063-0008",
+      "positive_raw_credit_total": 0.0,
+      "pretruth_sha256": "a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8",
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL10937"
+      },
+      "round_dir": "../submission/reviewed-waves/wave-2/pm10-sc58553",
+      "round_id": "fw2-pm10-sc58553-nl10937-2026-12-27",
+      "round_index": 0,
+      "round_weights": {
+        "miner-a": 0.0,
+        "miner-b": 0.0,
+        "miner-c": 0.0
+      },
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:58553"
+      },
+      "timing": {
+        "holdout_end": "2026-12-27T23:00:00+00:00",
+        "holdout_start": "2026-12-27T00:00:00+00:00",
+        "response_deadline": "2026-12-26T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-19T00:00:00+00:00"
+      }
+    },
+    {
+      "anchor_chain_timestamp": "2026-12-26T01:36:48+00:00",
+      "anchor_extrinsic": "8742065-0007",
+      "positive_raw_credit_total": 5.699,
+      "pretruth_sha256": "9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4",
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL50011"
+      },
+      "round_dir": "../submission/reviewed-waves/wave-2/pm10-sc83819",
+      "round_id": "fw2-pm10-sc83819-nl50011-2026-12-27",
+      "round_index": 1,
+      "round_weights": {
+        "miner-a": 0.26285313,
+        "miner-b": 0.39147219,
+        "miner-c": 0.34567468
+      },
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:83819"
+      },
+      "timing": {
+        "holdout_end": "2026-12-27T23:00:00+00:00",
+        "holdout_start": "2026-12-27T00:00:00+00:00",
+        "response_deadline": "2026-12-26T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-19T00:00:00+00:00"
+      }
+    },
+    {
+      "anchor_chain_timestamp": "2026-12-26T01:37:12+00:00",
+      "anchor_extrinsic": "8742067-0006",
+      "positive_raw_credit_total": 9.892,
+      "pretruth_sha256": "d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741",
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL49680"
+      },
+      "round_dir": "../submission/reviewed-waves/wave-2/pm10-sc89661",
+      "round_id": "fw2-pm10-sc89661-nl49680-2026-12-27",
+      "round_index": 2,
+      "round_weights": {
+        "miner-a": 0.44874646,
+        "miner-b": 0.22452487,
+        "miner-c": 0.32672867
+      },
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:89661"
+      },
+      "timing": {
+        "holdout_end": "2026-12-27T23:00:00+00:00",
+        "holdout_start": "2026-12-27T00:00:00+00:00",
+        "response_deadline": "2026-12-26T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-19T00:00:00+00:00"
+      }
+    },
+    {
+      "anchor_chain_timestamp": "2026-12-26T01:38:24+00:00",
+      "anchor_extrinsic": "8742073-0007",
+      "positive_raw_credit_total": 1.258,
+      "pretruth_sha256": "8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec",
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL10937"
+      },
+      "round_dir": "../submission/reviewed-waves/wave-2/pm25-sc58553",
+      "round_id": "fw2-pm25-sc58553-nl10937-2026-12-27",
+      "round_index": 3,
+      "round_weights": {
+        "miner-a": 0.0,
+        "miner-b": 0.82352941,
+        "miner-c": 0.17647059
+      },
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:58553"
+      },
+      "timing": {
+        "holdout_end": "2026-12-27T23:00:00+00:00",
+        "holdout_start": "2026-12-27T00:00:00+00:00",
+        "response_deadline": "2026-12-26T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-19T00:00:00+00:00"
+      }
+    },
+    {
+      "anchor_chain_timestamp": "2026-12-26T01:40:00.001000+00:00",
+      "anchor_extrinsic": "8742081-0007",
+      "positive_raw_credit_total": 7.27426348,
+      "pretruth_sha256": "5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f",
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL50011"
+      },
+      "round_dir": "../submission/reviewed-waves/wave-2/pm25-sc83819",
+      "round_id": "fw2-pm25-sc83819-nl50011-2026-12-27",
+      "round_index": 4,
+      "round_weights": {
+        "miner-a": 0.37230759,
+        "miner-b": 0.23933695,
+        "miner-c": 0.38835547
+      },
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:83819"
+      },
+      "timing": {
+        "holdout_end": "2026-12-27T23:00:00+00:00",
+        "holdout_start": "2026-12-27T00:00:00+00:00",
+        "response_deadline": "2026-12-26T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-19T00:00:00+00:00"
+      }
+    },
+    {
+      "anchor_chain_timestamp": "2026-12-26T01:40:24.003000+00:00",
+      "anchor_extrinsic": "8742083-0006",
+      "positive_raw_credit_total": 6.079,
+      "pretruth_sha256": "2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16",
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL49680"
+      },
+      "round_dir": "../submission/reviewed-waves/wave-2/pm25-sc89661",
+      "round_id": "fw2-pm25-sc89661-nl49680-2026-12-27",
+      "round_index": 5,
+      "round_weights": {
+        "miner-a": 0.37062017,
+        "miner-b": 0.27224873,
+        "miner-c": 0.35713111
+      },
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:89661"
+      },
+      "timing": {
+        "holdout_end": "2026-12-27T23:00:00+00:00",
+        "holdout_start": "2026-12-27T00:00:00+00:00",
+        "response_deadline": "2026-12-26T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-19T00:00:00+00:00"
+      }
+    }
+  ],
+  "synthetic": false,
+  "weights": {
+    "miner-a": 0.29090547,
+    "miner-b": 0.39022243,
+    "miner-c": 0.3188721
+  }
+}

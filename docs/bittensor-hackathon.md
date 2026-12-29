@@ -829,6 +829,47 @@ concealed ownership defeats the cap. A future one-entry policy would need
 an agreed roster before collection. No test here establishes resistance to
 collusion or validator weight copying. Both frozen waves remain on v0.3.
 
+### Frozen waves scored and first operator-approved weight submission — 2026-12-29
+
+Both frozen waves completed the full loop: commit-before-truth, response
+collection, archive wait, scoring, aggregation and operator review. Scoring
+was performed by the wallet-free GitHub Actions worker; the sensor.community
+daily archives lagged midnight UTC by hours and the scheduler's retry design
+absorbed that without intervention (wave 1 scored 2026-12-27 08:44 UTC,
+wave 2 scored 2026-12-28 18:56 UTC). Every response passed commitment,
+duplicate and integrity checks; no disqualifications.
+
+Headline outcomes (23 aligned holdout hours per round, MAE in µg/m³):
+
+- Three of ten rounds paid **zero credit to every miner** because the raw
+  sensor was already accurate and every correction made it worse
+  (sc:89661 PM2.5 raw 1.08; sc:58553 PM2.5 raw 0.52; sc:58553 PM10 raw 0.88).
+  The auditor answer in those rounds is "keep the raw reading".
+- Where raw error was large, corrections earned their credit: PM10 at
+  sc:89661 fell from 4.79 to 1.21 (miner-a, −75%); PM2.5 at sc:89661 from
+  2.89 to 0.47 (miner-a, −84%); PM10 at sc:83819 from 3.63 to 1.39 (miner-c);
+  PM2.5 at sc:58553 from 1.59 to 0.51 (miner-b, −68%).
+- No miner dominated: wave-1 shares b 0.667 / a 0.333; wave-2 shares
+  b 0.390 / c 0.319 / a 0.291. Different miners won different rounds, which is
+  what multi-round equal-influence aggregation is for.
+
+After operator review, the wave-2 weight vector was submitted to NetUID 778
+as the validator's current assessment (wave 1 was not separately submitted:
+the chain holds one weight vector and wave 2 is the more recent, full-roster
+decision; combining waves would penalise miner-c for rounds it was never
+enrolled in). Transaction `8767765-0006`, zero fee, evidence in
+`submission/evidence/forward-wave2-weight-submission-2026-12-29.json`. Because
+commit-reveal weights are enabled, the transaction is a timelocked commit
+whose revealed chain row is read back after the reveal period. UID weights:
+1 → 0.29090547, 2 → 0.39022243, 3 → 0.3188721.
+
+The reviewed score bundles are staged self-contained under
+`submission/reviewed-waves/` (frozen inputs copied alongside each
+`score.json`); the frozen collection directories remain untouched. The public
+leaderboard and PM10 report now show ranked results rather than pending
+boards. All participating miners remain team-operated, disclosed on the
+leaderboard; no independent operators had joined by scoring time.
+
 ### Protocol-confidence pass — 2026-12-25
 
 The current transport choice was re-checked against the official Bittensor v11

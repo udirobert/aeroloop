@@ -1,0 +1,59 @@
+{
+  "block_info": {
+    "explorer_url": null,
+    "extrinsics": [
+      "Timestamp.set",
+      "MevShield.announce_next_key",
+      "Drand.write_pulse",
+      "Drand.write_pulse",
+      "Drand.write_pulse",
+      "Drand.write_pulse",
+      "Commitments.set_commitment_to"
+    ],
+    "hash": "0x9258b39e0cc49f3e5d02c7b4582baa271891cca0fac8e0a3799b3a3f3df59c1a",
+    "number": 8739570,
+    "timestamp": "2026-12-25T17:17:48+00:00"
+  },
+  "channel": 0,
+  "dry_run": null,
+  "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+  "kind": "aeroloop-forward-round-bittensor-channel-commitment-v1",
+  "mechid": 0,
+  "netuid": 778,
+  "network": "test",
+  "pretruth_file": "pretruth.json",
+  "pretruth_sha256": "3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e",
+  "readback": {
+    "block": 8739570,
+    "data": "0x3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e",
+    "deposit": "\u03c40.000000000",
+    "fields": [
+      {
+        "Raw32": "0x3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e"
+      }
+    ],
+    "revealed": []
+  },
+  "readback_matches_pretruth_sha256": true,
+  "round_id": "fw-sc89661-nl49680-pm25-2026-12-26",
+  "status": "already_present",
+  "submit_result": {
+    "block_hash": "0x9258b39e0cc49f3e5d02c7b4582baa271891cca0fac8e0a3799b3a3f3df59c1a",
+    "extrinsic_id": "8739570-0006",
+    "fee_tao": 0.000408857,
+    "message": "Success",
+    "success": true
+  },
+  "timing_proof": {
+    "before_holdout_start": true,
+    "before_response_deadline": true,
+    "chain_timestamp": "2026-12-25T17:17:48+00:00",
+    "holdout_start": "2026-12-26T00:00:00+00:00",
+    "response_deadline": "2026-12-25T20:00:00+00:00"
+  },
+  "verification": {
+    "note": "the chain commitment is the raw SHA-256 bytes of pretruth.json, hex-encoded",
+    "pretruth_sha256_command": "shasum -a 256 ../submission/forward-rounds/round1/pretruth.json",
+    "query_command": "btcli --network test --json query channel-commitment --netuid 778 --mechid 0 --channel 0 --hotkey 5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT"
+  }
+}

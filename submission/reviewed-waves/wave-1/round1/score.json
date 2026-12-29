@@ -1,0 +1,688 @@
+{
+  "challenge": {
+    "challenge_id": "fw-sc89661-nl49680-pm25-2026-12-26",
+    "holdout_n": 23,
+    "holdout_window": {
+      "from": "2026-12-26T00:00:00+00:00",
+      "to": "2026-12-26T22:00:00+00:00"
+    },
+    "incumbent_params": {
+      "bias": 0.0,
+      "humidity_coef": 0.0,
+      "precip_coef": 0.0,
+      "scale": 1.0,
+      "wind_coef": 0.0
+    },
+    "incumbent_version": "identity-raw-sensor-v0",
+    "species": "PM25",
+    "tune_cutoff": "2026-12-24T22:00:00+00:00",
+    "tune_n": 165
+  },
+  "challenge_sha256": "7eec27f02e318f0e95c6a526f2abfb853218a2b8c68f430bb82bcb95f6f2124d",
+  "data_source": "forward-looking sensor.community sc:89661 vs RIVM NL49680; tune rows were published before round opening; scoring rows are collected only after miner responses",
+  "forward_round": {
+    "commit_before_truth": true,
+    "holdout_source": {
+      "coverage": 0.958333,
+      "expected_hours": 24,
+      "retrieved_at": "2026-12-27T08:44:04.466836+00:00",
+      "row_count": 23
+    },
+    "kind": "aeroloop-subnet-forward-round-v1",
+    "pretruth": {
+      "bittensor_channel_commitment": {
+        "before_holdout_start": true,
+        "before_response_deadline": true,
+        "block": 8739570,
+        "chain_timestamp": "2026-12-25T17:17:48+00:00",
+        "channel": 0,
+        "extrinsic_id": "8739570-0006",
+        "file": "../submission/forward-rounds/round1/chain-anchor.json",
+        "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+        "mechid": 0,
+        "netuid": 778,
+        "network": "test",
+        "readback_matches_pretruth_sha256": true,
+        "recovered": false
+      },
+      "collection_completed_at": "2026-12-25T17:13:11.513303+00:00",
+      "file": "../submission/forward-rounds/round1/pretruth.json",
+      "ots": {
+        "ots_file": "../submission/forward-rounds/round1/pretruth.json.ots",
+        "output": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com",
+        "status": "pending"
+      },
+      "sha256": "3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e"
+    },
+    "reference": {
+      "source": "RIVM Luchtmeetnet open API hourly measurements",
+      "station": "NL49680"
+    },
+    "round_id": "fw-sc89661-nl49680-pm25-2026-12-26",
+    "subject": {
+      "source": "sensor.community archive CSV hourly means",
+      "type": "sds011",
+      "uid": "sc:89661"
+    },
+    "timing": {
+      "holdout_end": "2026-12-26T23:00:00+00:00",
+      "holdout_start": "2026-12-26T00:00:00+00:00",
+      "response_deadline": "2026-12-25T20:00:00+00:00",
+      "tune_end": "2026-12-24T23:00:00+00:00",
+      "tune_start": "2026-12-18T00:00:00+00:00"
+    }
+  },
+  "generated_at": "2026-12-27T08:44:05.950065+00:00",
+  "holdout_reveal": [
+    {
+      "actual": 4.8,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 4.4384,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T00:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T00:00:00+00:00"
+    },
+    {
+      "actual": 4.8,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 5.195833333333334,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T01:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T01:00:00+00:00"
+    },
+    {
+      "actual": 3.4,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 5.614,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T02:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T02:00:00+00:00"
+    },
+    {
+      "actual": 2.5,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 4.6956,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T03:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T03:00:00+00:00"
+    },
+    {
+      "actual": 2.2,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 4.3796,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T04:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T04:00:00+00:00"
+    },
+    {
+      "actual": 2.3,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 4.7219999999999995,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T05:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T05:00:00+00:00"
+    },
+    {
+      "actual": 1.4,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 2.5241666666666664,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T06:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T06:00:00+00:00"
+    },
+    {
+      "actual": 2.6,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 4.0596,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T07:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T07:00:00+00:00"
+    },
+    {
+      "actual": 5.6,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 6.9288,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T08:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T08:00:00+00:00"
+    },
+    {
+      "actual": 4.2,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 5.8876,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T09:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T09:00:00+00:00"
+    },
+    {
+      "actual": 2.8,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 4.142083333333333,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T10:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T10:00:00+00:00"
+    },
+    {
+      "actual": 2.2,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 3.1248,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T11:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T11:00:00+00:00"
+    },
+    {
+      "actual": 1.1,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 1.8736,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T12:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T12:00:00+00:00"
+    },
+    {
+      "actual": 1.2,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 1.8736,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T13:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T13:00:00+00:00"
+    },
+    {
+      "actual": 1.4,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 1.9396,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T14:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T14:00:00+00:00"
+    },
+    {
+      "actual": 1.7,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 1.9658333333333333,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T15:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "actual": 2.1,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 2.298,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T16:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T16:00:00+00:00"
+    },
+    {
+      "actual": 4.1,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 3.7407999999999997,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T17:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T17:00:00+00:00"
+    },
+    {
+      "actual": 4.0,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 3.3016,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T18:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T18:00:00+00:00"
+    },
+    {
+      "actual": 3.2,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 2.672916666666667,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T19:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T19:00:00+00:00"
+    },
+    {
+      "actual": 4.3,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 4.0588,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T20:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T20:00:00+00:00"
+    },
+    {
+      "actual": 3.0,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 1.3316,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T21:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T21:00:00+00:00"
+    },
+    {
+      "actual": 2.1,
+      "inputs": {
+        "humidity": 50.0,
+        "pm25_subject": 0.8268,
+        "precipitation": 0.0,
+        "reference_station": "NL49680",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-26T22:00:00+00:00",
+        "weather_fields_note": "neutral placeholders; aligned weather is not part of this audit fixture",
+        "wind_speed": 5.0
+      },
+      "station_id": "sc:89661",
+      "timestamp": "2026-12-26T22:00:00+00:00"
+    }
+  ],
+  "holdout_sha256": "8c7fa67da63ce344f348c2e4a8a4d12c4f232fd78dc0ebce13b0cd2c7a234653",
+  "incentive_rules": {
+    "duplicate_distance_metric": "RMS parameter distance normalized by each parameter's bounded width",
+    "duplicate_distance_threshold": 0.005,
+    "duplicate_group_winner": "lowest validator-measured latency, then completion order, then miner id",
+    "duplicate_penalty": "non-winners in an exact/near-duplicate group receive zero credit",
+    "holdout_window_count": 3,
+    "latency_rule": "valid credit is multiplied by 0.9 + 0.1 * min(1, target_latency / measured_latency); unmeasured offline rows are neutral",
+    "latency_target_ms": 1000.0,
+    "latency_weight": 0.1,
+    "quality_credit": "max(0, median(incumbent_window_mae - miner_window_mae))",
+    "zero_improvement": "zero quality credit; no participation weight"
+  },
+  "incentive_version": "aeroloop-incentive/0.3",
+  "incumbent": {
+    "bias": 0.634,
+    "by_condition": {},
+    "by_station": {
+      "sc:89661": {
+        "ae": 24.850000000000005,
+        "bias": 0.6343478260869566,
+        "e": 14.590000000000002,
+        "mae": 1.080434782608696,
+        "n": 23,
+        "rmse": 1.2867502037911327,
+        "se": 38.0817
+      }
+    },
+    "mae": 1.08,
+    "n": 23,
+    "rmse": 1.287
+  },
+  "incumbent_windows": [
+    {
+      "from": "2026-12-26T00:00:00+00:00",
+      "mae": 1.556,
+      "n": 7,
+      "to": "2026-12-26T06:00:00+00:00",
+      "window_index": 0
+    },
+    {
+      "from": "2026-12-26T07:00:00+00:00",
+      "mae": 1.09,
+      "n": 8,
+      "to": "2026-12-26T14:00:00+00:00",
+      "window_index": 1
+    },
+    {
+      "from": "2026-12-26T15:00:00+00:00",
+      "mae": 0.655,
+      "n": 8,
+      "to": "2026-12-26T22:00:00+00:00",
+      "window_index": 2
+    }
+  ],
+  "integrity_notes": [
+    "post-cutoff holdout truth is validator-owned and absent from miner challenges",
+    "holdout rows are revealed after scoring so the evidence bundle is self-contained",
+    "hashes make the bundle tamper-evident but do not prove timing until anchored or published",
+    "exact and near-duplicate parameter vectors receive one grouped credit; non-winners receive zero",
+    "zero improvement over the incumbent receives zero weight rather than a participation reward",
+    "quality credit uses median improvement across chronological holdout windows to reduce single-window overfitting",
+    "validator-measured latency is evidence and a weak cost proxy, not a trusted miner-reported value",
+    "fixture values are real measurement series, not modelled or synthetic values",
+    "miner responses were frozen in pretruth.json before the future scoring window started",
+    "the scoring truth was collected only after the response deadline and scoring-window end",
+    "the pretruth.json SHA-256 is published as a Bittensor channel commitment in extrinsic 8739570-0006 at chain timestamp 2026-12-25T17:17:48+00:00",
+    "OpenTimestamps proof is pending until the .ots receipt is upgraded and independently verified"
+  ],
+  "kind": "aeroloop-subnet-round-evidence",
+  "miners": [
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'sc:89661' (mean error -2.01).",
+        "what_went_wrong": "Mean bias -2.01 ug/m3 across 165 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "completion_index": 1,
+      "credit_before_latency": 0.0,
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 1.0,
+      "latency_ms": 544,
+      "latency_score": 1.0,
+      "mae": 3.097,
+      "metrics": {
+        "bias": 3.097,
+        "by_condition": {},
+        "by_station": {
+          "sc:89661": {
+            "ae": 71.22,
+            "bias": 3.0965217391304347,
+            "e": 71.22,
+            "mae": 3.0965217391304347,
+            "n": 23,
+            "rmse": 3.2369322567490673,
+            "se": 240.98780000000002
+          }
+        },
+        "mae": 3.097,
+        "n": 23,
+        "rmse": 3.237
+      },
+      "miner_id": "miner-a",
+      "model": "deterministic-heuristic-ols-v1",
+      "overall_improvement": 0.0,
+      "params": {
+        "bias": 3.3124,
+        "humidity_coef": 0.0,
+        "precip_coef": 0.0,
+        "scale": 0.7601,
+        "wind_coef": 0.0
+      },
+      "params_fingerprint": "{\"bias\":3.3124,\"humidity_coef\":0.0,\"precip_coef\":0.0,\"scale\":0.7601,\"wind_coef\":0.0}",
+      "quality_credit": 0.0,
+      "raw_credit": 0.0,
+      "response_sha256": "f177b15b4d751516b9ce61b28af2c2d54f1d64bac2c1c94b568223aae72ef770",
+      "status": "scored",
+      "weight": 0.0,
+      "window_improvements": [
+        {
+          "from": "2026-12-26T00:00:00+00:00",
+          "improvement": -2.127,
+          "incumbent_mae": 1.556,
+          "mae": 3.683,
+          "n": 7,
+          "to": "2026-12-26T06:00:00+00:00",
+          "window_index": 0
+        },
+        {
+          "from": "2026-12-26T07:00:00+00:00",
+          "improvement": -2.4210000000000003,
+          "incumbent_mae": 1.09,
+          "mae": 3.511,
+          "n": 8,
+          "to": "2026-12-26T14:00:00+00:00",
+          "window_index": 1
+        },
+        {
+          "from": "2026-12-26T15:00:00+00:00",
+          "improvement": -1.514,
+          "incumbent_mae": 0.655,
+          "mae": 2.169,
+          "n": 8,
+          "to": "2026-12-26T22:00:00+00:00",
+          "window_index": 2
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'sc:89661' (mean error -2.01).",
+        "what_went_wrong": "Mean bias -2.01 ug/m3 across 165 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "completion_index": 0,
+      "credit_before_latency": 0.0,
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 1.0,
+      "latency_ms": 460,
+      "latency_score": 1.0,
+      "mae": 1.881,
+      "metrics": {
+        "bias": 1.866,
+        "by_condition": {},
+        "by_station": {
+          "sc:89661": {
+            "ae": 43.260000000000005,
+            "bias": 1.8660869565217393,
+            "e": 42.92,
+            "mae": 1.8808695652173915,
+            "n": 23,
+            "rmse": 2.1259371335136357,
+            "se": 103.95099999999998
+          }
+        },
+        "mae": 1.881,
+        "n": 23,
+        "rmse": 2.126
+      },
+      "miner_id": "miner-b",
+      "model": "deterministic-conservative-interpolation-v1",
+      "overall_improvement": 0.0,
+      "params": {
+        "bias": 1.6562,
+        "humidity_coef": 0.0,
+        "precip_coef": 0.0,
+        "scale": 0.88005,
+        "wind_coef": 0.0
+      },
+      "params_fingerprint": "{\"bias\":1.6562,\"humidity_coef\":0.0,\"precip_coef\":0.0,\"scale\":0.88,\"wind_coef\":0.0}",
+      "quality_credit": 0.0,
+      "raw_credit": 0.0,
+      "response_sha256": "b0eeebec40251a0b41e66b1c50eb414e783e7545a3bd95914741379748102d3f",
+      "status": "scored",
+      "weight": 0.0,
+      "window_improvements": [
+        {
+          "from": "2026-12-26T00:00:00+00:00",
+          "improvement": -1.013,
+          "incumbent_mae": 1.556,
+          "mae": 2.569,
+          "n": 7,
+          "to": "2026-12-26T06:00:00+00:00",
+          "window_index": 0
+        },
+        {
+          "from": "2026-12-26T07:00:00+00:00",
+          "improvement": -1.211,
+          "incumbent_mae": 1.09,
+          "mae": 2.301,
+          "n": 8,
+          "to": "2026-12-26T14:00:00+00:00",
+          "window_index": 1
+        },
+        {
+          "from": "2026-12-26T15:00:00+00:00",
+          "improvement": -0.20399999999999996,
+          "incumbent_mae": 0.655,
+          "mae": 0.859,
+          "n": 8,
+          "to": "2026-12-26T22:00:00+00:00",
+          "window_index": 2
+        }
+      ]
+    }
+  ],
+  "protocol_version": "aeroloop-correction/0.1",
+  "synthetic": false,
+  "weights": {
+    "miner-a": 0.0,
+    "miner-b": 0.0
+  }
+}

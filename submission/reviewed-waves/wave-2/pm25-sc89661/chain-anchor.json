@@ -1,0 +1,92 @@
+{
+  "block_info": {
+    "explorer_url": null,
+    "extrinsics": [
+      "Timestamp.set",
+      "MevShield.announce_next_key",
+      "Drand.write_pulse",
+      "Drand.write_pulse",
+      "Drand.write_pulse",
+      "Drand.write_pulse",
+      "Commitments.set_commitment_to",
+      "SubtensorModule.remove_stake"
+    ],
+    "hash": "0x14f72b52d46c38d31d201744684662bc6c01f637a60a794622575f0746b213ec",
+    "number": 8742083,
+    "timestamp": "2026-12-26T01:40:24.003000+00:00"
+  },
+  "channel": 15,
+  "dry_run": {
+    "args": {
+      "channel": 15,
+      "data": "2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16",
+      "encoding": "hex",
+      "hotkey_ss58": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+      "max_burn_tao": "0",
+      "mechid": 0,
+      "netuid": 778,
+      "reveal_round": null
+    },
+    "command": "btcli --network test --wallet aeroloop-test-owner --wallet-hotkey owner --wallet-path /Users/udingethe/.bittensor/wallets tx set-channel-commitment --netuid 778 --mechid 0 --channel 15 --data 2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16 --encoding hex --max-burn-tao 0 --yes",
+    "docs_url": "https://www.bittensor.com/docs/tx/set-channel-commitment",
+    "effects": [
+      "publish plaintext commitment on netuid 778, mechanism 0, channel 15",
+      "maximum accepted burn: \u03c40.000000000",
+      "commitment burn is disabled or unconfigured; only the transaction fee applies"
+    ],
+    "fee_tao": 0.014368611,
+    "ok": true,
+    "op": "set_channel_commitment",
+    "preview": {},
+    "shielded": false,
+    "signer": "coldkey",
+    "signer_address": "5CJURL6abZ3xmbTb6yNRJwCjrNf1Sc4iKD9p44mWXa7Y3bLm",
+    "spend_tao": 0.0,
+    "spend_unbounded": false,
+    "summary": "publish plaintext commitment on netuid 778, mechanism 0, channel 15",
+    "violations": [],
+    "warnings": [
+      "max_burn is only a price limit, not a tip: the runtime charges its current decayed price and never retains the unused difference"
+    ]
+  },
+  "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+  "kind": "aeroloop-forward-round-bittensor-channel-commitment-v1",
+  "mechid": 0,
+  "netuid": 778,
+  "network": "test",
+  "pretruth_file": "pretruth.json",
+  "pretruth_sha256": "2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16",
+  "readback": {
+    "block": 8742083,
+    "data": "0x2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16",
+    "deposit": "\u03c40.000000000",
+    "fields": [
+      {
+        "Raw32": "0x2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16"
+      }
+    ],
+    "revealed": []
+  },
+  "readback_matches_pretruth_sha256": true,
+  "round_id": "fw2-pm25-sc89661-nl49680-2026-12-27",
+  "status": "submitted",
+  "submit_result": {
+    "block_hash": "0x14f72b52d46c38d31d201744684662bc6c01f637a60a794622575f0746b213ec",
+    "extrinsic_id": "8742083-0006",
+    "fee_tao": 0.000408857,
+    "message": "Success",
+    "success": true
+  },
+  "timing_proof": {
+    "before_holdout_start": true,
+    "before_response_deadline": true,
+    "chain_timestamp": "2026-12-26T01:40:24.003000+00:00",
+    "holdout_start": "2026-12-27T00:00:00+00:00",
+    "response_deadline": "2026-12-26T20:00:00+00:00"
+  },
+  "verification": {
+    "note": "the chain commitment is the raw SHA-256 bytes of pretruth.json, hex-encoded",
+    "pretruth_sha256_command": "shasum -a 256 ../submission/forward-rounds-wave2/pm25-sc89661/pretruth.json",
+    "query_command": "btcli --network test --json query channel-commitment --netuid 778 --mechid 0 --channel 15 --hotkey 5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT"
+  }
+}

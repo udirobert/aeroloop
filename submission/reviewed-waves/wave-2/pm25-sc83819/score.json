@@ -1,0 +1,863 @@
+{
+  "challenge": {
+    "challenge_id": "fw2-pm25-sc83819-nl50011-2026-12-27",
+    "holdout_n": 23,
+    "holdout_window": {
+      "from": "2026-12-27T00:00:00+00:00",
+      "to": "2026-12-27T22:00:00+00:00"
+    },
+    "incumbent_params": {
+      "bias": 0.0,
+      "humidity_coef": 0.0,
+      "precip_coef": 0.0,
+      "scale": 1.0,
+      "wind_coef": 0.0
+    },
+    "incumbent_version": "identity-raw-sensor-v0",
+    "species": "PM25",
+    "tune_cutoff": "2026-12-24T22:00:00+00:00",
+    "tune_n": 141
+  },
+  "challenge_sha256": "d1625456429a449f58954dd53058ab75fb973606fd04ba16cfab3525370a1b04",
+  "data_source": "forward-looking sensor.community sc:83819 vs RIVM NL50011; tune rows were published before round opening; scoring rows are collected only after miner responses",
+  "forward_round": {
+    "commit_before_truth": true,
+    "holdout_source": {
+      "coverage": 0.958333,
+      "expected_hours": 24,
+      "retrieved_at": "2026-12-28T07:59:24.485524+00:00",
+      "row_count": 23
+    },
+    "kind": "aeroloop-subnet-forward-round-v1",
+    "pretruth": {
+      "bittensor_channel_commitment": {
+        "before_holdout_start": true,
+        "before_response_deadline": true,
+        "block": 8742081,
+        "chain_timestamp": "2026-12-26T01:40:00.001000+00:00",
+        "channel": 14,
+        "extrinsic_id": "8742081-0007",
+        "file": "../submission/forward-rounds-wave2/pm25-sc83819/chain-anchor.json",
+        "hotkey": "5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT",
+        "mechid": 0,
+        "netuid": 778,
+        "network": "test",
+        "readback_matches_pretruth_sha256": true,
+        "recovered": false
+      },
+      "collection_completed_at": "2026-12-26T01:35:43.055198+00:00",
+      "file": "../submission/forward-rounds-wave2/pm25-sc83819/pretruth.json",
+      "ots": {
+        "ots_file": "../submission/forward-rounds-wave2/pm25-sc83819/pretruth.json.ots",
+        "output": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com",
+        "status": "pending"
+      },
+      "sha256": "5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f"
+    },
+    "reference": {
+      "source": "RIVM Luchtmeetnet open API hourly measurements",
+      "station": "NL50011"
+    },
+    "round_id": "fw2-pm25-sc83819-nl50011-2026-12-27",
+    "subject": {
+      "source": "sensor.community archive CSV hourly means",
+      "type": "sds011",
+      "uid": "sc:83819"
+    },
+    "timing": {
+      "holdout_end": "2026-12-27T23:00:00+00:00",
+      "holdout_start": "2026-12-27T00:00:00+00:00",
+      "response_deadline": "2026-12-26T20:00:00+00:00",
+      "tune_end": "2026-12-24T23:00:00+00:00",
+      "tune_start": "2026-12-19T00:00:00+00:00"
+    }
+  },
+  "generated_at": "2026-12-28T07:59:26.195088+00:00",
+  "holdout_reveal": [
+    {
+      "actual": 3.0,
+      "inputs": {
+        "humidity": 91.0,
+        "pm25_subject": 1.0566666666666666,
+        "precipitation": 0.2,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T00:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 23.2
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T00:00:00+00:00"
+    },
+    {
+      "actual": 3.0,
+      "inputs": {
+        "humidity": 92.0,
+        "pm25_subject": 1.0127272727272727,
+        "precipitation": 0.1,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T01:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 20.0
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T01:00:00+00:00"
+    },
+    {
+      "actual": 3.0,
+      "inputs": {
+        "humidity": 89.0,
+        "pm25_subject": 0.8558333333333333,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T02:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 19.4
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T02:00:00+00:00"
+    },
+    {
+      "actual": 3.0,
+      "inputs": {
+        "humidity": 87.0,
+        "pm25_subject": 0.6918181818181819,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T03:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 18.5
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T03:00:00+00:00"
+    },
+    {
+      "actual": 4.0,
+      "inputs": {
+        "humidity": 89.0,
+        "pm25_subject": 0.6581818181818182,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T04:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 16.8
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T04:00:00+00:00"
+    },
+    {
+      "actual": 4.0,
+      "inputs": {
+        "humidity": 90.0,
+        "pm25_subject": 0.6858333333333334,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T05:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 16.5
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T05:00:00+00:00"
+    },
+    {
+      "actual": 4.0,
+      "inputs": {
+        "humidity": 87.0,
+        "pm25_subject": 0.9036363636363636,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T06:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 16.5
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T06:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 90.0,
+        "pm25_subject": 1.05,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T07:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 15.7
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T07:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 93.0,
+        "pm25_subject": 1.2091666666666667,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T08:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 16.1
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T08:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 89.0,
+        "pm25_subject": 1.14,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T09:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 16.5
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T09:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 84.0,
+        "pm25_subject": 1.0075,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T10:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 14.5
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T10:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 80.0,
+        "pm25_subject": 1.2008333333333334,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T11:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 17.0
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T11:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 79.0,
+        "pm25_subject": 0.9566666666666667,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T12:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 15.6
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T12:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 76.0,
+        "pm25_subject": 0.8300000000000001,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T13:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 16.7
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T13:00:00+00:00"
+    },
+    {
+      "actual": 6.0,
+      "inputs": {
+        "humidity": 76.0,
+        "pm25_subject": 0.8858333333333334,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T14:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 15.7
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T14:00:00+00:00"
+    },
+    {
+      "actual": 6.0,
+      "inputs": {
+        "humidity": 78.0,
+        "pm25_subject": 1.1341666666666665,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T15:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 13.0
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T15:00:00+00:00"
+    },
+    {
+      "actual": 7.0,
+      "inputs": {
+        "humidity": 81.0,
+        "pm25_subject": 1.6275000000000002,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T16:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 13.4
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T16:00:00+00:00"
+    },
+    {
+      "actual": 6.0,
+      "inputs": {
+        "humidity": 83.0,
+        "pm25_subject": 1.7233333333333334,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T17:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 12.6
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T17:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 86.0,
+        "pm25_subject": 1.79,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T18:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 16.2
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T18:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 89.0,
+        "pm25_subject": 2.1408333333333336,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T19:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 17.7
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T19:00:00+00:00"
+    },
+    {
+      "actual": 6.0,
+      "inputs": {
+        "humidity": 88.0,
+        "pm25_subject": 2.4658333333333333,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T20:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 19.0
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T20:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 88.0,
+        "pm25_subject": 2.220833333333333,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T21:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 19.7
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T21:00:00+00:00"
+    },
+    {
+      "actual": 5.0,
+      "inputs": {
+        "humidity": 87.0,
+        "pm25_subject": 2.0124999999999997,
+        "precipitation": 0.0,
+        "reference_station": "NL50011",
+        "subject_source": "archive.sensor.community",
+        "subject_type": "low-cost sensor hourly mean",
+        "timestamp": "2026-12-27T22:00:00+00:00",
+        "weather_fields_note": "hourly Open-Meteo archive values at the reference-station coordinates",
+        "weather_latitude": 51.303331,
+        "weather_location": "RIVM reference station coordinates",
+        "weather_longitude": 5.771363,
+        "weather_source": "Open-Meteo historical archive",
+        "wind_speed": 20.8
+      },
+      "station_id": "sc:83819",
+      "timestamp": "2026-12-27T22:00:00+00:00"
+    }
+  ],
+  "holdout_sha256": "3bb88d7faea429d2e54d2edd4e29d54d1ed7b9a9c1139021d7b8612f0fba2f98",
+  "incentive_rules": {
+    "duplicate_distance_metric": "RMS parameter distance normalized by each parameter's bounded width",
+    "duplicate_distance_threshold": 0.005,
+    "duplicate_group_winner": "lowest validator-measured latency, then completion order, then miner id",
+    "duplicate_penalty": "non-winners in an exact/near-duplicate group receive zero credit",
+    "holdout_window_count": 3,
+    "latency_rule": "valid credit is multiplied by 0.9 + 0.1 * min(1, target_latency / measured_latency); unmeasured offline rows are neutral",
+    "latency_target_ms": 1000.0,
+    "latency_weight": 0.1,
+    "quality_credit": "max(0, median(incumbent_window_mae - miner_window_mae))",
+    "zero_improvement": "zero quality credit; no participation weight"
+  },
+  "incentive_version": "aeroloop-incentive/0.3",
+  "incumbent": {
+    "bias": -3.51,
+    "by_condition": {},
+    "by_station": {
+      "sc:83819": {
+        "ae": 80.72999999999998,
+        "bias": -3.509999999999999,
+        "e": -80.72999999999998,
+        "mae": 3.509999999999999,
+        "n": 23,
+        "rmse": 3.6289614037028857,
+        "se": 302.8953
+      }
+    },
+    "mae": 3.51,
+    "n": 23,
+    "rmse": 3.629
+  },
+  "incumbent_windows": [
+    {
+      "from": "2026-12-27T00:00:00+00:00",
+      "mae": 2.59,
+      "n": 7,
+      "to": "2026-12-27T06:00:00+00:00",
+      "window_index": 0
+    },
+    {
+      "from": "2026-12-27T07:00:00+00:00",
+      "mae": 4.089,
+      "n": 8,
+      "to": "2026-12-27T14:00:00+00:00",
+      "window_index": 1
+    },
+    {
+      "from": "2026-12-27T15:00:00+00:00",
+      "mae": 3.736,
+      "n": 8,
+      "to": "2026-12-27T22:00:00+00:00",
+      "window_index": 2
+    }
+  ],
+  "integrity_notes": [
+    "post-cutoff holdout truth is validator-owned and absent from miner challenges",
+    "holdout rows are revealed after scoring so the evidence bundle is self-contained",
+    "hashes make the bundle tamper-evident but do not prove timing until anchored or published",
+    "exact and near-duplicate parameter vectors receive one grouped credit; non-winners receive zero",
+    "zero improvement over the incumbent receives zero weight rather than a participation reward",
+    "quality credit uses median improvement across chronological holdout windows to reduce single-window overfitting",
+    "validator-measured latency is evidence and a weak cost proxy, not a trusted miner-reported value",
+    "fixture values are real measurement series, not modelled or synthetic values",
+    "miner responses were frozen in pretruth.json before the future scoring window started",
+    "the scoring truth was collected only after the response deadline and scoring-window end",
+    "the pretruth.json SHA-256 is published as a Bittensor channel commitment in extrinsic 8742081-0007 at chain timestamp 2026-12-26T01:40:00.001000+00:00",
+    "OpenTimestamps proof is pending until the .ots receipt is upgraded and independently verified"
+  ],
+  "kind": "aeroloop-subnet-round-evidence",
+  "miners": [
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'sc:83819' (mean error -4.79).",
+        "what_went_wrong": "Mean bias -4.79 ug/m3 across 141 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "completion_index": 0,
+      "credit_before_latency": 2.74,
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 0.98841733,
+      "latency_ms": 1131,
+      "latency_score": 0.8841732979664014,
+      "mae": 0.805,
+      "metrics": {
+        "bias": 0.081,
+        "by_condition": {},
+        "by_station": {
+          "sc:83819": {
+            "ae": 18.51,
+            "bias": 0.08130434782608688,
+            "e": 1.8699999999999983,
+            "mae": 0.8047826086956522,
+            "n": 23,
+            "rmse": 0.9555626614722867,
+            "se": 21.0013
+          }
+        },
+        "mae": 0.805,
+        "n": 23,
+        "rmse": 0.956
+      },
+      "miner_id": "miner-a",
+      "model": "deterministic-heuristic-ols-v1",
+      "overall_improvement": 2.7049999999999996,
+      "params": {
+        "bias": 3.0154,
+        "humidity_coef": 0.0,
+        "precip_coef": 0.0,
+        "scale": 1.4526,
+        "wind_coef": 0.0
+      },
+      "params_fingerprint": "{\"bias\":3.0154,\"humidity_coef\":0.0,\"precip_coef\":0.0,\"scale\":1.4526,\"wind_coef\":0.0}",
+      "quality_credit": 2.74,
+      "raw_credit": 2.7082634842,
+      "response_sha256": "08957bbcb285955976dd9318836b996332f4c3489717af247e68ab4c4d788b0b",
+      "status": "scored",
+      "weight": 0.37230759,
+      "window_improvements": [
+        {
+          "from": "2026-12-27T00:00:00+00:00",
+          "improvement": 1.777,
+          "incumbent_mae": 2.59,
+          "mae": 0.813,
+          "n": 7,
+          "to": "2026-12-27T06:00:00+00:00",
+          "window_index": 0
+        },
+        {
+          "from": "2026-12-27T07:00:00+00:00",
+          "improvement": 3.4830000000000005,
+          "incumbent_mae": 4.089,
+          "mae": 0.606,
+          "n": 8,
+          "to": "2026-12-27T14:00:00+00:00",
+          "window_index": 1
+        },
+        {
+          "from": "2026-12-27T15:00:00+00:00",
+          "improvement": 2.74,
+          "incumbent_mae": 3.736,
+          "mae": 0.996,
+          "n": 8,
+          "to": "2026-12-27T22:00:00+00:00",
+          "window_index": 2
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'sc:83819' (mean error -4.79).",
+        "what_went_wrong": "Mean bias -4.79 ug/m3 across 141 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "completion_index": 1,
+      "credit_before_latency": 1.7410000000000005,
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 1.0,
+      "latency_ms": 620,
+      "latency_score": 1.0,
+      "mae": 1.715,
+      "metrics": {
+        "bias": -1.715,
+        "by_condition": {},
+        "by_station": {
+          "sc:83819": {
+            "ae": 39.43999999999999,
+            "bias": -1.7147826086956517,
+            "e": -39.43999999999999,
+            "mae": 1.7147826086956517,
+            "n": 23,
+            "rmse": 1.9504938059262127,
+            "se": 87.5018
+          }
+        },
+        "mae": 1.715,
+        "n": 23,
+        "rmse": 1.95
+      },
+      "miner_id": "miner-b",
+      "model": "deterministic-conservative-interpolation-v1",
+      "overall_improvement": 1.7949999999999997,
+      "params": {
+        "bias": 1.5077,
+        "humidity_coef": 0.0,
+        "precip_coef": 0.0,
+        "scale": 1.2263,
+        "wind_coef": 0.0
+      },
+      "params_fingerprint": "{\"bias\":1.5077,\"humidity_coef\":0.0,\"precip_coef\":0.0,\"scale\":1.2263,\"wind_coef\":0.0}",
+      "quality_credit": 1.7410000000000005,
+      "raw_credit": 1.7410000000000005,
+      "response_sha256": "9f04cacbd4d5837953f1c3f0058af4edf03606150c77283cf5b315485baafe6a",
+      "status": "scored",
+      "weight": 0.23933695,
+      "window_improvements": [
+        {
+          "from": "2026-12-27T00:00:00+00:00",
+          "improvement": 1.6969999999999998,
+          "incumbent_mae": 2.59,
+          "mae": 0.893,
+          "n": 7,
+          "to": "2026-12-27T06:00:00+00:00",
+          "window_index": 0
+        },
+        {
+          "from": "2026-12-27T07:00:00+00:00",
+          "improvement": 1.7410000000000005,
+          "incumbent_mae": 4.089,
+          "mae": 2.348,
+          "n": 8,
+          "to": "2026-12-27T14:00:00+00:00",
+          "window_index": 1
+        },
+        {
+          "from": "2026-12-27T15:00:00+00:00",
+          "improvement": 1.9350000000000003,
+          "incumbent_mae": 3.736,
+          "mae": 1.801,
+          "n": 8,
+          "to": "2026-12-27T22:00:00+00:00",
+          "window_index": 2
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "change_made": "Adjusted bias/humidity terms (heuristic fallback).",
+        "pattern_discovered": "Largest systematic bias at station 'sc:83819' (mean error -4.79).",
+        "what_went_wrong": "Mean bias -4.79 ug/m3 across 141 tune-set predictions.",
+        "why_it_should_help": "Bias correction counters systematic under/over-prediction."
+      },
+      "commitment_matches": true,
+      "completion_index": 2,
+      "credit_before_latency": 2.825,
+      "duplicate_distance": null,
+      "duplicate_of": null,
+      "duplicate_penalty": false,
+      "errors": [],
+      "latency_factor": 1.0,
+      "latency_ms": 727,
+      "latency_score": 1.0,
+      "mae": 0.926,
+      "metrics": {
+        "bias": -0.581,
+        "by_condition": {},
+        "by_station": {
+          "sc:83819": {
+            "ae": 21.29999999999999,
+            "bias": -0.5808695652173915,
+            "e": -13.360000000000005,
+            "mae": 0.9260869565217387,
+            "n": 23,
+            "rmse": 1.1120955542304494,
+            "se": 28.445400000000003
+          }
+        },
+        "mae": 0.926,
+        "n": 23,
+        "rmse": 1.112
+      },
+      "miner_id": "miner-c",
+      "model": "deterministic-adaptive-robust-weather-v1",
+      "overall_improvement": 2.5839999999999996,
+      "params": {
+        "bias": 2.3814,
+        "humidity_coef": 0.0,
+        "precip_coef": 0.0,
+        "scale": 1.4318,
+        "wind_coef": 0.0
+      },
+      "params_fingerprint": "{\"bias\":2.3814,\"humidity_coef\":0.0,\"precip_coef\":0.0,\"scale\":1.4318,\"wind_coef\":0.0}",
+      "quality_credit": 2.825,
+      "raw_credit": 2.825,
+      "response_sha256": "b8488026ee3a92c5615567e86da84b41158045f9bfaa958cce5facd5a98f5676",
+      "status": "scored",
+      "weight": 0.38835547,
+      "window_improvements": [
+        {
+          "from": "2026-12-27T00:00:00+00:00",
+          "improvement": 1.9699999999999998,
+          "incumbent_mae": 2.59,
+          "mae": 0.62,
+          "n": 7,
+          "to": "2026-12-27T06:00:00+00:00",
+          "window_index": 0
+        },
+        {
+          "from": "2026-12-27T07:00:00+00:00",
+          "improvement": 2.825,
+          "incumbent_mae": 4.089,
+          "mae": 1.264,
+          "n": 8,
+          "to": "2026-12-27T14:00:00+00:00",
+          "window_index": 1
+        },
+        {
+          "from": "2026-12-27T15:00:00+00:00",
+          "improvement": 2.8800000000000003,
+          "incumbent_mae": 3.736,
+          "mae": 0.856,
+          "n": 8,
+          "to": "2026-12-27T22:00:00+00:00",
+          "window_index": 2
+        }
+      ]
+    }
+  ],
+  "protocol_version": "aeroloop-correction/0.1",
+  "synthetic": false,
+  "weights": {
+    "miner-a": 0.37230759,
+    "miner-b": 0.23933695,
+    "miner-c": 0.38835547
+  }
+}
