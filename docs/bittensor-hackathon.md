@@ -1007,6 +1007,57 @@ HackQuest text after the stronger round evidence exists. The commercial wedge
 should remain narrow: defensible low-cost PM sensor correction for
 construction/demolition dust compliance first, EU air-quality operators second.
 
+#### 6b. January 2027 cohort activation runbook
+
+The 42-round daily-challenge cohort (Jan 5-11, 3 pairs x PM25/PM10) activates
+in one batch operator session. Because the tune window is fixed across the
+cohort and ends Jan 2 23:00 UTC — before any holdout begins — freezing all
+rounds in a single session preserves commit-before-truth. Rounds are scored
+with incentive v0.4 (the overall-accuracy guard); frozen pilot waves remain
+v0.3.
+
+Timing constraint: tune data is read from the sensor.community daily archive,
+which lags publication by one to three days. The batch therefore cannot run
+until the Jan 2 archive CSVs appear, and the first response deadline is
+Jan 4 20:00 UTC. Monitor archive availability from the morning of Jan 3:
+
+```
+for id in 58553 83819 89661; do
+  curl -s -o /dev/null -w "%{http_code} $id\n" \
+    "https://archive.sensor.community/2027-01-02/2027-01-02_sds011_sensor_$id.csv"
+done
+```
+
+Operator steps once all three return 200 (must finish before Jan 4 20:00 UTC):
+
+```
+cd backend
+.venv-subnet/bin/python -m aeroloop_subnet.cohort --preview   # no side effects
+.venv-subnet/bin/python -m aeroloop_subnet.cohort --submit    # wallet-required
+```
+
+`--submit` opens, collects (btauth-signed) and anchors all rounds in deadline
+order under `submission/cohort-jan2027/`, writing
+`backend/aeroloop_subnet/cohort-waves.json` with pinned pretruth hashes.
+Estimated chain cost: 42 anchors x ~0.014 testnet TAO in fees (~0.6 total);
+verify the wallet balance first. If a deadline expires mid-batch, remaining
+rounds are abandoned and the plan finalizes from completed rounds only — a
+partial cohort is still valid evidence.
+
+After activation:
+
+1. Review the generated evidence and plan, then commit and push both.
+2. Update the pinned `ref:` in `.github/workflows/cohort-waves.yml` to the
+   activation commit and push again. Scoring ticks run every two hours from
+   Jan 6-20 on GitHub-hosted runners, wallet-free, checkpointed per wave.
+3. As each day's archive publishes, that wave scores automatically; the
+   per-wave exports land in the `cohort-778-jan-2027` workflow artifact.
+4. Final cohort weights: after all waves reach AWAITING_APPROVAL, aggregate
+   across every scored round directory with
+   `python -m aeroloop_subnet.forward_aggregate --round-dir ... (all 42)`.
+   Weight submission stays manual and operator-approved, exactly as in the
+   pilot.
+
 #### 7. Final freeze
 
 Before final submission: rerun lint/tests, verify Fly.io health and chain

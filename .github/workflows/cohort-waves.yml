@@ -1,0 +1,114 @@
+name: January 2027 cohort review
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Attempt every two hours across the scoring window. Holdout days are
+    # Jan 5-11; sensor.community archives lag publication by one to three
+    # days, so the window extends to Jan 20. Scheduled runs are frequently
+    # delayed or dropped; cadence matters more than exact timing and every
+    # tick is cheap and idempotent.
+    - cron: '23 1/2 6-20 1 *'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: cohort-review-jan-2027
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.repository == 'udirobert/aeroloop' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ARTIFACT: cohort-778-jan-2027
+    steps:
+      - name: Restrict execution to this cohort window
+        id: window
+        run: |
+          echo "STATE=$RUNNER_TEMP/cohort-state" >> "$GITHUB_ENV"
+          case "$(date -u +%F)" in
+            2027-01-0[6-9]|2027-01-1[0-9]|2027-01-20) echo 'active=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'Outside the January 2027 cohort scoring window.' ;;
+          esac
+
+      # Pinned ref: updated to the activation commit once the cohort batch is
+      # frozen on-chain. Scoring must never run before rounds are committed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: 59b8322ef61c4fbe6305bb525d57e776b6bd7117
+          persist-credentials: false
+          sparse-checkout: |
+            backend
+            submission/cohort-jan2027
+
+      - name: Restore only a checkpoint from this workflow on main
+        if: steps.window.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$STATE"
+          api="repos/$GITHUB_REPOSITORY/actions"
+          latest=$(gh api "$api/artifacts?name=$ARTIFACT&per_page=100" | jq -ce '.artifacts | max_by(.id) // {}')
+          if [[ "$latest" == '{}' ]]; then
+            # A missing checkpoint must never silently restart an experiment.
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$(date -u +%F)" == 2027-01-06 ]] ||
+              { echo 'Missing cohort checkpoint; operator review required.'; exit 1; }
+          else
+            run=$(jq -er '.workflow_run.id' <<< "$latest")
+            gh api "$api/runs/$run" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repo and .head_branch == "main" and
+              .path == ".github/workflows/cohort-waves.yml" and
+              (.event == "schedule" or .event == "workflow_dispatch")'
+            prior="$RUNNER_TEMP/previous"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$prior"
+            (cd "$prior" && sha256sum --check waves.sha256)
+            cp "$prior/waves.db" "$STATE/waves.db"
+            test -s "$STATE/waves.db"
+          fi
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.window.outputs.active == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Run one wallet-free tick
+        if: steps.window.outputs.active == 'true'
+        id: tick
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check -r requirements-scheduler.txt
+          plan=aeroloop_subnet/cohort-waves.json
+          runner=(python -m aeroloop_subnet.validator_scheduler --plan "$plan")
+          rc=0
+          "${runner[@]}" --tick --db "$STATE/waves.db" || rc=$?
+          "${runner[@]}" --status --db "$STATE/waves.db" > "$STATE/status.json" || rc=$?
+          expected=$(jq -c '[.[].id] | sort' "$plan")
+          jq -e --argjson ids "$expected" '.waves | map(.id) | sort == $ids' "$STATE/status.json"
+          jq -r '.waves[] | [.id,.status,.attempts,.scored_rounds,.next_attempt] | @tsv' \
+            "$STATE/status.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          (cd "$STATE" && sha256sum waves.db > waves.sha256)
+          echo 'checkpoint=true' >> "$GITHUB_OUTPUT"
+          for wave in $(jq -r '.[].id' "$plan"); do
+            "${runner[@]}" --export "$wave" --db "$STATE/waves.db" --out "$STATE/review/$wave"
+          done
+          exit "$rc"
+
+      - name: Preserve checkpoints including manual review states
+        if: ${{ !cancelled() && steps.tick.outputs.checkpoint == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cohort-778-jan-2027
+          path: |
+            ${{ runner.temp }}/cohort-state/waves.db
+            ${{ runner.temp }}/cohort-state/waves.sha256
+            ${{ runner.temp }}/cohort-state/status.json
+            ${{ runner.temp }}/cohort-state/review
+          if-no-files-found: error
+          retention-days: 30
