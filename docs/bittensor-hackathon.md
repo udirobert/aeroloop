@@ -1050,6 +1050,9 @@ After activation:
 2. Update the pinned `ref:` in `.github/workflows/cohort-waves.yml` to the
    activation commit and push again. Scoring ticks run every two hours from
    Jan 6-20 on GitHub-hosted runners, wallet-free, checkpointed per wave.
+   Bootstrap the checkpoint chain with one manual dispatch
+   (`gh workflow run cohort-waves.yml`) on Jan 6, 7 or 8; later scheduled
+   ticks resume from the previous checkpoint automatically.
 3. As each day's archive publishes, that wave scores automatically; the
    per-wave exports land in the `cohort-778-jan-2027` workflow artifact.
 4. Final cohort weights: after all waves reach AWAITING_APPROVAL, aggregate

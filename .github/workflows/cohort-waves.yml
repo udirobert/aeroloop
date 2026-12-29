@@ -57,7 +57,7 @@ jobs:
           latest=$(gh api "$api/artifacts?name=$ARTIFACT&per_page=100" | jq -ce '.artifacts | max_by(.id) // {}')
           if [[ "$latest" == '{}' ]]; then
             # A missing checkpoint must never silently restart an experiment.
-            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$(date -u +%F)" == 2027-01-06 ]] ||
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$(date -u +%F)" =~ ^2027-01-0[678]$ ]] ||
               { echo 'Missing cohort checkpoint; operator review required.'; exit 1; }
           else
             run=$(jq -er '.workflow_run.id' <<< "$latest")
