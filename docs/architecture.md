@@ -58,6 +58,14 @@
   `eth-account` below the version used by the Base anchor path. Testnet
   deployment evidence for NetUID 778 is indexed in
   `docs/bittensor-hackathon.md`.
+- **aeroloop_subnet/regime_analysis.py** — offline post-scoring diagnostic
+  appendix for reviewed forward rounds. Recomputes committed parametric
+  corrections on the revealed holdout, stratifies error by humidity,
+  reference-concentration band, and days since tune cutoff, counts
+  threshold-event confusion where a trigger is configured, and runs a fixed
+  tune-fraction ablation with repository-controlled baseline strategies. It
+  refuses to overwrite reports unless asked and never changes scores,
+  weights, commitments, or frozen evidence.
 - **reference_sites.py** — empirical reference-site qualification. Probes every
   open site × species against the data endpoint (never metadata — it's wrong
   both ways); ≥75% hourly coverage over the window qualifies. Networks:

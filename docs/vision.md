@@ -149,6 +149,16 @@ where CAMS badly under-reads — a regime change, not a constant slope. The data
 also contains 148 negative reference values (minimum −15 µg/m³) that need a
 quality filter.
 
+**External calibration research check (2026-12-29).** Recent AutoML and data-
+fusion work reinforces the problem rather than removing it: calibration is
+becoming easier to produce, but its validity still depends on humidity,
+temperature, concentration regime, sensor drift, and how much reference
+co-location was required. Smartphone-photo estimators and wearables are
+additional audit subjects, not reasons for AeroLoop to become a vision or
+hardware company. The product response is regime-stratified, calibration-
+efficiency-aware evidence; details are in
+[`research/calibration-robustness-2026-12.md`](research/calibration-robustness-2026-12.md).
+
 ## How the product earns trust
 
 The mechanics already in this repo are the moat — they are what make an audit

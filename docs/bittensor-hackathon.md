@@ -246,6 +246,24 @@ but still not a long-horizon EMA or reputation system; and the mechanism does
 not yet model explicitly metered inference cost. These limitations should stay
 in the submission rather than being smoothed over.
 
+### Calibration-robustness research input — 2026-12-29
+
+A spot-checked digest of 2025–2026 calibration literature is in
+[`research/calibration-robustness-2026-12.md`](research/calibration-robustness-2026-12.md).
+Its implication for the subnet is not to change the frozen January cohort
+midstream. It is to make the post-cohort mechanism harder in the right places:
+data-limited calibration, drift after the tune cutoff, high-humidity and
+high-concentration regimes, transfer across sensors/sites, threshold-event
+performance, and calibrated abstention. Plain fit-this-window MAE is becoming
+too easy to commoditize with AutoML.
+
+Before final submission, the cohort evidence should therefore carry an
+offline diagnostic appendix covering humidity/concentration regimes, days
+since tune cutoff, and threshold-event counts where applicable. Those
+diagnostics are evidence, not retroactive weight changes. Any reward-rule
+change belongs in a separately versioned incentive mechanism tested on fresh
+commit-before-truth rounds.
+
 ## Implementation plan
 
 ### Phase 0 — operational unblocking (now)
@@ -869,6 +887,30 @@ The reviewed score bundles are staged self-contained under
 leaderboard and PM10 report now show ranked results rather than pending
 boards. All participating miners remain team-operated, disclosed on the
 leaderboard; no independent operators had joined by scoring time.
+
+### First regime/calibration diagnostic appendix — 2026-12-29
+
+The first post-scoring appendix is
+`submission/evidence/regime-robustness-wave2-2026-12-29.json`, generated with
+`aeroloop_subnet.regime_analysis` from the reviewed wave-2 bundles. It is not
+a rescoring and had no effect on weights. Three cautions are immediate:
+
+- All six rounds were low-concentration relative to the diagnostic bands.
+  Every PM10 reference hour was below 50 µg/m³, so there were zero reference
+  events at the 190 µg/m³ analysis trigger. Action-level false/missed-alarm
+  performance is explicitly `not_evaluated_no_reference_events`.
+- No hour had humidity below 60%; most hours were above 80%. These rounds say
+  little about dry-air behavior.
+- The 24-hour holdout began about two days after tune cutoff, so this wave
+  cannot establish a multi-day drift curve. The January cohort is the useful
+  test for that dimension.
+
+The fixed tune-fraction ablation is a positive control as well as a
+diagnostic: at 100% tune data, the repository-controlled OLS and adaptive
+robust-weather baselines reproduce the corresponding committed miner-a and
+miner-c holdout MAEs on all six rounds. Lower-data performance is not
+monotonic across sites and species, reinforcing that calibration efficiency
+must be measured per regime rather than assumed from AutoML results.
 
 ### Post-reveal weight readback and submission deadline — 2026-12-29
 

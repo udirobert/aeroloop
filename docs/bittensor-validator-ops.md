@@ -78,6 +78,28 @@ Incomplete or inconsistent reviews fail the build; never deploy a stale page
 after a failure. Without a reviewed export the corresponding wave remains
 unranked. Proposed weights are not proof of a chain transaction.
 
+## Regime-robustness appendix
+
+After a wave has been reviewed and staged under `submission/reviewed-waves/`,
+build the offline diagnostic appendix from `backend/`:
+
+```bash
+.venv-subnet/bin/python -m aeroloop_subnet.regime_analysis \
+  --path ../submission/reviewed-waves/wave-2 \
+  --out ../submission/evidence/regime-robustness-wave2-YYYYMMDD.json
+```
+
+`--path` may be repeated and may point either at one scored round directory
+or at a wave directory containing scored rounds. The report covers humidity
+and reference-concentration regimes, days since tune cutoff, operator-selected
+threshold-event counts, and a fixed tune-fraction ablation using only
+repository-controlled baseline strategies. It is post-scoring evidence only:
+it does not alter the frozen inputs, miner credit, weights, or chain state.
+The writer fails closed if the output exists; pass `--replace` only when
+intentionally regenerating the same artifact. If no reference observations
+cross the selected threshold, the report says `not_evaluated_no_reference_events`
+rather than implying alarm performance.
+
 ## What the scheduler does
 
 `aeroloop_subnet.validator_scheduler` reads a plan file

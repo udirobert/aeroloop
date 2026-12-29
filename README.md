@@ -117,7 +117,10 @@ Current testnet proof:
   `bittensor-subnet-testnet-real-post-reveal-weights.json`, and
   `bittensor-subnet-incentive-v03-adversarial-matrix.json`; forward-round
   pretruth/anchor artifacts are in [`submission/forward-rounds/`](submission/forward-rounds/)
-  and [`submission/forward-rounds-wave2/`](submission/forward-rounds-wave2/).
+  and [`submission/forward-rounds-wave2/`](submission/forward-rounds-wave2/);
+- the first post-scoring regime/calibration-efficiency diagnostic appendix is
+  [`submission/evidence/regime-robustness-wave2-2026-12-29.json`](submission/evidence/regime-robustness-wave2-2026-12-29.json)
+  — offline analysis only, with no effect on weights.
 
 The first deployment used ephemeral authenticated ngrok TCP tunnels; those were
 replaced with the stable Fly.io deployment above. The shortest judge-oriented
@@ -144,6 +147,7 @@ vs new-work disclosure are in
 | [`docs/mozilla-incubator-plan.md`](docs/mozilla-incubator-plan.md) | Mozilla Human-Scale AI application plan |
 | [`docs/history.md`](docs/history.md) | Hackathon provenance: Ghost/TrueForge arcs |
 | [`docs/research/positioning-2026-11.md`](docs/research/positioning-2026-11.md) | Evidence base (42 sources) |
+| [`docs/research/calibration-robustness-2026-12.md`](docs/research/calibration-robustness-2026-12.md) | 2025–2026 calibration/photo/wearable research digest and design implications |
 | [`docs/kaggle-squares-in-squares.md`](docs/kaggle-squares-in-squares.md) | Kaggle plan: Squares in Squares packing optimization (deadline 2027-07-18) — certified-merge + audit-trail pattern applied to geometry |
 | [`docs/kite-serv-builder-rewards.md`](docs/kite-serv-builder-rewards.md) | Kite × SERV Builder Rewards evaluation: fit, gaps, smallest honest qualifying slice |
 | [`docs/kite-entry-prep.md`](docs/kite-entry-prep.md) | Entry prep: SERV provenance, x402 verify design, post drafts (owner sends) |
