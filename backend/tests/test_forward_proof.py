@@ -34,8 +34,9 @@ def test_recovered_commitment_reaches_aggregate_without_rewriting_receipt(recove
 
     # Test proof propagation only: no scoring or truth lookup for an actual wave.
     monkeypatch.setattr(forward_round, "_fetch_holdout_for_state", no_network)
-    monkeypatch.setattr(forward_round, "evaluate_round", lambda *_: {
+    monkeypatch.setattr(forward_round, "evaluate_round", lambda *_, **__: {
         "miners": [{"miner_id": "fixture", "raw_credit": 1.0}], "integrity_notes": [], "synthetic": True,
+        "incentive_version": "aeroloop-incentive/0.3",
     })
     score = forward_round.score_round(recovered, now=parse_time("2026-12-28T00:00:00Z"))
     assert score["forward_round"]["pretruth"]["bittensor_channel_commitment"]["recovered"] is True

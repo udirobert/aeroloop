@@ -11,6 +11,7 @@ from .forward_aggregate import validate_forward_score
 from .forward_proof import parse_time, verified_commitment
 from .forward_round import DEFAULT_VALIDATOR_HOTKEY_SS58, load_round
 from .forward_wave import score_forward_wave
+from .validator import INCENTIVE_V03
 from .validator_runner import load_miner_config
 
 PLAN = Path(__file__).with_name("pilot-waves.json")
@@ -104,7 +105,10 @@ def attempt_wave(wave: dict, cached: dict[str, dict], now: datetime) -> tuple[di
                 raise ValueError(f"{name}: invalid checkpoint: {errors}")
             (root / name / "score.json").write_text(json.dumps(score, allow_nan=False))
 
-        report, proposal = score_forward_wave(directories, max_attempts=1, set_weights=False)
+        report, proposal = score_forward_wave(
+            directories, max_attempts=1, set_weights=False,
+            incentive_version=wave.get("incentive_version", INCENTIVE_V03),
+        )
         scores = {}
         for directory in directories:
             path = directory / "score.json"

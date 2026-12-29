@@ -207,10 +207,17 @@ def _duplicate_winner_key(row: Mapping[str, Any]) -> Tuple[Any, ...]:
     )
 
 
+INCENTIVE_V03 = "aeroloop-incentive/0.3"
+INCENTIVE_V04 = "aeroloop-incentive/0.4"
+INCENTIVE_VERSIONS = {INCENTIVE_V03, INCENTIVE_V04}
+
+
 def evaluate_round(
     challenge: CorrectionChallenge,
     responses: Iterable[Tuple[Any, ...]],
     holdout: List[Dict[str, Any]],
+    *,
+    incentive_version: str = INCENTIVE_V03,
 ) -> Dict[str, Any]:
     """Score a round and derive inspectable v0.3 incentive weights.
 
@@ -221,7 +228,14 @@ def evaluate_round(
     completion order, then miner id. Non-winners in a duplicate group receive
     zero credit. A small latency multiplier makes responsiveness visible
     without overwhelming correction quality.
+
+    v0.4 adds the overall-accuracy guard adopted after the synthetic stress
+    tests: quality credit is capped at the whole-period improvement, so a
+    correction that improves most windows but worsens overall error earns
+    nothing. v0.3 remains the default so frozen-wave replays are unchanged.
     """
+    if incentive_version not in INCENTIVE_VERSIONS:
+        raise ValueError(f"unknown incentive version: {incentive_version}")
     incumbent = agent._score(challenge.incumbent_params, holdout)
     incumbent_mae = float(incumbent.get("mae", float("nan")))
     windows = agent.holdout_windows(holdout)
@@ -268,6 +282,8 @@ def evaluate_round(
             overall_improvement = max(0.0, incumbent_mae - mae) if math.isfinite(incumbent_mae) else 0.0
             window_improvements = _window_improvements(response.params, windows, incumbent_windows)
             quality_credit = _robust_window_credit(window_improvements)
+            if incentive_version == INCENTIVE_V04:
+                quality_credit = min(quality_credit, overall_improvement)
             fingerprint = _params_fingerprint(response.params)
         miners.append({
             "miner_id": miner_id,
@@ -328,7 +344,7 @@ def evaluate_round(
     return {
         "kind": "aeroloop-subnet-round-evidence",
         "protocol_version": challenge.protocol_version,
-        "incentive_version": "aeroloop-incentive/0.3",
+        "incentive_version": incentive_version,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "synthetic": challenge.synthetic,
         "data_source": challenge.data_source,

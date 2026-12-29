@@ -9,6 +9,7 @@ import pytest
 
 import aeroloop_subnet.scheduled_wave as sw
 import aeroloop_subnet.validator_scheduler as vs
+from aeroloop_subnet.validator import INCENTIVE_V03
 from aeroloop_subnet.scheduled_wave import attempt_wave, inspect_wave, load_plan
 from aeroloop_subnet.validator_scheduler import _open_db, export_wave, main, status_report, tick
 
@@ -296,7 +297,7 @@ def test_attempt_wave_temp_staging_with_fake_runner(tmp_path, monkeypatch):
     wave = waves[0]
 
     def fake(directories, **kwargs):
-        assert kwargs == {"max_attempts": 1, "set_weights": False}
+        assert kwargs == {"max_attempts": 1, "set_weights": False, "incentive_version": INCENTIVE_V03}
         assert all(path.parent != source for path in directories)
         for path in directories:
             (path / "score.json").write_text("{}")
@@ -370,7 +371,7 @@ def test_end_to_end_offline_retry_with_real_runner(tmp_path, monkeypatch):
         (source / "round2f-sc83819" / "round.json").read_text())["round_id"]
     failed_once = {"done": False}
 
-    def fake_evaluate(challenge, responses, holdout):
+    def fake_evaluate(challenge, responses, holdout, **kwargs):
         if challenge.challenge_id == round2_id and not failed_once["done"]:
             failed_once["done"] = True
             raise RuntimeError("scoring error after fetch")
@@ -379,6 +380,7 @@ def test_end_to_end_offline_retry_with_real_runner(tmp_path, monkeypatch):
                        {"miner_id": "miner-b", "raw_credit": 0.0}],
             "integrity_notes": [],
             "synthetic": False,
+            "incentive_version": kwargs.get("incentive_version", INCENTIVE_V03),
         }
 
     monkeypatch.setattr(fr, "_fetch_holdout_for_state", fake_fetch)

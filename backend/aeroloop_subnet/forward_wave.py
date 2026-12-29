@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .forward_aggregate import aggregate_forward_scores
 from .forward_round import score_round
+from .validator import INCENTIVE_V03
 from .validator_runner import write_evidence
 
 WAVE_REPORT_KIND = "aeroloop-subnet-forward-wave-report-v1"
@@ -39,6 +40,7 @@ def score_forward_wave(
     validator_hotkey: str = "owner",
     max_attempts: int = 1,
     retry_delay_seconds: float = 900.0,
+    incentive_version: str = INCENTIVE_V03,
 ) -> Tuple[Dict[str, Any], Optional[Dict[str, Any]]]:
     if not round_dirs:
         raise ValueError("at least one round directory is required")
@@ -57,6 +59,7 @@ def score_forward_wave(
                 try:
                     evidence = score_round(
                         round_dir,
+                        incentive_version=incentive_version,
                         wallet=wallet,
                         validator_hotkey=validator_hotkey,
                     )

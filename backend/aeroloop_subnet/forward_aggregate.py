@@ -149,9 +149,13 @@ def aggregate_forward_scores(
         for miner_id in miner_ids
     }
 
+    round_versions = {str(doc.get("incentive_version")) for doc in documents}
+    if len(round_versions) != 1:
+        raise ValueError("forward rounds in one aggregate must share a single incentive version")
+    round_version = next(iter(round_versions))
     evidence: Dict[str, Any] = {
         "kind": AGGREGATE_KIND,
-        "incentive_version": AGGREGATE_INCENTIVE_VERSION,
+        "incentive_version": round_version + "+forward-multi-round/0.1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "synthetic": any(bool(doc.get("synthetic")) for doc in documents),
         "round_count": round_count,

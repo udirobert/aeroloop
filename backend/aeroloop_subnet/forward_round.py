@@ -39,7 +39,7 @@ from .protocol import (
     commitment_hash,
 )
 from .real_fixture import IDENTITY_INCUMBENT_PARAMS
-from .validator import evaluate_round
+from .validator import INCENTIVE_V03, evaluate_round
 from .validator_runner import header_factories_from_wallet, load_miner_config, write_evidence
 
 ROUND_KIND = "aeroloop-subnet-forward-round-v1"
@@ -858,6 +858,7 @@ async def score_round_async(
     wallet_path: str = "~/.bittensor/wallets",
     netuid: Optional[int] = None,
     now: Optional[datetime] = None,
+    incentive_version: str = INCENTIVE_V03,
 ) -> Dict[str, Any]:
     state = load_round(round_dir)
     if state["status"] != "responses_collected":
@@ -884,7 +885,7 @@ async def score_round_async(
             "retry after archive publication or choose a better-covered window"
         )
     challenge = CorrectionChallenge.model_validate(state["challenge"])
-    evidence = evaluate_round(challenge, _response_items(state), holdout)
+    evidence = evaluate_round(challenge, _response_items(state), holdout, incentive_version=incentive_version)
     evidence["forward_round"] = {
         "kind": ROUND_KIND,
         "round_id": state["round_id"],
