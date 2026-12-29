@@ -1,0 +1,47 @@
+name: Cohort archive watch
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Probe the sensor.community archive while cohort activation is still
+    # possible. The batch must finish before the first response deadline
+    # (Jan 4 20:00 UTC) for day 1, but later days stay activatable after
+    # that, so the watch continues to Jan 6.
+    - cron: '43 1/2 3-6 1 *'
+
+permissions:
+  issues: write
+
+jobs:
+  probe:
+    if: github.repository == 'udirobert/aeroloop' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Probe January 2 archive CSVs
+        id: probe
+        run: |
+          set -euo pipefail
+          ready=true
+          for id in 58553 83819 89661; do
+            code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' \
+              "https://archive.sensor.community/2027-01-02/2027-01-02_sds011_sensor_$id.csv" || echo 000)
+            echo "$id: $code" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$code" = 200 ] || ready=false
+          done
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+
+      - name: Notify once on issue #1 when activation can start
+        if: steps.probe.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing=$(gh api repos/$GITHUB_REPOSITORY/issues/1/comments --jq \
+            '[.[] | select(.body | startswith("Archive watch: January 2"))] | length')
+          if [ "$existing" = 0 ]; then
+            gh api repos/$GITHUB_REPOSITORY/issues/1/comments -f body="Archive watch: January 2 sensor.community CSVs are published for all three cohort sensors (sc:58553, sc:83819, sc:89661). The batch activation session can now run — it must finish before the first response deadline (Jan 4, 20:00 UTC) for day 1 to be included. See docs/bittensor-hackathon.md section 6b for the operator steps." >/dev/null
+            echo 'notification posted' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'notification already posted' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
