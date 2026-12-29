@@ -93,6 +93,13 @@
   `sensor_audit.audit` over non-overlapping historical windows, skipping
   windows already in `sensor_audits` (idempotent; `--force` re-audits).
   Grows the TimeNet corpus — one audit window = one TimeNet record.
+- **uganda_mendeley_probe.py** — public-data verification probe for the
+  Uganda AirQo/Mendeley dataset. Downloads the small version-1/version-2
+  low-cost CSVs and reference CSV in memory, verifies hashes against Mendeley
+  metadata, detects duplicate series and coordinate shifts, scores nearby
+  low-cost sites against the BAM PM2.5 reference, and runs a fixed chronological
+  scale+bias tune/holdout diagnostic. It reports provenance uncertainty instead
+  of claiming version 1 is raw.
 - **db.py** — SQLite: predictions (+commitment columns), ground_readings,
   errors, strategies (incl. `-rejected`), tournament_runs/proposals, anchors,
   reference_sites, sensors, sensor_readings, sensor_audits.

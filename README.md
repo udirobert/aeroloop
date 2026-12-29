@@ -140,6 +140,7 @@ vs new-work disclosure are in
 | Doc | What's in it |
 |---|---|
 | [`docs/vision.md`](docs/vision.md) | North star: market, evidence, roadmap |
+| [`docs/east-africa-plan.md`](docs/east-africa-plan.md) | East Africa public page and Uganda dataset-first evidence plan |
 | [`docs/architecture.md`](docs/architecture.md) | Modules, data flow, endpoints, integrity rules |
 | [`docs/verification.md`](docs/verification.md) | Commitment/Merkle/anchor scheme — how to verify a prediction |
 | [`docs/bittensor-judge-quickstart.md`](docs/bittensor-judge-quickstart.md) | Shortest judge path: live identities, forward-round hashes, verification commands, proven vs pending claims |

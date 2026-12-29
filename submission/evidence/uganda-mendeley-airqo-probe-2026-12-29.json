@@ -1,0 +1,4300 @@
+{
+  "analysis": {
+    "candidate_count": 3,
+    "candidates": [
+      {
+        "distance_to_reference_m": 0.0,
+        "site_id": "site_88",
+        "time_split_ablation": {
+          "basis": "earliest chronological paired rows fit a deterministic scale+bias correction; later rows are the holdout for that fraction",
+          "fractions": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "integrity_notes": [
+            "fixed diagnostic fractions only; holdout rows are never used to fit the correction",
+            "version 2 calibrated output is contextual and remains potentially circular/in-sample",
+            "this is not a certification or a claim that version 1 is raw"
+          ],
+          "negative_pairs_excluded": 0,
+          "paired_rows": 3078,
+          "results": [
+            {
+              "fraction": 0.2,
+              "holdout_rows": 2462,
+              "holdout_window": {
+                "end": "2020-12-31T11:00Z",
+                "start": "2020-08-10T10:00Z"
+              },
+              "params": {
+                "bias": -0.296129,
+                "scale": 0.709586
+              },
+              "status": "completed",
+              "tune_rows": 616,
+              "tune_window": {
+                "end": "2020-08-10T09:00Z",
+                "start": "2020-07-15T10:00Z"
+              },
+              "v1_scale_bias_corrected_holdout": {
+                "bias": -0.679,
+                "mae": 6.003,
+                "n": 2462,
+                "rmse": 8.695
+              },
+              "v1_uncorrected_holdout": {
+                "bias": 13.457,
+                "mae": 13.816,
+                "n": 2462,
+                "rmse": 16.645
+              },
+              "v2_calibrated_context_same_holdout": {
+                "bias": -0.511,
+                "mae": 3.683,
+                "n": 2450,
+                "rmse": 5.779
+              }
+            },
+            {
+              "fraction": 0.5,
+              "holdout_rows": 1539,
+              "holdout_window": {
+                "end": "2020-12-31T11:00Z",
+                "start": "2020-10-03T19:00Z"
+              },
+              "params": {
+                "bias": -2.202553,
+                "scale": 0.75345
+              },
+              "status": "completed",
+              "tune_rows": 1539,
+              "tune_window": {
+                "end": "2020-10-03T18:00Z",
+                "start": "2020-07-15T10:00Z"
+              },
+              "v1_scale_bias_corrected_holdout": {
+                "bias": -0.444,
+                "mae": 5.898,
+                "n": 1539,
+                "rmse": 8.796
+              },
+              "v1_uncorrected_holdout": {
+                "bias": 12.712,
+                "mae": 13.165,
+                "n": 1539,
+                "rmse": 16.115
+              },
+              "v2_calibrated_context_same_holdout": {
+                "bias": -0.505,
+                "mae": 3.705,
+                "n": 1527,
+                "rmse": 6.099
+              }
+            },
+            {
+              "fraction": 0.8,
+              "holdout_rows": 615,
+              "holdout_window": {
+                "end": "2020-12-31T11:00Z",
+                "start": "2020-12-04T21:00Z"
+              },
+              "params": {
+                "bias": -3.084522,
+                "scale": 0.76867
+              },
+              "status": "completed",
+              "tune_rows": 2463,
+              "tune_window": {
+                "end": "2020-12-04T20:00Z",
+                "start": "2020-07-15T10:00Z"
+              },
+              "v1_scale_bias_corrected_holdout": {
+                "bias": -1.658,
+                "mae": 5.664,
+                "n": 615,
+                "rmse": 8.398
+              },
+              "v1_uncorrected_holdout": {
+                "bias": 12.449,
+                "mae": 13.027,
+                "n": 615,
+                "rmse": 15.702
+              },
+              "v2_calibrated_context_same_holdout": {
+                "bias": -1.034,
+                "mae": 3.351,
+                "n": 614,
+                "rmse": 5.633
+              }
+            }
+          ],
+          "status": "completed"
+        },
+        "v1": {
+          "comparison": {
+            "failed_epa_checks": [
+              "completeness_ge_75pct",
+              "rmse_le_7_or_nrmse_le_30pct"
+            ],
+            "first_overlap": "2020-07-15T10:00Z",
+            "last_overlap": "2020-12-31T11:00Z",
+            "paired_hours": 3078,
+            "score": {
+              "completeness": 0.7261904761904762,
+              "daily": {
+                "bias": 14.196803127219928,
+                "intercept": 4.186307839024266,
+                "mae": 14.196803127219928,
+                "mean_reference": 36.66438330918768,
+                "nrmse": 0.4066606699847841,
+                "r2": 0.938658787774416,
+                "rmse": 14.909962681093198,
+                "slope": 1.2730305103941881
+              },
+              "daily_points": [
+                {
+                  "day": "2020-07-16",
+                  "n_hours": 24,
+                  "reference": 30.65416666666667,
+                  "subject": 47.21958333333333
+                },
+                {
+                  "day": "2020-07-17",
+                  "n_hours": 21,
+                  "reference": 28.571428571428573,
+                  "subject": 46.667142857142856
+                },
+                {
+                  "day": "2020-07-18",
+                  "n_hours": 24,
+                  "reference": 20.683333333333334,
+                  "subject": 30.91541666666667
+                },
+                {
+                  "day": "2020-07-19",
+                  "n_hours": 21,
+                  "reference": 35.40952380952381,
+                  "subject": 48.628571428571426
+                },
+                {
+                  "day": "2020-07-20",
+                  "n_hours": 24,
+                  "reference": 46.38333333333333,
+                  "subject": 63.977916666666665
+                },
+                {
+                  "day": "2020-07-21",
+                  "n_hours": 24,
+                  "reference": 43.48333333333333,
+                  "subject": 63.01791666666667
+                },
+                {
+                  "day": "2020-07-22",
+                  "n_hours": 24,
+                  "reference": 54.4,
+                  "subject": 75.10833333333333
+                },
+                {
+                  "day": "2020-07-23",
+                  "n_hours": 24,
+                  "reference": 57.12916666666666,
+                  "subject": 81.26041666666667
+                },
+                {
+                  "day": "2020-07-24",
+                  "n_hours": 24,
+                  "reference": 58.67083333333333,
+                  "subject": 85.84708333333333
+                },
+                {
+                  "day": "2020-07-25",
+                  "n_hours": 24,
+                  "reference": 48.9,
+                  "subject": 70.1775
+                },
+                {
+                  "day": "2020-07-26",
+                  "n_hours": 24,
+                  "reference": 64.80833333333334,
+                  "subject": 94.47416666666668
+                },
+                {
+                  "day": "2020-07-27",
+                  "n_hours": 24,
+                  "reference": 61.7875,
+                  "subject": 87.59666666666668
+                },
+                {
+                  "day": "2020-07-28",
+                  "n_hours": 24,
+                  "reference": 47.73333333333333,
+                  "subject": 72.50583333333333
+                },
+                {
+                  "day": "2020-07-29",
+                  "n_hours": 24,
+                  "reference": 41.97083333333333,
+                  "subject": 60.915416666666665
+                },
+                {
+                  "day": "2020-07-30",
+                  "n_hours": 24,
+                  "reference": 60.474999999999994,
+                  "subject": 79.68416666666667
+                },
+                {
+                  "day": "2020-07-31",
+                  "n_hours": 23,
+                  "reference": 46.74782608695652,
+                  "subject": 65.85695652173914
+                },
+                {
+                  "day": "2020-08-01",
+                  "n_hours": 24,
+                  "reference": 36.1,
+                  "subject": 49.59791666666666
+                },
+                {
+                  "day": "2020-08-02",
+                  "n_hours": 24,
+                  "reference": 30.795833333333334,
+                  "subject": 43.828333333333326
+                },
+                {
+                  "day": "2020-08-03",
+                  "n_hours": 24,
+                  "reference": 31.837500000000002,
+                  "subject": 45.0425
+                },
+                {
+                  "day": "2020-08-04",
+                  "n_hours": 24,
+                  "reference": 38.49583333333333,
+                  "subject": 50.802083333333336
+                },
+                {
+                  "day": "2020-08-05",
+                  "n_hours": 23,
+                  "reference": 50.23478260869565,
+                  "subject": 63.16347826086957
+                },
+                {
+                  "day": "2020-08-06",
+                  "n_hours": 24,
+                  "reference": 49.5,
+                  "subject": 66.93041666666666
+                },
+                {
+                  "day": "2020-08-07",
+                  "n_hours": 24,
+                  "reference": 40.50833333333333,
+                  "subject": 57.57208333333333
+                },
+                {
+                  "day": "2020-08-08",
+                  "n_hours": 24,
+                  "reference": 40.36666666666667,
+                  "subject": 58.04
+                },
+                {
+                  "day": "2020-08-09",
+                  "n_hours": 24,
+                  "reference": 43.34583333333333,
+                  "subject": 61.70916666666667
+                },
+                {
+                  "day": "2020-08-10",
+                  "n_hours": 24,
+                  "reference": 39.92916666666667,
+                  "subject": 61.315416666666664
+                },
+                {
+                  "day": "2020-08-11",
+                  "n_hours": 24,
+                  "reference": 38.22083333333333,
+                  "subject": 51.35708333333333
+                },
+                {
+                  "day": "2020-08-12",
+                  "n_hours": 24,
+                  "reference": 34.170833333333334,
+                  "subject": 52.45375000000001
+                },
+                {
+                  "day": "2020-08-13",
+                  "n_hours": 23,
+                  "reference": 41.982608695652175,
+                  "subject": 53.78130434782609
+                },
+                {
+                  "day": "2020-08-14",
+                  "n_hours": 24,
+                  "reference": 42.358333333333334,
+                  "subject": 63.265833333333326
+                },
+                {
+                  "day": "2020-08-15",
+                  "n_hours": 24,
+                  "reference": 37.5875,
+                  "subject": 55.10708333333333
+                },
+                {
+                  "day": "2020-08-16",
+                  "n_hours": 24,
+                  "reference": 58.84166666666667,
+                  "subject": 79.86916666666667
+                },
+                {
+                  "day": "2020-08-17",
+                  "n_hours": 24,
+                  "reference": 66.35000000000001,
+                  "subject": 90.56708333333334
+                },
+                {
+                  "day": "2020-08-18",
+                  "n_hours": 24,
+                  "reference": 32.97083333333333,
+                  "subject": 51.50458333333333
+                },
+                {
+                  "day": "2020-08-19",
+                  "n_hours": 24,
+                  "reference": 32.016666666666666,
+                  "subject": 45.481249999999996
+                },
+                {
+                  "day": "2020-08-20",
+                  "n_hours": 24,
+                  "reference": 41.516666666666666,
+                  "subject": 54.78625
+                },
+                {
+                  "day": "2020-08-21",
+                  "n_hours": 24,
+                  "reference": 20.425,
+                  "subject": 29.034583333333334
+                },
+                {
+                  "day": "2020-08-22",
+                  "n_hours": 24,
+                  "reference": 43.25416666666667,
+                  "subject": 52.59
+                },
+                {
+                  "day": "2020-08-23",
+                  "n_hours": 24,
+                  "reference": 37.666666666666664,
+                  "subject": 50.47
+                },
+                {
+                  "day": "2020-08-24",
+                  "n_hours": 24,
+                  "reference": 52.4625,
+                  "subject": 72.73583333333333
+                },
+                {
+                  "day": "2020-08-25",
+                  "n_hours": 24,
+                  "reference": 47.54583333333333,
+                  "subject": 67.3225
+                },
+                {
+                  "day": "2020-08-26",
+                  "n_hours": 24,
+                  "reference": 31.866666666666664,
+                  "subject": 44.336666666666666
+                },
+                {
+                  "day": "2020-08-27",
+                  "n_hours": 24,
+                  "reference": 45.300000000000004,
+                  "subject": 60.88125
+                },
+                {
+                  "day": "2020-08-28",
+                  "n_hours": 24,
+                  "reference": 54.699999999999996,
+                  "subject": 66.40333333333334
+                },
+                {
+                  "day": "2020-08-29",
+                  "n_hours": 24,
+                  "reference": 39.25,
+                  "subject": 53.90833333333333
+                },
+                {
+                  "day": "2020-08-31",
+                  "n_hours": 24,
+                  "reference": 24.183333333333334,
+                  "subject": 38.612500000000004
+                },
+                {
+                  "day": "2020-09-01",
+                  "n_hours": 24,
+                  "reference": 39.454166666666666,
+                  "subject": 51.24916666666667
+                },
+                {
+                  "day": "2020-09-02",
+                  "n_hours": 24,
+                  "reference": 37.362500000000004,
+                  "subject": 46.465
+                },
+                {
+                  "day": "2020-09-03",
+                  "n_hours": 24,
+                  "reference": 42.94166666666666,
+                  "subject": 56.19
+                },
+                {
+                  "day": "2020-09-04",
+                  "n_hours": 23,
+                  "reference": 44.18695652173913,
+                  "subject": 60.84173913043479
+                },
+                {
+                  "day": "2020-09-05",
+                  "n_hours": 23,
+                  "reference": 38.20434782608696,
+                  "subject": 52.53130434782609
+                },
+                {
+                  "day": "2020-09-06",
+                  "n_hours": 24,
+                  "reference": 31.2625,
+                  "subject": 50.82458333333333
+                },
+                {
+                  "day": "2020-09-07",
+                  "n_hours": 24,
+                  "reference": 38.62916666666667,
+                  "subject": 63.812083333333334
+                },
+                {
+                  "day": "2020-09-26",
+                  "n_hours": 24,
+                  "reference": 27.458333333333332,
+                  "subject": 40.65958333333334
+                },
+                {
+                  "day": "2020-09-27",
+                  "n_hours": 24,
+                  "reference": 30.8125,
+                  "subject": 41.7075
+                },
+                {
+                  "day": "2020-09-28",
+                  "n_hours": 24,
+                  "reference": 26.204166666666666,
+                  "subject": 36.38041666666667
+                },
+                {
+                  "day": "2020-09-29",
+                  "n_hours": 24,
+                  "reference": 29.120833333333334,
+                  "subject": 38.0575
+                },
+                {
+                  "day": "2020-09-30",
+                  "n_hours": 24,
+                  "reference": 41.391666666666666,
+                  "subject": 53.69375
+                },
+                {
+                  "day": "2020-10-01",
+                  "n_hours": 24,
+                  "reference": 28.658333333333335,
+                  "subject": 39.28291666666667
+                },
+                {
+                  "day": "2020-10-02",
+                  "n_hours": 24,
+                  "reference": 36.5875,
+                  "subject": 46.407916666666665
+                },
+                {
+                  "day": "2020-10-03",
+                  "n_hours": 24,
+                  "reference": 29.058333333333334,
+                  "subject": 42.92333333333334
+                },
+                {
+                  "day": "2020-10-04",
+                  "n_hours": 24,
+                  "reference": 19.0,
+                  "subject": 30.00125
+                },
+                {
+                  "day": "2020-10-05",
+                  "n_hours": 24,
+                  "reference": 21.929166666666664,
+                  "subject": 31.66
+                },
+                {
+                  "day": "2020-10-06",
+                  "n_hours": 24,
+                  "reference": 35.84166666666667,
+                  "subject": 49.359583333333326
+                },
+                {
+                  "day": "2020-10-07",
+                  "n_hours": 23,
+                  "reference": 44.84347826086956,
+                  "subject": 53.184347826086956
+                },
+                {
+                  "day": "2020-10-08",
+                  "n_hours": 24,
+                  "reference": 30.03333333333333,
+                  "subject": 41.32375
+                },
+                {
+                  "day": "2020-10-09",
+                  "n_hours": 24,
+                  "reference": 27.854166666666668,
+                  "subject": 38.344166666666666
+                },
+                {
+                  "day": "2020-10-10",
+                  "n_hours": 24,
+                  "reference": 22.145833333333332,
+                  "subject": 32.085
+                },
+                {
+                  "day": "2020-10-11",
+                  "n_hours": 24,
+                  "reference": 34.891666666666666,
+                  "subject": 47.6325
+                },
+                {
+                  "day": "2020-10-12",
+                  "n_hours": 24,
+                  "reference": 24.78333333333333,
+                  "subject": 37.13583333333333
+                },
+                {
+                  "day": "2020-10-13",
+                  "n_hours": 24,
+                  "reference": 29.1875,
+                  "subject": 42.028333333333336
+                },
+                {
+                  "day": "2020-10-14",
+                  "n_hours": 24,
+                  "reference": 31.537499999999998,
+                  "subject": 43.074999999999996
+                },
+                {
+                  "day": "2020-10-15",
+                  "n_hours": 24,
+                  "reference": 32.954166666666666,
+                  "subject": 47.944583333333334
+                },
+                {
+                  "day": "2020-10-16",
+                  "n_hours": 24,
+                  "reference": 37.21666666666667,
+                  "subject": 52.48833333333334
+                },
+                {
+                  "day": "2020-10-17",
+                  "n_hours": 24,
+                  "reference": 41.68333333333333,
+                  "subject": 58.34125
+                },
+                {
+                  "day": "2020-10-18",
+                  "n_hours": 24,
+                  "reference": 25.416666666666668,
+                  "subject": 39.808749999999996
+                },
+                {
+                  "day": "2020-10-19",
+                  "n_hours": 24,
+                  "reference": 38.81666666666667,
+                  "subject": 52.8775
+                },
+                {
+                  "day": "2020-10-20",
+                  "n_hours": 23,
+                  "reference": 15.652173913043478,
+                  "subject": 23.94695652173913
+                },
+                {
+                  "day": "2020-11-03",
+                  "n_hours": 23,
+                  "reference": 23.58695652173913,
+                  "subject": 31.009565217391305
+                },
+                {
+                  "day": "2020-11-04",
+                  "n_hours": 24,
+                  "reference": 31.28333333333333,
+                  "subject": 41.0175
+                },
+                {
+                  "day": "2020-11-05",
+                  "n_hours": 24,
+                  "reference": 37.079166666666666,
+                  "subject": 48.909166666666664
+                },
+                {
+                  "day": "2020-11-06",
+                  "n_hours": 24,
+                  "reference": 27.058333333333334,
+                  "subject": 34.55291666666667
+                },
+                {
+                  "day": "2020-11-07",
+                  "n_hours": 24,
+                  "reference": 23.912499999999998,
+                  "subject": 35.59166666666667
+                },
+                {
+                  "day": "2020-11-08",
+                  "n_hours": 24,
+                  "reference": 16.566666666666666,
+                  "subject": 23.379166666666666
+                },
+                {
+                  "day": "2020-11-09",
+                  "n_hours": 19,
+                  "reference": 10.210526315789474,
+                  "subject": 28.458421052631582
+                },
+                {
+                  "day": "2020-11-23",
+                  "n_hours": 23,
+                  "reference": 32.74782608695652,
+                  "subject": 43.82217391304348
+                },
+                {
+                  "day": "2020-11-24",
+                  "n_hours": 24,
+                  "reference": 33.975,
+                  "subject": 46.60208333333333
+                },
+                {
+                  "day": "2020-11-25",
+                  "n_hours": 23,
+                  "reference": 28.495652173913044,
+                  "subject": 39.923478260869565
+                },
+                {
+                  "day": "2020-11-26",
+                  "n_hours": 24,
+                  "reference": 47.208333333333336,
+                  "subject": 64.9025
+                },
+                {
+                  "day": "2020-11-27",
+                  "n_hours": 24,
+                  "reference": 38.44166666666667,
+                  "subject": 49.39833333333333
+                },
+                {
+                  "day": "2020-11-28",
+                  "n_hours": 23,
+                  "reference": 23.278260869565216,
+                  "subject": 30.133043478260873
+                },
+                {
+                  "day": "2020-11-29",
+                  "n_hours": 24,
+                  "reference": 22.03333333333333,
+                  "subject": 31.177916666666665
+                },
+                {
+                  "day": "2020-11-30",
+                  "n_hours": 24,
+                  "reference": 33.55833333333333,
+                  "subject": 44.71041666666667
+                },
+                {
+                  "day": "2020-12-01",
+                  "n_hours": 24,
+                  "reference": 47.90416666666667,
+                  "subject": 58.71958333333333
+                },
+                {
+                  "day": "2020-12-02",
+                  "n_hours": 24,
+                  "reference": 43.6,
+                  "subject": 59.45375000000001
+                },
+                {
+                  "day": "2020-12-03",
+                  "n_hours": 24,
+                  "reference": 39.012499999999996,
+                  "subject": 54.94
+                },
+                {
+                  "day": "2020-12-04",
+                  "n_hours": 24,
+                  "reference": 37.983333333333334,
+                  "subject": 50.963750000000005
+                },
+                {
+                  "day": "2020-12-05",
+                  "n_hours": 23,
+                  "reference": 37.62173913043478,
+                  "subject": 53.979565217391304
+                },
+                {
+                  "day": "2020-12-06",
+                  "n_hours": 24,
+                  "reference": 48.479166666666664,
+                  "subject": 65.60708333333334
+                },
+                {
+                  "day": "2020-12-07",
+                  "n_hours": 24,
+                  "reference": 33.824999999999996,
+                  "subject": 48.29458333333333
+                },
+                {
+                  "day": "2020-12-08",
+                  "n_hours": 23,
+                  "reference": 19.55217391304348,
+                  "subject": 25.270869565217392
+                },
+                {
+                  "day": "2020-12-09",
+                  "n_hours": 24,
+                  "reference": 36.30416666666667,
+                  "subject": 49.944583333333334
+                },
+                {
+                  "day": "2020-12-10",
+                  "n_hours": 24,
+                  "reference": 46.612500000000004,
+                  "subject": 63.36875
+                },
+                {
+                  "day": "2020-12-11",
+                  "n_hours": 24,
+                  "reference": 36.36666666666667,
+                  "subject": 47.331250000000004
+                },
+                {
+                  "day": "2020-12-12",
+                  "n_hours": 23,
+                  "reference": 28.117391304347827,
+                  "subject": 38.60652173913043
+                },
+                {
+                  "day": "2020-12-13",
+                  "n_hours": 24,
+                  "reference": 31.683333333333334,
+                  "subject": 44.07541666666666
+                },
+                {
+                  "day": "2020-12-14",
+                  "n_hours": 24,
+                  "reference": 34.5875,
+                  "subject": 49.68333333333334
+                },
+                {
+                  "day": "2020-12-15",
+                  "n_hours": 24,
+                  "reference": 33.916666666666664,
+                  "subject": 43.23791666666667
+                },
+                {
+                  "day": "2020-12-16",
+                  "n_hours": 24,
+                  "reference": 43.208333333333336,
+                  "subject": 53.52791666666667
+                },
+                {
+                  "day": "2020-12-17",
+                  "n_hours": 24,
+                  "reference": 47.00833333333333,
+                  "subject": 58.088750000000005
+                },
+                {
+                  "day": "2020-12-18",
+                  "n_hours": 24,
+                  "reference": 50.52916666666667,
+                  "subject": 62.72666666666667
+                },
+                {
+                  "day": "2020-12-19",
+                  "n_hours": 24,
+                  "reference": 37.579166666666666,
+                  "subject": 49.9625
+                },
+                {
+                  "day": "2020-12-20",
+                  "n_hours": 24,
+                  "reference": 30.370833333333334,
+                  "subject": 45.00333333333333
+                },
+                {
+                  "day": "2020-12-21",
+                  "n_hours": 24,
+                  "reference": 34.24166666666667,
+                  "subject": 47.059583333333336
+                },
+                {
+                  "day": "2020-12-22",
+                  "n_hours": 24,
+                  "reference": 25.925,
+                  "subject": 35.94875
+                },
+                {
+                  "day": "2020-12-23",
+                  "n_hours": 24,
+                  "reference": 27.979166666666668,
+                  "subject": 38.27291666666667
+                },
+                {
+                  "day": "2020-12-24",
+                  "n_hours": 24,
+                  "reference": 37.233333333333334,
+                  "subject": 52.92125000000001
+                },
+                {
+                  "day": "2020-12-25",
+                  "n_hours": 24,
+                  "reference": 28.55,
+                  "subject": 41.92
+                },
+                {
+                  "day": "2020-12-26",
+                  "n_hours": 24,
+                  "reference": 22.375,
+                  "subject": 35.42625
+                },
+                {
+                  "day": "2020-12-27",
+                  "n_hours": 24,
+                  "reference": 18.912499999999998,
+                  "subject": 31.940416666666668
+                },
+                {
+                  "day": "2020-12-29",
+                  "n_hours": 18,
+                  "reference": 29.77777777777778,
+                  "subject": 38.32722222222222
+                },
+                {
+                  "day": "2020-12-30",
+                  "n_hours": 24,
+                  "reference": 47.65,
+                  "subject": 58.287083333333335
+                }
+              ],
+              "drift": {
+                "bias_shift": -4.210481923953386,
+                "drift_flag": false,
+                "note": "AeroLoop heuristic (not EPA): |bias shift between chronological halves| > max(2.0, 0.25 x mean reference)"
+              },
+              "epa_checks": {
+                "completeness_ge_75pct": false,
+                "intercept_within_pm5": true,
+                "r2_ge_0_70": true,
+                "rmse_le_7_or_nrmse_le_30pct": false,
+                "slope_within_0_65_1_35": true
+              },
+              "hourly": {
+                "bias": 14.499642625081222,
+                "mae": 14.806198830409357,
+                "n": 3078,
+                "rmse": 17.82853113641534
+              },
+              "meets_epa_targets": false,
+              "n_days": 122,
+              "quality_filter": {
+                "dropped": {
+                  "negative_reference": 0,
+                  "negative_subject": 0
+                },
+                "dropped_total": 0,
+                "rule": "pairs with a negative subject or reference concentration are dropped before scoring (physically invalid value)"
+              },
+              "species": "PM25",
+              "standard": "US EPA 2021 PM2.5 sensor performance targets (24-h averages) \u2014 indicative comparison, not certification",
+              "status": "unfit",
+              "total_days": 168
+            },
+            "status": "unfit"
+          },
+          "duplicate_series_group_canonical_site": "site_88",
+          "latitude": 0.332947,
+          "longitude": 32.568017,
+          "pm10_rows": 3756,
+          "pm2_5_rows": 3756,
+          "rows": 3756,
+          "series_fingerprint_sha256": "bef191ae8b32780b5d298ab495bc61c3030f6f994c722fc14ceaa100e026ef66",
+          "shares_exact_series_with_other_candidate": true,
+          "window": {
+            "end": "2020-12-31T11:00Z",
+            "start": "2020-07-15T10:00Z"
+          }
+        },
+        "v2": {
+          "comparison": {
+            "failed_epa_checks": [
+              "completeness_ge_75pct"
+            ],
+            "first_overlap": "2020-07-15T10:00Z",
+            "last_overlap": "2020-12-31T19:00Z",
+            "paired_hours": 3074,
+            "score": {
+              "completeness": 0.727810650887574,
+              "daily": {
+                "bias": -0.5739154218024143,
+                "intercept": -0.4722908796320979,
+                "mae": 1.2205506383343772,
+                "mean_reference": 36.82816367683673,
+                "nrmse": 0.04283050605612377,
+                "r2": 0.9812244273473978,
+                "rmse": 1.5773688873966731,
+                "slope": 0.9972405753634076
+              },
+              "daily_points": [
+                {
+                  "day": "2020-07-16",
+                  "n_hours": 24,
+                  "reference": 30.65416666666667,
+                  "subject": 31.138333333333335
+                },
+                {
+                  "day": "2020-07-17",
+                  "n_hours": 21,
+                  "reference": 28.571428571428573,
+                  "subject": 29.465238095238096
+                },
+                {
+                  "day": "2020-07-18",
+                  "n_hours": 24,
+                  "reference": 20.683333333333334,
+                  "subject": 20.37375
+                },
+                {
+                  "day": "2020-07-19",
+                  "n_hours": 21,
+                  "reference": 35.40952380952381,
+                  "subject": 35.0452380952381
+                },
+                {
+                  "day": "2020-07-20",
+                  "n_hours": 24,
+                  "reference": 46.38333333333333,
+                  "subject": 46.614583333333336
+                },
+                {
+                  "day": "2020-07-21",
+                  "n_hours": 24,
+                  "reference": 43.48333333333333,
+                  "subject": 44.0225
+                },
+                {
+                  "day": "2020-07-22",
+                  "n_hours": 24,
+                  "reference": 54.4,
+                  "subject": 53.40083333333333
+                },
+                {
+                  "day": "2020-07-23",
+                  "n_hours": 24,
+                  "reference": 57.12916666666666,
+                  "subject": 57.08625
+                },
+                {
+                  "day": "2020-07-24",
+                  "n_hours": 24,
+                  "reference": 58.67083333333333,
+                  "subject": 59.88999999999999
+                },
+                {
+                  "day": "2020-07-25",
+                  "n_hours": 24,
+                  "reference": 48.9,
+                  "subject": 49.935
+                },
+                {
+                  "day": "2020-07-26",
+                  "n_hours": 24,
+                  "reference": 64.80833333333334,
+                  "subject": 67.11666666666666
+                },
+                {
+                  "day": "2020-07-27",
+                  "n_hours": 24,
+                  "reference": 61.7875,
+                  "subject": 63.63166666666667
+                },
+                {
+                  "day": "2020-07-28",
+                  "n_hours": 24,
+                  "reference": 47.73333333333333,
+                  "subject": 50.23541666666667
+                },
+                {
+                  "day": "2020-07-29",
+                  "n_hours": 24,
+                  "reference": 41.97083333333333,
+                  "subject": 42.987500000000004
+                },
+                {
+                  "day": "2020-07-30",
+                  "n_hours": 24,
+                  "reference": 60.474999999999994,
+                  "subject": 58.719166666666666
+                },
+                {
+                  "day": "2020-07-31",
+                  "n_hours": 23,
+                  "reference": 46.74782608695652,
+                  "subject": 46.22652173913043
+                },
+                {
+                  "day": "2020-08-01",
+                  "n_hours": 24,
+                  "reference": 36.1,
+                  "subject": 35.36708333333333
+                },
+                {
+                  "day": "2020-08-02",
+                  "n_hours": 24,
+                  "reference": 30.795833333333334,
+                  "subject": 30.418333333333333
+                },
+                {
+                  "day": "2020-08-03",
+                  "n_hours": 24,
+                  "reference": 31.837500000000002,
+                  "subject": 31.869583333333335
+                },
+                {
+                  "day": "2020-08-04",
+                  "n_hours": 24,
+                  "reference": 38.49583333333333,
+                  "subject": 39.04125
+                },
+                {
+                  "day": "2020-08-05",
+                  "n_hours": 23,
+                  "reference": 50.23478260869565,
+                  "subject": 48.17304347826087
+                },
+                {
+                  "day": "2020-08-06",
+                  "n_hours": 24,
+                  "reference": 49.5,
+                  "subject": 49.509166666666665
+                },
+                {
+                  "day": "2020-08-07",
+                  "n_hours": 24,
+                  "reference": 40.50833333333333,
+                  "subject": 40.99583333333333
+                },
+                {
+                  "day": "2020-08-08",
+                  "n_hours": 24,
+                  "reference": 40.36666666666667,
+                  "subject": 40.3375
+                },
+                {
+                  "day": "2020-08-09",
+                  "n_hours": 24,
+                  "reference": 43.34583333333333,
+                  "subject": 43.69583333333333
+                },
+                {
+                  "day": "2020-08-10",
+                  "n_hours": 24,
+                  "reference": 39.92916666666667,
+                  "subject": 42.297916666666666
+                },
+                {
+                  "day": "2020-08-11",
+                  "n_hours": 24,
+                  "reference": 38.22083333333333,
+                  "subject": 38.01708333333333
+                },
+                {
+                  "day": "2020-08-12",
+                  "n_hours": 24,
+                  "reference": 34.170833333333334,
+                  "subject": 35.275
+                },
+                {
+                  "day": "2020-08-13",
+                  "n_hours": 23,
+                  "reference": 41.982608695652175,
+                  "subject": 40.125217391304346
+                },
+                {
+                  "day": "2020-08-14",
+                  "n_hours": 24,
+                  "reference": 42.358333333333334,
+                  "subject": 43.275416666666665
+                },
+                {
+                  "day": "2020-08-15",
+                  "n_hours": 24,
+                  "reference": 37.5875,
+                  "subject": 38.933749999999996
+                },
+                {
+                  "day": "2020-08-16",
+                  "n_hours": 24,
+                  "reference": 58.84166666666667,
+                  "subject": 58.12583333333333
+                },
+                {
+                  "day": "2020-08-17",
+                  "n_hours": 24,
+                  "reference": 66.35000000000001,
+                  "subject": 67.43708333333333
+                },
+                {
+                  "day": "2020-08-18",
+                  "n_hours": 24,
+                  "reference": 32.97083333333333,
+                  "subject": 35.215833333333336
+                },
+                {
+                  "day": "2020-08-19",
+                  "n_hours": 24,
+                  "reference": 32.016666666666666,
+                  "subject": 31.61375
+                },
+                {
+                  "day": "2020-08-20",
+                  "n_hours": 24,
+                  "reference": 41.516666666666666,
+                  "subject": 40.467083333333335
+                },
+                {
+                  "day": "2020-08-21",
+                  "n_hours": 24,
+                  "reference": 20.425,
+                  "subject": 19.512083333333333
+                },
+                {
+                  "day": "2020-08-22",
+                  "n_hours": 24,
+                  "reference": 43.25416666666667,
+                  "subject": 40.177083333333336
+                },
+                {
+                  "day": "2020-08-23",
+                  "n_hours": 24,
+                  "reference": 37.666666666666664,
+                  "subject": 36.494166666666665
+                },
+                {
+                  "day": "2020-08-24",
+                  "n_hours": 24,
+                  "reference": 52.4625,
+                  "subject": 52.267500000000005
+                },
+                {
+                  "day": "2020-08-25",
+                  "n_hours": 24,
+                  "reference": 47.54583333333333,
+                  "subject": 48.13625
+                },
+                {
+                  "day": "2020-08-26",
+                  "n_hours": 24,
+                  "reference": 31.866666666666664,
+                  "subject": 30.565833333333334
+                },
+                {
+                  "day": "2020-08-27",
+                  "n_hours": 24,
+                  "reference": 45.300000000000004,
+                  "subject": 44.156666666666666
+                },
+                {
+                  "day": "2020-08-28",
+                  "n_hours": 24,
+                  "reference": 54.699999999999996,
+                  "subject": 51.84166666666667
+                },
+                {
+                  "day": "2020-08-29",
+                  "n_hours": 24,
+                  "reference": 39.25,
+                  "subject": 38.27583333333333
+                },
+                {
+                  "day": "2020-08-31",
+                  "n_hours": 24,
+                  "reference": 24.183333333333334,
+                  "subject": 24.298333333333332
+                },
+                {
+                  "day": "2020-09-01",
+                  "n_hours": 24,
+                  "reference": 39.454166666666666,
+                  "subject": 37.18625
+                },
+                {
+                  "day": "2020-09-02",
+                  "n_hours": 24,
+                  "reference": 37.362500000000004,
+                  "subject": 34.69583333333333
+                },
+                {
+                  "day": "2020-09-03",
+                  "n_hours": 24,
+                  "reference": 42.94166666666666,
+                  "subject": 41.22625
+                },
+                {
+                  "day": "2020-09-04",
+                  "n_hours": 23,
+                  "reference": 44.18695652173913,
+                  "subject": 44.61173913043478
+                },
+                {
+                  "day": "2020-09-05",
+                  "n_hours": 23,
+                  "reference": 38.20434782608696,
+                  "subject": 38.186521739130434
+                },
+                {
+                  "day": "2020-09-06",
+                  "n_hours": 24,
+                  "reference": 31.2625,
+                  "subject": 32.62625
+                },
+                {
+                  "day": "2020-09-07",
+                  "n_hours": 24,
+                  "reference": 38.62916666666667,
+                  "subject": 41.0175
+                },
+                {
+                  "day": "2020-09-26",
+                  "n_hours": 24,
+                  "reference": 27.458333333333332,
+                  "subject": 26.618333333333336
+                },
+                {
+                  "day": "2020-09-27",
+                  "n_hours": 24,
+                  "reference": 30.8125,
+                  "subject": 29.350416666666664
+                },
+                {
+                  "day": "2020-09-28",
+                  "n_hours": 24,
+                  "reference": 26.204166666666666,
+                  "subject": 25.215833333333336
+                },
+                {
+                  "day": "2020-09-29",
+                  "n_hours": 24,
+                  "reference": 29.120833333333334,
+                  "subject": 27.00208333333333
+                },
+                {
+                  "day": "2020-09-30",
+                  "n_hours": 24,
+                  "reference": 41.391666666666666,
+                  "subject": 40.655833333333334
+                },
+                {
+                  "day": "2020-10-01",
+                  "n_hours": 24,
+                  "reference": 28.658333333333335,
+                  "subject": 27.135
+                },
+                {
+                  "day": "2020-10-02",
+                  "n_hours": 24,
+                  "reference": 36.5875,
+                  "subject": 35.4225
+                },
+                {
+                  "day": "2020-10-03",
+                  "n_hours": 24,
+                  "reference": 29.058333333333334,
+                  "subject": 28.869583333333335
+                },
+                {
+                  "day": "2020-10-04",
+                  "n_hours": 24,
+                  "reference": 19.0,
+                  "subject": 19.661666666666665
+                },
+                {
+                  "day": "2020-10-05",
+                  "n_hours": 24,
+                  "reference": 21.929166666666664,
+                  "subject": 20.379166666666666
+                },
+                {
+                  "day": "2020-10-06",
+                  "n_hours": 24,
+                  "reference": 35.84166666666667,
+                  "subject": 34.96666666666667
+                },
+                {
+                  "day": "2020-10-07",
+                  "n_hours": 23,
+                  "reference": 44.84347826086956,
+                  "subject": 40.038260869565214
+                },
+                {
+                  "day": "2020-10-08",
+                  "n_hours": 24,
+                  "reference": 30.03333333333333,
+                  "subject": 28.698333333333334
+                },
+                {
+                  "day": "2020-10-09",
+                  "n_hours": 24,
+                  "reference": 27.854166666666668,
+                  "subject": 26.748333333333335
+                },
+                {
+                  "day": "2020-10-10",
+                  "n_hours": 24,
+                  "reference": 22.145833333333332,
+                  "subject": 21.633333333333336
+                },
+                {
+                  "day": "2020-10-11",
+                  "n_hours": 24,
+                  "reference": 34.891666666666666,
+                  "subject": 34.032916666666665
+                },
+                {
+                  "day": "2020-10-12",
+                  "n_hours": 24,
+                  "reference": 24.78333333333333,
+                  "subject": 23.555833333333336
+                },
+                {
+                  "day": "2020-10-13",
+                  "n_hours": 24,
+                  "reference": 29.1875,
+                  "subject": 28.324166666666667
+                },
+                {
+                  "day": "2020-10-14",
+                  "n_hours": 24,
+                  "reference": 31.537499999999998,
+                  "subject": 29.0925
+                },
+                {
+                  "day": "2020-10-15",
+                  "n_hours": 24,
+                  "reference": 32.954166666666666,
+                  "subject": 33.30083333333334
+                },
+                {
+                  "day": "2020-10-16",
+                  "n_hours": 24,
+                  "reference": 37.21666666666667,
+                  "subject": 36.1725
+                },
+                {
+                  "day": "2020-10-17",
+                  "n_hours": 24,
+                  "reference": 41.68333333333333,
+                  "subject": 40.431666666666665
+                },
+                {
+                  "day": "2020-10-18",
+                  "n_hours": 24,
+                  "reference": 25.416666666666668,
+                  "subject": 25.9275
+                },
+                {
+                  "day": "2020-10-19",
+                  "n_hours": 24,
+                  "reference": 38.81666666666667,
+                  "subject": 37.765
+                },
+                {
+                  "day": "2020-10-20",
+                  "n_hours": 20,
+                  "reference": 17.485,
+                  "subject": 16.544
+                },
+                {
+                  "day": "2020-11-03",
+                  "n_hours": 22,
+                  "reference": 24.54090909090909,
+                  "subject": 22.634090909090908
+                },
+                {
+                  "day": "2020-11-04",
+                  "n_hours": 24,
+                  "reference": 31.28333333333333,
+                  "subject": 30.822083333333335
+                },
+                {
+                  "day": "2020-11-05",
+                  "n_hours": 24,
+                  "reference": 37.079166666666666,
+                  "subject": 36.13916666666667
+                },
+                {
+                  "day": "2020-11-06",
+                  "n_hours": 23,
+                  "reference": 27.708695652173912,
+                  "subject": 25.85565217391304
+                },
+                {
+                  "day": "2020-11-07",
+                  "n_hours": 24,
+                  "reference": 23.912499999999998,
+                  "subject": 24.087083333333336
+                },
+                {
+                  "day": "2020-11-08",
+                  "n_hours": 22,
+                  "reference": 17.527272727272727,
+                  "subject": 16.782272727272726
+                },
+                {
+                  "day": "2020-11-09",
+                  "n_hours": 19,
+                  "reference": 10.210526315789474,
+                  "subject": 17.01
+                },
+                {
+                  "day": "2020-11-23",
+                  "n_hours": 23,
+                  "reference": 32.74782608695652,
+                  "subject": 32.323913043478264
+                },
+                {
+                  "day": "2020-11-24",
+                  "n_hours": 24,
+                  "reference": 33.975,
+                  "subject": 32.6425
+                },
+                {
+                  "day": "2020-11-25",
+                  "n_hours": 23,
+                  "reference": 28.495652173913044,
+                  "subject": 27.14782608695652
+                },
+                {
+                  "day": "2020-11-26",
+                  "n_hours": 24,
+                  "reference": 47.208333333333336,
+                  "subject": 45.47666666666667
+                },
+                {
+                  "day": "2020-11-27",
+                  "n_hours": 24,
+                  "reference": 38.44166666666667,
+                  "subject": 35.50333333333334
+                },
+                {
+                  "day": "2020-11-28",
+                  "n_hours": 22,
+                  "reference": 23.963636363636365,
+                  "subject": 22.098181818181818
+                },
+                {
+                  "day": "2020-11-29",
+                  "n_hours": 21,
+                  "reference": 24.32857142857143,
+                  "subject": 22.87666666666667
+                },
+                {
+                  "day": "2020-11-30",
+                  "n_hours": 24,
+                  "reference": 33.55833333333333,
+                  "subject": 32.84458333333333
+                },
+                {
+                  "day": "2020-12-01",
+                  "n_hours": 24,
+                  "reference": 47.90416666666667,
+                  "subject": 44.26416666666666
+                },
+                {
+                  "day": "2020-12-02",
+                  "n_hours": 24,
+                  "reference": 43.6,
+                  "subject": 43.26
+                },
+                {
+                  "day": "2020-12-03",
+                  "n_hours": 24,
+                  "reference": 39.012499999999996,
+                  "subject": 39.53916666666667
+                },
+                {
+                  "day": "2020-12-04",
+                  "n_hours": 24,
+                  "reference": 37.983333333333334,
+                  "subject": 35.49458333333333
+                },
+                {
+                  "day": "2020-12-05",
+                  "n_hours": 23,
+                  "reference": 37.62173913043478,
+                  "subject": 37.420869565217394
+                },
+                {
+                  "day": "2020-12-06",
+                  "n_hours": 24,
+                  "reference": 48.479166666666664,
+                  "subject": 47.54916666666667
+                },
+                {
+                  "day": "2020-12-07",
+                  "n_hours": 24,
+                  "reference": 33.824999999999996,
+                  "subject": 32.99708333333333
+                },
+                {
+                  "day": "2020-12-08",
+                  "n_hours": 22,
+                  "reference": 19.86818181818182,
+                  "subject": 16.585454545454546
+                },
+                {
+                  "day": "2020-12-09",
+                  "n_hours": 24,
+                  "reference": 36.30416666666667,
+                  "subject": 35.352916666666665
+                },
+                {
+                  "day": "2020-12-10",
+                  "n_hours": 24,
+                  "reference": 46.612500000000004,
+                  "subject": 46.409166666666664
+                },
+                {
+                  "day": "2020-12-11",
+                  "n_hours": 24,
+                  "reference": 36.36666666666667,
+                  "subject": 34.94291666666667
+                },
+                {
+                  "day": "2020-12-12",
+                  "n_hours": 23,
+                  "reference": 28.117391304347827,
+                  "subject": 26.766521739130436
+                },
+                {
+                  "day": "2020-12-13",
+                  "n_hours": 24,
+                  "reference": 31.683333333333334,
+                  "subject": 31.340416666666666
+                },
+                {
+                  "day": "2020-12-14",
+                  "n_hours": 24,
+                  "reference": 34.5875,
+                  "subject": 34.85541666666666
+                },
+                {
+                  "day": "2020-12-15",
+                  "n_hours": 24,
+                  "reference": 33.916666666666664,
+                  "subject": 32.594166666666666
+                },
+                {
+                  "day": "2020-12-16",
+                  "n_hours": 24,
+                  "reference": 43.208333333333336,
+                  "subject": 42.3675
+                },
+                {
+                  "day": "2020-12-17",
+                  "n_hours": 24,
+                  "reference": 47.00833333333333,
+                  "subject": 45.6625
+                },
+                {
+                  "day": "2020-12-18",
+                  "n_hours": 24,
+                  "reference": 50.52916666666667,
+                  "subject": 47.23666666666667
+                },
+                {
+                  "day": "2020-12-19",
+                  "n_hours": 24,
+                  "reference": 37.579166666666666,
+                  "subject": 35.43666666666667
+                },
+                {
+                  "day": "2020-12-20",
+                  "n_hours": 24,
+                  "reference": 30.370833333333334,
+                  "subject": 30.96625
+                },
+                {
+                  "day": "2020-12-21",
+                  "n_hours": 24,
+                  "reference": 34.24166666666667,
+                  "subject": 33.05958333333333
+                },
+                {
+                  "day": "2020-12-22",
+                  "n_hours": 24,
+                  "reference": 25.925,
+                  "subject": 24.0125
+                },
+                {
+                  "day": "2020-12-23",
+                  "n_hours": 24,
+                  "reference": 27.979166666666668,
+                  "subject": 26.065416666666668
+                },
+                {
+                  "day": "2020-12-24",
+                  "n_hours": 24,
+                  "reference": 37.233333333333334,
+                  "subject": 36.880833333333335
+                },
+                {
+                  "day": "2020-12-25",
+                  "n_hours": 24,
+                  "reference": 28.55,
+                  "subject": 28.274583333333336
+                },
+                {
+                  "day": "2020-12-26",
+                  "n_hours": 24,
+                  "reference": 22.375,
+                  "subject": 23.14916666666667
+                },
+                {
+                  "day": "2020-12-27",
+                  "n_hours": 24,
+                  "reference": 18.912499999999998,
+                  "subject": 20.574583333333333
+                },
+                {
+                  "day": "2020-12-29",
+                  "n_hours": 18,
+                  "reference": 29.77777777777778,
+                  "subject": 28.738888888888887
+                },
+                {
+                  "day": "2020-12-30",
+                  "n_hours": 24,
+                  "reference": 47.65,
+                  "subject": 45.65208333333334
+                },
+                {
+                  "day": "2020-12-31",
+                  "n_hours": 20,
+                  "reference": 49.114999999999995,
+                  "subject": 48.681
+                }
+              ],
+              "drift": {
+                "bias_shift": -0.7710906298963481,
+                "drift_flag": false,
+                "note": "AeroLoop heuristic (not EPA): |bias shift between chronological halves| > max(2.0, 0.25 x mean reference)"
+              },
+              "epa_checks": {
+                "completeness_ge_75pct": false,
+                "intercept_within_pm5": true,
+                "r2_ge_0_70": true,
+                "rmse_le_7_or_nrmse_le_30pct": true,
+                "slope_within_0_65_1_35": true
+              },
+              "hourly": {
+                "bias": -0.3476447625243982,
+                "mae": 3.5930969420949905,
+                "n": 3074,
+                "rmse": 5.566152589708562
+              },
+              "meets_epa_targets": false,
+              "n_days": 123,
+              "quality_filter": {
+                "dropped": {
+                  "negative_reference": 0,
+                  "negative_subject": 0
+                },
+                "dropped_total": 0,
+                "rule": "pairs with a negative subject or reference concentration are dropped before scoring (physically invalid value)"
+              },
+              "species": "PM25",
+              "standard": "US EPA 2021 PM2.5 sensor performance targets (24-h averages) \u2014 indicative comparison, not certification",
+              "status": "unfit",
+              "total_days": 169
+            },
+            "status": "unfit"
+          },
+          "coordinate_shift_from_v1_m": 425.9,
+          "distance_to_reference_m": 425.9,
+          "latitude": 0.329264,
+          "longitude": 32.566964,
+          "pm10_rows": 3748,
+          "pm2_5_rows": 3748,
+          "rows": 3748,
+          "series_fingerprint_sha256": "65acb8c2d514f2d0998fa8bffc686bd362c3f7ca8eae85ac4ed4d9abd2255449",
+          "window": {
+            "end": "2020-12-31T23:00Z",
+            "start": "2020-07-15T10:00Z"
+          }
+        },
+        "version_delta_v1_minus_v2": {
+          "max_abs_delta": 65.87,
+          "mean_abs_delta": 14.732,
+          "mean_delta": 14.69,
+          "paired_hours": 3737
+        }
+      },
+      {
+        "distance_to_reference_m": 183.7,
+        "site_id": "site_105",
+        "time_split_ablation": {
+          "canonical_site": "site_88",
+          "status": "skipped_duplicate_series"
+        },
+        "v1": {
+          "comparison": {
+            "failed_epa_checks": [
+              "completeness_ge_75pct",
+              "rmse_le_7_or_nrmse_le_30pct"
+            ],
+            "first_overlap": "2020-07-15T10:00Z",
+            "last_overlap": "2020-12-31T11:00Z",
+            "paired_hours": 3078,
+            "score": {
+              "completeness": 0.7261904761904762,
+              "daily": {
+                "bias": 14.196803127219928,
+                "intercept": 4.186307839024266,
+                "mae": 14.196803127219928,
+                "mean_reference": 36.66438330918768,
+                "nrmse": 0.4066606699847841,
+                "r2": 0.938658787774416,
+                "rmse": 14.909962681093198,
+                "slope": 1.2730305103941881
+              },
+              "daily_points": [
+                {
+                  "day": "2020-07-16",
+                  "n_hours": 24,
+                  "reference": 30.65416666666667,
+                  "subject": 47.21958333333333
+                },
+                {
+                  "day": "2020-07-17",
+                  "n_hours": 21,
+                  "reference": 28.571428571428573,
+                  "subject": 46.667142857142856
+                },
+                {
+                  "day": "2020-07-18",
+                  "n_hours": 24,
+                  "reference": 20.683333333333334,
+                  "subject": 30.91541666666667
+                },
+                {
+                  "day": "2020-07-19",
+                  "n_hours": 21,
+                  "reference": 35.40952380952381,
+                  "subject": 48.628571428571426
+                },
+                {
+                  "day": "2020-07-20",
+                  "n_hours": 24,
+                  "reference": 46.38333333333333,
+                  "subject": 63.977916666666665
+                },
+                {
+                  "day": "2020-07-21",
+                  "n_hours": 24,
+                  "reference": 43.48333333333333,
+                  "subject": 63.01791666666667
+                },
+                {
+                  "day": "2020-07-22",
+                  "n_hours": 24,
+                  "reference": 54.4,
+                  "subject": 75.10833333333333
+                },
+                {
+                  "day": "2020-07-23",
+                  "n_hours": 24,
+                  "reference": 57.12916666666666,
+                  "subject": 81.26041666666667
+                },
+                {
+                  "day": "2020-07-24",
+                  "n_hours": 24,
+                  "reference": 58.67083333333333,
+                  "subject": 85.84708333333333
+                },
+                {
+                  "day": "2020-07-25",
+                  "n_hours": 24,
+                  "reference": 48.9,
+                  "subject": 70.1775
+                },
+                {
+                  "day": "2020-07-26",
+                  "n_hours": 24,
+                  "reference": 64.80833333333334,
+                  "subject": 94.47416666666668
+                },
+                {
+                  "day": "2020-07-27",
+                  "n_hours": 24,
+                  "reference": 61.7875,
+                  "subject": 87.59666666666668
+                },
+                {
+                  "day": "2020-07-28",
+                  "n_hours": 24,
+                  "reference": 47.73333333333333,
+                  "subject": 72.50583333333333
+                },
+                {
+                  "day": "2020-07-29",
+                  "n_hours": 24,
+                  "reference": 41.97083333333333,
+                  "subject": 60.915416666666665
+                },
+                {
+                  "day": "2020-07-30",
+                  "n_hours": 24,
+                  "reference": 60.474999999999994,
+                  "subject": 79.68416666666667
+                },
+                {
+                  "day": "2020-07-31",
+                  "n_hours": 23,
+                  "reference": 46.74782608695652,
+                  "subject": 65.85695652173914
+                },
+                {
+                  "day": "2020-08-01",
+                  "n_hours": 24,
+                  "reference": 36.1,
+                  "subject": 49.59791666666666
+                },
+                {
+                  "day": "2020-08-02",
+                  "n_hours": 24,
+                  "reference": 30.795833333333334,
+                  "subject": 43.828333333333326
+                },
+                {
+                  "day": "2020-08-03",
+                  "n_hours": 24,
+                  "reference": 31.837500000000002,
+                  "subject": 45.0425
+                },
+                {
+                  "day": "2020-08-04",
+                  "n_hours": 24,
+                  "reference": 38.49583333333333,
+                  "subject": 50.802083333333336
+                },
+                {
+                  "day": "2020-08-05",
+                  "n_hours": 23,
+                  "reference": 50.23478260869565,
+                  "subject": 63.16347826086957
+                },
+                {
+                  "day": "2020-08-06",
+                  "n_hours": 24,
+                  "reference": 49.5,
+                  "subject": 66.93041666666666
+                },
+                {
+                  "day": "2020-08-07",
+                  "n_hours": 24,
+                  "reference": 40.50833333333333,
+                  "subject": 57.57208333333333
+                },
+                {
+                  "day": "2020-08-08",
+                  "n_hours": 24,
+                  "reference": 40.36666666666667,
+                  "subject": 58.04
+                },
+                {
+                  "day": "2020-08-09",
+                  "n_hours": 24,
+                  "reference": 43.34583333333333,
+                  "subject": 61.70916666666667
+                },
+                {
+                  "day": "2020-08-10",
+                  "n_hours": 24,
+                  "reference": 39.92916666666667,
+                  "subject": 61.315416666666664
+                },
+                {
+                  "day": "2020-08-11",
+                  "n_hours": 24,
+                  "reference": 38.22083333333333,
+                  "subject": 51.35708333333333
+                },
+                {
+                  "day": "2020-08-12",
+                  "n_hours": 24,
+                  "reference": 34.170833333333334,
+                  "subject": 52.45375000000001
+                },
+                {
+                  "day": "2020-08-13",
+                  "n_hours": 23,
+                  "reference": 41.982608695652175,
+                  "subject": 53.78130434782609
+                },
+                {
+                  "day": "2020-08-14",
+                  "n_hours": 24,
+                  "reference": 42.358333333333334,
+                  "subject": 63.265833333333326
+                },
+                {
+                  "day": "2020-08-15",
+                  "n_hours": 24,
+                  "reference": 37.5875,
+                  "subject": 55.10708333333333
+                },
+                {
+                  "day": "2020-08-16",
+                  "n_hours": 24,
+                  "reference": 58.84166666666667,
+                  "subject": 79.86916666666667
+                },
+                {
+                  "day": "2020-08-17",
+                  "n_hours": 24,
+                  "reference": 66.35000000000001,
+                  "subject": 90.56708333333334
+                },
+                {
+                  "day": "2020-08-18",
+                  "n_hours": 24,
+                  "reference": 32.97083333333333,
+                  "subject": 51.50458333333333
+                },
+                {
+                  "day": "2020-08-19",
+                  "n_hours": 24,
+                  "reference": 32.016666666666666,
+                  "subject": 45.481249999999996
+                },
+                {
+                  "day": "2020-08-20",
+                  "n_hours": 24,
+                  "reference": 41.516666666666666,
+                  "subject": 54.78625
+                },
+                {
+                  "day": "2020-08-21",
+                  "n_hours": 24,
+                  "reference": 20.425,
+                  "subject": 29.034583333333334
+                },
+                {
+                  "day": "2020-08-22",
+                  "n_hours": 24,
+                  "reference": 43.25416666666667,
+                  "subject": 52.59
+                },
+                {
+                  "day": "2020-08-23",
+                  "n_hours": 24,
+                  "reference": 37.666666666666664,
+                  "subject": 50.47
+                },
+                {
+                  "day": "2020-08-24",
+                  "n_hours": 24,
+                  "reference": 52.4625,
+                  "subject": 72.73583333333333
+                },
+                {
+                  "day": "2020-08-25",
+                  "n_hours": 24,
+                  "reference": 47.54583333333333,
+                  "subject": 67.3225
+                },
+                {
+                  "day": "2020-08-26",
+                  "n_hours": 24,
+                  "reference": 31.866666666666664,
+                  "subject": 44.336666666666666
+                },
+                {
+                  "day": "2020-08-27",
+                  "n_hours": 24,
+                  "reference": 45.300000000000004,
+                  "subject": 60.88125
+                },
+                {
+                  "day": "2020-08-28",
+                  "n_hours": 24,
+                  "reference": 54.699999999999996,
+                  "subject": 66.40333333333334
+                },
+                {
+                  "day": "2020-08-29",
+                  "n_hours": 24,
+                  "reference": 39.25,
+                  "subject": 53.90833333333333
+                },
+                {
+                  "day": "2020-08-31",
+                  "n_hours": 24,
+                  "reference": 24.183333333333334,
+                  "subject": 38.612500000000004
+                },
+                {
+                  "day": "2020-09-01",
+                  "n_hours": 24,
+                  "reference": 39.454166666666666,
+                  "subject": 51.24916666666667
+                },
+                {
+                  "day": "2020-09-02",
+                  "n_hours": 24,
+                  "reference": 37.362500000000004,
+                  "subject": 46.465
+                },
+                {
+                  "day": "2020-09-03",
+                  "n_hours": 24,
+                  "reference": 42.94166666666666,
+                  "subject": 56.19
+                },
+                {
+                  "day": "2020-09-04",
+                  "n_hours": 23,
+                  "reference": 44.18695652173913,
+                  "subject": 60.84173913043479
+                },
+                {
+                  "day": "2020-09-05",
+                  "n_hours": 23,
+                  "reference": 38.20434782608696,
+                  "subject": 52.53130434782609
+                },
+                {
+                  "day": "2020-09-06",
+                  "n_hours": 24,
+                  "reference": 31.2625,
+                  "subject": 50.82458333333333
+                },
+                {
+                  "day": "2020-09-07",
+                  "n_hours": 24,
+                  "reference": 38.62916666666667,
+                  "subject": 63.812083333333334
+                },
+                {
+                  "day": "2020-09-26",
+                  "n_hours": 24,
+                  "reference": 27.458333333333332,
+                  "subject": 40.65958333333334
+                },
+                {
+                  "day": "2020-09-27",
+                  "n_hours": 24,
+                  "reference": 30.8125,
+                  "subject": 41.7075
+                },
+                {
+                  "day": "2020-09-28",
+                  "n_hours": 24,
+                  "reference": 26.204166666666666,
+                  "subject": 36.38041666666667
+                },
+                {
+                  "day": "2020-09-29",
+                  "n_hours": 24,
+                  "reference": 29.120833333333334,
+                  "subject": 38.0575
+                },
+                {
+                  "day": "2020-09-30",
+                  "n_hours": 24,
+                  "reference": 41.391666666666666,
+                  "subject": 53.69375
+                },
+                {
+                  "day": "2020-10-01",
+                  "n_hours": 24,
+                  "reference": 28.658333333333335,
+                  "subject": 39.28291666666667
+                },
+                {
+                  "day": "2020-10-02",
+                  "n_hours": 24,
+                  "reference": 36.5875,
+                  "subject": 46.407916666666665
+                },
+                {
+                  "day": "2020-10-03",
+                  "n_hours": 24,
+                  "reference": 29.058333333333334,
+                  "subject": 42.92333333333334
+                },
+                {
+                  "day": "2020-10-04",
+                  "n_hours": 24,
+                  "reference": 19.0,
+                  "subject": 30.00125
+                },
+                {
+                  "day": "2020-10-05",
+                  "n_hours": 24,
+                  "reference": 21.929166666666664,
+                  "subject": 31.66
+                },
+                {
+                  "day": "2020-10-06",
+                  "n_hours": 24,
+                  "reference": 35.84166666666667,
+                  "subject": 49.359583333333326
+                },
+                {
+                  "day": "2020-10-07",
+                  "n_hours": 23,
+                  "reference": 44.84347826086956,
+                  "subject": 53.184347826086956
+                },
+                {
+                  "day": "2020-10-08",
+                  "n_hours": 24,
+                  "reference": 30.03333333333333,
+                  "subject": 41.32375
+                },
+                {
+                  "day": "2020-10-09",
+                  "n_hours": 24,
+                  "reference": 27.854166666666668,
+                  "subject": 38.344166666666666
+                },
+                {
+                  "day": "2020-10-10",
+                  "n_hours": 24,
+                  "reference": 22.145833333333332,
+                  "subject": 32.085
+                },
+                {
+                  "day": "2020-10-11",
+                  "n_hours": 24,
+                  "reference": 34.891666666666666,
+                  "subject": 47.6325
+                },
+                {
+                  "day": "2020-10-12",
+                  "n_hours": 24,
+                  "reference": 24.78333333333333,
+                  "subject": 37.13583333333333
+                },
+                {
+                  "day": "2020-10-13",
+                  "n_hours": 24,
+                  "reference": 29.1875,
+                  "subject": 42.028333333333336
+                },
+                {
+                  "day": "2020-10-14",
+                  "n_hours": 24,
+                  "reference": 31.537499999999998,
+                  "subject": 43.074999999999996
+                },
+                {
+                  "day": "2020-10-15",
+                  "n_hours": 24,
+                  "reference": 32.954166666666666,
+                  "subject": 47.944583333333334
+                },
+                {
+                  "day": "2020-10-16",
+                  "n_hours": 24,
+                  "reference": 37.21666666666667,
+                  "subject": 52.48833333333334
+                },
+                {
+                  "day": "2020-10-17",
+                  "n_hours": 24,
+                  "reference": 41.68333333333333,
+                  "subject": 58.34125
+                },
+                {
+                  "day": "2020-10-18",
+                  "n_hours": 24,
+                  "reference": 25.416666666666668,
+                  "subject": 39.808749999999996
+                },
+                {
+                  "day": "2020-10-19",
+                  "n_hours": 24,
+                  "reference": 38.81666666666667,
+                  "subject": 52.8775
+                },
+                {
+                  "day": "2020-10-20",
+                  "n_hours": 23,
+                  "reference": 15.652173913043478,
+                  "subject": 23.94695652173913
+                },
+                {
+                  "day": "2020-11-03",
+                  "n_hours": 23,
+                  "reference": 23.58695652173913,
+                  "subject": 31.009565217391305
+                },
+                {
+                  "day": "2020-11-04",
+                  "n_hours": 24,
+                  "reference": 31.28333333333333,
+                  "subject": 41.0175
+                },
+                {
+                  "day": "2020-11-05",
+                  "n_hours": 24,
+                  "reference": 37.079166666666666,
+                  "subject": 48.909166666666664
+                },
+                {
+                  "day": "2020-11-06",
+                  "n_hours": 24,
+                  "reference": 27.058333333333334,
+                  "subject": 34.55291666666667
+                },
+                {
+                  "day": "2020-11-07",
+                  "n_hours": 24,
+                  "reference": 23.912499999999998,
+                  "subject": 35.59166666666667
+                },
+                {
+                  "day": "2020-11-08",
+                  "n_hours": 24,
+                  "reference": 16.566666666666666,
+                  "subject": 23.379166666666666
+                },
+                {
+                  "day": "2020-11-09",
+                  "n_hours": 19,
+                  "reference": 10.210526315789474,
+                  "subject": 28.458421052631582
+                },
+                {
+                  "day": "2020-11-23",
+                  "n_hours": 23,
+                  "reference": 32.74782608695652,
+                  "subject": 43.82217391304348
+                },
+                {
+                  "day": "2020-11-24",
+                  "n_hours": 24,
+                  "reference": 33.975,
+                  "subject": 46.60208333333333
+                },
+                {
+                  "day": "2020-11-25",
+                  "n_hours": 23,
+                  "reference": 28.495652173913044,
+                  "subject": 39.923478260869565
+                },
+                {
+                  "day": "2020-11-26",
+                  "n_hours": 24,
+                  "reference": 47.208333333333336,
+                  "subject": 64.9025
+                },
+                {
+                  "day": "2020-11-27",
+                  "n_hours": 24,
+                  "reference": 38.44166666666667,
+                  "subject": 49.39833333333333
+                },
+                {
+                  "day": "2020-11-28",
+                  "n_hours": 23,
+                  "reference": 23.278260869565216,
+                  "subject": 30.133043478260873
+                },
+                {
+                  "day": "2020-11-29",
+                  "n_hours": 24,
+                  "reference": 22.03333333333333,
+                  "subject": 31.177916666666665
+                },
+                {
+                  "day": "2020-11-30",
+                  "n_hours": 24,
+                  "reference": 33.55833333333333,
+                  "subject": 44.71041666666667
+                },
+                {
+                  "day": "2020-12-01",
+                  "n_hours": 24,
+                  "reference": 47.90416666666667,
+                  "subject": 58.71958333333333
+                },
+                {
+                  "day": "2020-12-02",
+                  "n_hours": 24,
+                  "reference": 43.6,
+                  "subject": 59.45375000000001
+                },
+                {
+                  "day": "2020-12-03",
+                  "n_hours": 24,
+                  "reference": 39.012499999999996,
+                  "subject": 54.94
+                },
+                {
+                  "day": "2020-12-04",
+                  "n_hours": 24,
+                  "reference": 37.983333333333334,
+                  "subject": 50.963750000000005
+                },
+                {
+                  "day": "2020-12-05",
+                  "n_hours": 23,
+                  "reference": 37.62173913043478,
+                  "subject": 53.979565217391304
+                },
+                {
+                  "day": "2020-12-06",
+                  "n_hours": 24,
+                  "reference": 48.479166666666664,
+                  "subject": 65.60708333333334
+                },
+                {
+                  "day": "2020-12-07",
+                  "n_hours": 24,
+                  "reference": 33.824999999999996,
+                  "subject": 48.29458333333333
+                },
+                {
+                  "day": "2020-12-08",
+                  "n_hours": 23,
+                  "reference": 19.55217391304348,
+                  "subject": 25.270869565217392
+                },
+                {
+                  "day": "2020-12-09",
+                  "n_hours": 24,
+                  "reference": 36.30416666666667,
+                  "subject": 49.944583333333334
+                },
+                {
+                  "day": "2020-12-10",
+                  "n_hours": 24,
+                  "reference": 46.612500000000004,
+                  "subject": 63.36875
+                },
+                {
+                  "day": "2020-12-11",
+                  "n_hours": 24,
+                  "reference": 36.36666666666667,
+                  "subject": 47.331250000000004
+                },
+                {
+                  "day": "2020-12-12",
+                  "n_hours": 23,
+                  "reference": 28.117391304347827,
+                  "subject": 38.60652173913043
+                },
+                {
+                  "day": "2020-12-13",
+                  "n_hours": 24,
+                  "reference": 31.683333333333334,
+                  "subject": 44.07541666666666
+                },
+                {
+                  "day": "2020-12-14",
+                  "n_hours": 24,
+                  "reference": 34.5875,
+                  "subject": 49.68333333333334
+                },
+                {
+                  "day": "2020-12-15",
+                  "n_hours": 24,
+                  "reference": 33.916666666666664,
+                  "subject": 43.23791666666667
+                },
+                {
+                  "day": "2020-12-16",
+                  "n_hours": 24,
+                  "reference": 43.208333333333336,
+                  "subject": 53.52791666666667
+                },
+                {
+                  "day": "2020-12-17",
+                  "n_hours": 24,
+                  "reference": 47.00833333333333,
+                  "subject": 58.088750000000005
+                },
+                {
+                  "day": "2020-12-18",
+                  "n_hours": 24,
+                  "reference": 50.52916666666667,
+                  "subject": 62.72666666666667
+                },
+                {
+                  "day": "2020-12-19",
+                  "n_hours": 24,
+                  "reference": 37.579166666666666,
+                  "subject": 49.9625
+                },
+                {
+                  "day": "2020-12-20",
+                  "n_hours": 24,
+                  "reference": 30.370833333333334,
+                  "subject": 45.00333333333333
+                },
+                {
+                  "day": "2020-12-21",
+                  "n_hours": 24,
+                  "reference": 34.24166666666667,
+                  "subject": 47.059583333333336
+                },
+                {
+                  "day": "2020-12-22",
+                  "n_hours": 24,
+                  "reference": 25.925,
+                  "subject": 35.94875
+                },
+                {
+                  "day": "2020-12-23",
+                  "n_hours": 24,
+                  "reference": 27.979166666666668,
+                  "subject": 38.27291666666667
+                },
+                {
+                  "day": "2020-12-24",
+                  "n_hours": 24,
+                  "reference": 37.233333333333334,
+                  "subject": 52.92125000000001
+                },
+                {
+                  "day": "2020-12-25",
+                  "n_hours": 24,
+                  "reference": 28.55,
+                  "subject": 41.92
+                },
+                {
+                  "day": "2020-12-26",
+                  "n_hours": 24,
+                  "reference": 22.375,
+                  "subject": 35.42625
+                },
+                {
+                  "day": "2020-12-27",
+                  "n_hours": 24,
+                  "reference": 18.912499999999998,
+                  "subject": 31.940416666666668
+                },
+                {
+                  "day": "2020-12-29",
+                  "n_hours": 18,
+                  "reference": 29.77777777777778,
+                  "subject": 38.32722222222222
+                },
+                {
+                  "day": "2020-12-30",
+                  "n_hours": 24,
+                  "reference": 47.65,
+                  "subject": 58.287083333333335
+                }
+              ],
+              "drift": {
+                "bias_shift": -4.210481923953386,
+                "drift_flag": false,
+                "note": "AeroLoop heuristic (not EPA): |bias shift between chronological halves| > max(2.0, 0.25 x mean reference)"
+              },
+              "epa_checks": {
+                "completeness_ge_75pct": false,
+                "intercept_within_pm5": true,
+                "r2_ge_0_70": true,
+                "rmse_le_7_or_nrmse_le_30pct": false,
+                "slope_within_0_65_1_35": true
+              },
+              "hourly": {
+                "bias": 14.499642625081222,
+                "mae": 14.806198830409357,
+                "n": 3078,
+                "rmse": 17.82853113641534
+              },
+              "meets_epa_targets": false,
+              "n_days": 122,
+              "quality_filter": {
+                "dropped": {
+                  "negative_reference": 0,
+                  "negative_subject": 0
+                },
+                "dropped_total": 0,
+                "rule": "pairs with a negative subject or reference concentration are dropped before scoring (physically invalid value)"
+              },
+              "species": "PM25",
+              "standard": "US EPA 2021 PM2.5 sensor performance targets (24-h averages) \u2014 indicative comparison, not certification",
+              "status": "unfit",
+              "total_days": 168
+            },
+            "status": "unfit"
+          },
+          "duplicate_series_group_canonical_site": "site_88",
+          "latitude": 0.334115,
+          "longitude": 32.569185,
+          "pm10_rows": 3756,
+          "pm2_5_rows": 3756,
+          "rows": 3756,
+          "series_fingerprint_sha256": "bef191ae8b32780b5d298ab495bc61c3030f6f994c722fc14ceaa100e026ef66",
+          "shares_exact_series_with_other_candidate": true,
+          "window": {
+            "end": "2020-12-31T11:00Z",
+            "start": "2020-07-15T10:00Z"
+          }
+        },
+        "v2": null,
+        "version_delta_v1_minus_v2": null
+      },
+      {
+        "distance_to_reference_m": 257.7,
+        "site_id": "site_62",
+        "time_split_ablation": {
+          "basis": "earliest chronological paired rows fit a deterministic scale+bias correction; later rows are the holdout for that fraction",
+          "fractions": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "integrity_notes": [
+            "fixed diagnostic fractions only; holdout rows are never used to fit the correction",
+            "version 2 calibrated output is contextual and remains potentially circular/in-sample",
+            "this is not a certification or a claim that version 1 is raw"
+          ],
+          "negative_pairs_excluded": 0,
+          "paired_rows": 2793,
+          "results": [
+            {
+              "fraction": 0.2,
+              "holdout_rows": 2234,
+              "holdout_window": {
+                "end": "2020-12-31T11:00Z",
+                "start": "2020-07-28T00:00Z"
+              },
+              "params": {
+                "bias": -3.042518,
+                "scale": 0.740321
+              },
+              "status": "completed",
+              "tune_rows": 559,
+              "tune_window": {
+                "end": "2020-07-27T23:00Z",
+                "start": "2020-07-04T10:00Z"
+              },
+              "v1_scale_bias_corrected_holdout": {
+                "bias": -2.731,
+                "mae": 6.81,
+                "n": 2234,
+                "rmse": 10.174
+              },
+              "v1_uncorrected_holdout": {
+                "bias": 12.287,
+                "mae": 13.192,
+                "n": 2234,
+                "rmse": 15.675
+              },
+              "v2_calibrated_context_same_holdout": {
+                "bias": -2.989,
+                "mae": 7.13,
+                "n": 2220,
+                "rmse": 10.516
+              }
+            },
+            {
+              "fraction": 0.5,
+              "holdout_rows": 1396,
+              "holdout_window": {
+                "end": "2020-12-31T11:00Z",
+                "start": "2020-10-09T19:00Z"
+              },
+              "params": {
+                "bias": -4.631056,
+                "scale": 0.790102
+              },
+              "status": "completed",
+              "tune_rows": 1397,
+              "tune_window": {
+                "end": "2020-10-09T18:00Z",
+                "start": "2020-07-04T10:00Z"
+              },
+              "v1_scale_bias_corrected_holdout": {
+                "bias": -2.568,
+                "mae": 7.191,
+                "n": 1396,
+                "rmse": 10.779
+              },
+              "v1_uncorrected_holdout": {
+                "bias": 11.097,
+                "mae": 12.364,
+                "n": 1396,
+                "rmse": 15.247
+              },
+              "v2_calibrated_context_same_holdout": {
+                "bias": -3.418,
+                "mae": 7.508,
+                "n": 1382,
+                "rmse": 11.109
+              }
+            },
+            {
+              "fraction": 0.8,
+              "holdout_rows": 558,
+              "holdout_window": {
+                "end": "2020-12-31T11:00Z",
+                "start": "2020-12-07T07:00Z"
+              },
+              "params": {
+                "bias": -4.914776,
+                "scale": 0.806515
+              },
+              "status": "completed",
+              "tune_rows": 2235,
+              "tune_window": {
+                "end": "2020-12-07T06:00Z",
+                "start": "2020-07-04T10:00Z"
+              },
+              "v1_scale_bias_corrected_holdout": {
+                "bias": -3.737,
+                "mae": 6.959,
+                "n": 558,
+                "rmse": 10.641
+              },
+              "v1_uncorrected_holdout": {
+                "bias": 9.717,
+                "mae": 11.466,
+                "n": 558,
+                "rmse": 13.747
+              },
+              "v2_calibrated_context_same_holdout": {
+                "bias": -4.579,
+                "mae": 7.218,
+                "n": 557,
+                "rmse": 10.925
+              }
+            }
+          ],
+          "status": "completed"
+        },
+        "v1": {
+          "comparison": {
+            "failed_epa_checks": [
+              "completeness_ge_75pct",
+              "rmse_le_7_or_nrmse_le_30pct"
+            ],
+            "first_overlap": "2020-07-04T10:00Z",
+            "last_overlap": "2020-12-31T11:00Z",
+            "paired_hours": 2793,
+            "score": {
+              "completeness": 0.6145251396648045,
+              "daily": {
+                "bias": 13.600604092163875,
+                "intercept": 3.510635338231687,
+                "mae": 13.600604092163875,
+                "mean_reference": 36.521970184023964,
+                "nrmse": 0.39891977925907446,
+                "r2": 0.9072625410850215,
+                "rmse": 14.56933628391734,
+                "slope": 1.2762712061559567
+              },
+              "daily_points": [
+                {
+                  "day": "2020-07-05",
+                  "n_hours": 24,
+                  "reference": 41.362500000000004,
+                  "subject": 56.09916666666667
+                },
+                {
+                  "day": "2020-07-06",
+                  "n_hours": 24,
+                  "reference": 41.958333333333336,
+                  "subject": 59.94375
+                },
+                {
+                  "day": "2020-07-07",
+                  "n_hours": 23,
+                  "reference": 50.76086956521739,
+                  "subject": 77.86782608695653
+                },
+                {
+                  "day": "2020-07-08",
+                  "n_hours": 24,
+                  "reference": 45.42916666666667,
+                  "subject": 66.80833333333334
+                },
+                {
+                  "day": "2020-07-09",
+                  "n_hours": 24,
+                  "reference": 47.4,
+                  "subject": 62.588750000000005
+                },
+                {
+                  "day": "2020-07-10",
+                  "n_hours": 24,
+                  "reference": 40.75833333333333,
+                  "subject": 59.724583333333335
+                },
+                {
+                  "day": "2020-07-11",
+                  "n_hours": 24,
+                  "reference": 38.62083333333333,
+                  "subject": 59.879999999999995
+                },
+                {
+                  "day": "2020-07-12",
+                  "n_hours": 24,
+                  "reference": 48.675000000000004,
+                  "subject": 70.08083333333333
+                },
+                {
+                  "day": "2020-07-13",
+                  "n_hours": 24,
+                  "reference": 32.50833333333333,
+                  "subject": 46.979166666666664
+                },
+                {
+                  "day": "2020-07-14",
+                  "n_hours": 24,
+                  "reference": 51.550000000000004,
+                  "subject": 72.88833333333334
+                },
+                {
+                  "day": "2020-07-15",
+                  "n_hours": 24,
+                  "reference": 55.46666666666667,
+                  "subject": 76.91416666666667
+                },
+                {
+                  "day": "2020-07-16",
+                  "n_hours": 24,
+                  "reference": 30.65416666666667,
+                  "subject": 48.26625000000001
+                },
+                {
+                  "day": "2020-07-17",
+                  "n_hours": 21,
+                  "reference": 28.571428571428573,
+                  "subject": 48.2747619047619
+                },
+                {
+                  "day": "2020-07-18",
+                  "n_hours": 24,
+                  "reference": 20.683333333333334,
+                  "subject": 32.940000000000005
+                },
+                {
+                  "day": "2020-07-19",
+                  "n_hours": 21,
+                  "reference": 35.40952380952381,
+                  "subject": 48.95238095238095
+                },
+                {
+                  "day": "2020-07-20",
+                  "n_hours": 24,
+                  "reference": 46.38333333333333,
+                  "subject": 66.3075
+                },
+                {
+                  "day": "2020-07-21",
+                  "n_hours": 24,
+                  "reference": 43.48333333333333,
+                  "subject": 62.5375
+                },
+                {
+                  "day": "2020-07-22",
+                  "n_hours": 24,
+                  "reference": 54.4,
+                  "subject": 78.15708333333333
+                },
+                {
+                  "day": "2020-07-23",
+                  "n_hours": 24,
+                  "reference": 57.12916666666666,
+                  "subject": 80.60833333333333
+                },
+                {
+                  "day": "2020-07-24",
+                  "n_hours": 24,
+                  "reference": 58.67083333333333,
+                  "subject": 87.21583333333332
+                },
+                {
+                  "day": "2020-07-25",
+                  "n_hours": 24,
+                  "reference": 48.9,
+                  "subject": 71.57625
+                },
+                {
+                  "day": "2020-07-26",
+                  "n_hours": 24,
+                  "reference": 64.80833333333334,
+                  "subject": 88.66666666666667
+                },
+                {
+                  "day": "2020-07-27",
+                  "n_hours": 24,
+                  "reference": 61.7875,
+                  "subject": 87.88125000000001
+                },
+                {
+                  "day": "2020-07-28",
+                  "n_hours": 24,
+                  "reference": 47.73333333333333,
+                  "subject": 73.82416666666667
+                },
+                {
+                  "day": "2020-07-29",
+                  "n_hours": 24,
+                  "reference": 41.97083333333333,
+                  "subject": 59.47833333333333
+                },
+                {
+                  "day": "2020-07-30",
+                  "n_hours": 24,
+                  "reference": 60.474999999999994,
+                  "subject": 76.53
+                },
+                {
+                  "day": "2020-07-31",
+                  "n_hours": 23,
+                  "reference": 46.74782608695652,
+                  "subject": 64.07826086956521
+                },
+                {
+                  "day": "2020-08-01",
+                  "n_hours": 24,
+                  "reference": 36.1,
+                  "subject": 49.0225
+                },
+                {
+                  "day": "2020-08-02",
+                  "n_hours": 24,
+                  "reference": 30.795833333333334,
+                  "subject": 46.59625
+                },
+                {
+                  "day": "2020-08-03",
+                  "n_hours": 24,
+                  "reference": 31.837500000000002,
+                  "subject": 47.32416666666666
+                },
+                {
+                  "day": "2020-08-04",
+                  "n_hours": 24,
+                  "reference": 38.49583333333333,
+                  "subject": 52.06458333333333
+                },
+                {
+                  "day": "2020-08-05",
+                  "n_hours": 23,
+                  "reference": 50.23478260869565,
+                  "subject": 64.32608695652173
+                },
+                {
+                  "day": "2020-08-06",
+                  "n_hours": 24,
+                  "reference": 49.5,
+                  "subject": 67.43791666666667
+                },
+                {
+                  "day": "2020-08-07",
+                  "n_hours": 24,
+                  "reference": 40.50833333333333,
+                  "subject": 59.24375
+                },
+                {
+                  "day": "2020-08-08",
+                  "n_hours": 24,
+                  "reference": 40.36666666666667,
+                  "subject": 57.932500000000005
+                },
+                {
+                  "day": "2020-08-09",
+                  "n_hours": 24,
+                  "reference": 43.34583333333333,
+                  "subject": 63.501666666666665
+                },
+                {
+                  "day": "2020-08-10",
+                  "n_hours": 24,
+                  "reference": 39.92916666666667,
+                  "subject": 59.38833333333333
+                },
+                {
+                  "day": "2020-08-11",
+                  "n_hours": 24,
+                  "reference": 38.22083333333333,
+                  "subject": 53.367916666666666
+                },
+                {
+                  "day": "2020-09-06",
+                  "n_hours": 24,
+                  "reference": 31.2625,
+                  "subject": 48.971666666666664
+                },
+                {
+                  "day": "2020-09-07",
+                  "n_hours": 24,
+                  "reference": 38.62916666666667,
+                  "subject": 56.38708333333333
+                },
+                {
+                  "day": "2020-09-10",
+                  "n_hours": 24,
+                  "reference": 36.47083333333333,
+                  "subject": 53.215833333333336
+                },
+                {
+                  "day": "2020-09-26",
+                  "n_hours": 24,
+                  "reference": 27.458333333333332,
+                  "subject": 40.067083333333336
+                },
+                {
+                  "day": "2020-09-27",
+                  "n_hours": 24,
+                  "reference": 30.8125,
+                  "subject": 41.73583333333333
+                },
+                {
+                  "day": "2020-09-28",
+                  "n_hours": 24,
+                  "reference": 26.204166666666666,
+                  "subject": 35.41375
+                },
+                {
+                  "day": "2020-09-29",
+                  "n_hours": 24,
+                  "reference": 29.120833333333334,
+                  "subject": 38.13625
+                },
+                {
+                  "day": "2020-09-30",
+                  "n_hours": 24,
+                  "reference": 41.391666666666666,
+                  "subject": 50.7475
+                },
+                {
+                  "day": "2020-10-01",
+                  "n_hours": 24,
+                  "reference": 28.658333333333335,
+                  "subject": 38.45041666666666
+                },
+                {
+                  "day": "2020-10-02",
+                  "n_hours": 24,
+                  "reference": 36.5875,
+                  "subject": 46.71958333333333
+                },
+                {
+                  "day": "2020-10-03",
+                  "n_hours": 24,
+                  "reference": 29.058333333333334,
+                  "subject": 41.99375
+                },
+                {
+                  "day": "2020-10-04",
+                  "n_hours": 24,
+                  "reference": 19.0,
+                  "subject": 29.3175
+                },
+                {
+                  "day": "2020-10-05",
+                  "n_hours": 24,
+                  "reference": 21.929166666666664,
+                  "subject": 31.75791666666667
+                },
+                {
+                  "day": "2020-10-06",
+                  "n_hours": 24,
+                  "reference": 35.84166666666667,
+                  "subject": 47.48708333333334
+                },
+                {
+                  "day": "2020-10-07",
+                  "n_hours": 23,
+                  "reference": 44.84347826086956,
+                  "subject": 51.54826086956521
+                },
+                {
+                  "day": "2020-10-08",
+                  "n_hours": 24,
+                  "reference": 30.03333333333333,
+                  "subject": 42.01125
+                },
+                {
+                  "day": "2020-10-09",
+                  "n_hours": 24,
+                  "reference": 27.854166666666668,
+                  "subject": 39.13375
+                },
+                {
+                  "day": "2020-10-10",
+                  "n_hours": 24,
+                  "reference": 22.145833333333332,
+                  "subject": 31.905
+                },
+                {
+                  "day": "2020-10-11",
+                  "n_hours": 24,
+                  "reference": 34.891666666666666,
+                  "subject": 47.09041666666667
+                },
+                {
+                  "day": "2020-10-12",
+                  "n_hours": 24,
+                  "reference": 24.78333333333333,
+                  "subject": 36.18833333333333
+                },
+                {
+                  "day": "2020-10-13",
+                  "n_hours": 24,
+                  "reference": 29.1875,
+                  "subject": 43.92875
+                },
+                {
+                  "day": "2020-10-14",
+                  "n_hours": 24,
+                  "reference": 31.537499999999998,
+                  "subject": 41.81333333333333
+                },
+                {
+                  "day": "2020-10-15",
+                  "n_hours": 24,
+                  "reference": 32.954166666666666,
+                  "subject": 47.310833333333335
+                },
+                {
+                  "day": "2020-10-16",
+                  "n_hours": 24,
+                  "reference": 37.21666666666667,
+                  "subject": 49.53458333333333
+                },
+                {
+                  "day": "2020-10-17",
+                  "n_hours": 24,
+                  "reference": 41.68333333333333,
+                  "subject": 57.120416666666664
+                },
+                {
+                  "day": "2020-10-18",
+                  "n_hours": 24,
+                  "reference": 25.416666666666668,
+                  "subject": 37.51208333333333
+                },
+                {
+                  "day": "2020-10-19",
+                  "n_hours": 24,
+                  "reference": 38.81666666666667,
+                  "subject": 51.75666666666667
+                },
+                {
+                  "day": "2020-10-20",
+                  "n_hours": 23,
+                  "reference": 15.652173913043478,
+                  "subject": 25.039565217391303
+                },
+                {
+                  "day": "2020-11-03",
+                  "n_hours": 23,
+                  "reference": 23.58695652173913,
+                  "subject": 31.97478260869565
+                },
+                {
+                  "day": "2020-11-04",
+                  "n_hours": 24,
+                  "reference": 31.28333333333333,
+                  "subject": 39.970416666666665
+                },
+                {
+                  "day": "2020-11-05",
+                  "n_hours": 24,
+                  "reference": 37.079166666666666,
+                  "subject": 48.16208333333333
+                },
+                {
+                  "day": "2020-11-06",
+                  "n_hours": 24,
+                  "reference": 27.058333333333334,
+                  "subject": 34.35916666666667
+                },
+                {
+                  "day": "2020-11-07",
+                  "n_hours": 24,
+                  "reference": 23.912499999999998,
+                  "subject": 36.66416666666667
+                },
+                {
+                  "day": "2020-11-08",
+                  "n_hours": 24,
+                  "reference": 16.566666666666666,
+                  "subject": 24.1925
+                },
+                {
+                  "day": "2020-11-09",
+                  "n_hours": 19,
+                  "reference": 10.210526315789474,
+                  "subject": 27.130526315789474
+                },
+                {
+                  "day": "2020-11-23",
+                  "n_hours": 23,
+                  "reference": 32.74782608695652,
+                  "subject": 41.783478260869565
+                },
+                {
+                  "day": "2020-11-24",
+                  "n_hours": 24,
+                  "reference": 33.975,
+                  "subject": 46.69125
+                },
+                {
+                  "day": "2020-11-25",
+                  "n_hours": 23,
+                  "reference": 28.495652173913044,
+                  "subject": 37.88521739130435
+                },
+                {
+                  "day": "2020-11-26",
+                  "n_hours": 24,
+                  "reference": 47.208333333333336,
+                  "subject": 64.72583333333334
+                },
+                {
+                  "day": "2020-11-27",
+                  "n_hours": 24,
+                  "reference": 38.44166666666667,
+                  "subject": 49.882083333333334
+                },
+                {
+                  "day": "2020-11-28",
+                  "n_hours": 23,
+                  "reference": 23.278260869565216,
+                  "subject": 30.22521739130435
+                },
+                {
+                  "day": "2020-11-29",
+                  "n_hours": 24,
+                  "reference": 22.03333333333333,
+                  "subject": 29.6125
+                },
+                {
+                  "day": "2020-11-30",
+                  "n_hours": 24,
+                  "reference": 33.55833333333333,
+                  "subject": 42.28666666666667
+                },
+                {
+                  "day": "2020-12-01",
+                  "n_hours": 24,
+                  "reference": 47.90416666666667,
+                  "subject": 56.33958333333334
+                },
+                {
+                  "day": "2020-12-02",
+                  "n_hours": 24,
+                  "reference": 43.6,
+                  "subject": 54.13458333333333
+                },
+                {
+                  "day": "2020-12-03",
+                  "n_hours": 24,
+                  "reference": 39.012499999999996,
+                  "subject": 52.89208333333334
+                },
+                {
+                  "day": "2020-12-04",
+                  "n_hours": 24,
+                  "reference": 37.983333333333334,
+                  "subject": 43.293749999999996
+                },
+                {
+                  "day": "2020-12-05",
+                  "n_hours": 23,
+                  "reference": 37.62173913043478,
+                  "subject": 46.32478260869566
+                },
+                {
+                  "day": "2020-12-06",
+                  "n_hours": 24,
+                  "reference": 48.479166666666664,
+                  "subject": 59.518750000000004
+                },
+                {
+                  "day": "2020-12-07",
+                  "n_hours": 24,
+                  "reference": 33.824999999999996,
+                  "subject": 45.2575
+                },
+                {
+                  "day": "2020-12-08",
+                  "n_hours": 23,
+                  "reference": 19.55217391304348,
+                  "subject": 23.719130434782606
+                },
+                {
+                  "day": "2020-12-09",
+                  "n_hours": 24,
+                  "reference": 36.30416666666667,
+                  "subject": 49.05416666666667
+                },
+                {
+                  "day": "2020-12-10",
+                  "n_hours": 24,
+                  "reference": 46.612500000000004,
+                  "subject": 59.25666666666667
+                },
+                {
+                  "day": "2020-12-11",
+                  "n_hours": 24,
+                  "reference": 36.36666666666667,
+                  "subject": 44.727916666666665
+                },
+                {
+                  "day": "2020-12-12",
+                  "n_hours": 23,
+                  "reference": 28.117391304347827,
+                  "subject": 35.98608695652174
+                },
+                {
+                  "day": "2020-12-13",
+                  "n_hours": 24,
+                  "reference": 31.683333333333334,
+                  "subject": 43.434583333333336
+                },
+                {
+                  "day": "2020-12-14",
+                  "n_hours": 24,
+                  "reference": 34.5875,
+                  "subject": 46.38916666666666
+                },
+                {
+                  "day": "2020-12-15",
+                  "n_hours": 24,
+                  "reference": 33.916666666666664,
+                  "subject": 42.91791666666666
+                },
+                {
+                  "day": "2020-12-16",
+                  "n_hours": 24,
+                  "reference": 43.208333333333336,
+                  "subject": 46.824999999999996
+                },
+                {
+                  "day": "2020-12-17",
+                  "n_hours": 24,
+                  "reference": 47.00833333333333,
+                  "subject": 56.1775
+                },
+                {
+                  "day": "2020-12-18",
+                  "n_hours": 24,
+                  "reference": 50.52916666666667,
+                  "subject": 58.83083333333334
+                },
+                {
+                  "day": "2020-12-19",
+                  "n_hours": 24,
+                  "reference": 37.579166666666666,
+                  "subject": 45.30166666666667
+                },
+                {
+                  "day": "2020-12-20",
+                  "n_hours": 24,
+                  "reference": 30.370833333333334,
+                  "subject": 43.209583333333335
+                },
+                {
+                  "day": "2020-12-21",
+                  "n_hours": 24,
+                  "reference": 34.24166666666667,
+                  "subject": 44.00625
+                },
+                {
+                  "day": "2020-12-22",
+                  "n_hours": 24,
+                  "reference": 25.925,
+                  "subject": 34.760416666666664
+                },
+                {
+                  "day": "2020-12-23",
+                  "n_hours": 24,
+                  "reference": 27.979166666666668,
+                  "subject": 39.064166666666665
+                },
+                {
+                  "day": "2020-12-24",
+                  "n_hours": 24,
+                  "reference": 37.233333333333334,
+                  "subject": 49.07875000000001
+                },
+                {
+                  "day": "2020-12-25",
+                  "n_hours": 24,
+                  "reference": 28.55,
+                  "subject": 40.964999999999996
+                },
+                {
+                  "day": "2020-12-26",
+                  "n_hours": 24,
+                  "reference": 22.375,
+                  "subject": 34.975833333333334
+                },
+                {
+                  "day": "2020-12-27",
+                  "n_hours": 24,
+                  "reference": 18.912499999999998,
+                  "subject": 31.391666666666666
+                },
+                {
+                  "day": "2020-12-29",
+                  "n_hours": 18,
+                  "reference": 29.77777777777778,
+                  "subject": 40.20055555555555
+                },
+                {
+                  "day": "2020-12-30",
+                  "n_hours": 24,
+                  "reference": 47.65,
+                  "subject": 52.33375
+                }
+              ],
+              "drift": {
+                "bias_shift": -6.310825224292616,
+                "drift_flag": false,
+                "note": "AeroLoop heuristic (not EPA): |bias shift between chronological halves| > max(2.0, 0.25 x mean reference)"
+              },
+              "epa_checks": {
+                "completeness_ge_75pct": false,
+                "intercept_within_pm5": true,
+                "r2_ge_0_70": true,
+                "rmse_le_7_or_nrmse_le_30pct": false,
+                "slope_within_0_65_1_35": true
+              },
+              "hourly": {
+                "bias": 13.843956319369852,
+                "mae": 14.569197994987467,
+                "n": 2793,
+                "rmse": 17.24058067523638
+              },
+              "meets_epa_targets": false,
+              "n_days": 110,
+              "quality_filter": {
+                "dropped": {
+                  "negative_reference": 0,
+                  "negative_subject": 0
+                },
+                "dropped_total": 0,
+                "rule": "pairs with a negative subject or reference concentration are dropped before scoring (physically invalid value)"
+              },
+              "species": "PM25",
+              "standard": "US EPA 2021 PM2.5 sensor performance targets (24-h averages) \u2014 indicative comparison, not certification",
+              "status": "unfit",
+              "total_days": 179
+            },
+            "status": "unfit"
+          },
+          "duplicate_series_group_canonical_site": "site_62",
+          "latitude": 0.332832,
+          "longitude": 32.570332,
+          "pm10_rows": 7267,
+          "pm2_5_rows": 7267,
+          "rows": 7267,
+          "series_fingerprint_sha256": "a344f6d5eb9768b2c942ad8baa3f0718c4856306dc2d520f958a8758a6cc48cf",
+          "shares_exact_series_with_other_candidate": false,
+          "window": {
+            "end": "2020-12-31T11:00Z",
+            "start": "2019-09-23T14:00Z"
+          }
+        },
+        "v2": {
+          "comparison": {
+            "failed_epa_checks": [
+              "completeness_ge_75pct"
+            ],
+            "first_overlap": "2020-07-04T10:00Z",
+            "last_overlap": "2020-12-31T19:00Z",
+            "paired_hours": 2787,
+            "score": {
+              "completeness": 0.6166666666666667,
+              "daily": {
+                "bias": -2.7497204500928754,
+                "intercept": -1.1999681595996208,
+                "mae": 3.353984277503156,
+                "mean_reference": 36.7140260327789,
+                "nrmse": 0.11440906714789115,
+                "r2": 0.9111246942702099,
+                "rmse": 4.200417469653624,
+                "slope": 0.9577885495557035
+              },
+              "daily_points": [
+                {
+                  "day": "2020-07-05",
+                  "n_hours": 24,
+                  "reference": 41.362500000000004,
+                  "subject": 41.14791666666667
+                },
+                {
+                  "day": "2020-07-06",
+                  "n_hours": 24,
+                  "reference": 41.958333333333336,
+                  "subject": 39.92208333333333
+                },
+                {
+                  "day": "2020-07-07",
+                  "n_hours": 23,
+                  "reference": 50.76086956521739,
+                  "subject": 51.124347826086954
+                },
+                {
+                  "day": "2020-07-08",
+                  "n_hours": 24,
+                  "reference": 45.42916666666667,
+                  "subject": 46.9475
+                },
+                {
+                  "day": "2020-07-09",
+                  "n_hours": 24,
+                  "reference": 47.4,
+                  "subject": 44.67458333333334
+                },
+                {
+                  "day": "2020-07-10",
+                  "n_hours": 24,
+                  "reference": 40.75833333333333,
+                  "subject": 40.78041666666667
+                },
+                {
+                  "day": "2020-07-11",
+                  "n_hours": 24,
+                  "reference": 38.62083333333333,
+                  "subject": 38.04708333333333
+                },
+                {
+                  "day": "2020-07-12",
+                  "n_hours": 24,
+                  "reference": 48.675000000000004,
+                  "subject": 47.06125
+                },
+                {
+                  "day": "2020-07-13",
+                  "n_hours": 24,
+                  "reference": 32.50833333333333,
+                  "subject": 29.9825
+                },
+                {
+                  "day": "2020-07-14",
+                  "n_hours": 24,
+                  "reference": 51.550000000000004,
+                  "subject": 49.29750000000001
+                },
+                {
+                  "day": "2020-07-15",
+                  "n_hours": 24,
+                  "reference": 55.46666666666667,
+                  "subject": 53.130833333333335
+                },
+                {
+                  "day": "2020-07-16",
+                  "n_hours": 24,
+                  "reference": 30.65416666666667,
+                  "subject": 30.562916666666666
+                },
+                {
+                  "day": "2020-07-17",
+                  "n_hours": 21,
+                  "reference": 28.571428571428573,
+                  "subject": 30.173333333333332
+                },
+                {
+                  "day": "2020-07-18",
+                  "n_hours": 24,
+                  "reference": 20.683333333333334,
+                  "subject": 20.182083333333335
+                },
+                {
+                  "day": "2020-07-19",
+                  "n_hours": 21,
+                  "reference": 35.40952380952381,
+                  "subject": 35.21190476190476
+                },
+                {
+                  "day": "2020-07-20",
+                  "n_hours": 24,
+                  "reference": 46.38333333333333,
+                  "subject": 49.90083333333333
+                },
+                {
+                  "day": "2020-07-21",
+                  "n_hours": 24,
+                  "reference": 43.48333333333333,
+                  "subject": 44.56166666666667
+                },
+                {
+                  "day": "2020-07-22",
+                  "n_hours": 24,
+                  "reference": 54.4,
+                  "subject": 52.08083333333334
+                },
+                {
+                  "day": "2020-07-23",
+                  "n_hours": 24,
+                  "reference": 57.12916666666666,
+                  "subject": 55.6975
+                },
+                {
+                  "day": "2020-07-24",
+                  "n_hours": 24,
+                  "reference": 58.67083333333333,
+                  "subject": 60.774166666666666
+                },
+                {
+                  "day": "2020-07-25",
+                  "n_hours": 24,
+                  "reference": 48.9,
+                  "subject": 51.98583333333334
+                },
+                {
+                  "day": "2020-07-26",
+                  "n_hours": 24,
+                  "reference": 64.80833333333334,
+                  "subject": 61.81166666666667
+                },
+                {
+                  "day": "2020-07-27",
+                  "n_hours": 24,
+                  "reference": 61.7875,
+                  "subject": 62.75416666666666
+                },
+                {
+                  "day": "2020-07-28",
+                  "n_hours": 24,
+                  "reference": 47.73333333333333,
+                  "subject": 51.3075
+                },
+                {
+                  "day": "2020-07-29",
+                  "n_hours": 24,
+                  "reference": 41.97083333333333,
+                  "subject": 42.17375
+                },
+                {
+                  "day": "2020-07-30",
+                  "n_hours": 24,
+                  "reference": 60.474999999999994,
+                  "subject": 53.61291666666667
+                },
+                {
+                  "day": "2020-07-31",
+                  "n_hours": 23,
+                  "reference": 46.74782608695652,
+                  "subject": 43.79521739130435
+                },
+                {
+                  "day": "2020-08-01",
+                  "n_hours": 24,
+                  "reference": 36.1,
+                  "subject": 33.14875
+                },
+                {
+                  "day": "2020-08-02",
+                  "n_hours": 24,
+                  "reference": 30.795833333333334,
+                  "subject": 32.607083333333335
+                },
+                {
+                  "day": "2020-08-03",
+                  "n_hours": 24,
+                  "reference": 31.837500000000002,
+                  "subject": 32.71583333333333
+                },
+                {
+                  "day": "2020-08-04",
+                  "n_hours": 24,
+                  "reference": 38.49583333333333,
+                  "subject": 34.55708333333333
+                },
+                {
+                  "day": "2020-08-05",
+                  "n_hours": 23,
+                  "reference": 50.23478260869565,
+                  "subject": 44.366086956521734
+                },
+                {
+                  "day": "2020-08-06",
+                  "n_hours": 24,
+                  "reference": 49.5,
+                  "subject": 47.00958333333333
+                },
+                {
+                  "day": "2020-08-07",
+                  "n_hours": 24,
+                  "reference": 40.50833333333333,
+                  "subject": 40.50541666666667
+                },
+                {
+                  "day": "2020-08-08",
+                  "n_hours": 24,
+                  "reference": 40.36666666666667,
+                  "subject": 39.247083333333336
+                },
+                {
+                  "day": "2020-08-09",
+                  "n_hours": 24,
+                  "reference": 43.34583333333333,
+                  "subject": 43.94583333333333
+                },
+                {
+                  "day": "2020-08-10",
+                  "n_hours": 24,
+                  "reference": 39.92916666666667,
+                  "subject": 44.93833333333333
+                },
+                {
+                  "day": "2020-08-11",
+                  "n_hours": 24,
+                  "reference": 38.22083333333333,
+                  "subject": 38.19833333333333
+                },
+                {
+                  "day": "2020-09-06",
+                  "n_hours": 24,
+                  "reference": 31.2625,
+                  "subject": 30.41541666666667
+                },
+                {
+                  "day": "2020-09-07",
+                  "n_hours": 24,
+                  "reference": 38.62916666666667,
+                  "subject": 35.51541666666667
+                },
+                {
+                  "day": "2020-09-10",
+                  "n_hours": 24,
+                  "reference": 36.47083333333333,
+                  "subject": 37.079166666666666
+                },
+                {
+                  "day": "2020-09-26",
+                  "n_hours": 24,
+                  "reference": 27.458333333333332,
+                  "subject": 24.561666666666667
+                },
+                {
+                  "day": "2020-09-27",
+                  "n_hours": 24,
+                  "reference": 30.8125,
+                  "subject": 27.825
+                },
+                {
+                  "day": "2020-09-28",
+                  "n_hours": 24,
+                  "reference": 26.204166666666666,
+                  "subject": 22.583333333333332
+                },
+                {
+                  "day": "2020-09-29",
+                  "n_hours": 24,
+                  "reference": 29.120833333333334,
+                  "subject": 24.4325
+                },
+                {
+                  "day": "2020-09-30",
+                  "n_hours": 24,
+                  "reference": 41.391666666666666,
+                  "subject": 33.503750000000004
+                },
+                {
+                  "day": "2020-10-01",
+                  "n_hours": 24,
+                  "reference": 28.658333333333335,
+                  "subject": 25.59166666666667
+                },
+                {
+                  "day": "2020-10-02",
+                  "n_hours": 24,
+                  "reference": 36.5875,
+                  "subject": 33.31583333333334
+                },
+                {
+                  "day": "2020-10-03",
+                  "n_hours": 24,
+                  "reference": 29.058333333333334,
+                  "subject": 27.13875
+                },
+                {
+                  "day": "2020-10-04",
+                  "n_hours": 24,
+                  "reference": 19.0,
+                  "subject": 18.279166666666665
+                },
+                {
+                  "day": "2020-10-05",
+                  "n_hours": 24,
+                  "reference": 21.929166666666664,
+                  "subject": 19.68375
+                },
+                {
+                  "day": "2020-10-06",
+                  "n_hours": 24,
+                  "reference": 35.84166666666667,
+                  "subject": 31.11125
+                },
+                {
+                  "day": "2020-10-07",
+                  "n_hours": 23,
+                  "reference": 44.84347826086956,
+                  "subject": 34.090434782608696
+                },
+                {
+                  "day": "2020-10-08",
+                  "n_hours": 24,
+                  "reference": 30.03333333333333,
+                  "subject": 28.139583333333334
+                },
+                {
+                  "day": "2020-10-09",
+                  "n_hours": 24,
+                  "reference": 27.854166666666668,
+                  "subject": 25.7675
+                },
+                {
+                  "day": "2020-10-10",
+                  "n_hours": 24,
+                  "reference": 22.145833333333332,
+                  "subject": 20.25166666666667
+                },
+                {
+                  "day": "2020-10-11",
+                  "n_hours": 24,
+                  "reference": 34.891666666666666,
+                  "subject": 31.652916666666666
+                },
+                {
+                  "day": "2020-10-12",
+                  "n_hours": 24,
+                  "reference": 24.78333333333333,
+                  "subject": 22.074583333333333
+                },
+                {
+                  "day": "2020-10-13",
+                  "n_hours": 24,
+                  "reference": 29.1875,
+                  "subject": 28.830416666666665
+                },
+                {
+                  "day": "2020-10-14",
+                  "n_hours": 24,
+                  "reference": 31.537499999999998,
+                  "subject": 25.360416666666666
+                },
+                {
+                  "day": "2020-10-15",
+                  "n_hours": 24,
+                  "reference": 32.954166666666666,
+                  "subject": 30.127916666666664
+                },
+                {
+                  "day": "2020-10-16",
+                  "n_hours": 24,
+                  "reference": 37.21666666666667,
+                  "subject": 33.418749999999996
+                },
+                {
+                  "day": "2020-10-17",
+                  "n_hours": 24,
+                  "reference": 41.68333333333333,
+                  "subject": 36.97375
+                },
+                {
+                  "day": "2020-10-18",
+                  "n_hours": 24,
+                  "reference": 25.416666666666668,
+                  "subject": 22.997500000000002
+                },
+                {
+                  "day": "2020-10-19",
+                  "n_hours": 24,
+                  "reference": 38.81666666666667,
+                  "subject": 33.89541666666667
+                },
+                {
+                  "day": "2020-10-20",
+                  "n_hours": 21,
+                  "reference": 16.742857142857144,
+                  "subject": 16.23761904761905
+                },
+                {
+                  "day": "2020-11-03",
+                  "n_hours": 21,
+                  "reference": 25.185714285714283,
+                  "subject": 21.426190476190477
+                },
+                {
+                  "day": "2020-11-04",
+                  "n_hours": 24,
+                  "reference": 31.28333333333333,
+                  "subject": 27.92
+                },
+                {
+                  "day": "2020-11-05",
+                  "n_hours": 24,
+                  "reference": 37.079166666666666,
+                  "subject": 32.87375
+                },
+                {
+                  "day": "2020-11-06",
+                  "n_hours": 23,
+                  "reference": 27.708695652173912,
+                  "subject": 22.636521739130433
+                },
+                {
+                  "day": "2020-11-07",
+                  "n_hours": 24,
+                  "reference": 23.912499999999998,
+                  "subject": 23.89708333333333
+                },
+                {
+                  "day": "2020-11-08",
+                  "n_hours": 21,
+                  "reference": 17.857142857142858,
+                  "subject": 17.924761904761905
+                },
+                {
+                  "day": "2020-11-09",
+                  "n_hours": 19,
+                  "reference": 10.210526315789474,
+                  "subject": 16.150000000000002
+                },
+                {
+                  "day": "2020-11-23",
+                  "n_hours": 23,
+                  "reference": 32.74782608695652,
+                  "subject": 28.304782608695653
+                },
+                {
+                  "day": "2020-11-24",
+                  "n_hours": 24,
+                  "reference": 33.975,
+                  "subject": 31.58375
+                },
+                {
+                  "day": "2020-11-25",
+                  "n_hours": 23,
+                  "reference": 28.495652173913044,
+                  "subject": 22.597391304347827
+                },
+                {
+                  "day": "2020-11-26",
+                  "n_hours": 24,
+                  "reference": 47.208333333333336,
+                  "subject": 44.24
+                },
+                {
+                  "day": "2020-11-27",
+                  "n_hours": 24,
+                  "reference": 38.44166666666667,
+                  "subject": 32.864583333333336
+                },
+                {
+                  "day": "2020-11-28",
+                  "n_hours": 21,
+                  "reference": 24.761904761904763,
+                  "subject": 21.943333333333335
+                },
+                {
+                  "day": "2020-11-29",
+                  "n_hours": 21,
+                  "reference": 24.32857142857143,
+                  "subject": 19.30095238095238
+                },
+                {
+                  "day": "2020-11-30",
+                  "n_hours": 24,
+                  "reference": 33.55833333333333,
+                  "subject": 27.235833333333332
+                },
+                {
+                  "day": "2020-12-01",
+                  "n_hours": 24,
+                  "reference": 47.90416666666667,
+                  "subject": 37.95791666666667
+                },
+                {
+                  "day": "2020-12-02",
+                  "n_hours": 24,
+                  "reference": 43.6,
+                  "subject": 37.09708333333334
+                },
+                {
+                  "day": "2020-12-03",
+                  "n_hours": 24,
+                  "reference": 39.012499999999996,
+                  "subject": 37.75625
+                },
+                {
+                  "day": "2020-12-04",
+                  "n_hours": 24,
+                  "reference": 37.983333333333334,
+                  "subject": 27.282916666666665
+                },
+                {
+                  "day": "2020-12-05",
+                  "n_hours": 23,
+                  "reference": 37.62173913043478,
+                  "subject": 30.403478260869566
+                },
+                {
+                  "day": "2020-12-06",
+                  "n_hours": 24,
+                  "reference": 48.479166666666664,
+                  "subject": 42.00791666666667
+                },
+                {
+                  "day": "2020-12-07",
+                  "n_hours": 24,
+                  "reference": 33.824999999999996,
+                  "subject": 29.85291666666667
+                },
+                {
+                  "day": "2020-12-08",
+                  "n_hours": 22,
+                  "reference": 19.86818181818182,
+                  "subject": 15.159545454545453
+                },
+                {
+                  "day": "2020-12-09",
+                  "n_hours": 24,
+                  "reference": 36.30416666666667,
+                  "subject": 32.900416666666665
+                },
+                {
+                  "day": "2020-12-10",
+                  "n_hours": 24,
+                  "reference": 46.612500000000004,
+                  "subject": 42.65291666666666
+                },
+                {
+                  "day": "2020-12-11",
+                  "n_hours": 24,
+                  "reference": 36.36666666666667,
+                  "subject": 30.68875
+                },
+                {
+                  "day": "2020-12-12",
+                  "n_hours": 23,
+                  "reference": 28.117391304347827,
+                  "subject": 23.200434782608696
+                },
+                {
+                  "day": "2020-12-13",
+                  "n_hours": 24,
+                  "reference": 31.683333333333334,
+                  "subject": 29.402916666666666
+                },
+                {
+                  "day": "2020-12-14",
+                  "n_hours": 24,
+                  "reference": 34.5875,
+                  "subject": 30.675
+                },
+                {
+                  "day": "2020-12-15",
+                  "n_hours": 24,
+                  "reference": 33.916666666666664,
+                  "subject": 29.389166666666668
+                },
+                {
+                  "day": "2020-12-16",
+                  "n_hours": 24,
+                  "reference": 43.208333333333336,
+                  "subject": 33.337916666666665
+                },
+                {
+                  "day": "2020-12-17",
+                  "n_hours": 24,
+                  "reference": 47.00833333333333,
+                  "subject": 42.01125
+                },
+                {
+                  "day": "2020-12-18",
+                  "n_hours": 24,
+                  "reference": 50.52916666666667,
+                  "subject": 40.814166666666665
+                },
+                {
+                  "day": "2020-12-19",
+                  "n_hours": 24,
+                  "reference": 37.579166666666666,
+                  "subject": 29.64625
+                },
+                {
+                  "day": "2020-12-20",
+                  "n_hours": 24,
+                  "reference": 30.370833333333334,
+                  "subject": 28.683333333333334
+                },
+                {
+                  "day": "2020-12-21",
+                  "n_hours": 24,
+                  "reference": 34.24166666666667,
+                  "subject": 28.9475
+                },
+                {
+                  "day": "2020-12-22",
+                  "n_hours": 24,
+                  "reference": 25.925,
+                  "subject": 22.4275
+                },
+                {
+                  "day": "2020-12-23",
+                  "n_hours": 24,
+                  "reference": 27.979166666666668,
+                  "subject": 25.160416666666666
+                },
+                {
+                  "day": "2020-12-24",
+                  "n_hours": 24,
+                  "reference": 37.233333333333334,
+                  "subject": 32.94
+                },
+                {
+                  "day": "2020-12-25",
+                  "n_hours": 24,
+                  "reference": 28.55,
+                  "subject": 27.572083333333335
+                },
+                {
+                  "day": "2020-12-26",
+                  "n_hours": 24,
+                  "reference": 22.375,
+                  "subject": 21.237083333333334
+                },
+                {
+                  "day": "2020-12-27",
+                  "n_hours": 24,
+                  "reference": 18.912499999999998,
+                  "subject": 19.500416666666666
+                },
+                {
+                  "day": "2020-12-29",
+                  "n_hours": 18,
+                  "reference": 29.77777777777778,
+                  "subject": 28.4
+                },
+                {
+                  "day": "2020-12-30",
+                  "n_hours": 24,
+                  "reference": 47.65,
+                  "subject": 37.47708333333333
+                },
+                {
+                  "day": "2020-12-31",
+                  "n_hours": 20,
+                  "reference": 49.114999999999995,
+                  "subject": 43.7595
+                }
+              ],
+              "drift": {
+                "bias_shift": -2.646045061806361,
+                "drift_flag": false,
+                "note": "AeroLoop heuristic (not EPA): |bias shift between chronological halves| > max(2.0, 0.25 x mean reference)"
+              },
+              "epa_checks": {
+                "completeness_ge_75pct": false,
+                "intercept_within_pm5": true,
+                "r2_ge_0_70": true,
+                "rmse_le_7_or_nrmse_le_30pct": true,
+                "slope_within_0_65_1_35": true
+              },
+              "hourly": {
+                "bias": -2.441679224973089,
+                "mae": 6.888833871546466,
+                "n": 2787,
+                "rmse": 10.06866192322949
+              },
+              "meets_epa_targets": false,
+              "n_days": 111,
+              "quality_filter": {
+                "dropped": {
+                  "negative_reference": 0,
+                  "negative_subject": 0
+                },
+                "dropped_total": 0,
+                "rule": "pairs with a negative subject or reference concentration are dropped before scoring (physically invalid value)"
+              },
+              "species": "PM25",
+              "standard": "US EPA 2021 PM2.5 sensor performance targets (24-h averages) \u2014 indicative comparison, not certification",
+              "status": "unfit",
+              "total_days": 180
+            },
+            "status": "unfit"
+          },
+          "coordinate_shift_from_v1_m": 415.8,
+          "distance_to_reference_m": 614.9,
+          "latitude": 0.335559,
+          "longitude": 32.572891,
+          "pm10_rows": 7348,
+          "pm2_5_rows": 7348,
+          "rows": 7348,
+          "series_fingerprint_sha256": "092b8f2b4d17b1b0d87d1026a53b12829ffdece1d06a25d282b94aff13fb5719",
+          "window": {
+            "end": "2020-12-31T23:00Z",
+            "start": "2019-09-23T14:00Z"
+          }
+        },
+        "version_delta_v1_minus_v2": {
+          "max_abs_delta": 69.53,
+          "mean_abs_delta": 15.951,
+          "mean_delta": 15.896,
+          "paired_hours": 7196
+        }
+      }
+    ],
+    "colocation_max_distance_m": 500.0,
+    "coordinate_quality_warning": "candidate inclusion uses v1 coordinates; v2 metadata shifts some site coordinates by hundreds of metres. Treat exact collocation distance as unconfirmed until the authors explain which coordinate vintage is correct",
+    "duplicate_series_groups": [
+      {
+        "series_fingerprint_sha256": "bef191ae8b32780b5d298ab495bc61c3030f6f994c722fc14ceaa100e026ef66",
+        "site_ids": [
+          "site_105",
+          "site_88"
+        ]
+      }
+    ],
+    "duplicate_series_warning": "exactly identical v1 series under multiple site ids may be duplicate metadata or the same physical device; do not count them as independent sensors",
+    "reference": {
+      "latitude": 0.332947,
+      "longitude": 32.568017,
+      "paired_series_hours": 3363,
+      "rows": 3364,
+      "site_id": "site_88",
+      "species": "PM25",
+      "window": {
+        "end": "2020-12-31T19:00Z",
+        "start": "2020-07-04T10:00Z"
+      }
+    }
+  },
+  "circularity_warning": "version 2 must not be presented as independent validation of AirQo's calibration: the published calibration work used BAM-collocated data overlapping this period/network. It can still be shown separately as vendor/network-calibrated output with that caveat.",
+  "dataset": {
+    "license": "CC BY 4.0",
+    "mendeley_id": "r3hgnrb73w",
+    "title": "Seeing the air in detail: hyperlocal air quality dataset collected from spatially distributed AirQo network",
+    "version_dois": {
+      "1": "10.17632/r3hgnrb73w.1",
+      "2": "10.17632/r3hgnrb73w.2"
+    },
+    "versions": {
+      "1": {
+        "low_cost": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/3702178a-e9d1-4340-9d64-399de2a9335f/file_downloaded",
+          "file_id": "3702178a-e9d1-4340-9d64-399de2a9335f",
+          "filename": "low_cost_hourly_airquality_data.csv",
+          "sha256": "4c867d4f2401f85b728913864e556a90c00e8f7bba5c16212749230c68279d75",
+          "size": 32012127
+        },
+        "reference": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/8943a245-4115-4fd5-bcec-13523d91cbf1/file_downloaded",
+          "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+          "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+          "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+          "size": 167506
+        }
+      },
+      "2": {
+        "low_cost": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/cdb6582f-204e-4de2-a2c3-b2aacfadcf15/file_downloaded",
+          "file_id": "cdb6582f-204e-4de2-a2c3-b2aacfadcf15",
+          "filename": "lowcost_hourly_airquality_data.csv",
+          "sha256": "0d0625c09141c71a31c46b8d01034a9404552b1780837a8bb6d512b7958f00ea",
+          "size": 28646916
+        },
+        "reference": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/8943a245-4115-4fd5-bcec-13523d91cbf1/file_downloaded",
+          "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+          "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+          "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+          "size": 167506
+        }
+      }
+    }
+  },
+  "generated_at": "2026-12-29T19:19:05.403138Z",
+  "integrity": {
+    "all_download_hashes_match": true,
+    "checks": {
+      "v1:low_cost": {
+        "expected_sha256": "4c867d4f2401f85b728913864e556a90c00e8f7bba5c16212749230c68279d75",
+        "expected_size": 32012127,
+        "file_id": "3702178a-e9d1-4340-9d64-399de2a9335f",
+        "filename": "low_cost_hourly_airquality_data.csv",
+        "sha256": "4c867d4f2401f85b728913864e556a90c00e8f7bba5c16212749230c68279d75",
+        "sha256_matches": true,
+        "size": 32012127,
+        "size_matches": true
+      },
+      "v1:reference": {
+        "expected_sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "expected_size": 167506,
+        "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+        "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+        "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "sha256_matches": true,
+        "size": 167506,
+        "size_matches": true
+      },
+      "v2:low_cost": {
+        "expected_sha256": "0d0625c09141c71a31c46b8d01034a9404552b1780837a8bb6d512b7958f00ea",
+        "expected_size": 28646916,
+        "file_id": "cdb6582f-204e-4de2-a2c3-b2aacfadcf15",
+        "filename": "lowcost_hourly_airquality_data.csv",
+        "sha256": "0d0625c09141c71a31c46b8d01034a9404552b1780837a8bb6d512b7958f00ea",
+        "sha256_matches": true,
+        "size": 28646916,
+        "size_matches": true
+      },
+      "v2:reference": {
+        "expected_sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "expected_size": 167506,
+        "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+        "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+        "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "sha256_matches": true,
+        "size": 167506,
+        "size_matches": true
+      }
+    }
+  },
+  "kind": "aeroloop-uganda-mendeley-probe-v1",
+  "provenance_assessment": {
+    "evidence": [
+      "version 1 metadata does not use the word calibrated, while version 2 metadata does",
+      "version 1 and version 2 low-cost values differ on overlapping timestamps",
+      "version 2 is much closer to the BAM reference at the collocated site"
+    ],
+    "required_before_public_claim": "confirm with AirQo/Makerere whether version 1 is raw dual-PMS5003 output or an intermediate processed series",
+    "version1_status": "appears_pre_calibration_or_less_processed_unconfirmed",
+    "version2_status": "metadata_explicitly_labels_low_cost_series_calibrated"
+  },
+  "species_scope": {
+    "audited_species": "PM25",
+    "pm10_status": "not_evaluated_reference_file_has_no_pm10_column"
+  },
+  "trust_standard_note": "trust scores are indicative comparisons against US EPA 24-hour sensor targets, not certification"
+}
