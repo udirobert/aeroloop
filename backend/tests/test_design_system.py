@@ -72,3 +72,24 @@ def test_deep_dashboard_controls_have_accessible_names():
     assert 'title: `Sensor ${a.uid}' in home
     assert """onkeydown="if(event.key==='Enter'||event.key===' ')""" in home
 
+def test_correction_engine_uses_narrative_progressive_disclosure():
+    home = HOME_PATH.read_text()
+
+    assert 'id="engineOutcomeTitle"' in home
+    assert 'id="raceBoard"' in home
+    assert 'class="technical-board"' in home
+    assert 'class="strategy-timeline" id="strategies"' in home
+    assert 'function renderRaceBoard' in home
+    assert 'function renderEngineOutcome' in home
+    assert '.window-tick.win' in home
+    assert 'id="ghostGrid"' not in home
+
+
+def test_shared_backdrop_uses_air_specific_visual_language():
+    css = SYSTEM_PATH.read_text()
+
+    assert 'atmosphere-drift' in css
+    assert 'data:image/svg+xml' in css
+    assert 'repeating-linear-gradient' not in css
+    assert 'backdrop-filter: blur(16px)' in css
+

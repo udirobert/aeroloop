@@ -15,13 +15,18 @@
   primitives: cross-page color/type/spacing tokens, navigation, panels, badges,
   evidence-state treatments, and an early theme bootstrap using the shared
   `aeroloop-theme` preference (with migration from older page-specific keys).
-- **frontend/index.html** — Pristine Air dashboard: verdict-first hero, pair
-  cards → on-demand scatter proof, keyboard-operable audit tiles, sensor
-  passports (`#/sensor/{uid}`), certificates (`?certificate=`), embed badges
-  (`?embed=`), tournament lanes + ghost graveyard. Progressive disclosure keeps
-  the evidence inventory, map, correction engine, verification trail, and demo
-  closed until requested; Leaflet itself lazy-loads only when the coverage map
-  is opened. Light/dark via `?theme=` + toggle. No backend changes; all
+  The visual language is air-specific rather than generic SaaS chrome: layered
+  wind-stream linework, particulate texture, and translucent instrument panels.
+- **frontend/index.html** — Pristine Air dashboard: verdict-first hero with a
+  proof-field instrument illustration, pair cards → on-demand scatter proof,
+  keyboard-operable audit tiles, sensor passports (`#/sensor/{uid}`),
+  certificates (`?certificate=`), and embed badges (`?embed=`). The correction
+  engine is narrative progressive disclosure: a plain-language tournament
+  outcome, a visual holdout race against the incumbent, a collapsed technical
+  scoreboard, and one strategy lineage where rejected branches remain visible.
+  The evidence inventory, map, correction engine, verification trail, and demo
+  stay closed until requested; Leaflet itself lazy-loads only when the coverage
+  map is opened. Light/dark via `?theme=` + toggle. No backend changes; all
   integrity rules hold.
 - **frontend/scene.html + scene.js** — "The Ghost Over London": spectral 3D
   scene (vendored three.js, no build step, no CDN). Real OSM buildings/roads

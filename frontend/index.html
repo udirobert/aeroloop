@@ -33,8 +33,6 @@
     .pair-tile { transition: border-color .2s, transform .22s cubic-bezier(.2,.7,.3,1.2), box-shadow .22s ease, opacity .3s ease; }
     #scatterPanel.swap { animation: panelIn .45s ease; }
     @keyframes panelIn { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
-    .lane-draw polyline { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.1s ease forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
     .wind { stroke-dasharray: 4 6; animation: windmove 1.6s linear infinite; }
     @keyframes windmove { to { stroke-dashoffset: -20; } }
     #passport { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -42,8 +40,6 @@
     #passport .shade { position: absolute; inset: 0; background: rgba(10,14,26,.5); backdrop-filter: blur(4px); }
     #passport .sheet { position: relative; max-width: 640px; width: 100%; max-height: 88vh; overflow: auto;
       background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
-    .ghost-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
-    .ghost-card { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; background: var(--slate-bg); font-size: 12.5px; }
     @media print { .topbar, .hero, #statBand, #foldEngine, #foldDemo, footer.site, #passport { display: none !important; } .wrap { max-width: 720px; } #certificate { display: block !important; } }
     #certificate { display: none; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; margin: 12px 0; }
     .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 14px;border-radius:0 0 10px 0;z-index:99}
@@ -216,12 +212,12 @@
       position: relative;
       overflow: hidden;
       border: 1px solid var(--al-line);
-      border-radius: var(--al-radius-xl);
+      border-radius: 36px 22px 38px 24px;
       padding: clamp(20px, 3vw, 28px);
       background:
-        linear-gradient(145deg, color-mix(in srgb, var(--al-surface-strong) 92%, transparent), var(--al-surface-soft)),
+        linear-gradient(145deg, color-mix(in srgb, var(--al-surface-strong) 86%, transparent), var(--al-surface-soft)),
         var(--al-surface);
-      box-shadow: var(--al-shadow);
+      box-shadow: 18px 24px 0 color-mix(in srgb, var(--al-teal) 7%, transparent), var(--al-shadow);
     }
     .hero-visual::before {
       content: "";
@@ -233,7 +229,35 @@
       background: radial-gradient(circle, var(--al-teal-soft), transparent 68%);
       pointer-events: none;
     }
-    .instrument-svg { position: relative; color: var(--al-ink); width: min(220px, 100%); }
+    .proof-field {
+      position: relative;
+      margin: -4px -6px 13px;
+      overflow: hidden;
+      border: 1px solid var(--al-line);
+      border-radius: 24px 15px 26px 17px;
+      background:
+        radial-gradient(circle at 72% 46%, var(--al-good-soft), transparent 32%),
+        radial-gradient(circle at 32% 52%, var(--al-violet-soft), transparent 35%),
+        color-mix(in srgb, var(--al-surface-strong) 70%, transparent);
+    }
+    .proof-field-svg { display: block; width: 100%; height: auto; color: var(--al-ink); }
+    .flow-line { fill: none; stroke-width: 1.4; stroke-dasharray: 5 8; animation: windmove 1.9s linear infinite; }
+    .flow-one { stroke: var(--al-teal); opacity: .74; }
+    .flow-two { stroke: var(--al-violet); opacity: .62; animation-duration: 2.4s; }
+    .flow-three { stroke: var(--al-good); opacity: .52; animation-duration: 2.9s; }
+    .proof-beam { fill: none; stroke: url(#proofBeam); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 8; animation: windmove 2.2s linear infinite; }
+    .uncertainty-plume { fill: var(--al-violet-soft); stroke: color-mix(in srgb, var(--al-violet) 32%, transparent); stroke-dasharray: 4 5; }
+    .mote { fill: var(--al-teal); opacity: .8; transform-box: fill-box; transform-origin: center; animation: mote-drift 5.8s ease-in-out infinite alternate; }
+    .mote-two { fill: var(--al-violet); animation-duration: 7.2s; animation-delay: -2s; }
+    .mote-three { fill: var(--al-good); animation-duration: 6.5s; animation-delay: -1s; }
+    .mote-four { fill: var(--al-teal); animation-duration: 8s; animation-delay: -3s; }
+    @keyframes mote-drift { to { transform: translate(28px, -9px); } }
+    .sensor-node rect, .reference-node rect { fill: var(--al-surface-strong); stroke-width: 1.8; }
+    .sensor-node rect { stroke: var(--al-teal); }
+    .sensor-node circle { fill: var(--al-teal); }
+    .sensor-node path, .reference-node path { fill: none; stroke: var(--al-faint); stroke-width: 2; stroke-linecap: round; }
+    .reference-node rect { stroke: var(--al-ink); }
+    .reference-node circle { fill: var(--al-good-accent); }
     .visual-kicker {
       position: relative;
       margin-top: 12px;
@@ -406,8 +430,11 @@
       overflow: hidden;
       border: 1px solid var(--al-line);
       border-radius: var(--al-radius-lg);
-      background: color-mix(in srgb, var(--al-surface) 94%, transparent);
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--al-surface-strong) 68%, transparent), color-mix(in srgb, var(--al-surface) 84%, transparent)),
+        color-mix(in srgb, var(--al-surface) 82%, transparent);
       box-shadow: var(--al-shadow-soft);
+      backdrop-filter: blur(16px);
     }
     details.fold > summary {
       position: relative;
@@ -436,6 +463,315 @@
     .card h2 { color: var(--al-muted); }
     .map-fold { margin-top: 0; }
     .map-card { padding: 12px; }
+
+    /* correction engine — evidence as a race, memory as a lineage */
+    .engine-lab { gap: 18px; }
+    .engine-console, .race-lab, .memory-lab {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--al-line);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--al-surface-strong) 88%, transparent), color-mix(in srgb, var(--al-surface-soft) 92%, transparent)),
+        var(--al-surface);
+      box-shadow: var(--al-shadow-soft);
+      backdrop-filter: blur(14px);
+    }
+    .engine-console {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: clamp(20px, 4vw, 44px);
+      align-items: center;
+      min-height: 250px;
+      padding: clamp(22px, 4vw, 34px);
+    }
+    .engine-console::before {
+      content: "";
+      position: absolute;
+      inset: -42% -12% auto auto;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle,
+        transparent 0 31px,
+        color-mix(in srgb, var(--al-teal) 10%, transparent) 32px 33px);
+      opacity: .9;
+      pointer-events: none;
+    }
+    .engine-copy { position: relative; z-index: 1; }
+    .engine-copy h2 {
+      max-width: 720px;
+      margin: 16px 0 0;
+      font-family: var(--al-serif);
+      font-size: clamp(32px, 4vw, 54px);
+      font-weight: 640;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+    .engine-copy p {
+      max-width: 690px;
+      margin: 15px 0 0;
+      color: var(--al-muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .engine-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .engine-fact {
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--al-muted);
+      background: color-mix(in srgb, var(--al-surface) 72%, transparent);
+      font-size: 12px;
+    }
+    .engine-fact b { color: var(--al-ink); font-variant-numeric: tabular-nums; }
+    .engine-actions { margin-top: 20px; }
+    .engine-orbit {
+      position: relative;
+      z-index: 1;
+      width: clamp(124px, 14vw, 168px);
+      aspect-ratio: 1;
+      flex: 0 0 auto;
+      border: 1px solid color-mix(in srgb, var(--al-teal) 22%, var(--al-line));
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, var(--al-teal-soft), transparent 42%),
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--al-surface-strong) 72%, transparent), transparent 68%);
+      box-shadow: inset 0 0 42px color-mix(in srgb, var(--al-teal) 11%, transparent), 0 22px 60px rgba(14, 124, 158, .13);
+    }
+    .orbit-core {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 20%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a9edf7, var(--al-teal) 58%, #075a73);
+      box-shadow: 0 0 0 8px var(--al-teal-soft), 0 0 34px color-mix(in srgb, var(--al-teal) 70%, transparent);
+      transform: translate(-50%, -50%);
+    }
+    .orbit-particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: orbit-spin 8s linear infinite;
+    }
+    .orbit-particle.one { inset: 10%; }
+    .orbit-particle.two { inset: 24%; animation-duration: 13s; animation-direction: reverse; }
+    .orbit-particle::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: calc(50% - 4px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--al-violet);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--al-violet) 76%, transparent);
+    }
+    .orbit-particle.two::after { width: 6px; height: 6px; background: var(--al-good); }
+    @keyframes orbit-spin { to { transform: rotate(1turn); } }
+
+    .race-lab, .memory-lab { padding: clamp(18px, 3vw, 26px); }
+    .lab-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+    .lab-head h3 {
+      margin: 8px 0 0;
+      font-family: var(--al-serif);
+      font-size: clamp(25px, 3vw, 38px);
+      font-weight: 640;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .lab-head p {
+      max-width: 430px;
+      margin: 0;
+      color: var(--al-muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .race-board {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border: 1px solid var(--al-line);
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--al-surface) 76%, transparent);
+    }
+    .race-empty { padding: 24px; color: var(--al-faint); font-size: 13px; }
+    .race-scale {
+      display: grid;
+      grid-template-columns: minmax(112px, .68fr) minmax(180px, 1.7fr) minmax(150px, .85fr);
+      gap: 14px;
+      padding: 10px 16px 7px;
+      color: var(--al-faint);
+      font-size: 10.5px;
+      font-weight: 760;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .race-scale span:nth-child(2) { display: flex; justify-content: space-between; }
+    .race-scale span:nth-child(3) { text-align: right; }
+    .race-row {
+      display: grid;
+      grid-template-columns: minmax(112px, .68fr) minmax(180px, 1.7fr) minmax(150px, .85fr);
+      gap: 14px;
+      align-items: center;
+      border-top: 1px solid var(--al-line);
+      padding: 12px 16px;
+    }
+    .race-row.incumbent {
+      color: var(--al-muted);
+      background: color-mix(in srgb, var(--al-neutral-soft) 66%, transparent);
+    }
+    .race-name { min-width: 0; }
+    .race-name code { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+    .race-name small { display: block; margin-top: 2px; color: var(--al-faint); font-size: 10.5px; }
+    .race-track {
+      position: relative;
+      height: 30px;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--al-good) 9%, transparent), transparent 46%, transparent 54%, color-mix(in srgb, var(--al-bad) 8%, transparent)),
+        color-mix(in srgb, var(--al-surface-strong) 62%, transparent);
+    }
+    .race-track::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 50%;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--al-ink);
+      opacity: .42;
+      transform: translateX(-50%);
+    }
+    .race-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--al-surface-strong);
+      border-radius: 50%;
+      background: var(--al-neutral-accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--al-neutral-accent) 16%, transparent);
+      transform: translate(-50%, -50%);
+      transition: left .5s ease;
+    }
+    .race-dot.better { background: var(--al-good-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--al-good-accent) 16%, transparent); }
+    .race-dot.worse { background: var(--al-bad-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--al-bad-accent) 16%, transparent); }
+    .race-dot.ineligible { background: var(--al-warn-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--al-warn-accent) 18%, transparent); }
+    .race-readout { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+    .race-mae { font-variant-numeric: tabular-nums; font-weight: 760; }
+    .race-delta { display: block; color: var(--al-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .window-ticks { display: inline-flex; gap: 4px; margin-left: auto; }
+    .window-tick {
+      width: 15px;
+      height: 9px;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      background: var(--al-neutral-soft);
+    }
+    .window-tick.win { border-color: color-mix(in srgb, var(--al-good) 38%, transparent); background: var(--al-good-soft); }
+    .window-tick.loss { border-color: color-mix(in srgb, var(--al-bad) 28%, transparent); background: var(--al-bad-soft); }
+    .technical-board {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      border: 1px solid var(--al-line);
+      border-radius: 18px;
+      padding: 0 14px;
+      background: color-mix(in srgb, var(--al-surface) 66%, transparent);
+    }
+    .technical-board > summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      padding: 13px 2px;
+      cursor: pointer;
+      color: var(--al-ink);
+      font-weight: 700;
+    }
+    .technical-board > summary small { color: var(--al-faint); font-size: 11.5px; font-weight: 500; text-align: right; }
+    .technical-board[open] > summary { border-bottom: 1px solid var(--al-line); }
+
+    .strategy-timeline {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 13px;
+      overflow-x: auto;
+      padding: 5px 3px 14px;
+      scroll-snap-type: x proximity;
+    }
+    .strategy-node {
+      position: relative;
+      flex: 0 0 238px;
+      scroll-snap-align: start;
+      border: 1px solid var(--al-line);
+      border-radius: 20px;
+      padding: 16px;
+      background: color-mix(in srgb, var(--al-surface-strong) 82%, transparent);
+      box-shadow: 0 10px 28px rgba(42, 55, 46, .06);
+    }
+    .strategy-node:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      top: 27px;
+      left: -14px;
+      width: 14px;
+      height: 2px;
+      background: var(--al-line-strong);
+    }
+    .strategy-node::after {
+      content: "";
+      position: absolute;
+      top: 21px;
+      left: 15px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--al-surface-strong);
+      border-radius: 50%;
+      background: var(--al-good-accent);
+      box-shadow: 0 0 0 4px var(--al-good-soft);
+    }
+    .strategy-node.rejected { border-style: dashed; opacity: .78; background: color-mix(in srgb, var(--al-surface) 70%, transparent); }
+    .strategy-node.rejected::after { background: var(--al-bad-accent); box-shadow: 0 0 0 4px var(--al-bad-soft); }
+    .strategy-node.current { border-color: color-mix(in srgb, var(--al-teal) 45%, var(--al-line)); box-shadow: 0 0 0 2px var(--al-teal-soft), 0 16px 38px rgba(14, 124, 158, .1); }
+    .strategy-node.current::after { background: var(--al-teal); box-shadow: 0 0 0 4px var(--al-teal-soft); }
+    .strategy-version { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-left: 24px; }
+    .strategy-version code { font-weight: 800; }
+    .strategy-version .badge { font-size: 10px; padding: 4px 7px; }
+    .strategy-node p {
+      display: -webkit-box;
+      min-height: 64px;
+      margin: 13px 0 0;
+      overflow: hidden;
+      color: var(--al-muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+    .strategy-node details { margin-top: 12px; color: var(--al-muted); font-size: 12px; }
+    .strategy-node details summary { cursor: pointer; color: var(--al-teal); font-weight: 700; }
+    .strategy-params { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .strategy-params span { border-radius: 999px; padding: 3px 7px; color: var(--al-muted); background: var(--al-neutral-soft); font-size: 10.5px; }
     footer.site {
       max-width: 860px;
       margin: 34px auto 0;
@@ -459,12 +795,28 @@
       #scatterPanel { grid-template-columns: 1fr; }
       .panel.audit-panel { padding: 16px; }
       .pair-browser { padding: 10px; }
-      .instrument-svg, .console-copy { display: none; }
-      .hero-visual { padding: 16px; }
+      .proof-field, .console-copy { display: none; }
+      .hero-visual { padding: 16px; box-shadow: var(--al-shadow-soft); }
       .visual-title { font-size: 22px; }
       .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
       .gstep { justify-content: center; border-radius: 14px; padding: 7px 6px; font-size: 10.8px; line-height: 1.15; text-align: center; }
       .gstep span { width: 17px; height: 17px; font-size: 9.5px; }
+      details.fold > .fold-body { padding: 0 10px 12px; }
+      .engine-console { grid-template-columns: 1fr; min-height: 0; padding: 20px; }
+      .engine-copy h2 { font-size: clamp(30px, 10vw, 42px); }
+      .engine-orbit { display: none; }
+      .engine-facts { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .engine-facts::-webkit-scrollbar { display: none; }
+      .engine-fact { flex: 0 0 auto; }
+      .lab-head { display: block; }
+      .lab-head p { margin-top: 8px; }
+      .race-scale { display: none; }
+      .race-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 13px; }
+      .race-row .race-track { grid-column: 1 / -1; grid-row: 2; }
+      .race-readout { display: block; min-width: 92px; text-align: right; }
+      .race-readout .window-ticks { margin: 5px 0 0; }
+      .race-lab, .memory-lab { padding: 14px; border-radius: 22px; }
+      .strategy-node { flex-basis: 218px; }
     }
   </style>
 </head>
@@ -503,18 +855,36 @@
         <div class="hero-proof" id="heroProof" aria-live="polite">Loading proof counts…</div>
       </div>
       <div class="hero-visual verdict-console" role="group" aria-label="Audit journey and selected verdict">
-        <svg width="220" height="70" viewBox="0 0 220 70" aria-hidden="true" class="instrument-svg">
-          <g fill="none" stroke-width="1.6">
-            <path class="wind" d="M4 18 H120" stroke="#0E7C9E" opacity=".6"/>
-            <path class="wind" d="M4 34 H140" stroke="#5951e8" opacity=".5"/>
-            <path class="wind" d="M4 50 H110" stroke="#197241" opacity=".5"/>
-          </g>
-          <rect x="138" y="22" width="14" height="26" rx="3" fill="var(--al-surface-strong)" stroke="#0E7C9E" stroke-width="1.6"/>
-          <circle cx="145" cy="18" r="3" fill="#0E7C9E"/>
-          <rect x="168" y="14" width="34" height="42" rx="4" fill="var(--al-surface-strong)" stroke="currentColor" stroke-width="1.6"/>
-          <circle cx="185" cy="30" r="5" fill="#197241"/>
-          <rect x="174" y="40" width="22" height="4" rx="2" fill="var(--al-line)"/>
-        </svg>
+        <div class="proof-field" aria-hidden="true">
+          <svg class="proof-field-svg" viewBox="0 0 440 170">
+            <defs>
+              <linearGradient id="proofBeam" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#0E7C9E"/>
+                <stop offset=".55" stop-color="#5951e8"/>
+                <stop offset="1" stop-color="#197241"/>
+              </linearGradient>
+            </defs>
+            <path class="flow-line flow-one" d="M-16 34 C70 4 142 62 224 33 S360 8 456 42"/>
+            <path class="flow-line flow-two" d="M-16 82 C78 48 160 112 246 78 S372 48 456 90"/>
+            <path class="flow-line flow-three" d="M-16 132 C82 98 168 154 258 124 S380 100 456 138"/>
+            <circle class="mote mote-one" cx="42" cy="45" r="2.2"/>
+            <circle class="mote mote-two" cx="88" cy="104" r="1.7"/>
+            <circle class="mote mote-three" cx="38" cy="137" r="1.4"/>
+            <circle class="mote mote-four" cx="118" cy="72" r="1.5"/>
+            <ellipse class="uncertainty-plume" cx="151" cy="99" rx="54" ry="30"/>
+            <path class="proof-beam" d="M164 96 H331"/>
+            <g class="sensor-node" transform="translate(134 74)">
+              <rect x="0" y="15" width="22" height="39" rx="5"/>
+              <circle cx="11" cy="9" r="5"/>
+              <path d="M7 30h8M7 37h8M7 44h8"/>
+            </g>
+            <g class="reference-node" transform="translate(326 56)">
+              <rect x="0" y="0" width="48" height="82" rx="7"/>
+              <circle cx="24" cy="28" r="8"/>
+              <path d="M13 50h22M18 60h12"/>
+            </g>
+          </svg>
+        </div>
         <div class="visual-kicker">Live verdict console</div>
         <div class="visual-title" id="verdictLine">Choose a pair. The verdict appears here.</div>
         <p class="console-copy">Colour is the verdict; the proof is the held-out comparison underneath it.</p>
@@ -575,35 +945,64 @@
 
       <details class="fold wide" id="foldEngine" data-kind="engine" ontoggle="onFold(this)">
         <summary><span class="fold-title">Inside the correction engine</span>
-          <span class="fold-sub">— proposers vs the incumbent on held-out data; kept and rejected strategies stay on record</span></summary>
-        <div class="fold-body">
-          <div class="card wide">
-            <h2>Contenders <span class="plain">— every proposer gets the same past, scored on the same hidden future. To win: beat the incumbent and win most weeks.</span></h2>
-            <div class="controls">
-              <button class="primary" onclick="runTournament()">Run tournament</button>
-              <span id="tournamentMeta" style="font-size:12px;color:var(--muted)"></span>
+          <span class="fold-sub">— strict holdout tournaments, remembered as a lineage</span></summary>
+        <div class="fold-body engine-lab">
+          <section class="engine-console" aria-labelledby="engineOutcomeTitle">
+            <div class="engine-copy">
+              <div class="eyebrow">Held-out tournament</div>
+              <h2 id="engineOutcomeTitle">Waiting for tournament evidence…</h2>
+              <p id="engineOutcomeCopy">The engine compares every proposer against the same hidden future. A correction is promoted only when it beats the incumbent overall and wins a strict majority of windows.</p>
+              <div class="engine-facts" id="engineFacts" role="group" aria-label="Tournament evidence summary"></div>
+              <div class="controls engine-actions">
+                <button class="primary" onclick="runTournament()">Run tournament</button>
+                <span id="tournamentMeta" class="sr-only"></span>
+              </div>
             </div>
-            <div style="overflow-x:auto">
-            <table style="margin-top:12px;min-width:640px">
-              <thead><tr>
-                <th><span class="sr-only">details</span></th><th>Proposer</th><th>Status</th>
-                <th>Holdout MAE</th><th>Window lanes</th><th>Windows won</th><th>Eligible</th>
-                <th>Soundness gate</th>
-              </tr></thead>
-              <tbody id="leaderboard"><tr><td colspan="8" style="color:var(--faint)">Run a tournament to see the leaderboard.</td></tr></tbody>
-            </table>
+            <div class="engine-orbit" aria-hidden="true">
+              <span class="orbit-core"></span>
+              <span class="orbit-particle one"></span>
+              <span class="orbit-particle two"></span>
             </div>
-            <div class="hint">Solid lines = proposers, dashed = incumbent. Eligible = beats incumbent MAE AND wins a strict majority of windows, then gets a Reppo soundness verdict. Click a row for model, cost and latency detail.</div>
-          </div>
-          <div class="card wide">
-            <h2>Strategy memory <span class="plain">— rejected versions stay as ghosts 👻</span></h2>
-            <table>
-              <thead><tr><th>Version</th><th>Parent</th><th>Params</th><th>What it learned</th></tr></thead>
-              <tbody id="strategies"><tr><td colspan="4" style="color:var(--faint)">—</td></tr></tbody>
-            </table>
-            <h2 style="margin-top:16px">Rejected graveyard <span class="plain">— ghosts kept, never deleted. Hover for why holdout killed them.</span></h2>
-            <div class="ghost-grid" id="ghostGrid"><span style="color:var(--faint);font-size:12px">Loading ghosts…</span></div>
-          </div>
+          </section>
+
+          <section class="race-lab" aria-labelledby="raceTitle">
+            <div class="lab-head">
+              <div>
+                <div class="kicker">Holdout race</div>
+                <h3 id="raceTitle">Can anything beat the incumbent?</h3>
+              </div>
+              <p>Lower error is better. Left of the reference line beats the incumbent overall; green blocks are windows won, red blocks are losses.</p>
+            </div>
+            <div class="race-board" id="raceBoard">
+              <div class="race-empty">Loading the latest tournament…</div>
+            </div>
+            <details class="technical-board">
+              <summary><span>Technical scoreboard</span><small>models, cost, soundness gates and provider evidence</small></summary>
+              <div style="overflow-x:auto">
+              <table style="margin-top:12px;min-width:620px">
+                <thead><tr>
+                  <th><span class="sr-only">details</span></th><th>Proposer</th><th>Status</th>
+                  <th>Holdout MAE</th><th>Windows won</th><th>Soundness gate</th>
+                </tr></thead>
+                <tbody id="leaderboard"><tr><td colspan="6" style="color:var(--faint)">Run a tournament to see the scoreboard.</td></tr></tbody>
+              </table>
+              </div>
+              <div class="hint">Click a row for model, cost, latency, provider evidence and parameter rationale.</div>
+            </details>
+          </section>
+
+          <section class="memory-lab" aria-labelledby="memoryTitle">
+            <div class="lab-head">
+              <div>
+                <div class="kicker">Strategy lineage</div>
+                <h3 id="memoryTitle">Every idea leaves a branch.</h3>
+              </div>
+              <p>Kept corrections and rejected ghosts stay in one timeline. Rejection is evidence too — nothing is quietly deleted.</p>
+            </div>
+            <div class="strategy-timeline" id="strategies">
+              <div class="race-empty">Loading strategy lineage…</div>
+            </div>
+          </section>
         </div>
       </details>
       <details class="fold wide" id="foldProof" data-kind="proof" ontoggle="onFold(this)">
@@ -761,6 +1160,7 @@
     const badgeClass = s => s === 'fit' ? 'kept' : s === 'drifting' ? 'drifting' : s === 'insufficient_evidence' ? 'insufficient' : 'rejected';
     const statusLabel = s => s === 'insufficient_evidence' ? 'insufficient evidence' : (s || '—');
     const fmt = (v, d=3) => (v === null || v === undefined || Number.isNaN(v)) ? '—' : (+v).toFixed(d).replace(/\.?0+$/, '');
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
     const foldsLoaded = {};
     function onFold(el) {
@@ -768,7 +1168,7 @@
       if (!el.open || foldsLoaded[kind]) return;
       foldsLoaded[kind] = true;
       if (kind === 'demo') refreshDemo();
-      else if (kind === 'engine') { loadLatestTournament(); loadStrategies(); loadGhosts(); }
+      else if (kind === 'engine') loadEngineData();
       else if (kind === 'proof') { loadLadders(); loadAnchors(); loadTrust(); }
     }
     function jumpFold(id) {
@@ -863,7 +1263,7 @@
         const el = document.querySelector(`#${id} .fold-sub`);
         if (el) el.textContent = txt;
       };
-      setSub('foldEngine', `— proposers vs the incumbent on held-out data · ${e.strategies || 0} strategies on record · ${e.strategies_rejected || 0} rejected kept · ${e.tournament_runs || 0} tournament runs`);
+      setSub('foldEngine', `— strict holdout tournaments · ${e.strategies || 0} versions remembered · ${e.strategies_rejected || 0} rejected branches preserved`);
       setSub('foldProof', `— ${e.committed_predictions || 0} committed predictions · ${e.anchors || 0} daily anchors · model vs reference scores`);
     }
 
@@ -1243,46 +1643,111 @@
       const d = await r.json();
       if (d.detail) { status('Tournament failed: ' + JSON.stringify(d.detail)); return; }
       renderTournament(d);
+      loadStrategies();
       refresh();
     }
 
     async function loadLatestTournament() {
       const runs = await (await fetch(API + '/tournament/runs?limit=1')).json();
-      if (!runs.length) return;
+      if (!runs.length) {
+        document.getElementById('raceBoard').innerHTML = '<div class="race-empty">No tournament has run yet. Use “Run tournament” to create the first piece of engine evidence.</div>';
+        return;
+      }
       const d = await (await fetch(API + '/tournament/runs/' + runs[0].id)).json();
       if (!d.detail) renderTournament(d, true);
     }
 
-    function laneChart(proposals, windows, incScores) {
-      if (!windows) return '—';
-      const w = 160, h = 40;
-      const all = proposals.flatMap(p =>
-        (p.holdout && p.holdout.windows ? p.holdout.windows.map(s => s.mae) : [])
-          .concat(incScores ? incScores.map(s => s.mae) : [])).filter(v => v != null);
-      if (!all.length) return '—';
-      const lo = Math.min(...all) * .95, hi = Math.max(...all) * 1.05, span = hi - lo || 1;
-      const x = i => 3 + (w - 6) * i / Math.max(1, windows - 1);
-      const y = v => h - 4 - (h - 8) * (v - lo) / span;
-      let out = `<svg class="lane-draw" width="${w}" height="${h}" role="img" aria-label="MAE per holdout window">`;
-      if (incScores) out += `<polyline fill="none" stroke="#8A978E" stroke-width="1.4" stroke-dasharray="4,3"
-        points="${incScores.map((s, i) => s.mae == null ? '' : x(i) + ',' + y(s.mae)).join(' ')}"><title>incumbent</title></polyline>`;
-      const cols = ['#0E7C9E', '#7C5CF6', '#B7791F', '#1B7A3D', '#C0392B', '#0EA5A5', '#A855F7', '#D97706'];
-      proposals.forEach((p, i) => {
-        const ws = p.holdout && p.holdout.windows;
-        if (!ws) return;
-        out += `<polyline style="animation-delay:${i * 120}ms" fill="none" stroke="${cols[i % cols.length]}" stroke-width="2" opacity=".9"
-          points="${ws.map((s, j) => s.mae == null ? '' : x(j) + ',' + y(s.mae)).join(' ')}"><title>${p.proposer}</title></polyline>`;
-      });
-      return out + '</svg>';
+    let currentIncumbentVersion = null;
+
+    async function loadEngineData() {
+      await loadLatestTournament();
+      await loadStrategies();
+    }
+
+    function windowTicks(p, incWindows) {
+      const ws = p.holdout && p.holdout.windows;
+      if (!ws || !incWindows) return '';
+      return `<span class="window-ticks">${ws.map((w, i) => {
+        const inc = incWindows[i] && incWindows[i].mae;
+        const state = w.mae == null || inc == null ? 'na' : w.mae < inc ? 'win' : 'loss';
+        const label = w.mae == null || inc == null
+          ? `window ${i + 1}: unavailable`
+          : `window ${i + 1}: ${w.mae < inc ? 'beat' : 'lost to'} incumbent, ${w.mae.toFixed(3)} versus ${inc.toFixed(3)}`;
+        return `<span class="window-tick ${state}" title="${label}"><span class="sr-only">${label}</span></span>`;
+      }).join('')}</span>`;
+    }
+
+    function renderRaceBoard(d, incMae) {
+      const valid = d.proposals.filter(p => p.holdout && p.holdout.whole && p.holdout.whole.mae != null);
+      if (!valid.length) return '<div class="race-empty">No complete contender evidence is available for this run.</div>';
+      const deltas = valid.map(p => p.holdout.whole.mae - incMae).filter(v => !Number.isNaN(v));
+      const maxDelta = Math.max(.025, ...deltas.map(Math.abs));
+      const pos = delta => Math.max(6, Math.min(94, 50 + (delta / maxDelta) * 42));
+      const scale = `<div class="race-scale" aria-hidden="true"><span>contender</span><span><span>← beats incumbent</span><span>worse →</span></span><span>windows</span></div>`;
+      const incumbent = `<div class="race-row incumbent">
+        <div class="race-name"><code>${d.incumbent_version}</code><small>incumbent reference</small></div>
+        <div class="race-track" aria-hidden="true"><span class="race-dot" style="left:50%"></span></div>
+        <div class="race-readout"><div><span class="race-mae">${fmt(incMae)}</span><span class="race-delta">MAE baseline</span></div></div>
+      </div>`;
+      const rows = d.proposals.map(p => {
+        const mae = p.holdout && p.holdout.whole ? p.holdout.whole.mae : null;
+        if (mae == null || Number.isNaN(mae)) {
+          return `<div class="race-row">
+            <div class="race-name"><code>${p.proposer}</code><small>${p.status || 'unscored'}</small></div>
+            <div class="race-track" aria-hidden="true"></div>
+            <div class="race-readout"><div><span class="race-mae">—</span><span class="race-delta">no complete holdout</span></div></div>
+          </div>`;
+        }
+        const delta = mae - incMae;
+        const cls = p.proposer === 'tabpfn' || p.gate_status === 'ineligible' ? 'ineligible' : delta < 0 ? 'better' : delta > 0 ? 'worse' : '';
+        const deltaLabel = `${delta >= 0 ? '+' : ''}${delta.toFixed(3)} vs incumbent`;
+        return `<div class="race-row">
+          <div class="race-name"><code>${p.proposer}</code><small>${p.windows_won ?? '—'}/${d.windows} windows · ${p.proposer === 'tabpfn' ? 'predictor audit' : p.eligible ? 'eligible' : 'not eligible'}</small></div>
+          <div class="race-track" aria-hidden="true"><span class="race-dot ${cls}" style="left:${pos(delta)}%"></span></div>
+          <div class="race-readout"><div><span class="race-mae">${fmt(mae)}</span><span class="race-delta">${deltaLabel}</span></div>${windowTicks(p, d.incumbent_scores.windows)}</div>
+        </div>`;
+      }).join('');
+      return scale + incumbent + rows;
+    }
+
+    function renderEngineOutcome(d, incMae) {
+      const title = document.getElementById('engineOutcomeTitle');
+      const copy = document.getElementById('engineOutcomeCopy');
+      const valid = d.proposals.filter(p => p.holdout && p.holdout.whole && p.holdout.whole.mae != null);
+      const closest = valid.length ? valid.reduce((best, p) => {
+        const delta = p.holdout.whole.mae - incMae;
+        return !best || Math.abs(delta) < Math.abs(best.delta) ? { p, delta } : best;
+      }, null) : null;
+      if (d.winner) {
+        title.textContent = `${d.winner} earned promotion.`;
+        copy.textContent = `${d.winner} beat incumbent ${d.incumbent_version} overall and survived the window majority test. The correction was saved as ${d.strategy_version}; rejected alternatives remain in the lineage below.`;
+      } else if (closest) {
+        const delta = closest.delta;
+        const direction = delta < 0 ? `${Math.abs(delta).toFixed(3)} µg/m³ better` : `${delta.toFixed(3)} µg/m³ worse`;
+        title.textContent = 'No correction earned promotion.';
+        copy.textContent = `Incumbent ${d.incumbent_version} survives. Closest challenger ${closest.p.proposer} was ${direction} overall and won ${closest.p.windows_won ?? 0}/${d.windows} windows — not enough evidence to replace what already works.`;
+      } else {
+        title.textContent = 'No complete tournament evidence.';
+        copy.textContent = 'The run exists, but no contender produced a complete held-out score. The technical scoreboard below preserves what happened.';
+      }
+      document.getElementById('engineFacts').innerHTML = [
+        `<span class="engine-fact">run <b>#${d.id}</b></span>`,
+        `<span class="engine-fact">incumbent <b>${d.incumbent_version}</b> · MAE <b>${fmt(incMae)}</b></span>`,
+        `<span class="engine-fact">tune <b>${d.tune_n}</b> · holdout <b>${d.holdout_n}</b></span>`,
+        `<span class="engine-fact"><b>${d.windows}</b> windows</span>`,
+        `<span class="engine-fact">outcome <b>${String(d.outcome).replace(/_/g, ' ')}</b>${d.strategy_version ? ` → <b>${d.strategy_version}</b>` : ''}</span>`,
+      ].join('');
     }
 
     function renderTournament(d, quiet) {
       const incMae = d.incumbent_scores.whole.mae;
-      const lanes = laneChart(d.proposals, d.windows, d.incumbent_scores.windows);
+      currentIncumbentVersion = d.incumbent_version;
       document.getElementById('tournamentMeta').textContent =
         `run #${d.id} · incumbent ${d.incumbent_version} MAE ${incMae} · ` +
         `tune n=${d.tune_n}, holdout n=${d.holdout_n} in ${d.windows} windows · ` +
         `outcome: ${d.outcome}${d.strategy_version ? ' → ' + d.strategy_version : ''}`;
+      renderEngineOutcome(d, incMae);
+      document.getElementById('raceBoard').innerHTML = renderRaceBoard(d, incMae);
       document.getElementById('leaderboard').innerHTML = d.proposals.map((p, i) => {
         const mae = p.holdout && p.holdout.whole ? p.holdout.whole.mae : null;
         const delta = (mae !== null && !Number.isNaN(mae)) ? ` (${mae - incMae >= 0 ? '+' : ''}${(mae - incMae).toFixed(3)})` : '';
@@ -1290,7 +1755,8 @@
           : p.gate_status ? p.gate_status + (p.reppo && p.reppo.score !== undefined && p.reppo.score !== null
             ? ` · ${p.reppo.score}/${p.reppo.confidence || '?'}` : '')
           : '—';
-        const statusCell = p.status === 'ok' ? 'ok'
+        const eligibility = p.proposer === 'tabpfn' ? 'ineligible predictor' : p.eligible ? 'eligible' : 'not eligible';
+        const statusCell = p.status === 'ok' ? eligibility
           : `${p.status}${p.error ? ` — ${p.error}` : ''}`;
         const ev = p.provider_evidence || p;
         const toks = p.prompt_tokens != null ? `${p.prompt_tokens}+${p.completion_tokens}` : '—';
@@ -1311,12 +1777,10 @@
           <td><code>${p.proposer}</code></td>
           <td>${statusCell}</td>
           <td>${fmt(mae)}${delta}</td>
-          <td>${lanes}</td>
           <td>${p.windows_won !== null && p.windows_won !== undefined ? p.windows_won + '/' + d.windows : '—'}</td>
-          <td>${p.proposer === 'tabpfn' ? 'ineligible' : (p.eligible ? 'yes' : 'no')}</td>
           <td>${gate}</td>
         </tr>
-        <tr id="pd-${i}" style="display:none"><td colspan="8" style="font-size:12px;color:var(--muted);background:var(--slate-bg)">${detail}</td></tr>`;
+        <tr id="pd-${i}" style="display:none"><td colspan="6" style="font-size:12px;color:var(--muted);background:var(--slate-bg)">${detail}</td></tr>`;
       }).join('');
       try { markGuide(4); } catch (e) {}
       if (!quiet) status(d.winner
@@ -1437,23 +1901,40 @@
       const code = `<iframe src="${location.origin}${location.pathname}?embed=${encodeURIComponent(uid)}" width="280" height="120" style="border:1px solid var(--al-line);border-radius:12px"></iframe>`;
       try { navigator.clipboard.writeText(code); status('Embed badge copied — paste into any dashboard.'); } catch (e) { prompt('Copy embed code:', code); }
     }
-    async function loadGhosts() {
-      try {
-        const rows = await (await fetch(API + '/strategies')).json();
-        const ghosts = rows.filter(s => /rejected$/.test(s.version || ''));
-        document.getElementById('ghostGrid').innerHTML = ghosts.length ? ghosts.map(g => `
-          <div class="ghost-card" title="${(g.description || 'rejected on holdout').replace(/"/g, '&quot;')}">👻 <code>${g.version}</code><br>
-          <span style="color:var(--muted)">parent <code>${g.parent || '—'}</code> · ${g.description || 'lost on holdout, kept on record'}</span></div>`).join('')
-          : '<span style="color:var(--faint);font-size:12px">No ghosts yet — rejected strategies will appear here, never deleted.</span>';
-      } catch (e) {}
-    }
     async function loadStrategies() {
       const rows = await (await fetch(API + '/strategies')).json();
-      document.getElementById('strategies').innerHTML = rows.length ? rows.map(s => `
-        <tr class="${s.rejected ? 'rejected' : ''}"><td class="version"><code>${s.version}</code></td>
-        <td><code>${s.parent || '—'}</code></td><td title='${JSON.stringify(s.params)}'>${prettyParams(typeof s.params==='string'?JSON.parse(s.params||'{}'):s.params)}</td>
-        <td>${s.description || ''}</td></tr>`).join('')
-        : '<tr><td colspan="4" style="color:var(--faint)">—</td></tr>';
+      const parseParams = value => {
+        if (!value) return {};
+        if (typeof value === 'object') return value;
+        try { return JSON.parse(value); } catch (e) { return {}; }
+      };
+      const isRejected = row => row.rejected || /rejected$/.test(row.version || '');
+      const latestKept = [...rows].filter(row => !isRejected(row)).at(-1)?.version;
+      document.getElementById('strategies').innerHTML = rows.length ? rows.map(row => {
+        const params = parseParams(row.params);
+        const rejected = isRejected(row);
+        const current = row.version === (currentIncumbentVersion || latestKept);
+        const state = rejected ? 'rejected' : current ? 'current' : 'kept';
+        const badge = rejected ? '<span class="badge rejected">ghost</span>'
+          : current ? '<span class="badge kept">incumbent</span>'
+          : '<span class="badge insufficient">kept</span>';
+        const entries = Object.entries(params).filter(([, v]) => v !== null && v !== undefined && typeof v !== 'object');
+        const chips = entries.slice(0, 4).map(([k, v]) => `<span>${esc(k)} ${esc(v)}</span>`).join('');
+        const desc = row.description || 'No description recorded.';
+        const parent = row.parent_version || row.parent || '—';
+        const date = row.created_at ? row.created_at.slice(0, 10) : 'date unknown';
+        return `<article class="strategy-node ${state}">
+          <div class="strategy-version"><code>${esc(row.version)}</code>${badge}</div>
+          <p>${esc(desc)}</p>
+          <div class="strategy-params">${chips || '<span>no parameters</span>'}</div>
+          <details>
+            <summary>Evidence note</summary>
+            <div style="margin-top:8px;line-height:1.5">${esc(desc)}</div>
+            <div style="margin-top:8px;color:var(--al-faint)">parent <code>${esc(parent)}</code> · recorded ${esc(date)}</div>
+            <code style="display:block;margin-top:8px;white-space:pre-wrap">${esc(JSON.stringify(params))}</code>
+          </details>
+        </article>`;
+      }).join('') : '<div class="race-empty">No strategy lineage is available yet.</div>';
     }
 
     async function drawChart() {

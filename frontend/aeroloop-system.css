@@ -81,14 +81,26 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -4%;
   pointer-events: none;
-  opacity: .28;
-  background-image: linear-gradient(rgba(100, 112, 102, .05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 112, 102, .04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 68%);
+  opacity: .52;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22920%22%20height%3D%22360%22%20viewBox%3D%220%200%20920%20360%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%221.25%22%3E%3Cpath%20d%3D%22M-40%2062%20C120%208%20260%20112%20420%2062%20S690%206%20960%2074%22%20stroke%3D%22%230e7c9e%22%20opacity%3D%22.28%22%2F%3E%3Cpath%20d%3D%22M-40%20150%20C130%20100%20260%20196%20430%20146%20S700%20102%20960%20158%22%20stroke%3D%22%235951e8%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M-40%20246%20C100%20202%20280%20292%20450%20238%20S720%20190%20960%20252%22%20stroke%3D%22%23197241%22%20opacity%3D%22.16%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2317211c%22%20opacity%3D%22.24%22%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2294%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22348%22%20cy%3D%2234%22%20r%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22588%22%20cy%3D%22121%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%2248%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22204%22%20cy%3D%22220%22%20r%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22284%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22856%22%20cy%3D%22238%22%20r%3D%22.9%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+    radial-gradient(circle, rgba(23, 33, 28, .22) .8px, transparent 1.2px),
+    radial-gradient(circle, rgba(14, 124, 158, .24) .9px, transparent 1.3px);
+  background-size: 190px 190px, 920px 360px, 137px 173px, 211px 149px;
+  background-position: 0 0, center 4vh, 0 0, 37px 61px;
+  animation: atmosphere-drift 54s ease-in-out infinite alternate;
+  mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, .82) 48%, transparent 96%);
 }
+@keyframes atmosphere-drift {
+  to { transform: translate3d(1.4%, -1%, 0) scale(1.018); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none !important; }
+}
+
 .topbar {
   position: sticky;
   top: 0;
@@ -229,8 +241,11 @@ summary:focus-visible, [role="button"]:focus-visible {
 .panel {
   border: 1px solid var(--al-line);
   border-radius: var(--al-radius-lg);
-  background: color-mix(in srgb, var(--al-surface) 94%, transparent);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--al-surface-strong) 72%, transparent), color-mix(in srgb, var(--al-surface) 84%, transparent)),
+    color-mix(in srgb, var(--al-surface) 82%, transparent);
   box-shadow: var(--al-shadow-soft);
+  backdrop-filter: blur(16px);
 }
 .section-head {
   display: flex;
