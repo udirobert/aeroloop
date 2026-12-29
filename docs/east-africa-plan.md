@@ -1,7 +1,8 @@
 # East Africa page: plan
 
 Written 29 December 2026. Revised the same day after the first Uganda dataset
-probe. Status: evidence probe done; no audit verdict and nothing public built.
+probe and again after the first UI slice. Status: evidence probe and public
+evidence page implemented; still no audit verdict.
 
 ## Goal
 
@@ -26,6 +27,12 @@ produced by `backend/uganda_mendeley_probe.py`. It downloads only the public
 CSVs for Mendeley dataset `r3hgnrb73w`, verifies their hashes against Mendeley's
 public metadata, finds low-cost sites near the BAM-1022 reference site, and
 compares dataset versions 1 and 2 against reference PM2.5.
+
+The public page reads a much smaller committed snapshot,
+`frontend/east-africa-evidence.json`, produced by `backend/east_africa_snapshot.py`.
+The snapshot keeps only daily means, one high-overlap 14-day hourly window,
+headline metrics, integrity checks and caveats. It does not commit the large
+source CSVs.
 
 What the probe shows:
 
@@ -119,43 +126,47 @@ publishing there, and a station can publish while being wrong.
 ## The page
 
 Route `/east-africa`, served like `/scene` in `backend/main.py`, from
-`frontend/east-africa.html`. Read a committed JSON snapshot with its fetch
+`frontend/east-africa.html`. It reads the committed JSON snapshot with its fetch
 date, so the page never waits on a live API.
 
-1. **Who is publishing air data here?** A map of East African monitors. Lit if
-   it published in the last 30 days, dark if not. Label it "published to
-   OpenAQ" and explain that this is incomplete coverage, not a census of every
-   monitor.
-2. **A real Uganda probe.** Show reference, version-1 and version-2 lines for a
-   short time window from the public dataset. Label exactly what each series
-   is. Until provenance is confirmed, say "version 1 (provenance being
-   confirmed)" rather than "raw". Show completeness as well as error.
-3. **Why independence matters.** Use the version-2 circularity caveat as the
-   explanation: calibration can look excellent when the same reference period
-   helped train it. AeroLoop's job is to separate raw, vendor-corrected and
-   independently corrected evidence and test on data that was not used for
-   tuning.
-4. **What it would take for construction dust.** One cheap PM10 sensor beside
-   one reference monitor through real high-concentration construction or dust
-   episodes, long enough to cover humidity and drift, then a published verdict.
-   End with a contact link for anyone who has either instrument or a suitable
-   historical dataset.
+Implemented first slice:
+
+1. **Evidence-first hero.** The opening interaction is the real Uganda series,
+   not a stock image or invented person. Version 1 is explicitly labelled
+   "provenance being confirmed", never raw.
+2. **Three honest headline numbers.** Uncorrected version-1 error, the simple
+   forward-in-time correction diagnostic, and calibrated version-2 context are
+   adjacent but visually distinct, with their different evidentiary meanings.
+3. **Interactive record.** The reader can switch between the high-overlap
+   hourly window and the full daily record, toggle series, and inspect points
+   by pointer or keyboard. Missing segments remain missing.
+4. **Why independence matters.** The circularity caveat is explained as a
+   visual flow, contrasted with tune-earlier/score-later evidence.
+5. **Known versus unresolved.** Duplicate series, coordinate shifts, sparse
+   completeness, PM2.5-only scope and missing PM10 evidence stay visible.
+6. **Evidence ladder and CTA.** The page ends by asking for real collocated
+   data rather than pretending the verdict already exists.
+
+Deferred: the OpenAQ station map. Do not add it until the station inventory and
+last-reading dates are pulled directly from OpenAQ and the "incomplete coverage"
+framing is clear.
 
 Do not use an invented child or invented numeric exposure example. The real
 Uganda comparison is stronger and avoids presenting imagination as evidence.
 
-## Before publishing
+## Before deploying or sharing widely
 
-- [ ] Version-1 provenance confirmed, or uncertainty stated exactly
-- [ ] Coordinate and duplicate-series questions answered or disclosed
-- [ ] PM2.5 and PM10 claims kept separate everywhere
-- [ ] No modelled or imagined value presented as a measurement (`AGENTS.md`)
-- [ ] CC BY 4.0 attribution for the Uganda dataset and licence/attribution for
+- [x] Version-1 uncertainty stated exactly
+- [x] Coordinate and duplicate-series questions disclosed
+- [x] PM2.5 and PM10 claims kept separate everywhere
+- [x] No modelled or imagined value presented as a measurement (`AGENTS.md`)
+- [x] CC BY 4.0 attribution for the Uganda dataset and licence/attribution for
   every other source
-- [ ] Station list and last-reading dates pulled from OpenAQ itself
-- [ ] "No completed East African audit yet" visible without scrolling far,
-  unless that has become untrue
-- [ ] Reads well on a phone on a slow connection
+- [x] "No East African audit verdict yet" visible without scrolling far
+- [x] Reads well on a phone in local browser testing; first contentful paint is
+  fast because the evidence snapshot is small and static
+- [ ] Station list and last-reading dates pulled from OpenAQ itself, if the map
+  is added
 - [ ] Someone who lives there reads it
 
 ## Related

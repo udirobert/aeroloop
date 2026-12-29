@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AeroLoop's public evidence probe of a Uganda low-cost air sensor beside a reference-grade monitor." />
+  <title>AeroLoop — Uganda evidence probe</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230E7C9E'/></svg>" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f2e9;
+      --surface: #fffdf8;
+      --surface-strong: #ffffff;
+      --surface-soft: rgba(255, 253, 248, .72);
+      --ink: #17211c;
+      --muted: #627066;
+      --faint: #8b968d;
+      --line: rgba(33, 48, 40, .14);
+      --line-strong: rgba(33, 48, 40, .24);
+      --teal: #0e7c9e;
+      --teal-soft: rgba(14, 124, 158, .1);
+      --reference: #5951e8;
+      --reference-soft: rgba(89, 81, 232, .1);
+      --v1: #bc6714;
+      --v1-soft: rgba(188, 103, 20, .12);
+      --v2: #0e7c9e;
+      --v2-soft: rgba(14, 124, 158, .1);
+      --good: #197241;
+      --good-soft: rgba(25, 114, 65, .11);
+      --wait: #6f3f00;
+      --wait-soft: rgba(154, 93, 7, .13);
+      --missing: #a33d31;
+      --missing-soft: rgba(163, 61, 49, .12);
+      --shadow: 0 24px 80px rgba(42, 55, 46, .11);
+      --shadow-soft: 0 12px 42px rgba(42, 55, 46, .08);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1210;
+      --surface: #151d19;
+      --surface-strong: #1a251f;
+      --surface-soft: rgba(21, 29, 25, .78);
+      --ink: #edf4ee;
+      --muted: #aebbb0;
+      --faint: #77867c;
+      --line: rgba(237, 244, 238, .13);
+      --line-strong: rgba(237, 244, 238, .25);
+      --teal: #6cc4dd;
+      --teal-soft: rgba(108, 196, 221, .12);
+      --reference: #a9a2ff;
+      --reference-soft: rgba(169, 162, 255, .13);
+      --v1: #e5a250;
+      --v1-soft: rgba(229, 162, 80, .13);
+      --v2: #6cc4dd;
+      --v2-soft: rgba(108, 196, 221, .12);
+      --good: #75c894;
+      --good-soft: rgba(117, 200, 148, .13);
+      --wait: #e2ae59;
+      --wait-soft: rgba(226, 174, 89, .14);
+      --missing: #e08276;
+      --missing-soft: rgba(224, 130, 118, .13);
+      --shadow: 0 28px 90px rgba(0, 0, 0, .34);
+      --shadow-soft: 0 14px 46px rgba(0, 0, 0, .26);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(720px 420px at 8% -6%, rgba(14, 124, 158, .12), transparent 68%),
+        radial-gradient(680px 430px at 96% 4%, rgba(89, 81, 232, .11), transparent 70%),
+        radial-gradient(800px 560px at 50% 108%, rgba(25, 114, 65, .09), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      transition: background .35s ease, color .35s ease;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .32;
+      background-image: linear-gradient(rgba(100, 112, 102, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 112, 102, .04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 68%);
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--teal) 70%, white);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      z-index: 20;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 0 0 12px 0;
+    }
+    .skip:focus { left: 0; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 13px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 760;
+      letter-spacing: -.02em;
+    }
+    .brand-mark {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #99e5f5, var(--teal) 58%, #075a73);
+      box-shadow: 0 0 0 6px var(--teal-soft), 0 0 24px rgba(14, 124, 158, .36);
+    }
+    .topbar nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .navlink, .theme-toggle {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .navlink:hover, .theme-toggle:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .94fr) minmax(420px, 1.06fr);
+      gap: clamp(24px, 4vw, 54px);
+      align-items: center;
+      min-height: calc(100vh - 64px);
+      padding: clamp(56px, 8vw, 110px) 0 clamp(36px, 6vw, 80px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: var(--teal);
+      background: var(--surface-soft);
+      font-size: 12px;
+      font-weight: 730;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 5px var(--teal-soft);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      font-weight: 640;
+      letter-spacing: -.045em;
+    }
+    h1 {
+      max-width: 780px;
+      margin-top: 22px;
+      font-size: clamp(46px, 6.4vw, 84px);
+      line-height: .93;
+    }
+    h2 { font-size: clamp(32px, 4.8vw, 58px); line-height: .98; }
+  h3 { font-size: 24px; line-height: 1.05; }
+    .lede {
+      max-width: 650px;
+      margin: 25px 0 0;
+      color: var(--muted);
+      font-size: clamp(18px, 2.1vw, 22px);
+      line-height: 1.48;
+    }
+    .lede strong { color: var(--ink); font-weight: 700; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 31px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0 19px;
+      font-weight: 720;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary {
+      color: #fff;
+      background: var(--ink);
+      box-shadow: 0 14px 34px rgba(23, 33, 28, .2);
+    }
+    body[data-theme="dark"] .button.primary { color: #111915; background: #edf4ee; }
+    .button.secondary {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-soft);
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+      margin-top: 32px;
+    }
+    .state-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      background: var(--surface-soft);
+    }
+    .state-card span {
+      display: block;
+      color: var(--faint);
+      font-size: 11px;
+      font-weight: 760;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .state-card strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: clamp(18px, 2.5vw, 28px);
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 92%, transparent), var(--surface-soft)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: -28% -18% auto auto;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--teal-soft), transparent 68%);
+      pointer-events: none;
+    }
+    .visual-head {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .visual-kicker {
+      color: var(--faint);
+      font-size: 11px;
+      font-weight: 780;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .visual-title {
+      margin-top: 4px;
+      font-weight: 780;
+      font-size: 17px;
+      letter-spacing: -.02em;
+    }
+    .visual-date {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .hero-chart-shell {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 14px;
+      background: color-mix(in srgb, var(--surface-strong) 72%, transparent);
+    }
+    .hero-chart-shell svg, .chart-shell svg { display: block; width: 100%; height: auto; }
+    .chart-caption {
+      margin: 14px 4px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .chart-caption strong { color: var(--ink); }
+    .loading-note {
+      display: grid;
+      min-height: 240px;
+      place-items: center;
+      color: var(--faint);
+      font-size: 13px;
+    }
+    section { scroll-margin-top: 92px; }
+    .panel {
+      margin: clamp(24px, 4vw, 48px) 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 4vw, 46px);
+      background: var(--surface-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, .48fr);
+      gap: 24px;
+      align-items: end;
+      margin-bottom: clamp(22px, 4vw, 36px);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .kicker {
+      margin-bottom: 11px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      position: relative;
+      overflow: hidden;
+      min-height: 228px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      background: var(--surface-strong);
+    }
+    .kpi::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -55px auto;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      opacity: .8;
+      background: var(--accent-soft);
+    }
+    .kpi.v1 { --accent: var(--v1); --accent-soft: var(--v1-soft); }
+    .kpi.corrected { --accent: var(--good); --accent-soft: var(--good-soft); }
+    .kpi.v2 { --accent: var(--v2); --accent-soft: var(--v2-soft); }
+    .kpi-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 760;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .kpi-label::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .kpi-value {
+      margin-top: 23px;
+      font-family: ui-serif, Georgia, serif;
+      font-size: clamp(52px, 6vw, 76px);
+      line-height: .85;
+      letter-spacing: -.055em;
+    }
+    .kpi-unit {
+      margin-left: 6px;
+      color: var(--muted);
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .kpi-copy {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .kpi-copy strong { color: var(--ink); }
+    .scope-pill {
+      display: inline-flex;
+      margin-top: 14px;
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: 11px;
+      font-weight: 780;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .meaning-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 15px;
+    }
+    .meaning {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 17px 18px;
+      background: color-mix(in srgb, var(--surface-strong) 72%, transparent);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .meaning strong { display: block; margin-bottom: 5px; color: var(--ink); }
+    .chart-panel { overflow: hidden; }
+    .chart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .segmented, .series-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      background: var(--surface-strong);
+    }
+    .segmented button, .series-controls button {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 710;
+      cursor: pointer;
+    }
+    .segmented button[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--teal-soft);
+    }
+    .series-controls { gap: 2px; border-radius: 20px; }
+    .series-controls button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 15px;
+    }
+    .series-controls button::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--series-color);
+      opacity: .95;
+    }
+    .series-controls button[aria-pressed="false"] { opacity: .43; }
+    .series-controls button:hover { background: var(--surface-soft); }
+    .chart-shell {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(10px, 2vw, 20px);
+      background: var(--surface-strong);
+    }
+    .chart-shell svg { cursor: crosshair; }
+    .axis-label { fill: var(--faint); font-family: var(--mono); font-size: 10px; }
+    .gridline { stroke: var(--line); stroke-width: 1; }
+    .series-line { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .series-line.reference { stroke: var(--reference); }
+    .series-line.v1 { stroke: var(--v1); }
+    .series-line.v2 { stroke: var(--v2); }
+    .active-line { stroke: var(--line-strong); stroke-dasharray: 3 4; }
+    .active-dot { stroke: var(--surface-strong); stroke-width: 2; }
+    .inspector {
+      display: grid;
+      grid-template-columns: minmax(170px, .8fr) repeat(3, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .inspect-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: color-mix(in srgb, var(--surface-strong) 72%, transparent);
+      min-height: 75px;
+    }
+    .inspect-card span {
+      display: block;
+      color: var(--faint);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .inspect-card strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+    .inspect-card small { display: block; margin-top: 2px; color: var(--muted); }
+    .chart-note {
+      margin: 14px 5px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .concept-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 24px;
+      background: var(--surface-strong);
+    }
+    .concept-card.circular { border-color: color-mix(in srgb, var(--missing) 34%, var(--line)); }
+    .concept-card.independent { border-color: color-mix(in srgb, var(--good) 34%, var(--line)); }
+    .concept-tag {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 820;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .circular .concept-tag { color: var(--missing); background: var(--missing-soft); }
+    .independent .concept-tag { color: var(--good); background: var(--good-soft); }
+    .concept-card h3 { margin-top: 17px; }
+    .concept-card p { color: var(--muted); font-size: 14.5px; }
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .flow-step {
+      min-height: 82px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .flow-step strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 13px; }
+    .flow-arrow { color: var(--faint); font-size: 22px; }
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fact-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      background: var(--surface-strong);
+    }
+    .fact-card h3 { margin-bottom: 18px; }
+    .fact-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .fact-list li {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .fact-list li:first-child { border-top: 0; padding-top: 0; }
+    .status {
+      width: fit-content;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 840;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .status.confirmed { color: var(--good); background: var(--good-soft); }
+    .status.unresolved { color: var(--wait); background: var(--wait-soft); }
+    .status.missing { color: var(--missing); background: var(--missing-soft); }
+    .ladder {
+      display: grid;
+      gap: 0;
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--surface-strong);
+    }
+    .ladder-step {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-top: 1px solid var(--line);
+    }
+    .ladder-step:first-child { border-top: 0; }
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface-soft);
+    }
+    .ladder-step.done .step-number { color: var(--good); border-color: color-mix(in srgb, var(--good) 44%, var(--line)); background: var(--good-soft); }
+    .ladder-step.waiting .step-number { color: var(--wait); border-color: color-mix(in srgb, var(--wait) 44%, var(--line)); background: var(--wait-soft); }
+    .ladder-step.missing .step-number { color: var(--missing); border-color: color-mix(in srgb, var(--missing) 44%, var(--line)); background: var(--missing-soft); }
+    .ladder-copy strong { display: block; font-size: 15px; }
+    .ladder-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+    .cta {
+      position: relative;
+      overflow: hidden;
+      margin: clamp(28px, 5vw, 56px) 0;
+      border-radius: var(--radius-xl);
+      padding: clamp(30px, 6vw, 64px);
+      color: #f5fbf7;
+      background:
+        radial-gradient(520px 300px at 90% 10%, rgba(108, 196, 221, .25), transparent 66%),
+        linear-gradient(135deg, #13231c, #0c3f4e 58%, #10241d);
+      box-shadow: var(--shadow);
+    }
+    body[data-theme="dark"] .cta { color: #f5fbf7; }
+    .cta h2 { max-width: 760px; }
+    .cta p { max-width: 720px; color: rgba(245, 251, 247, .77); font-size: 17px; }
+    .cta .button.primary { color: #10241d; background: #f5fbf7; box-shadow: none; }
+    .cta .button.secondary { color: #f5fbf7; border-color: rgba(245,251,247,.28); background: rgba(245,251,247,.08); }
+    .page-width { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      color: var(--faint);
+      font-size: 12.5px;
+    }
+    footer a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 24px;
+    }
+    .mono { font-family: var(--mono); }
+    .error-box {
+      border: 1px solid var(--missing);
+      border-radius: 18px;
+      padding: 18px;
+      color: var(--missing);
+      background: var(--missing-soft);
+    }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .section-head, .kpi-grid, .meaning-strip, .split-grid, .fact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .kpi { min-height: 0; }
+      .inspector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .topbar-inner, main { width: min(100% - 22px, 1180px); }
+      .optional-label { display: none; }
+      .topbar-inner { gap: 8px; }
+      .topbar nav { gap: 4px; }
+      .navlink, .theme-toggle { padding: 7px 8px; font-size: 11.2px; }
+      .hero { padding-top: 32px; }
+      h1 { font-size: clamp(43px, 15vw, 70px); }
+      .state-grid, .inspector { grid-template-columns: 1fr; }
+      .panel { padding: 20px; border-radius: 24px; }
+      .hero-visual { padding: 14px; border-radius: 24px; }
+      .hero-chart-shell { padding: 8px; }
+      .chart-toolbar { align-items: stretch; flex-direction: column; }
+      .segmented, .series-controls { width: 100%; justify-content: center; flex-wrap: wrap; border-radius: 18px; }
+      .ladder-step { grid-template-columns: 42px 1fr; }
+      .ladder-step .status { grid-column: 2; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); justify-self: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      .topbar, .hero-actions, .chart-toolbar, .cta { display: none !important; }
+      body { background: #fff; color: #111; }
+      .hero { min-height: 0; padding: 20px 0; }
+      .panel, .hero-visual { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#evidence">Skip to the evidence</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="AeroLoop home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>AeroLoop</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a class="navlink" href="/">Dashboard</a>
+        <a class="navlink" href="/static/east-africa-evidence.json"><span class="optional-label">Evidence </span>JSON</a>
+        <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <div class="eyebrow">Public evidence probe · Uganda · PM2.5</div>
+        <h1 id="pageTitle">Can we trust the air number?</h1>
+        <p class="lede">
+          In the public Uganda dataset, one low-cost site ID shares the reference monitor's version-1 coordinates.
+          <strong>The gap between their PM2.5 series is the reason independent audit exists.</strong>
+          AeroLoop checks whether corrections survive data they never used — without turning this probe into a verdict.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#evidence">Read the evidence</a>
+          <a class="button secondary" href="#unknowns">What we still do not know</a>
+        </div>
+        <div class="state-grid" role="group" aria-label="Evidence state summary">
+          <div class="state-card"><span>Evidence state</span><strong>Probe — no audit verdict yet</strong></div>
+          <div class="state-card"><span>Pollutant</span><strong>PM2.5 only — not construction PM10</strong></div>
+          <div class="state-card"><span>Version 1</span><strong>Provenance being confirmed</strong></div>
+          <div class="state-card"><span>Version 2</span><strong>Calibrated, but not independent validation</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" role="group" aria-label="Preview of the Uganda evidence">
+        <div class="visual-head">
+          <div>
+            <div class="visual-kicker">Real public data</div>
+            <div class="visual-title">Three versions of the same air</div>
+          </div>
+          <div class="visual-date" id="heroWindowLabel">Loading evidence…</div>
+        </div>
+        <div class="hero-chart-shell">
+          <div class="loading-note" id="heroLoading">Loading the verified public dataset…</div>
+          <svg id="heroChart" viewBox="0 0 720 330" role="img" aria-label="Hourly reference, version 1 and version 2 PM2.5 measurements" hidden></svg>
+        </div>
+        <p class="chart-caption">
+          <strong>Reference</strong> is the BAM-1022. <strong>Version 1</strong> is not labelled calibrated, but is not yet confirmed as raw.
+          <strong>Version 2</strong> is explicitly calibrated. Every line comes directly from the published dataset; nothing here is invented.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel" id="evidence" aria-labelledby="evidenceTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">The ten-second read</div>
+          <h2 id="evidenceTitle">Correction helps. Independence is the hard part.</h2>
+        </div>
+        <p>
+          These are hourly mean absolute errors against the BAM reference. Lower is better.
+          They answer different questions, so they are not three equivalent scores.
+        </p>
+      </div>
+      <div class="kpi-grid" role="group" aria-label="Headline error metrics">
+        <article class="kpi v1">
+          <div class="kpi-label">Version 1, uncorrected</div>
+          <div class="kpi-value"><span id="kpiV1">—</span><span class="kpi-unit">µg/m³ MAE</span></div>
+          <p class="kpi-copy"><strong>Before correction.</strong> The less-processed series is biased high against the reference.</p>
+          <span class="scope-pill">Provenance unconfirmed</span>
+        </article>
+        <article class="kpi corrected">
+          <div class="kpi-label">Simple chronological correction</div>
+          <div class="kpi-value"><span id="kpiCorrected">—</span><span class="kpi-unit">µg/m³ MAE</span></div>
+          <p class="kpi-copy"><strong>Forward-in-time check.</strong> A scale+bias correction fit only on the earliest 20% of paired rows, scored later.</p>
+          <span class="scope-pill">Diagnostic baseline</span>
+        </article>
+        <article class="kpi v2">
+          <div class="kpi-label">Version 2, calibrated</div>
+          <div class="kpi-value"><span id="kpiV2">—</span><span class="kpi-unit">µg/m³ MAE</span></div>
+          <p class="kpi-copy"><strong>Much closer.</strong> Useful context, but circular/in-sample relative to the overlapping calibration work.</p>
+          <span class="scope-pill">Not independent validation</span>
+        </article>
+      </div>
+      <div class="meaning-strip">
+        <div class="meaning">
+          <strong>What this supports</strong>
+          The version-1 series carries a real signal and a simple deterministic correction can reduce error on later data.
+        </div>
+        <div class="meaning">
+          <strong>What it does not prove</strong>
+          It does not prove version 1 is raw, does not validate AirQo's production calibration, and says nothing directly about PM10 construction dust.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chartTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Inspect the record</div>
+          <h2 id="chartTitle">The same hours, three stories.</h2>
+        </div>
+        <p>
+          Switch between the high-overlap hourly window and the full daily record. Move across the chart or use arrow keys to inspect a point.
+        </p>
+      </div>
+      <div class="chart-toolbar">
+        <div class="segmented" role="group" aria-label="Chart time resolution">
+          <button type="button" data-mode="hourly" aria-pressed="true">Hourly window</button>
+          <button type="button" data-mode="daily" aria-pressed="false">Full daily record</button>
+        </div>
+        <div class="series-controls" role="group" aria-label="Visible series">
+          <button type="button" data-series="reference" style="--series-color: var(--reference)" aria-pressed="true">BAM reference</button>
+          <button type="button" data-series="v1" style="--series-color: var(--v1)" aria-pressed="true">Version 1</button>
+          <button type="button" data-series="v2" style="--series-color: var(--v2)" aria-pressed="true">Version 2</button>
+        </div>
+      </div>
+      <div class="chart-shell">
+        <svg id="mainChart" viewBox="0 0 960 430" role="img" tabindex="0"
+             aria-label="Interactive PM2.5 chart comparing BAM reference, version 1 and version 2 measurements"></svg>
+      </div>
+      <div class="inspector" aria-live="polite">
+        <div class="inspect-card"><span>Selected time</span><strong id="inspectTime">—</strong><small id="inspectMode">Hourly window · UTC</small></div>
+        <div class="inspect-card"><span>BAM reference</span><strong id="inspectReference">—</strong><small>µg/m³ PM2.5</small></div>
+        <div class="inspect-card"><span>Version 1</span><strong id="inspectV1">—</strong><small>µg/m³ PM2.5</small></div>
+        <div class="inspect-card"><span>Version 2</span><strong id="inspectV2">—</strong><small>µg/m³ PM2.5</small></div>
+      </div>
+      <p class="chart-note" id="chartNote">
+        Missing line segments are missing data rows, not smoothing. Daily values are means of available UTC hours for that date.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="independenceTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Why independence matters</div>
+          <h2 id="independenceTitle">A good score can still be circular.</h2>
+        </div>
+        <p>
+          Calibration is valuable. The audit question is different: was the evidence produced on data the correction never used?
+        </p>
+      </div>
+      <div class="split-grid">
+        <article class="concept-card circular">
+          <span class="concept-tag">Circularity risk</span>
+          <h3>Train and score on overlapping reference data</h3>
+          <p>
+            Version 2 is much closer to the BAM. But AirQo's published calibration work used BAM-collocated data overlapping this period and network.
+            That does not make version 2 wrong. It means this comparison cannot independently validate it.
+          </p>
+          <div class="flow" role="group" aria-label="Circular evidence flow">
+            <div class="flow-step"><strong>Reference period</strong>used for calibration</div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><strong>Same period</strong>used for comparison</div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><strong>Strong score</strong>weak independence</div>
+          </div>
+        </article>
+        <article class="concept-card independent">
+          <span class="concept-tag">AeroLoop pattern</span>
+          <h3>Tune earlier, score later, disclose the boundary</h3>
+          <p>
+            The diagnostic baseline fits only the earliest 20% of paired rows, then evaluates later rows. That is the direction independent evidence must travel:
+            forward in time, with the split visible.
+          </p>
+          <div class="flow" role="group" aria-label="Independent evidence flow">
+            <div class="flow-step"><strong>Earliest 20%</strong><span id="tuneRows">—</span> tune rows</div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><strong>Later rows</strong><span id="holdoutRows">—</span> untouched rows</div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><strong>Held-out error</strong><span id="holdoutMae">—</span> µg/m³ MAE</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="unknowns" aria-labelledby="unknownTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Evidence discipline</div>
+          <h2 id="unknownTitle">What is confirmed — and what is not.</h2>
+        </div>
+        <p>
+          The most important product feature is the boundary of knowledge. The unresolved items stay visible rather than being smoothed away.
+        </p>
+      </div>
+      <div class="fact-grid">
+        <article class="fact-card">
+          <h3>Confirmed</h3>
+          <ul class="fact-list">
+            <li><span class="status confirmed">Verified</span><span>Downloaded file sizes and SHA-256 hashes match Mendeley's public metadata.</span></li>
+            <li><span class="status confirmed">Verified</span><span>Timestamps are UTC according to the dataset metadata.</span></li>
+            <li><span class="status confirmed">Verified</span><span>The reference instrument is a Met One BAM-1022 measuring hourly PM2.5.</span></li>
+            <li><span class="status confirmed">Verified</span><span>Dataset metadata describes the low-cost devices as using dual Plantower PMS5003 sensors.</span></li>
+            <li><span class="status confirmed">Verified</span><span>Version 2 metadata explicitly labels the low-cost series calibrated.</span></li>
+          </ul>
+        </article>
+        <article class="fact-card">
+          <h3>Unresolved</h3>
+          <ul class="fact-list">
+            <li><span class="status unresolved">Open</span><span>Version 1 is not labelled calibrated, but raw dual-PMS5003 provenance is not confirmed.</span></li>
+            <li><span class="status unresolved">Open</span><span><span class="mono">site_88</span> and <span class="mono">site_105</span> contain exactly duplicate version-1 series.</span></li>
+            <li><span class="status unresolved">Open</span><span>Version-2 coordinates shift by hundreds of metres, so exact collocation metadata needs reconciliation.</span></li>
+            <li><span class="status unresolved">Open</span><span>Completeness is sparse across the long window; the EPA-style status should not be read as a simple accuracy verdict.</span></li>
+            <li><span class="status missing">Missing</span><span>No reference PM10 exists here, so construction-dust fitness remains unevaluated.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="ladderTitle">
+      <div class="kicker">The path to a verdict</div>
+      <h2 id="ladderTitle">Evidence has a ladder. We are only partway up.</h2>
+      <div class="ladder" role="group" aria-label="Evidence readiness ladder">
+        <div class="ladder-step done">
+          <span class="step-number">01</span>
+          <div class="ladder-copy"><strong>Public files verified</strong><span>Hashes, licence, versions and species scope are pinned in the evidence artifact.</span></div>
+          <span class="status confirmed">Done</span>
+        </div>
+        <div class="ladder-step done">
+          <span class="step-number">02</span>
+          <div class="ladder-copy"><strong>Exploratory forward-in-time diagnostic</strong><span>A deterministic baseline improves later-row error, without touching the holdout during fitting.</span></div>
+          <span class="status confirmed">Done</span>
+        </div>
+        <div class="ladder-step waiting">
+          <span class="step-number">03</span>
+          <div class="ladder-copy"><strong>Version-1 provenance confirmed</strong><span>AirQo/Makerere still need to confirm whether it is raw output or an intermediate processed series.</span></div>
+          <span class="status unresolved">Waiting</span>
+        </div>
+        <div class="ladder-step waiting">
+          <span class="step-number">04</span>
+          <div class="ladder-copy"><strong>Duplicate series and coordinates reconciled</strong><span>Exactly duplicated series and shifting coordinates must be explained before independence and distance claims.</span></div>
+          <span class="status unresolved">Waiting</span>
+        </div>
+        <div class="ladder-step missing">
+          <span class="step-number">05</span>
+          <div class="ladder-copy"><strong>High-concentration PM10 evidence</strong><span>The construction-dust question needs real PM10 episodes beside a reference monitor.</span></div>
+          <span class="status missing">Missing</span>
+        </div>
+        <div class="ladder-step missing">
+          <span class="step-number">06</span>
+          <div class="ladder-copy"><strong>Public audit verdict</strong><span>Not yet. The current page is deliberately a probe, not a certification or verdict.</span></div>
+          <span class="status missing">Not yet</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="ctaTitle">
+      <div class="kicker" style="color:#9bd9e9">Help make the first verdict real</div>
+      <h2 id="ctaTitle">Have a sensor beside a reference monitor in East Africa?</h2>
+      <p>
+        AeroLoop is looking for raw or clearly versioned low-cost readings, reference measurements, timestamps, location metadata,
+        maintenance history and permission to publish an independent audit. PM10 construction or dust episodes are especially valuable.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/udirobert/aeroloop/issues">Start with a GitHub issue</a>
+        <a class="button secondary" href="/static/east-africa-evidence.json">Inspect the data snapshot</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid page-width">
+      <div>
+        Data: Richard Sserunjogi and contributors, Makerere University and AirQo,
+        “Seeing the air in detail: hyperlocal air quality dataset collected from spatially distributed AirQo network,” Mendeley Data,
+        <a href="https://doi.org/10.17632/r3hgnrb73w.1">version 1</a> and
+        <a href="https://doi.org/10.17632/r3hgnrb73w.2">version 2</a>,
+        licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        AeroLoop's analysis is independent, is not endorsed by AirQo or Makerere, and is not certification.
+      </div>
+      <div id="footerMeta">Snapshot loading… · EPA-style trust checks are indicative only.</div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      data: null,
+      mode: 'hourly',
+      activeIndex: null,
+      visible: { reference: true, v1: true, v2: true },
+    };
+    const seriesMeta = {
+      reference: { label: 'BAM reference', color: 'var(--reference)' },
+      v1: { label: 'Version 1', color: 'var(--v1)' },
+      v2: { label: 'Version 2', color: 'var(--v2)' },
+    };
+    const NS = 'http://www.w3.org/2000/svg';
+
+    function initTheme() {
+      const stored = localStorage.getItem('aeroloop-east-africa-theme');
+      const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.body.dataset.theme = stored || preferred;
+      syncThemeButton();
+    }
+    function syncThemeButton() {
+      document.getElementById('themeToggle').textContent = document.body.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('aeroloop-east-africa-theme', document.body.dataset.theme);
+      syncThemeButton();
+      renderAll();
+    });
+
+    function valueOrDash(value, digits = 1) {
+      return Number.isFinite(value) ? value.toFixed(digits) : '—';
+    }
+    function round1(value) { return Math.round(value * 10) / 10; }
+    function formatClock(iso, mode) {
+      const dt = new Date(iso);
+      if (mode === 'daily') {
+        return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(dt);
+      }
+      return new Intl.DateTimeFormat('en', {
+        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC',
+      }).format(dt);
+    }
+    function xLabel(row, mode) {
+      return mode === 'daily' ? `${row.date}T00:00:00Z` : row.timestamp;
+    }
+    function rowsForMode() {
+      return state.mode === 'daily' ? state.data.daily_series : state.data.hourly_window.points;
+    }
+    function svgEl(name, attrs = {}) {
+      const el = document.createElementNS(NS, name);
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      return el;
+    }
+    function textEl(x, y, text, attrs = {}) {
+      const el = svgEl('text', { x, y, class: 'axis-label', ...attrs });
+      el.textContent = text;
+      return el;
+    }
+    function buildPath(points, xFor, yFor, key) {
+      let d = '';
+      let pen = false;
+      points.forEach((point, index) => {
+        const value = point[key];
+        if (!Number.isFinite(value)) { pen = false; return; }
+        const x = xFor(index).toFixed(2);
+        const y = yFor(value).toFixed(2);
+        d += `${pen ? 'L' : 'M'}${x},${y}`;
+        pen = true;
+      });
+      return d;
+    }
+    function renderChart(svg, rows, options = {}) {
+      const compact = Boolean(options.compact);
+      const mode = options.mode || state.mode;
+      const width = compact ? 720 : 960;
+      const height = compact ? 330 : 430;
+      const margin = compact
+        ? { left: 44, right: 18, top: 20, bottom: 42 }
+        : { left: 58, right: 24, top: 24, bottom: 54 };
+      const innerW = width - margin.left - margin.right;
+      const innerH = height - margin.top - margin.bottom;
+      svg.replaceChildren();
+      if (!rows.length) return;
+
+      const visibleKeys = Object.keys(state.visible).filter(key => state.visible[key]);
+      const values = rows.flatMap(row => visibleKeys.map(key => row[key]).filter(Number.isFinite));
+      const maxValue = Math.max(10, ...values) * 1.12;
+      const xFor = index => margin.left + (rows.length === 1 ? innerW / 2 : (index / (rows.length - 1)) * innerW);
+      const yFor = value => margin.top + innerH - (value / maxValue) * innerH;
+
+      const gridCount = compact ? 3 : 4;
+      for (let tick = 0; tick <= gridCount; tick += 1) {
+        const value = (maxValue / gridCount) * tick;
+        const y = yFor(value);
+        svg.appendChild(svgEl('line', { x1: margin.left, x2: width - margin.right, y1: y, y2: y, class: 'gridline' }));
+        svg.appendChild(textEl(8, y + 3, value.toFixed(0)));
+      }
+      if (!compact) {
+        svg.appendChild(textEl(width - margin.right - 92, margin.top - 8, 'µg/m³ PM2.5'));
+      }
+
+      const tickCount = compact ? 4 : 5;
+      const usedTicks = new Set();
+      for (let tick = 0; tick < tickCount; tick += 1) {
+        const index = Math.round((rows.length - 1) * (tick / (tickCount - 1)));
+        if (usedTicks.has(index)) continue;
+        usedTicks.add(index);
+        const row = rows[index];
+        const labelDate = new Date(xLabel(row, mode));
+        const label = new Intl.DateTimeFormat('en', mode === 'daily'
+          ? { month: 'short', day: 'numeric', timeZone: 'UTC' }
+          : { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(labelDate);
+        svg.appendChild(textEl(xFor(index) - 18, height - 16, label));
+      }
+
+      visibleKeys.forEach(key => {
+        const path = svgEl('path', {
+          class: `series-line ${key}`,
+          d: buildPath(rows, xFor, yFor, key),
+          'vector-effect': 'non-scaling-stroke',
+        });
+        svg.appendChild(path);
+      });
+
+      const activeIndex = Math.min(state.activeIndex ?? rows.length - 1, rows.length - 1);
+      const active = rows[activeIndex];
+      const activeX = xFor(activeIndex);
+      svg.appendChild(svgEl('line', {
+        x1: activeX, x2: activeX, y1: margin.top, y2: height - margin.bottom, class: 'active-line',
+      }));
+      visibleKeys.forEach(key => {
+        const value = active[key];
+        if (!Number.isFinite(value)) return;
+        svg.appendChild(svgEl('circle', {
+          cx: activeX, cy: yFor(value), r: compact ? 4 : 5, fill: seriesMeta[key].color, class: 'active-dot',
+        }));
+      });
+
+      svg.dataset.geometry = JSON.stringify({ margin, innerW, width, rowCount: rows.length });
+      if (!compact) updateInspector(activeIndex);
+    }
+    function updateInspector(index) {
+      if (!state.data) return;
+      const rows = rowsForMode();
+      const row = rows[Math.max(0, Math.min(index, rows.length - 1))];
+      if (!row) return;
+      state.activeIndex = rows.indexOf(row);
+      document.getElementById('inspectTime').textContent = formatClock(xLabel(row, state.mode), state.mode);
+      document.getElementById('inspectMode').textContent = state.mode === 'daily' ? 'Daily mean · UTC' : 'Hourly window · UTC';
+      document.getElementById('inspectReference').textContent = valueOrDash(row.reference);
+      document.getElementById('inspectV1').textContent = valueOrDash(row.v1);
+      document.getElementById('inspectV2').textContent = valueOrDash(row.v2);
+    }
+    function nearestIndexFromPointer(event, svg) {
+      const geometry = JSON.parse(svg.dataset.geometry || '{}');
+      if (!geometry.margin) return 0;
+      const rect = svg.getBoundingClientRect();
+      const scale = geometry.width / rect.width;
+      const x = (event.clientX - rect.left) * scale;
+      const ratio = (x - geometry.margin.left) / geometry.innerW;
+      return Math.max(0, Math.min(geometry.rowCount - 1, Math.round(ratio * (geometry.rowCount - 1))));
+    }
+    function renderMainChart() {
+      if (!state.data) return;
+      const svg = document.getElementById('mainChart');
+      renderChart(svg, rowsForMode());
+    }
+    function renderHeroChart() {
+      if (!state.data) return;
+      const svg = document.getElementById('heroChart');
+      document.getElementById('heroLoading').hidden = true;
+      svg.removeAttribute('hidden');
+      renderChart(svg, state.data.hourly_window.points, { compact: true, mode: 'hourly' });
+      const start = formatClock(state.data.hourly_window.start, 'hourly');
+      const end = formatClock(state.data.hourly_window.end, 'hourly');
+      document.getElementById('heroWindowLabel').innerHTML = `${start}<br>to ${end} UTC`;
+    }
+    function fillMetrics() {
+      const metrics = state.data.metrics;
+      const split = metrics.time_split_20pct;
+      document.getElementById('kpiV1').textContent = round1(metrics.v1_vs_reference.mae).toFixed(1);
+      document.getElementById('kpiCorrected').textContent = round1(split.v1_scale_bias_corrected_holdout.mae).toFixed(1);
+      document.getElementById('kpiV2').textContent = round1(metrics.v2_vs_reference.mae).toFixed(1);
+      document.getElementById('tuneRows').textContent = split.tune_rows.toLocaleString();
+      document.getElementById('holdoutRows').textContent = split.holdout_rows.toLocaleString();
+      document.getElementById('holdoutMae').textContent = split.v1_scale_bias_corrected_holdout.mae.toFixed(1);
+      const generated = new Date(state.data.generated_at);
+      document.getElementById('footerMeta').textContent = `Snapshot generated ${generated.toISOString().slice(0, 10)} · evidence probe, not audit verdict · EPA-style trust checks are indicative only.`;
+    }
+    function renderAll() {
+      if (!state.data) return;
+      fillMetrics();
+      renderHeroChart();
+      renderMainChart();
+    }
+    async function loadEvidence() {
+      try {
+        const response = await fetch('/static/east-africa-evidence.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        state.data = await response.json();
+        renderAll();
+      } catch (error) {
+        document.getElementById('heroLoading').outerHTML = `<div class="error-box">The evidence snapshot could not be loaded. The page is static, so this usually means the local server did not serve <span class="mono">/static/east-africa-evidence.json</span>.</div>`;
+        console.error(error);
+      }
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(button => {
+      button.addEventListener('click', () => {
+        state.mode = button.dataset.mode;
+        state.activeIndex = null;
+        document.querySelectorAll('[data-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        renderMainChart();
+      });
+    });
+    document.querySelectorAll('[data-series]').forEach(button => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.series;
+        state.visible[key] = !state.visible[key];
+        if (!Object.values(state.visible).some(Boolean)) state.visible[key] = true;
+        button.setAttribute('aria-pressed', String(state.visible[key]));
+        renderHeroChart();
+        renderMainChart();
+      });
+    });
+    const mainSvg = document.getElementById('mainChart');
+    mainSvg.addEventListener('pointermove', event => {
+      if (!state.data) return;
+      updateInspector(nearestIndexFromPointer(event, mainSvg));
+      renderMainChart();
+    });
+    mainSvg.addEventListener('click', event => {
+      if (!state.data) return;
+      updateInspector(nearestIndexFromPointer(event, mainSvg));
+      renderMainChart();
+    });
+    mainSvg.addEventListener('keydown', event => {
+      if (!state.data || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const rows = rowsForMode();
+      const delta = event.key === 'ArrowLeft' ? -1 : 1;
+      const current = state.activeIndex ?? rows.length - 1;
+      updateInspector(Math.max(0, Math.min(rows.length - 1, current + delta)));
+      renderMainChart();
+    });
+
+    initTheme();
+    loadEvidence();
+  </script>
+</body>
+</html>

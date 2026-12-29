@@ -878,6 +878,15 @@ def scene():
     return HTMLResponse("<h1>scene not found</h1>", status_code=404)
 
 
+@app.get("/east-africa", response_class=HTMLResponse)
+def east_africa():
+    html_path = os.path.join(FRONTEND_DIR, "east-africa.html")
+    if os.path.exists(html_path):
+        with open(html_path) as f:
+            return f.read()
+    return HTMLResponse("<h1>east africa evidence page not found</h1>", status_code=404)
+
+
 @app.get("/", response_class=HTMLResponse)
 def dashboard():
     html_path = os.path.join(FRONTEND_DIR, "index.html")

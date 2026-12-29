@@ -100,6 +100,10 @@
   low-cost sites against the BAM PM2.5 reference, and runs a fixed chronological
   scale+bias tune/holdout diagnostic. It reports provenance uncertainty instead
   of claiming version 1 is raw.
+- **east_africa_snapshot.py** — distils the Uganda probe inputs into the
+  small committed public snapshot behind `/east-africa`: daily means, one
+  high-overlap hourly window, headline metrics, integrity checks and caveats.
+  The large source CSVs remain uncommitted.
 - **db.py** — SQLite: predictions (+commitment columns), ground_readings,
   errors, strategies (incl. `-rejected`), tournament_runs/proposals, anchors,
   reference_sites, sensors, sensor_readings, sensor_audits.

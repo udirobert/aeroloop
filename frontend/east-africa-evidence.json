@@ -1,0 +1,3771 @@
+{
+  "caveats": [
+    "This is a public-data evidence probe, not an AeroLoop audit verdict.",
+    "Version 1 is not labelled calibrated, but it is not yet confirmed as raw sensor output.",
+    "Version 2 is calibrated output and may be circular/in-sample relative to this reference period.",
+    "Version 1 contains exactly duplicate series under site_88 and site_105; they are not independent sensors.",
+    "Version 2 site coordinates shift hundreds of metres from version 1; exact collocation metadata is unresolved.",
+    "The reference file is PM2.5-only. This evidence says nothing directly about construction PM10.",
+    "EPA-style completeness reflects valid days across a long sparse window, not sensor accuracy by itself."
+  ],
+  "daily_series": [
+    {
+      "date": "2020-07-04",
+      "reference": 41.436,
+      "reference_hours": 14,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-05",
+      "reference": 41.363,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-06",
+      "reference": 41.958,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-07",
+      "reference": 50.761,
+      "reference_hours": 23,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-08",
+      "reference": 45.429,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-09",
+      "reference": 47.4,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-10",
+      "reference": 40.758,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-11",
+      "reference": 38.621,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-12",
+      "reference": 48.675,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-13",
+      "reference": 32.508,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-14",
+      "reference": 51.55,
+      "reference_hours": 24,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-07-15",
+      "reference": 55.467,
+      "reference_hours": 24,
+      "v1": 72.834,
+      "v1_hours": 14,
+      "v2": 53.273,
+      "v2_hours": 14
+    },
+    {
+      "date": "2020-07-16",
+      "reference": 30.654,
+      "reference_hours": 24,
+      "v1": 47.22,
+      "v1_hours": 24,
+      "v2": 31.138,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-17",
+      "reference": 28.571,
+      "reference_hours": 21,
+      "v1": 46.514,
+      "v1_hours": 24,
+      "v2": 29.211,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-18",
+      "reference": 20.683,
+      "reference_hours": 24,
+      "v1": 30.915,
+      "v1_hours": 24,
+      "v2": 20.374,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-19",
+      "reference": 35.41,
+      "reference_hours": 21,
+      "v1": 47.389,
+      "v1_hours": 24,
+      "v2": 34.185,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-20",
+      "reference": 46.383,
+      "reference_hours": 24,
+      "v1": 63.978,
+      "v1_hours": 24,
+      "v2": 46.615,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-21",
+      "reference": 43.483,
+      "reference_hours": 24,
+      "v1": 63.018,
+      "v1_hours": 24,
+      "v2": 44.023,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-22",
+      "reference": 54.4,
+      "reference_hours": 24,
+      "v1": 75.108,
+      "v1_hours": 24,
+      "v2": 53.401,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-23",
+      "reference": 57.129,
+      "reference_hours": 24,
+      "v1": 81.26,
+      "v1_hours": 24,
+      "v2": 57.086,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-24",
+      "reference": 58.671,
+      "reference_hours": 24,
+      "v1": 85.847,
+      "v1_hours": 24,
+      "v2": 59.89,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-25",
+      "reference": 48.9,
+      "reference_hours": 24,
+      "v1": 70.177,
+      "v1_hours": 24,
+      "v2": 49.935,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-26",
+      "reference": 64.808,
+      "reference_hours": 24,
+      "v1": 94.474,
+      "v1_hours": 24,
+      "v2": 67.117,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-27",
+      "reference": 61.788,
+      "reference_hours": 24,
+      "v1": 87.597,
+      "v1_hours": 24,
+      "v2": 63.632,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-28",
+      "reference": 47.733,
+      "reference_hours": 24,
+      "v1": 72.506,
+      "v1_hours": 24,
+      "v2": 50.235,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-29",
+      "reference": 41.971,
+      "reference_hours": 24,
+      "v1": 60.915,
+      "v1_hours": 24,
+      "v2": 42.988,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-30",
+      "reference": 60.475,
+      "reference_hours": 24,
+      "v1": 79.684,
+      "v1_hours": 24,
+      "v2": 58.719,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-07-31",
+      "reference": 46.748,
+      "reference_hours": 23,
+      "v1": 66.986,
+      "v1_hours": 24,
+      "v2": 47.367,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-01",
+      "reference": 36.1,
+      "reference_hours": 24,
+      "v1": 49.598,
+      "v1_hours": 24,
+      "v2": 35.367,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-02",
+      "reference": 30.796,
+      "reference_hours": 24,
+      "v1": 43.828,
+      "v1_hours": 24,
+      "v2": 30.418,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-03",
+      "reference": 31.838,
+      "reference_hours": 24,
+      "v1": 45.042,
+      "v1_hours": 24,
+      "v2": 31.87,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-04",
+      "reference": 38.496,
+      "reference_hours": 24,
+      "v1": 50.802,
+      "v1_hours": 24,
+      "v2": 39.041,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-05",
+      "reference": 50.235,
+      "reference_hours": 23,
+      "v1": 63.855,
+      "v1_hours": 24,
+      "v2": 48.58,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-06",
+      "reference": 49.5,
+      "reference_hours": 24,
+      "v1": 66.93,
+      "v1_hours": 24,
+      "v2": 49.509,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-07",
+      "reference": 40.508,
+      "reference_hours": 24,
+      "v1": 57.572,
+      "v1_hours": 24,
+      "v2": 40.996,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-08",
+      "reference": 40.367,
+      "reference_hours": 24,
+      "v1": 58.04,
+      "v1_hours": 24,
+      "v2": 40.337,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-09",
+      "reference": 43.346,
+      "reference_hours": 24,
+      "v1": 61.709,
+      "v1_hours": 24,
+      "v2": 43.696,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-10",
+      "reference": 39.929,
+      "reference_hours": 24,
+      "v1": 61.315,
+      "v1_hours": 24,
+      "v2": 42.298,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-11",
+      "reference": 38.221,
+      "reference_hours": 24,
+      "v1": 51.357,
+      "v1_hours": 24,
+      "v2": 38.017,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-12",
+      "reference": 34.171,
+      "reference_hours": 24,
+      "v1": 52.454,
+      "v1_hours": 24,
+      "v2": 35.275,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-13",
+      "reference": 41.983,
+      "reference_hours": 23,
+      "v1": 52.423,
+      "v1_hours": 24,
+      "v2": 38.96,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-14",
+      "reference": 42.358,
+      "reference_hours": 24,
+      "v1": 63.266,
+      "v1_hours": 24,
+      "v2": 43.275,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-15",
+      "reference": 37.587,
+      "reference_hours": 24,
+      "v1": 55.107,
+      "v1_hours": 24,
+      "v2": 38.934,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-16",
+      "reference": 58.842,
+      "reference_hours": 24,
+      "v1": 79.869,
+      "v1_hours": 24,
+      "v2": 58.126,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-17",
+      "reference": 66.35,
+      "reference_hours": 24,
+      "v1": 90.567,
+      "v1_hours": 24,
+      "v2": 67.437,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-18",
+      "reference": 32.971,
+      "reference_hours": 24,
+      "v1": 51.505,
+      "v1_hours": 24,
+      "v2": 35.216,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-19",
+      "reference": 32.017,
+      "reference_hours": 24,
+      "v1": 45.481,
+      "v1_hours": 24,
+      "v2": 31.614,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-20",
+      "reference": 41.517,
+      "reference_hours": 24,
+      "v1": 54.786,
+      "v1_hours": 24,
+      "v2": 40.467,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-21",
+      "reference": 20.425,
+      "reference_hours": 24,
+      "v1": 29.035,
+      "v1_hours": 24,
+      "v2": 19.512,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-22",
+      "reference": 43.254,
+      "reference_hours": 24,
+      "v1": 52.59,
+      "v1_hours": 24,
+      "v2": 40.177,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-23",
+      "reference": 37.667,
+      "reference_hours": 24,
+      "v1": 50.47,
+      "v1_hours": 24,
+      "v2": 36.494,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-24",
+      "reference": 52.462,
+      "reference_hours": 24,
+      "v1": 72.736,
+      "v1_hours": 24,
+      "v2": 52.268,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-25",
+      "reference": 47.546,
+      "reference_hours": 24,
+      "v1": 67.323,
+      "v1_hours": 24,
+      "v2": 48.136,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-26",
+      "reference": 31.867,
+      "reference_hours": 24,
+      "v1": 44.337,
+      "v1_hours": 24,
+      "v2": 30.566,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-27",
+      "reference": 45.3,
+      "reference_hours": 24,
+      "v1": 60.881,
+      "v1_hours": 24,
+      "v2": 44.157,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-28",
+      "reference": 54.7,
+      "reference_hours": 24,
+      "v1": 66.403,
+      "v1_hours": 24,
+      "v2": 51.842,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-29",
+      "reference": 39.25,
+      "reference_hours": 24,
+      "v1": 53.908,
+      "v1_hours": 24,
+      "v2": 38.276,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-08-30",
+      "reference": 42.06,
+      "reference_hours": 15,
+      "v1": 46.14,
+      "v1_hours": 20,
+      "v2": 33.972,
+      "v2_hours": 20
+    },
+    {
+      "date": "2020-08-31",
+      "reference": 24.183,
+      "reference_hours": 24,
+      "v1": 38.613,
+      "v1_hours": 24,
+      "v2": 24.298,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-01",
+      "reference": 39.454,
+      "reference_hours": 24,
+      "v1": 51.249,
+      "v1_hours": 24,
+      "v2": 37.186,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-02",
+      "reference": 37.363,
+      "reference_hours": 24,
+      "v1": 46.465,
+      "v1_hours": 24,
+      "v2": 34.696,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-03",
+      "reference": 42.942,
+      "reference_hours": 24,
+      "v1": 56.19,
+      "v1_hours": 24,
+      "v2": 41.226,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-04",
+      "reference": 44.187,
+      "reference_hours": 23,
+      "v1": 60.295,
+      "v1_hours": 24,
+      "v2": 44.201,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-05",
+      "reference": 38.204,
+      "reference_hours": 23,
+      "v1": 52.028,
+      "v1_hours": 24,
+      "v2": 37.866,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-06",
+      "reference": 31.262,
+      "reference_hours": 24,
+      "v1": 50.825,
+      "v1_hours": 24,
+      "v2": 32.626,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-07",
+      "reference": 38.629,
+      "reference_hours": 24,
+      "v1": 63.812,
+      "v1_hours": 24,
+      "v2": 41.017,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-08",
+      "reference": 34.594,
+      "reference_hours": 16,
+      "v1": 52.005,
+      "v1_hours": 21,
+      "v2": 35.081,
+      "v2_hours": 21
+    },
+    {
+      "date": "2020-09-09",
+      "reference": 31.506,
+      "reference_hours": 17,
+      "v1": 47.819,
+      "v1_hours": 17,
+      "v2": 33.135,
+      "v2_hours": 17
+    },
+    {
+      "date": "2020-09-10",
+      "reference": 36.471,
+      "reference_hours": 24,
+      "v1": 45.935,
+      "v1_hours": 15,
+      "v2": 29.719,
+      "v2_hours": 15
+    },
+    {
+      "date": "2020-09-11",
+      "reference": 66.98,
+      "reference_hours": 5,
+      "v1": null,
+      "v1_hours": 0,
+      "v2": null,
+      "v2_hours": 0
+    },
+    {
+      "date": "2020-09-21",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 52.465,
+      "v1_hours": 19,
+      "v2": 39.879,
+      "v2_hours": 19
+    },
+    {
+      "date": "2020-09-22",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 35.367,
+      "v1_hours": 24,
+      "v2": 23.436,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-23",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 50.697,
+      "v1_hours": 24,
+      "v2": 33.391,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-24",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 47.18,
+      "v1_hours": 24,
+      "v2": 32.512,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-25",
+      "reference": 43.264,
+      "reference_hours": 14,
+      "v1": 48.261,
+      "v1_hours": 24,
+      "v2": 32.337,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-26",
+      "reference": 27.458,
+      "reference_hours": 24,
+      "v1": 40.66,
+      "v1_hours": 24,
+      "v2": 26.618,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-27",
+      "reference": 30.812,
+      "reference_hours": 24,
+      "v1": 41.708,
+      "v1_hours": 24,
+      "v2": 29.35,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-28",
+      "reference": 26.204,
+      "reference_hours": 24,
+      "v1": 36.38,
+      "v1_hours": 24,
+      "v2": 25.216,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-29",
+      "reference": 29.121,
+      "reference_hours": 24,
+      "v1": 38.057,
+      "v1_hours": 24,
+      "v2": 27.002,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-09-30",
+      "reference": 41.392,
+      "reference_hours": 24,
+      "v1": 53.694,
+      "v1_hours": 24,
+      "v2": 40.656,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-01",
+      "reference": 28.658,
+      "reference_hours": 24,
+      "v1": 39.283,
+      "v1_hours": 24,
+      "v2": 27.135,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-02",
+      "reference": 36.587,
+      "reference_hours": 24,
+      "v1": 46.408,
+      "v1_hours": 24,
+      "v2": 35.422,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-03",
+      "reference": 29.058,
+      "reference_hours": 24,
+      "v1": 42.923,
+      "v1_hours": 24,
+      "v2": 28.87,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-04",
+      "reference": 19.0,
+      "reference_hours": 24,
+      "v1": 30.001,
+      "v1_hours": 24,
+      "v2": 19.662,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-05",
+      "reference": 21.929,
+      "reference_hours": 24,
+      "v1": 31.66,
+      "v1_hours": 24,
+      "v2": 20.379,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-06",
+      "reference": 35.842,
+      "reference_hours": 24,
+      "v1": 49.36,
+      "v1_hours": 24,
+      "v2": 34.967,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-07",
+      "reference": 44.843,
+      "reference_hours": 23,
+      "v1": 53.286,
+      "v1_hours": 24,
+      "v2": 40.17,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-08",
+      "reference": 30.033,
+      "reference_hours": 24,
+      "v1": 41.324,
+      "v1_hours": 24,
+      "v2": 28.698,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-09",
+      "reference": 27.854,
+      "reference_hours": 24,
+      "v1": 38.344,
+      "v1_hours": 24,
+      "v2": 26.748,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-10",
+      "reference": 22.146,
+      "reference_hours": 24,
+      "v1": 32.085,
+      "v1_hours": 24,
+      "v2": 21.633,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-11",
+      "reference": 34.892,
+      "reference_hours": 24,
+      "v1": 47.633,
+      "v1_hours": 24,
+      "v2": 34.033,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-12",
+      "reference": 24.783,
+      "reference_hours": 24,
+      "v1": 37.136,
+      "v1_hours": 24,
+      "v2": 23.556,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-13",
+      "reference": 29.188,
+      "reference_hours": 24,
+      "v1": 42.028,
+      "v1_hours": 24,
+      "v2": 28.324,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-14",
+      "reference": 31.537,
+      "reference_hours": 24,
+      "v1": 43.075,
+      "v1_hours": 24,
+      "v2": 29.093,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-15",
+      "reference": 32.954,
+      "reference_hours": 24,
+      "v1": 47.945,
+      "v1_hours": 24,
+      "v2": 33.301,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-16",
+      "reference": 37.217,
+      "reference_hours": 24,
+      "v1": 52.488,
+      "v1_hours": 24,
+      "v2": 36.172,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-17",
+      "reference": 41.683,
+      "reference_hours": 24,
+      "v1": 58.341,
+      "v1_hours": 24,
+      "v2": 40.432,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-18",
+      "reference": 25.417,
+      "reference_hours": 24,
+      "v1": 39.809,
+      "v1_hours": 24,
+      "v2": 25.927,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-19",
+      "reference": 38.817,
+      "reference_hours": 24,
+      "v1": 52.877,
+      "v1_hours": 24,
+      "v2": 37.765,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-20",
+      "reference": 15.652,
+      "reference_hours": 23,
+      "v1": 23.494,
+      "v1_hours": 24,
+      "v2": 16.28,
+      "v2_hours": 21
+    },
+    {
+      "date": "2020-10-21",
+      "reference": 36.357,
+      "reference_hours": 7,
+      "v1": 41.141,
+      "v1_hours": 24,
+      "v2": 28.5,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-22",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 46.625,
+      "v1_hours": 24,
+      "v2": 32.506,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-23",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 55.94,
+      "v1_hours": 24,
+      "v2": 38.608,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-24",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 66.858,
+      "v1_hours": 24,
+      "v2": 48.151,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-25",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 35.407,
+      "v1_hours": 24,
+      "v2": 25.157,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-10-26",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 36.255,
+      "v1_hours": 19,
+      "v2": 23.35,
+      "v2_hours": 19
+    },
+    {
+      "date": "2020-10-27",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 50.077,
+      "v1_hours": 11,
+      "v2": 35.712,
+      "v2_hours": 11
+    },
+    {
+      "date": "2020-10-28",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 52.332,
+      "v1_hours": 23,
+      "v2": 37.854,
+      "v2_hours": 23
+    },
+    {
+      "date": "2020-10-29",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 51.92,
+      "v1_hours": 24,
+      "v2": 39.739,
+      "v2_hours": 22
+    },
+    {
+      "date": "2020-10-30",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 29.489,
+      "v1_hours": 24,
+      "v2": 20.715,
+      "v2_hours": 22
+    },
+    {
+      "date": "2020-10-31",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 29.777,
+      "v1_hours": 24,
+      "v2": 19.37,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-01",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 31.762,
+      "v1_hours": 24,
+      "v2": 23.265,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-02",
+      "reference": 26.171,
+      "reference_hours": 14,
+      "v1": 32.954,
+      "v1_hours": 24,
+      "v2": 24.336,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-03",
+      "reference": 23.587,
+      "reference_hours": 23,
+      "v1": 29.901,
+      "v1_hours": 24,
+      "v2": 22.634,
+      "v2_hours": 22
+    },
+    {
+      "date": "2020-11-04",
+      "reference": 31.283,
+      "reference_hours": 24,
+      "v1": 41.017,
+      "v1_hours": 24,
+      "v2": 30.822,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-05",
+      "reference": 37.079,
+      "reference_hours": 24,
+      "v1": 48.909,
+      "v1_hours": 24,
+      "v2": 36.139,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-06",
+      "reference": 27.058,
+      "reference_hours": 24,
+      "v1": 34.553,
+      "v1_hours": 24,
+      "v2": 25.856,
+      "v2_hours": 23
+    },
+    {
+      "date": "2020-11-07",
+      "reference": 23.912,
+      "reference_hours": 24,
+      "v1": 35.592,
+      "v1_hours": 24,
+      "v2": 24.087,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-08",
+      "reference": 16.567,
+      "reference_hours": 24,
+      "v1": 23.379,
+      "v1_hours": 24,
+      "v2": 16.782,
+      "v2_hours": 22
+    },
+    {
+      "date": "2020-11-09",
+      "reference": 10.211,
+      "reference_hours": 19,
+      "v1": 30.465,
+      "v1_hours": 24,
+      "v2": 18.38,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-10",
+      "reference": 2.433,
+      "reference_hours": 9,
+      "v1": 31.684,
+      "v1_hours": 24,
+      "v2": 17.112,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-11",
+      "reference": 2.394,
+      "reference_hours": 16,
+      "v1": 30.389,
+      "v1_hours": 24,
+      "v2": 14.506,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-12",
+      "reference": 1.97,
+      "reference_hours": 10,
+      "v1": 41.879,
+      "v1_hours": 24,
+      "v2": 24.36,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-13",
+      "reference": 3.444,
+      "reference_hours": 9,
+      "v1": 45.309,
+      "v1_hours": 24,
+      "v2": 25.38,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-14",
+      "reference": 2.275,
+      "reference_hours": 4,
+      "v1": 30.18,
+      "v1_hours": 24,
+      "v2": 17.758,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-15",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 47.775,
+      "v1_hours": 24,
+      "v2": 32.923,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-16",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 25.383,
+      "v1_hours": 24,
+      "v2": 16.447,
+      "v2_hours": 22
+    },
+    {
+      "date": "2020-11-17",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 49.041,
+      "v1_hours": 24,
+      "v2": 35.179,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-18",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 44.875,
+      "v1_hours": 24,
+      "v2": 31.392,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-19",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 36.324,
+      "v1_hours": 24,
+      "v2": 24.761,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-20",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 55.015,
+      "v1_hours": 24,
+      "v2": 39.25,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-21",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 72.383,
+      "v1_hours": 24,
+      "v2": 52.146,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-22",
+      "reference": null,
+      "reference_hours": 0,
+      "v1": 40.792,
+      "v1_hours": 24,
+      "v2": 26.554,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-23",
+      "reference": 32.748,
+      "reference_hours": 23,
+      "v1": 43.193,
+      "v1_hours": 24,
+      "v2": 31.579,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-24",
+      "reference": 33.975,
+      "reference_hours": 24,
+      "v1": 46.602,
+      "v1_hours": 24,
+      "v2": 32.642,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-25",
+      "reference": 28.496,
+      "reference_hours": 23,
+      "v1": 38.735,
+      "v1_hours": 24,
+      "v2": 26.438,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-26",
+      "reference": 47.208,
+      "reference_hours": 24,
+      "v1": 64.903,
+      "v1_hours": 24,
+      "v2": 45.477,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-27",
+      "reference": 38.442,
+      "reference_hours": 24,
+      "v1": 49.398,
+      "v1_hours": 24,
+      "v2": 35.503,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-11-28",
+      "reference": 23.278,
+      "reference_hours": 23,
+      "v1": 31.525,
+      "v1_hours": 24,
+      "v2": 22.434,
+      "v2_hours": 23
+    },
+    {
+      "date": "2020-11-29",
+      "reference": 22.033,
+      "reference_hours": 24,
+      "v1": 31.178,
+      "v1_hours": 24,
+      "v2": 22.877,
+      "v2_hours": 21
+    },
+    {
+      "date": "2020-11-30",
+      "reference": 33.558,
+      "reference_hours": 24,
+      "v1": 44.71,
+      "v1_hours": 24,
+      "v2": 32.845,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-01",
+      "reference": 47.904,
+      "reference_hours": 24,
+      "v1": 58.72,
+      "v1_hours": 24,
+      "v2": 44.264,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-02",
+      "reference": 43.6,
+      "reference_hours": 24,
+      "v1": 59.454,
+      "v1_hours": 24,
+      "v2": 43.26,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-03",
+      "reference": 39.012,
+      "reference_hours": 24,
+      "v1": 54.94,
+      "v1_hours": 24,
+      "v2": 39.539,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-04",
+      "reference": 37.983,
+      "reference_hours": 24,
+      "v1": 50.964,
+      "v1_hours": 24,
+      "v2": 35.495,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-05",
+      "reference": 37.622,
+      "reference_hours": 23,
+      "v1": 53.084,
+      "v1_hours": 24,
+      "v2": 36.962,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-06",
+      "reference": 48.479,
+      "reference_hours": 24,
+      "v1": 65.607,
+      "v1_hours": 24,
+      "v2": 47.549,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-07",
+      "reference": 33.825,
+      "reference_hours": 24,
+      "v1": 48.295,
+      "v1_hours": 24,
+      "v2": 32.997,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-08",
+      "reference": 19.552,
+      "reference_hours": 23,
+      "v1": 24.837,
+      "v1_hours": 24,
+      "v2": 17.749,
+      "v2_hours": 23
+    },
+    {
+      "date": "2020-12-09",
+      "reference": 36.304,
+      "reference_hours": 24,
+      "v1": 49.945,
+      "v1_hours": 24,
+      "v2": 35.353,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-10",
+      "reference": 46.613,
+      "reference_hours": 24,
+      "v1": 63.369,
+      "v1_hours": 24,
+      "v2": 46.409,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-11",
+      "reference": 36.367,
+      "reference_hours": 24,
+      "v1": 47.331,
+      "v1_hours": 24,
+      "v2": 34.943,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-12",
+      "reference": 28.117,
+      "reference_hours": 23,
+      "v1": 37.471,
+      "v1_hours": 24,
+      "v2": 26.071,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-13",
+      "reference": 31.683,
+      "reference_hours": 24,
+      "v1": 44.075,
+      "v1_hours": 24,
+      "v2": 31.34,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-14",
+      "reference": 34.587,
+      "reference_hours": 24,
+      "v1": 49.683,
+      "v1_hours": 24,
+      "v2": 34.855,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-15",
+      "reference": 33.917,
+      "reference_hours": 24,
+      "v1": 43.238,
+      "v1_hours": 24,
+      "v2": 32.594,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-16",
+      "reference": 43.208,
+      "reference_hours": 24,
+      "v1": 53.528,
+      "v1_hours": 24,
+      "v2": 42.367,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-17",
+      "reference": 47.008,
+      "reference_hours": 24,
+      "v1": 58.089,
+      "v1_hours": 24,
+      "v2": 45.663,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-18",
+      "reference": 50.529,
+      "reference_hours": 24,
+      "v1": 62.727,
+      "v1_hours": 24,
+      "v2": 47.237,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-19",
+      "reference": 37.579,
+      "reference_hours": 24,
+      "v1": 49.962,
+      "v1_hours": 24,
+      "v2": 35.437,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-20",
+      "reference": 30.371,
+      "reference_hours": 24,
+      "v1": 45.003,
+      "v1_hours": 24,
+      "v2": 30.966,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-21",
+      "reference": 34.242,
+      "reference_hours": 24,
+      "v1": 47.06,
+      "v1_hours": 24,
+      "v2": 33.06,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-22",
+      "reference": 25.925,
+      "reference_hours": 24,
+      "v1": 35.949,
+      "v1_hours": 24,
+      "v2": 24.012,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-23",
+      "reference": 27.979,
+      "reference_hours": 24,
+      "v1": 38.273,
+      "v1_hours": 24,
+      "v2": 26.065,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-24",
+      "reference": 37.233,
+      "reference_hours": 24,
+      "v1": 52.921,
+      "v1_hours": 24,
+      "v2": 36.881,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-25",
+      "reference": 28.55,
+      "reference_hours": 24,
+      "v1": 41.92,
+      "v1_hours": 24,
+      "v2": 28.275,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-26",
+      "reference": 22.375,
+      "reference_hours": 24,
+      "v1": 35.426,
+      "v1_hours": 24,
+      "v2": 23.149,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-27",
+      "reference": 18.912,
+      "reference_hours": 24,
+      "v1": 31.94,
+      "v1_hours": 24,
+      "v2": 20.575,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-28",
+      "reference": 32.3,
+      "reference_hours": 9,
+      "v1": 30.331,
+      "v1_hours": 15,
+      "v2": 21.007,
+      "v2_hours": 15
+    },
+    {
+      "date": "2020-12-29",
+      "reference": 29.778,
+      "reference_hours": 18,
+      "v1": 38.327,
+      "v1_hours": 18,
+      "v2": 28.739,
+      "v2_hours": 18
+    },
+    {
+      "date": "2020-12-30",
+      "reference": 47.65,
+      "reference_hours": 24,
+      "v1": 58.287,
+      "v1_hours": 24,
+      "v2": 45.652,
+      "v2_hours": 24
+    },
+    {
+      "date": "2020-12-31",
+      "reference": 49.115,
+      "reference_hours": 20,
+      "v1": 69.115,
+      "v1_hours": 12,
+      "v2": 45.152,
+      "v2_hours": 23
+    }
+  ],
+  "dataset": {
+    "attribution": "Richard Sserunjogi and contributors; Makerere University; AirQo",
+    "files": {
+      "1": {
+        "low_cost": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/3702178a-e9d1-4340-9d64-399de2a9335f/file_downloaded",
+          "file_id": "3702178a-e9d1-4340-9d64-399de2a9335f",
+          "filename": "low_cost_hourly_airquality_data.csv",
+          "sha256": "4c867d4f2401f85b728913864e556a90c00e8f7bba5c16212749230c68279d75",
+          "size": 32012127
+        },
+        "reference": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/8943a245-4115-4fd5-bcec-13523d91cbf1/file_downloaded",
+          "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+          "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+          "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+          "size": 167506
+        }
+      },
+      "2": {
+        "low_cost": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/cdb6582f-204e-4de2-a2c3-b2aacfadcf15/file_downloaded",
+          "file_id": "cdb6582f-204e-4de2-a2c3-b2aacfadcf15",
+          "filename": "lowcost_hourly_airquality_data.csv",
+          "sha256": "0d0625c09141c71a31c46b8d01034a9404552b1780837a8bb6d512b7958f00ea",
+          "size": 28646916
+        },
+        "reference": {
+          "download_url": "https://data.mendeley.com/public-files/datasets/r3hgnrb73w/files/8943a245-4115-4fd5-bcec-13523d91cbf1/file_downloaded",
+          "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+          "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+          "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+          "size": 167506
+        }
+      }
+    },
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "mendeley_id": "r3hgnrb73w",
+    "metadata_descriptions": {
+      "1": "A dataset of air quality observations collected from 70 spatially distributed monitoring stations across Uganda. The dataset includes hourly PM2.5 and PM10 data collected from low cost air quality monitoring devices and one reference grade monitoring device over a period ranging from 2019 to 2020.\nIt contains the timestamp in UTC , PM2.5 concentrations , PM10 concentrations , site_id which uniquely identifies a monitoring site and the site coordinates(latitude, longitude) in  two files low_cost_hourly_airquality_data.csv and reference_grade_monitor_hourly_airquality_data.csv which have \nThe reference grade monitor that was used to collect this data is a Met One Beta Attenuation Monitor Model\n1022 configured to measure and record hourly PM2.5 concentration. On the other hand, the low-cost monitors use laser scattering technique and utilise dual Plantower Sensors (PMS 5003). ",
+      "2": "A dataset of air quality observations collected from 68 spatially distributed monitoring stations across Uganda. The dataset includes calibrated hourly PM2.5 and PM10 data collected from low cost air quality monitoring devices and one reference grade monitoring device over a period ranging from 2019 to 2020.\nIt contains the timestamp in UTC , PM2.5 concentrations , PM10 concentrations , site_id which uniquely identifies a monitoring site and the site coordinates(latitude, longitude) in  two files i.e., low_cost_hourly_airquality_data.csv and reference_grade_monitor_hourly_airquality_data.csv. \nThe mean PM2.5 and PM10 concentrations from the low-cost monitors dataset are 37.39\u00b5g/m3 and 49.61 \u00b5g/m3 respectively. \nThe reference grade monitor that was used to collect this data is a Met One Beta Attenuation Monitor Model\n1022 configured to measure and record hourly PM2.5 concentration. On the other hand, the low-cost monitors use laser scattering technique and utilise dual Plantower Sensors (PMS 5003). "
+    },
+    "timestamp_timezone": "UTC",
+    "title": "Seeing the air in detail: hyperlocal air quality dataset collected from spatially distributed AirQo network",
+    "version_dois": {
+      "1": "10.17632/r3hgnrb73w.1",
+      "2": "10.17632/r3hgnrb73w.2"
+    },
+    "version_publish_dates": {
+      "1": "2022-05-17T16:43:06.36Z",
+      "2": "2022-07-18T10:28:25.356Z"
+    }
+  },
+  "generated_at": "2026-12-29T19:53:17.237429Z",
+  "hourly_window": {
+    "end": "2020-08-28T00:00:00Z",
+    "points": [
+      {
+        "reference": 136.1,
+        "timestamp": "2020-08-14T00:00:00Z",
+        "v1": 192.51,
+        "v2": 140.76
+      },
+      {
+        "reference": 51.6,
+        "timestamp": "2020-08-14T01:00:00Z",
+        "v1": 91.8,
+        "v2": 58.53
+      },
+      {
+        "reference": 31.4,
+        "timestamp": "2020-08-14T02:00:00Z",
+        "v1": 51.51,
+        "v2": 31.27
+      },
+      {
+        "reference": 41.2,
+        "timestamp": "2020-08-14T03:00:00Z",
+        "v1": 56.35,
+        "v2": 37.7
+      },
+      {
+        "reference": 53.5,
+        "timestamp": "2020-08-14T04:00:00Z",
+        "v1": 73.4,
+        "v2": 50.47
+      },
+      {
+        "reference": 72.0,
+        "timestamp": "2020-08-14T05:00:00Z",
+        "v1": 102.64,
+        "v2": 71.51
+      },
+      {
+        "reference": 46.9,
+        "timestamp": "2020-08-14T06:00:00Z",
+        "v1": 51.44,
+        "v2": 38.8
+      },
+      {
+        "reference": 22.0,
+        "timestamp": "2020-08-14T07:00:00Z",
+        "v1": 35.76,
+        "v2": 22.42
+      },
+      {
+        "reference": 19.2,
+        "timestamp": "2020-08-14T08:00:00Z",
+        "v1": 33.88,
+        "v2": 19.22
+      },
+      {
+        "reference": 19.3,
+        "timestamp": "2020-08-14T09:00:00Z",
+        "v1": 33.35,
+        "v2": 20.22
+      },
+      {
+        "reference": 22.6,
+        "timestamp": "2020-08-14T10:00:00Z",
+        "v1": 31.99,
+        "v2": 20.36
+      },
+      {
+        "reference": 31.1,
+        "timestamp": "2020-08-14T11:00:00Z",
+        "v1": 39.28,
+        "v2": 31.62
+      },
+      {
+        "reference": 26.0,
+        "timestamp": "2020-08-14T12:00:00Z",
+        "v1": 37.16,
+        "v2": 25.47
+      },
+      {
+        "reference": 25.1,
+        "timestamp": "2020-08-14T13:00:00Z",
+        "v1": 38.67,
+        "v2": 26.44
+      },
+      {
+        "reference": 20.5,
+        "timestamp": "2020-08-14T14:00:00Z",
+        "v1": 44.24,
+        "v2": 26.12
+      },
+      {
+        "reference": 30.3,
+        "timestamp": "2020-08-14T15:00:00Z",
+        "v1": 55.01,
+        "v2": 37.98
+      },
+      {
+        "reference": 41.2,
+        "timestamp": "2020-08-14T16:00:00Z",
+        "v1": 68.04,
+        "v2": 45.67
+      },
+      {
+        "reference": 48.9,
+        "timestamp": "2020-08-14T17:00:00Z",
+        "v1": 73.39,
+        "v2": 50.46
+      },
+      {
+        "reference": 52.5,
+        "timestamp": "2020-08-14T18:00:00Z",
+        "v1": 76.66,
+        "v2": 54.28
+      },
+      {
+        "reference": 41.5,
+        "timestamp": "2020-08-14T19:00:00Z",
+        "v1": 79.38,
+        "v2": 49.66
+      },
+      {
+        "reference": 38.5,
+        "timestamp": "2020-08-14T20:00:00Z",
+        "v1": 58.8,
+        "v2": 39.72
+      },
+      {
+        "reference": 47.4,
+        "timestamp": "2020-08-14T21:00:00Z",
+        "v1": 64.53,
+        "v2": 47.06
+      },
+      {
+        "reference": 42.1,
+        "timestamp": "2020-08-14T22:00:00Z",
+        "v1": 60.93,
+        "v2": 41.97
+      },
+      {
+        "reference": 55.7,
+        "timestamp": "2020-08-14T23:00:00Z",
+        "v1": 67.66,
+        "v2": 50.9
+      },
+      {
+        "reference": 31.3,
+        "timestamp": "2020-08-15T00:00:00Z",
+        "v1": 66.31,
+        "v2": 36.71
+      },
+      {
+        "reference": 29.4,
+        "timestamp": "2020-08-15T01:00:00Z",
+        "v1": 56.43,
+        "v2": 33.08
+      },
+      {
+        "reference": 29.9,
+        "timestamp": "2020-08-15T02:00:00Z",
+        "v1": 51.24,
+        "v2": 30.0
+      },
+      {
+        "reference": 35.4,
+        "timestamp": "2020-08-15T03:00:00Z",
+        "v1": 55.84,
+        "v2": 35.78
+      },
+      {
+        "reference": 62.2,
+        "timestamp": "2020-08-15T04:00:00Z",
+        "v1": 72.74,
+        "v2": 52.61
+      },
+      {
+        "reference": 40.3,
+        "timestamp": "2020-08-15T05:00:00Z",
+        "v1": 61.53,
+        "v2": 40.1
+      },
+      {
+        "reference": 37.2,
+        "timestamp": "2020-08-15T06:00:00Z",
+        "v1": 54.21,
+        "v2": 36.69
+      },
+      {
+        "reference": 38.1,
+        "timestamp": "2020-08-15T07:00:00Z",
+        "v1": 49.22,
+        "v2": 37.62
+      },
+      {
+        "reference": 29.6,
+        "timestamp": "2020-08-15T08:00:00Z",
+        "v1": 43.04,
+        "v2": 30.74
+      },
+      {
+        "reference": 16.7,
+        "timestamp": "2020-08-15T09:00:00Z",
+        "v1": 31.95,
+        "v2": 19.68
+      },
+      {
+        "reference": 15.6,
+        "timestamp": "2020-08-15T10:00:00Z",
+        "v1": 20.83,
+        "v2": 15.09
+      },
+      {
+        "reference": 12.4,
+        "timestamp": "2020-08-15T11:00:00Z",
+        "v1": 19.51,
+        "v2": 13.52
+      },
+      {
+        "reference": 32.8,
+        "timestamp": "2020-08-15T12:00:00Z",
+        "v1": 32.13,
+        "v2": 24.15
+      },
+      {
+        "reference": 26.9,
+        "timestamp": "2020-08-15T13:00:00Z",
+        "v1": 36.03,
+        "v2": 23.93
+      },
+      {
+        "reference": 35.2,
+        "timestamp": "2020-08-15T14:00:00Z",
+        "v1": 41.75,
+        "v2": 31.49
+      },
+      {
+        "reference": 31.5,
+        "timestamp": "2020-08-15T15:00:00Z",
+        "v1": 43.81,
+        "v2": 31.79
+      },
+      {
+        "reference": 33.7,
+        "timestamp": "2020-08-15T16:00:00Z",
+        "v1": 46.05,
+        "v2": 35.6
+      },
+      {
+        "reference": 33.1,
+        "timestamp": "2020-08-15T17:00:00Z",
+        "v1": 48.04,
+        "v2": 35.3
+      },
+      {
+        "reference": 27.5,
+        "timestamp": "2020-08-15T18:00:00Z",
+        "v1": 49.0,
+        "v2": 36.13
+      },
+      {
+        "reference": 37.8,
+        "timestamp": "2020-08-15T19:00:00Z",
+        "v1": 54.11,
+        "v2": 42.25
+      },
+      {
+        "reference": 56.4,
+        "timestamp": "2020-08-15T20:00:00Z",
+        "v1": 79.68,
+        "v2": 59.48
+      },
+      {
+        "reference": 72.3,
+        "timestamp": "2020-08-15T21:00:00Z",
+        "v1": 106.98,
+        "v2": 83.65
+      },
+      {
+        "reference": 68.5,
+        "timestamp": "2020-08-15T22:00:00Z",
+        "v1": 97.44,
+        "v2": 74.07
+      },
+      {
+        "reference": 68.3,
+        "timestamp": "2020-08-15T23:00:00Z",
+        "v1": 104.7,
+        "v2": 74.95
+      },
+      {
+        "reference": 55.0,
+        "timestamp": "2020-08-16T00:00:00Z",
+        "v1": 81.78,
+        "v2": 51.99
+      },
+      {
+        "reference": 58.8,
+        "timestamp": "2020-08-16T01:00:00Z",
+        "v1": 86.25,
+        "v2": 57.79
+      },
+      {
+        "reference": 59.0,
+        "timestamp": "2020-08-16T02:00:00Z",
+        "v1": 83.43,
+        "v2": 55.52
+      },
+      {
+        "reference": 47.1,
+        "timestamp": "2020-08-16T03:00:00Z",
+        "v1": 70.44,
+        "v2": 47.73
+      },
+      {
+        "reference": 51.6,
+        "timestamp": "2020-08-16T04:00:00Z",
+        "v1": 76.93,
+        "v2": 50.97
+      },
+      {
+        "reference": 75.2,
+        "timestamp": "2020-08-16T05:00:00Z",
+        "v1": 98.0,
+        "v2": 70.25
+      },
+      {
+        "reference": 59.6,
+        "timestamp": "2020-08-16T06:00:00Z",
+        "v1": 82.26,
+        "v2": 58.28
+      },
+      {
+        "reference": 30.3,
+        "timestamp": "2020-08-16T07:00:00Z",
+        "v1": 50.51,
+        "v2": 35.39
+      },
+      {
+        "reference": 28.0,
+        "timestamp": "2020-08-16T08:00:00Z",
+        "v1": 40.07,
+        "v2": 29.55
+      },
+      {
+        "reference": 32.6,
+        "timestamp": "2020-08-16T09:00:00Z",
+        "v1": 41.81,
+        "v2": 30.98
+      },
+      {
+        "reference": 38.8,
+        "timestamp": "2020-08-16T10:00:00Z",
+        "v1": 49.96,
+        "v2": 40.77
+      },
+      {
+        "reference": 23.8,
+        "timestamp": "2020-08-16T11:00:00Z",
+        "v1": 38.64,
+        "v2": 24.31
+      },
+      {
+        "reference": 20.4,
+        "timestamp": "2020-08-16T12:00:00Z",
+        "v1": 32.32,
+        "v2": 21.49
+      },
+      {
+        "reference": 43.2,
+        "timestamp": "2020-08-16T13:00:00Z",
+        "v1": 53.89,
+        "v2": 44.25
+      },
+      {
+        "reference": 59.5,
+        "timestamp": "2020-08-16T14:00:00Z",
+        "v1": 69.3,
+        "v2": 60.48
+      },
+      {
+        "reference": 69.2,
+        "timestamp": "2020-08-16T15:00:00Z",
+        "v1": 71.55,
+        "v2": 62.22
+      },
+      {
+        "reference": 80.5,
+        "timestamp": "2020-08-16T16:00:00Z",
+        "v1": 96.06,
+        "v2": 79.17
+      },
+      {
+        "reference": 96.2,
+        "timestamp": "2020-08-16T17:00:00Z",
+        "v1": 113.92,
+        "v2": 88.27
+      },
+      {
+        "reference": 124.1,
+        "timestamp": "2020-08-16T18:00:00Z",
+        "v1": 139.87,
+        "v2": 117.82
+      },
+      {
+        "reference": 85.0,
+        "timestamp": "2020-08-16T19:00:00Z",
+        "v1": 121.08,
+        "v2": 82.24
+      },
+      {
+        "reference": 51.5,
+        "timestamp": "2020-08-16T20:00:00Z",
+        "v1": 80.32,
+        "v2": 53.16
+      },
+      {
+        "reference": 64.9,
+        "timestamp": "2020-08-16T21:00:00Z",
+        "v1": 103.12,
+        "v2": 63.26
+      },
+      {
+        "reference": 107.5,
+        "timestamp": "2020-08-16T22:00:00Z",
+        "v1": 155.06,
+        "v2": 115.39
+      },
+      {
+        "reference": 50.4,
+        "timestamp": "2020-08-16T23:00:00Z",
+        "v1": 80.29,
+        "v2": 53.74
+      },
+      {
+        "reference": 87.7,
+        "timestamp": "2020-08-17T00:00:00Z",
+        "v1": 128.71,
+        "v2": 86.89
+      },
+      {
+        "reference": 81.1,
+        "timestamp": "2020-08-17T01:00:00Z",
+        "v1": 132.04,
+        "v2": 84.06
+      },
+      {
+        "reference": 89.8,
+        "timestamp": "2020-08-17T02:00:00Z",
+        "v1": 152.74,
+        "v2": 97.59
+      },
+      {
+        "reference": 45.2,
+        "timestamp": "2020-08-17T03:00:00Z",
+        "v1": 82.94,
+        "v2": 47.58
+      },
+      {
+        "reference": 57.8,
+        "timestamp": "2020-08-17T04:00:00Z",
+        "v1": 88.43,
+        "v2": 55.35
+      },
+      {
+        "reference": 56.0,
+        "timestamp": "2020-08-17T05:00:00Z",
+        "v1": 78.09,
+        "v2": 51.1
+      },
+      {
+        "reference": 53.1,
+        "timestamp": "2020-08-17T06:00:00Z",
+        "v1": 61.58,
+        "v2": 49.47
+      },
+      {
+        "reference": 41.1,
+        "timestamp": "2020-08-17T07:00:00Z",
+        "v1": 54.52,
+        "v2": 38.9
+      },
+      {
+        "reference": 40.4,
+        "timestamp": "2020-08-17T08:00:00Z",
+        "v1": 52.86,
+        "v2": 41.6
+      },
+      {
+        "reference": 43.2,
+        "timestamp": "2020-08-17T09:00:00Z",
+        "v1": 50.47,
+        "v2": 42.31
+      },
+      {
+        "reference": 38.5,
+        "timestamp": "2020-08-17T10:00:00Z",
+        "v1": 51.29,
+        "v2": 41.41
+      },
+      {
+        "reference": 37.5,
+        "timestamp": "2020-08-17T11:00:00Z",
+        "v1": 50.25,
+        "v2": 40.27
+      },
+      {
+        "reference": 26.1,
+        "timestamp": "2020-08-17T12:00:00Z",
+        "v1": 45.35,
+        "v2": 30.84
+      },
+      {
+        "reference": 31.3,
+        "timestamp": "2020-08-17T13:00:00Z",
+        "v1": 42.57,
+        "v2": 30.33
+      },
+      {
+        "reference": 34.9,
+        "timestamp": "2020-08-17T14:00:00Z",
+        "v1": 44.25,
+        "v2": 31.19
+      },
+      {
+        "reference": 43.3,
+        "timestamp": "2020-08-17T15:00:00Z",
+        "v1": 51.9,
+        "v2": 43.51
+      },
+      {
+        "reference": 58.8,
+        "timestamp": "2020-08-17T16:00:00Z",
+        "v1": 66.86,
+        "v2": 55.4
+      },
+      {
+        "reference": 92.8,
+        "timestamp": "2020-08-17T17:00:00Z",
+        "v1": 106.33,
+        "v2": 91.69
+      },
+      {
+        "reference": 105.2,
+        "timestamp": "2020-08-17T18:00:00Z",
+        "v1": 132.85,
+        "v2": 108.94
+      },
+      {
+        "reference": 95.0,
+        "timestamp": "2020-08-17T19:00:00Z",
+        "v1": 129.3,
+        "v2": 99.63
+      },
+      {
+        "reference": 148.3,
+        "timestamp": "2020-08-17T20:00:00Z",
+        "v1": 171.47,
+        "v2": 145.02
+      },
+      {
+        "reference": 167.8,
+        "timestamp": "2020-08-17T21:00:00Z",
+        "v1": 220.96,
+        "v2": 166.55
+      },
+      {
+        "reference": 79.0,
+        "timestamp": "2020-08-17T22:00:00Z",
+        "v1": 117.67,
+        "v2": 93.2
+      },
+      {
+        "reference": 38.5,
+        "timestamp": "2020-08-17T23:00:00Z",
+        "v1": 60.18,
+        "v2": 45.66
+      },
+      {
+        "reference": 34.4,
+        "timestamp": "2020-08-18T00:00:00Z",
+        "v1": 54.48,
+        "v2": 35.39
+      },
+      {
+        "reference": 27.0,
+        "timestamp": "2020-08-18T01:00:00Z",
+        "v1": 54.93,
+        "v2": 32.02
+      },
+      {
+        "reference": 26.3,
+        "timestamp": "2020-08-18T02:00:00Z",
+        "v1": 48.6,
+        "v2": 29.01
+      },
+      {
+        "reference": 28.4,
+        "timestamp": "2020-08-18T03:00:00Z",
+        "v1": 51.22,
+        "v2": 29.91
+      },
+      {
+        "reference": 32.8,
+        "timestamp": "2020-08-18T04:00:00Z",
+        "v1": 60.34,
+        "v2": 35.43
+      },
+      {
+        "reference": 27.4,
+        "timestamp": "2020-08-18T05:00:00Z",
+        "v1": 45.74,
+        "v2": 27.86
+      },
+      {
+        "reference": 27.8,
+        "timestamp": "2020-08-18T06:00:00Z",
+        "v1": 41.11,
+        "v2": 24.67
+      },
+      {
+        "reference": 31.4,
+        "timestamp": "2020-08-18T07:00:00Z",
+        "v1": 41.67,
+        "v2": 31.46
+      },
+      {
+        "reference": 28.0,
+        "timestamp": "2020-08-18T08:00:00Z",
+        "v1": 42.27,
+        "v2": 30.64
+      },
+      {
+        "reference": 26.6,
+        "timestamp": "2020-08-18T09:00:00Z",
+        "v1": 41.25,
+        "v2": 27.82
+      },
+      {
+        "reference": 24.0,
+        "timestamp": "2020-08-18T10:00:00Z",
+        "v1": 41.16,
+        "v2": 27.76
+      },
+      {
+        "reference": 25.5,
+        "timestamp": "2020-08-18T11:00:00Z",
+        "v1": 41.34,
+        "v2": 27.22
+      },
+      {
+        "reference": 42.2,
+        "timestamp": "2020-08-18T12:00:00Z",
+        "v1": 45.86,
+        "v2": 36.75
+      },
+      {
+        "reference": 36.6,
+        "timestamp": "2020-08-18T13:00:00Z",
+        "v1": 50.1,
+        "v2": 40.95
+      },
+      {
+        "reference": 29.5,
+        "timestamp": "2020-08-18T14:00:00Z",
+        "v1": 50.24,
+        "v2": 37.07
+      },
+      {
+        "reference": 49.5,
+        "timestamp": "2020-08-18T15:00:00Z",
+        "v1": 57.89,
+        "v2": 46.26
+      },
+      {
+        "reference": 59.2,
+        "timestamp": "2020-08-18T16:00:00Z",
+        "v1": 77.58,
+        "v2": 59.45
+      },
+      {
+        "reference": 72.5,
+        "timestamp": "2020-08-18T17:00:00Z",
+        "v1": 96.77,
+        "v2": 77.24
+      },
+      {
+        "reference": 60.3,
+        "timestamp": "2020-08-18T18:00:00Z",
+        "v1": 90.52,
+        "v2": 67.54
+      },
+      {
+        "reference": 47.4,
+        "timestamp": "2020-08-18T19:00:00Z",
+        "v1": 62.45,
+        "v2": 44.17
+      },
+      {
+        "reference": 18.1,
+        "timestamp": "2020-08-18T20:00:00Z",
+        "v1": 27.35,
+        "v2": 16.72
+      },
+      {
+        "reference": 5.6,
+        "timestamp": "2020-08-18T21:00:00Z",
+        "v1": 28.68,
+        "v2": 15.88
+      },
+      {
+        "reference": 13.6,
+        "timestamp": "2020-08-18T22:00:00Z",
+        "v1": 41.27,
+        "v2": 21.66
+      },
+      {
+        "reference": 17.2,
+        "timestamp": "2020-08-18T23:00:00Z",
+        "v1": 43.29,
+        "v2": 22.3
+      },
+      {
+        "reference": 15.3,
+        "timestamp": "2020-08-19T00:00:00Z",
+        "v1": 40.8,
+        "v2": 18.72
+      },
+      {
+        "reference": 20.5,
+        "timestamp": "2020-08-19T01:00:00Z",
+        "v1": 42.23,
+        "v2": 21.63
+      },
+      {
+        "reference": 21.1,
+        "timestamp": "2020-08-19T02:00:00Z",
+        "v1": 41.89,
+        "v2": 21.59
+      },
+      {
+        "reference": 30.3,
+        "timestamp": "2020-08-19T03:00:00Z",
+        "v1": 51.96,
+        "v2": 30.25
+      },
+      {
+        "reference": 25.4,
+        "timestamp": "2020-08-19T04:00:00Z",
+        "v1": 46.92,
+        "v2": 26.75
+      },
+      {
+        "reference": 29.9,
+        "timestamp": "2020-08-19T05:00:00Z",
+        "v1": 53.19,
+        "v2": 34.77
+      },
+      {
+        "reference": 29.6,
+        "timestamp": "2020-08-19T06:00:00Z",
+        "v1": 29.4,
+        "v2": 21.72
+      },
+      {
+        "reference": 20.5,
+        "timestamp": "2020-08-19T07:00:00Z",
+        "v1": 35.48,
+        "v2": 21.95
+      },
+      {
+        "reference": 26.2,
+        "timestamp": "2020-08-19T08:00:00Z",
+        "v1": 36.85,
+        "v2": 24.73
+      },
+      {
+        "reference": 34.0,
+        "timestamp": "2020-08-19T09:00:00Z",
+        "v1": 31.64,
+        "v2": 22.11
+      },
+      {
+        "reference": 21.0,
+        "timestamp": "2020-08-19T10:00:00Z",
+        "v1": 32.79,
+        "v2": 21.22
+      },
+      {
+        "reference": 23.7,
+        "timestamp": "2020-08-19T11:00:00Z",
+        "v1": 30.54,
+        "v2": 20.82
+      },
+      {
+        "reference": 17.5,
+        "timestamp": "2020-08-19T12:00:00Z",
+        "v1": 28.82,
+        "v2": 19.08
+      },
+      {
+        "reference": 19.4,
+        "timestamp": "2020-08-19T13:00:00Z",
+        "v1": 27.86,
+        "v2": 16.81
+      },
+      {
+        "reference": 15.4,
+        "timestamp": "2020-08-19T14:00:00Z",
+        "v1": 32.45,
+        "v2": 21.08
+      },
+      {
+        "reference": 26.7,
+        "timestamp": "2020-08-19T15:00:00Z",
+        "v1": 35.43,
+        "v2": 25.02
+      },
+      {
+        "reference": 35.3,
+        "timestamp": "2020-08-19T16:00:00Z",
+        "v1": 47.72,
+        "v2": 38.5
+      },
+      {
+        "reference": 43.6,
+        "timestamp": "2020-08-19T17:00:00Z",
+        "v1": 54.47,
+        "v2": 41.81
+      },
+      {
+        "reference": 36.2,
+        "timestamp": "2020-08-19T18:00:00Z",
+        "v1": 49.04,
+        "v2": 40.46
+      },
+      {
+        "reference": 40.8,
+        "timestamp": "2020-08-19T19:00:00Z",
+        "v1": 49.47,
+        "v2": 35.51
+      },
+      {
+        "reference": 63.1,
+        "timestamp": "2020-08-19T20:00:00Z",
+        "v1": 67.56,
+        "v2": 57.66
+      },
+      {
+        "reference": 62.1,
+        "timestamp": "2020-08-19T21:00:00Z",
+        "v1": 73.72,
+        "v2": 57.02
+      },
+      {
+        "reference": 47.1,
+        "timestamp": "2020-08-19T22:00:00Z",
+        "v1": 62.7,
+        "v2": 48.88
+      },
+      {
+        "reference": 63.7,
+        "timestamp": "2020-08-19T23:00:00Z",
+        "v1": 88.62,
+        "v2": 70.64
+      },
+      {
+        "reference": 44.0,
+        "timestamp": "2020-08-20T00:00:00Z",
+        "v1": 66.38,
+        "v2": 45.49
+      },
+      {
+        "reference": 38.1,
+        "timestamp": "2020-08-20T01:00:00Z",
+        "v1": 62.63,
+        "v2": 40.41
+      },
+      {
+        "reference": 33.8,
+        "timestamp": "2020-08-20T02:00:00Z",
+        "v1": 53.96,
+        "v2": 35.97
+      },
+      {
+        "reference": 38.5,
+        "timestamp": "2020-08-20T03:00:00Z",
+        "v1": 54.84,
+        "v2": 36.65
+      },
+      {
+        "reference": 62.6,
+        "timestamp": "2020-08-20T04:00:00Z",
+        "v1": 60.34,
+        "v2": 49.41
+      },
+      {
+        "reference": 64.8,
+        "timestamp": "2020-08-20T05:00:00Z",
+        "v1": 68.27,
+        "v2": 52.33
+      },
+      {
+        "reference": 79.6,
+        "timestamp": "2020-08-20T06:00:00Z",
+        "v1": 88.15,
+        "v2": 65.64
+      },
+      {
+        "reference": 47.0,
+        "timestamp": "2020-08-20T07:00:00Z",
+        "v1": 62.07,
+        "v2": 46.05
+      },
+      {
+        "reference": 51.2,
+        "timestamp": "2020-08-20T08:00:00Z",
+        "v1": 63.95,
+        "v2": 50.17
+      },
+      {
+        "reference": 51.0,
+        "timestamp": "2020-08-20T09:00:00Z",
+        "v1": 55.08,
+        "v2": 46.9
+      },
+      {
+        "reference": 32.4,
+        "timestamp": "2020-08-20T10:00:00Z",
+        "v1": 49.72,
+        "v2": 43.34
+      },
+      {
+        "reference": 30.2,
+        "timestamp": "2020-08-20T11:00:00Z",
+        "v1": 41.07,
+        "v2": 28.92
+      },
+      {
+        "reference": 24.2,
+        "timestamp": "2020-08-20T12:00:00Z",
+        "v1": 37.7,
+        "v2": 24.25
+      },
+      {
+        "reference": 24.2,
+        "timestamp": "2020-08-20T13:00:00Z",
+        "v1": 35.43,
+        "v2": 23.0
+      },
+      {
+        "reference": 25.7,
+        "timestamp": "2020-08-20T14:00:00Z",
+        "v1": 37.08,
+        "v2": 25.26
+      },
+      {
+        "reference": 30.2,
+        "timestamp": "2020-08-20T15:00:00Z",
+        "v1": 39.36,
+        "v2": 30.08
+      },
+      {
+        "reference": 49.1,
+        "timestamp": "2020-08-20T16:00:00Z",
+        "v1": 59.84,
+        "v2": 47.88
+      },
+      {
+        "reference": 67.7,
+        "timestamp": "2020-08-20T17:00:00Z",
+        "v1": 84.47,
+        "v2": 67.5
+      },
+      {
+        "reference": 69.4,
+        "timestamp": "2020-08-20T18:00:00Z",
+        "v1": 84.16,
+        "v2": 68.5
+      },
+      {
+        "reference": 53.1,
+        "timestamp": "2020-08-20T19:00:00Z",
+        "v1": 67.94,
+        "v2": 56.53
+      },
+      {
+        "reference": 33.5,
+        "timestamp": "2020-08-20T20:00:00Z",
+        "v1": 46.79,
+        "v2": 31.39
+      },
+      {
+        "reference": 15.0,
+        "timestamp": "2020-08-20T21:00:00Z",
+        "v1": 29.84,
+        "v2": 17.75
+      },
+      {
+        "reference": 17.5,
+        "timestamp": "2020-08-20T22:00:00Z",
+        "v1": 33.42,
+        "v2": 19.67
+      },
+      {
+        "reference": 13.6,
+        "timestamp": "2020-08-20T23:00:00Z",
+        "v1": 32.38,
+        "v2": 18.12
+      },
+      {
+        "reference": 15.6,
+        "timestamp": "2020-08-21T00:00:00Z",
+        "v1": 34.88,
+        "v2": 17.68
+      },
+      {
+        "reference": 21.2,
+        "timestamp": "2020-08-21T01:00:00Z",
+        "v1": 44.09,
+        "v2": 24.65
+      },
+      {
+        "reference": 19.5,
+        "timestamp": "2020-08-21T02:00:00Z",
+        "v1": 33.14,
+        "v2": 18.64
+      },
+      {
+        "reference": 17.4,
+        "timestamp": "2020-08-21T03:00:00Z",
+        "v1": 29.64,
+        "v2": 15.53
+      },
+      {
+        "reference": 20.5,
+        "timestamp": "2020-08-21T04:00:00Z",
+        "v1": 34.04,
+        "v2": 19.53
+      },
+      {
+        "reference": 22.5,
+        "timestamp": "2020-08-21T05:00:00Z",
+        "v1": 32.0,
+        "v2": 17.43
+      },
+      {
+        "reference": 21.5,
+        "timestamp": "2020-08-21T06:00:00Z",
+        "v1": 29.94,
+        "v2": 17.13
+      },
+      {
+        "reference": 9.2,
+        "timestamp": "2020-08-21T07:00:00Z",
+        "v1": 15.72,
+        "v2": 10.08
+      },
+      {
+        "reference": 11.3,
+        "timestamp": "2020-08-21T08:00:00Z",
+        "v1": 15.91,
+        "v2": 11.02
+      },
+      {
+        "reference": 10.0,
+        "timestamp": "2020-08-21T09:00:00Z",
+        "v1": 14.26,
+        "v2": 11.51
+      },
+      {
+        "reference": 13.9,
+        "timestamp": "2020-08-21T10:00:00Z",
+        "v1": 16.66,
+        "v2": 14.39
+      },
+      {
+        "reference": 15.3,
+        "timestamp": "2020-08-21T11:00:00Z",
+        "v1": 16.28,
+        "v2": 14.17
+      },
+      {
+        "reference": 10.7,
+        "timestamp": "2020-08-21T12:00:00Z",
+        "v1": 17.78,
+        "v2": 13.15
+      },
+      {
+        "reference": 12.8,
+        "timestamp": "2020-08-21T13:00:00Z",
+        "v1": 14.59,
+        "v2": 13.53
+      },
+      {
+        "reference": 12.7,
+        "timestamp": "2020-08-21T14:00:00Z",
+        "v1": 12.69,
+        "v2": 11.29
+      },
+      {
+        "reference": 19.9,
+        "timestamp": "2020-08-21T15:00:00Z",
+        "v1": 17.18,
+        "v2": 13.86
+      },
+      {
+        "reference": 22.7,
+        "timestamp": "2020-08-21T16:00:00Z",
+        "v1": 30.02,
+        "v2": 21.84
+      },
+      {
+        "reference": 30.8,
+        "timestamp": "2020-08-21T17:00:00Z",
+        "v1": 35.13,
+        "v2": 25.7
+      },
+      {
+        "reference": 33.0,
+        "timestamp": "2020-08-21T18:00:00Z",
+        "v1": 37.62,
+        "v2": 28.0
+      },
+      {
+        "reference": 41.0,
+        "timestamp": "2020-08-21T19:00:00Z",
+        "v1": 43.78,
+        "v2": 34.1
+      },
+      {
+        "reference": 22.4,
+        "timestamp": "2020-08-21T20:00:00Z",
+        "v1": 35.79,
+        "v2": 22.21
+      },
+      {
+        "reference": 29.2,
+        "timestamp": "2020-08-21T21:00:00Z",
+        "v1": 43.45,
+        "v2": 31.35
+      },
+      {
+        "reference": 29.6,
+        "timestamp": "2020-08-21T22:00:00Z",
+        "v1": 42.87,
+        "v2": 30.4
+      },
+      {
+        "reference": 27.5,
+        "timestamp": "2020-08-21T23:00:00Z",
+        "v1": 49.37,
+        "v2": 31.1
+      },
+      {
+        "reference": 15.5,
+        "timestamp": "2020-08-22T00:00:00Z",
+        "v1": 42.79,
+        "v2": 18.96
+      },
+      {
+        "reference": 16.7,
+        "timestamp": "2020-08-22T01:00:00Z",
+        "v1": 34.41,
+        "v2": 16.11
+      },
+      {
+        "reference": 51.2,
+        "timestamp": "2020-08-22T02:00:00Z",
+        "v1": 65.06,
+        "v2": 46.09
+      },
+      {
+        "reference": 56.2,
+        "timestamp": "2020-08-22T03:00:00Z",
+        "v1": 65.64,
+        "v2": 48.05
+      },
+      {
+        "reference": 72.9,
+        "timestamp": "2020-08-22T04:00:00Z",
+        "v1": 71.32,
+        "v2": 55.18
+      },
+      {
+        "reference": 80.9,
+        "timestamp": "2020-08-22T05:00:00Z",
+        "v1": 83.05,
+        "v2": 62.11
+      },
+      {
+        "reference": 25.8,
+        "timestamp": "2020-08-22T06:00:00Z",
+        "v1": 36.45,
+        "v2": 24.09
+      },
+      {
+        "reference": 15.7,
+        "timestamp": "2020-08-22T07:00:00Z",
+        "v1": 19.46,
+        "v2": 14.16
+      },
+      {
+        "reference": 14.8,
+        "timestamp": "2020-08-22T08:00:00Z",
+        "v1": 16.86,
+        "v2": 14.14
+      },
+      {
+        "reference": 13.4,
+        "timestamp": "2020-08-22T09:00:00Z",
+        "v1": 18.52,
+        "v2": 13.62
+      },
+      {
+        "reference": 19.1,
+        "timestamp": "2020-08-22T10:00:00Z",
+        "v1": 21.08,
+        "v2": 16.39
+      },
+      {
+        "reference": 15.3,
+        "timestamp": "2020-08-22T11:00:00Z",
+        "v1": 24.64,
+        "v2": 14.63
+      },
+      {
+        "reference": 23.8,
+        "timestamp": "2020-08-22T12:00:00Z",
+        "v1": 32.1,
+        "v2": 22.26
+      },
+      {
+        "reference": 31.3,
+        "timestamp": "2020-08-22T13:00:00Z",
+        "v1": 40.4,
+        "v2": 33.1
+      },
+      {
+        "reference": 26.1,
+        "timestamp": "2020-08-22T14:00:00Z",
+        "v1": 36.18,
+        "v2": 26.55
+      },
+      {
+        "reference": 31.2,
+        "timestamp": "2020-08-22T15:00:00Z",
+        "v1": 37.5,
+        "v2": 27.62
+      },
+      {
+        "reference": 52.8,
+        "timestamp": "2020-08-22T16:00:00Z",
+        "v1": 54.59,
+        "v2": 42.0
+      },
+      {
+        "reference": 60.0,
+        "timestamp": "2020-08-22T17:00:00Z",
+        "v1": 63.81,
+        "v2": 57.01
+      },
+      {
+        "reference": 60.1,
+        "timestamp": "2020-08-22T18:00:00Z",
+        "v1": 64.58,
+        "v2": 55.42
+      },
+      {
+        "reference": 63.2,
+        "timestamp": "2020-08-22T19:00:00Z",
+        "v1": 70.06,
+        "v2": 56.8
+      },
+      {
+        "reference": 76.6,
+        "timestamp": "2020-08-22T20:00:00Z",
+        "v1": 90.56,
+        "v2": 92.27
+      },
+      {
+        "reference": 88.9,
+        "timestamp": "2020-08-22T21:00:00Z",
+        "v1": 109.2,
+        "v2": 89.79
+      },
+      {
+        "reference": 66.4,
+        "timestamp": "2020-08-22T22:00:00Z",
+        "v1": 85.12,
+        "v2": 62.18
+      },
+      {
+        "reference": 60.2,
+        "timestamp": "2020-08-22T23:00:00Z",
+        "v1": 78.78,
+        "v2": 55.72
+      },
+      {
+        "reference": 39.1,
+        "timestamp": "2020-08-23T00:00:00Z",
+        "v1": 52.83,
+        "v2": 35.42
+      },
+      {
+        "reference": 52.4,
+        "timestamp": "2020-08-23T01:00:00Z",
+        "v1": 69.69,
+        "v2": 46.32
+      },
+      {
+        "reference": 37.8,
+        "timestamp": "2020-08-23T02:00:00Z",
+        "v1": 53.96,
+        "v2": 35.52
+      },
+      {
+        "reference": 41.2,
+        "timestamp": "2020-08-23T03:00:00Z",
+        "v1": 66.75,
+        "v2": 43.03
+      },
+      {
+        "reference": 48.3,
+        "timestamp": "2020-08-23T04:00:00Z",
+        "v1": 76.42,
+        "v2": 50.27
+      },
+      {
+        "reference": 51.6,
+        "timestamp": "2020-08-23T05:00:00Z",
+        "v1": 75.58,
+        "v2": 50.63
+      },
+      {
+        "reference": 36.5,
+        "timestamp": "2020-08-23T06:00:00Z",
+        "v1": 48.87,
+        "v2": 34.29
+      },
+      {
+        "reference": 45.9,
+        "timestamp": "2020-08-23T07:00:00Z",
+        "v1": 59.65,
+        "v2": 44.23
+      },
+      {
+        "reference": 58.1,
+        "timestamp": "2020-08-23T08:00:00Z",
+        "v1": 62.48,
+        "v2": 50.42
+      },
+      {
+        "reference": 22.9,
+        "timestamp": "2020-08-23T09:00:00Z",
+        "v1": 32.12,
+        "v2": 20.61
+      },
+      {
+        "reference": 28.4,
+        "timestamp": "2020-08-23T10:00:00Z",
+        "v1": 42.55,
+        "v2": 29.45
+      },
+      {
+        "reference": 14.5,
+        "timestamp": "2020-08-23T11:00:00Z",
+        "v1": 22.53,
+        "v2": 15.85
+      },
+      {
+        "reference": 16.3,
+        "timestamp": "2020-08-23T12:00:00Z",
+        "v1": 22.62,
+        "v2": 16.33
+      },
+      {
+        "reference": 16.3,
+        "timestamp": "2020-08-23T13:00:00Z",
+        "v1": 23.58,
+        "v2": 15.9
+      },
+      {
+        "reference": 14.2,
+        "timestamp": "2020-08-23T14:00:00Z",
+        "v1": 27.66,
+        "v2": 16.51
+      },
+      {
+        "reference": 23.0,
+        "timestamp": "2020-08-23T15:00:00Z",
+        "v1": 29.16,
+        "v2": 19.22
+      },
+      {
+        "reference": 29.7,
+        "timestamp": "2020-08-23T16:00:00Z",
+        "v1": 40.43,
+        "v2": 29.82
+      },
+      {
+        "reference": 41.7,
+        "timestamp": "2020-08-23T17:00:00Z",
+        "v1": 49.69,
+        "v2": 38.06
+      },
+      {
+        "reference": 43.5,
+        "timestamp": "2020-08-23T18:00:00Z",
+        "v1": 50.75,
+        "v2": 42.91
+      },
+      {
+        "reference": 47.8,
+        "timestamp": "2020-08-23T19:00:00Z",
+        "v1": 57.9,
+        "v2": 49.77
+      },
+      {
+        "reference": 52.9,
+        "timestamp": "2020-08-23T20:00:00Z",
+        "v1": 58.78,
+        "v2": 50.11
+      },
+      {
+        "reference": 69.6,
+        "timestamp": "2020-08-23T21:00:00Z",
+        "v1": 78.57,
+        "v2": 59.79
+      },
+      {
+        "reference": 39.7,
+        "timestamp": "2020-08-23T22:00:00Z",
+        "v1": 59.66,
+        "v2": 44.9
+      },
+      {
+        "reference": 32.6,
+        "timestamp": "2020-08-23T23:00:00Z",
+        "v1": 49.05,
+        "v2": 36.5
+      },
+      {
+        "reference": 44.7,
+        "timestamp": "2020-08-24T00:00:00Z",
+        "v1": 56.36,
+        "v2": 41.13
+      },
+      {
+        "reference": 38.4,
+        "timestamp": "2020-08-24T01:00:00Z",
+        "v1": 62.85,
+        "v2": 40.17
+      },
+      {
+        "reference": 38.2,
+        "timestamp": "2020-08-24T02:00:00Z",
+        "v1": 56.58,
+        "v2": 38.13
+      },
+      {
+        "reference": 36.4,
+        "timestamp": "2020-08-24T03:00:00Z",
+        "v1": 54.59,
+        "v2": 35.88
+      },
+      {
+        "reference": 32.1,
+        "timestamp": "2020-08-24T04:00:00Z",
+        "v1": 50.82,
+        "v2": 32.57
+      },
+      {
+        "reference": 32.3,
+        "timestamp": "2020-08-24T05:00:00Z",
+        "v1": 47.41,
+        "v2": 30.9
+      },
+      {
+        "reference": 29.9,
+        "timestamp": "2020-08-24T06:00:00Z",
+        "v1": 42.88,
+        "v2": 27.71
+      },
+      {
+        "reference": 28.4,
+        "timestamp": "2020-08-24T07:00:00Z",
+        "v1": 38.96,
+        "v2": 26.56
+      },
+      {
+        "reference": 21.1,
+        "timestamp": "2020-08-24T08:00:00Z",
+        "v1": 39.13,
+        "v2": 25.38
+      },
+      {
+        "reference": 36.4,
+        "timestamp": "2020-08-24T09:00:00Z",
+        "v1": 39.8,
+        "v2": 29.73
+      },
+      {
+        "reference": 35.2,
+        "timestamp": "2020-08-24T10:00:00Z",
+        "v1": 47.25,
+        "v2": 29.96
+      },
+      {
+        "reference": 31.0,
+        "timestamp": "2020-08-24T11:00:00Z",
+        "v1": 51.0,
+        "v2": 34.92
+      },
+      {
+        "reference": 34.6,
+        "timestamp": "2020-08-24T12:00:00Z",
+        "v1": 52.3,
+        "v2": 37.1
+      },
+      {
+        "reference": 42.6,
+        "timestamp": "2020-08-24T13:00:00Z",
+        "v1": 56.7,
+        "v2": 43.88
+      },
+      {
+        "reference": 68.8,
+        "timestamp": "2020-08-24T14:00:00Z",
+        "v1": 79.26,
+        "v2": 62.75
+      },
+      {
+        "reference": 62.1,
+        "timestamp": "2020-08-24T15:00:00Z",
+        "v1": 73.23,
+        "v2": 58.49
+      },
+      {
+        "reference": 60.9,
+        "timestamp": "2020-08-24T16:00:00Z",
+        "v1": 72.65,
+        "v2": 58.58
+      },
+      {
+        "reference": 61.6,
+        "timestamp": "2020-08-24T17:00:00Z",
+        "v1": 72.99,
+        "v2": 58.24
+      },
+      {
+        "reference": 78.8,
+        "timestamp": "2020-08-24T18:00:00Z",
+        "v1": 92.36,
+        "v2": 76.18
+      },
+      {
+        "reference": 75.6,
+        "timestamp": "2020-08-24T19:00:00Z",
+        "v1": 93.3,
+        "v2": 77.19
+      },
+      {
+        "reference": 82.9,
+        "timestamp": "2020-08-24T20:00:00Z",
+        "v1": 112.42,
+        "v2": 83.74
+      },
+      {
+        "reference": 103.4,
+        "timestamp": "2020-08-24T21:00:00Z",
+        "v1": 156.8,
+        "v2": 108.73
+      },
+      {
+        "reference": 105.3,
+        "timestamp": "2020-08-24T22:00:00Z",
+        "v1": 163.82,
+        "v2": 111.0
+      },
+      {
+        "reference": 78.4,
+        "timestamp": "2020-08-24T23:00:00Z",
+        "v1": 132.2,
+        "v2": 85.5
+      },
+      {
+        "reference": 54.8,
+        "timestamp": "2020-08-25T00:00:00Z",
+        "v1": 97.29,
+        "v2": 60.84
+      },
+      {
+        "reference": 44.3,
+        "timestamp": "2020-08-25T01:00:00Z",
+        "v1": 68.93,
+        "v2": 45.2
+      },
+      {
+        "reference": 49.1,
+        "timestamp": "2020-08-25T02:00:00Z",
+        "v1": 68.95,
+        "v2": 47.11
+      },
+      {
+        "reference": 59.1,
+        "timestamp": "2020-08-25T03:00:00Z",
+        "v1": 95.12,
+        "v2": 60.16
+      },
+      {
+        "reference": 94.4,
+        "timestamp": "2020-08-25T04:00:00Z",
+        "v1": 135.89,
+        "v2": 92.18
+      },
+      {
+        "reference": 53.3,
+        "timestamp": "2020-08-25T05:00:00Z",
+        "v1": 79.92,
+        "v2": 52.57
+      },
+      {
+        "reference": 46.0,
+        "timestamp": "2020-08-25T06:00:00Z",
+        "v1": 60.7,
+        "v2": 43.94
+      },
+      {
+        "reference": 26.9,
+        "timestamp": "2020-08-25T07:00:00Z",
+        "v1": 44.24,
+        "v2": 29.07
+      },
+      {
+        "reference": 27.8,
+        "timestamp": "2020-08-25T08:00:00Z",
+        "v1": 43.86,
+        "v2": 30.29
+      },
+      {
+        "reference": 24.1,
+        "timestamp": "2020-08-25T09:00:00Z",
+        "v1": 43.42,
+        "v2": 28.33
+      },
+      {
+        "reference": 28.2,
+        "timestamp": "2020-08-25T10:00:00Z",
+        "v1": 40.71,
+        "v2": 29.0
+      },
+      {
+        "reference": 28.9,
+        "timestamp": "2020-08-25T11:00:00Z",
+        "v1": 42.24,
+        "v2": 29.75
+      },
+      {
+        "reference": 37.3,
+        "timestamp": "2020-08-25T12:00:00Z",
+        "v1": 51.39,
+        "v2": 42.11
+      },
+      {
+        "reference": 39.1,
+        "timestamp": "2020-08-25T13:00:00Z",
+        "v1": 49.73,
+        "v2": 40.1
+      },
+      {
+        "reference": 35.3,
+        "timestamp": "2020-08-25T14:00:00Z",
+        "v1": 46.38,
+        "v2": 35.32
+      },
+      {
+        "reference": 33.5,
+        "timestamp": "2020-08-25T15:00:00Z",
+        "v1": 43.79,
+        "v2": 33.36
+      },
+      {
+        "reference": 47.1,
+        "timestamp": "2020-08-25T16:00:00Z",
+        "v1": 55.53,
+        "v2": 44.5
+      },
+      {
+        "reference": 97.0,
+        "timestamp": "2020-08-25T17:00:00Z",
+        "v1": 111.57,
+        "v2": 90.47
+      },
+      {
+        "reference": 88.6,
+        "timestamp": "2020-08-25T18:00:00Z",
+        "v1": 109.57,
+        "v2": 85.61
+      },
+      {
+        "reference": 78.2,
+        "timestamp": "2020-08-25T19:00:00Z",
+        "v1": 98.29,
+        "v2": 79.57
+      },
+      {
+        "reference": 55.3,
+        "timestamp": "2020-08-25T20:00:00Z",
+        "v1": 79.92,
+        "v2": 58.42
+      },
+      {
+        "reference": 36.8,
+        "timestamp": "2020-08-25T21:00:00Z",
+        "v1": 54.05,
+        "v2": 38.97
+      },
+      {
+        "reference": 27.6,
+        "timestamp": "2020-08-25T22:00:00Z",
+        "v1": 46.36,
+        "v2": 30.4
+      },
+      {
+        "reference": 28.4,
+        "timestamp": "2020-08-25T23:00:00Z",
+        "v1": 47.89,
+        "v2": 28.0
+      },
+      {
+        "reference": 25.6,
+        "timestamp": "2020-08-26T00:00:00Z",
+        "v1": 45.26,
+        "v2": 26.56
+      },
+      {
+        "reference": 20.4,
+        "timestamp": "2020-08-26T01:00:00Z",
+        "v1": 39.98,
+        "v2": 20.6
+      },
+      {
+        "reference": 17.0,
+        "timestamp": "2020-08-26T02:00:00Z",
+        "v1": 37.98,
+        "v2": 19.59
+      },
+      {
+        "reference": 37.0,
+        "timestamp": "2020-08-26T03:00:00Z",
+        "v1": 46.26,
+        "v2": 31.44
+      },
+      {
+        "reference": 31.6,
+        "timestamp": "2020-08-26T04:00:00Z",
+        "v1": 47.82,
+        "v2": 28.96
+      },
+      {
+        "reference": 33.9,
+        "timestamp": "2020-08-26T05:00:00Z",
+        "v1": 47.44,
+        "v2": 31.55
+      },
+      {
+        "reference": 26.5,
+        "timestamp": "2020-08-26T06:00:00Z",
+        "v1": 34.06,
+        "v2": 19.72
+      },
+      {
+        "reference": 21.1,
+        "timestamp": "2020-08-26T07:00:00Z",
+        "v1": 32.85,
+        "v2": 20.03
+      },
+      {
+        "reference": 16.8,
+        "timestamp": "2020-08-26T08:00:00Z",
+        "v1": 31.43,
+        "v2": 18.98
+      },
+      {
+        "reference": 18.4,
+        "timestamp": "2020-08-26T09:00:00Z",
+        "v1": 22.42,
+        "v2": 16.03
+      },
+      {
+        "reference": 25.0,
+        "timestamp": "2020-08-26T10:00:00Z",
+        "v1": 25.5,
+        "v2": 17.82
+      },
+      {
+        "reference": 16.3,
+        "timestamp": "2020-08-26T11:00:00Z",
+        "v1": 31.43,
+        "v2": 20.14
+      },
+      {
+        "reference": 24.8,
+        "timestamp": "2020-08-26T12:00:00Z",
+        "v1": 38.57,
+        "v2": 26.22
+      },
+      {
+        "reference": 33.5,
+        "timestamp": "2020-08-26T13:00:00Z",
+        "v1": 46.16,
+        "v2": 36.3
+      },
+      {
+        "reference": 24.9,
+        "timestamp": "2020-08-26T14:00:00Z",
+        "v1": 33.18,
+        "v2": 22.35
+      },
+      {
+        "reference": 26.9,
+        "timestamp": "2020-08-26T15:00:00Z",
+        "v1": 35.16,
+        "v2": 25.04
+      },
+      {
+        "reference": 42.7,
+        "timestamp": "2020-08-26T16:00:00Z",
+        "v1": 46.01,
+        "v2": 38.18
+      },
+      {
+        "reference": 59.4,
+        "timestamp": "2020-08-26T17:00:00Z",
+        "v1": 61.91,
+        "v2": 51.61
+      },
+      {
+        "reference": 100.7,
+        "timestamp": "2020-08-26T18:00:00Z",
+        "v1": 102.8,
+        "v2": 90.96
+      },
+      {
+        "reference": 47.2,
+        "timestamp": "2020-08-26T19:00:00Z",
+        "v1": 66.83,
+        "v2": 48.79
+      },
+      {
+        "reference": 33.4,
+        "timestamp": "2020-08-26T20:00:00Z",
+        "v1": 50.17,
+        "v2": 37.07
+      },
+      {
+        "reference": 25.6,
+        "timestamp": "2020-08-26T21:00:00Z",
+        "v1": 46.36,
+        "v2": 27.97
+      },
+      {
+        "reference": 22.4,
+        "timestamp": "2020-08-26T22:00:00Z",
+        "v1": 44.03,
+        "v2": 24.68
+      },
+      {
+        "reference": 33.7,
+        "timestamp": "2020-08-26T23:00:00Z",
+        "v1": 50.47,
+        "v2": 32.99
+      },
+      {
+        "reference": 28.3,
+        "timestamp": "2020-08-27T00:00:00Z",
+        "v1": 50.45,
+        "v2": 29.37
+      },
+      {
+        "reference": 25.3,
+        "timestamp": "2020-08-27T01:00:00Z",
+        "v1": 49.16,
+        "v2": 27.92
+      },
+      {
+        "reference": 40.7,
+        "timestamp": "2020-08-27T02:00:00Z",
+        "v1": 55.54,
+        "v2": 36.34
+      },
+      {
+        "reference": 37.8,
+        "timestamp": "2020-08-27T03:00:00Z",
+        "v1": 53.34,
+        "v2": 31.71
+      },
+      {
+        "reference": 67.6,
+        "timestamp": "2020-08-27T04:00:00Z",
+        "v1": 76.99,
+        "v2": 57.54
+      },
+      {
+        "reference": 63.8,
+        "timestamp": "2020-08-27T05:00:00Z",
+        "v1": 85.56,
+        "v2": 58.91
+      },
+      {
+        "reference": 82.2,
+        "timestamp": "2020-08-27T06:00:00Z",
+        "v1": 108.96,
+        "v2": 78.52
+      },
+      {
+        "reference": 37.7,
+        "timestamp": "2020-08-27T07:00:00Z",
+        "v1": 47.18,
+        "v2": 37.17
+      },
+      {
+        "reference": 20.9,
+        "timestamp": "2020-08-27T08:00:00Z",
+        "v1": 37.54,
+        "v2": 23.71
+      },
+      {
+        "reference": 15.6,
+        "timestamp": "2020-08-27T09:00:00Z",
+        "v1": 23.54,
+        "v2": 15.41
+      },
+      {
+        "reference": 22.8,
+        "timestamp": "2020-08-27T10:00:00Z",
+        "v1": 33.8,
+        "v2": 22.22
+      },
+      {
+        "reference": 32.7,
+        "timestamp": "2020-08-27T11:00:00Z",
+        "v1": 45.62,
+        "v2": 34.8
+      },
+      {
+        "reference": 34.3,
+        "timestamp": "2020-08-27T12:00:00Z",
+        "v1": 40.89,
+        "v2": 29.35
+      },
+      {
+        "reference": 27.3,
+        "timestamp": "2020-08-27T13:00:00Z",
+        "v1": 41.78,
+        "v2": 30.9
+      },
+      {
+        "reference": 24.6,
+        "timestamp": "2020-08-27T14:00:00Z",
+        "v1": 30.63,
+        "v2": 21.44
+      },
+      {
+        "reference": 26.0,
+        "timestamp": "2020-08-27T15:00:00Z",
+        "v1": 31.25,
+        "v2": 21.13
+      },
+      {
+        "reference": 40.7,
+        "timestamp": "2020-08-27T16:00:00Z",
+        "v1": 45.37,
+        "v2": 39.68
+      },
+      {
+        "reference": 102.3,
+        "timestamp": "2020-08-27T17:00:00Z",
+        "v1": 99.27,
+        "v2": 96.04
+      },
+      {
+        "reference": 71.2,
+        "timestamp": "2020-08-27T18:00:00Z",
+        "v1": 116.8,
+        "v2": 79.51
+      },
+      {
+        "reference": 83.6,
+        "timestamp": "2020-08-27T19:00:00Z",
+        "v1": 99.03,
+        "v2": 79.57
+      },
+      {
+        "reference": 62.3,
+        "timestamp": "2020-08-27T20:00:00Z",
+        "v1": 83.92,
+        "v2": 62.84
+      },
+      {
+        "reference": 68.9,
+        "timestamp": "2020-08-27T21:00:00Z",
+        "v1": 101.18,
+        "v2": 73.78
+      },
+      {
+        "reference": 30.7,
+        "timestamp": "2020-08-27T22:00:00Z",
+        "v1": 50.95,
+        "v2": 36.64
+      },
+      {
+        "reference": 39.9,
+        "timestamp": "2020-08-27T23:00:00Z",
+        "v1": 52.4,
+        "v2": 35.26
+      }
+    ],
+    "selection": "highest triple-overlap 14-day window; earliest window wins ties",
+    "start": "2020-08-14T00:00:00Z",
+    "triple_overlap_fraction": 1.0,
+    "triple_overlap_hours": 336
+  },
+  "integrity": {
+    "all_download_hashes_match": true,
+    "checks": {
+      "v1:low_cost": {
+        "expected_sha256": "4c867d4f2401f85b728913864e556a90c00e8f7bba5c16212749230c68279d75",
+        "expected_size": 32012127,
+        "file_id": "3702178a-e9d1-4340-9d64-399de2a9335f",
+        "filename": "low_cost_hourly_airquality_data.csv",
+        "sha256": "4c867d4f2401f85b728913864e556a90c00e8f7bba5c16212749230c68279d75",
+        "sha256_matches": true,
+        "size": 32012127,
+        "size_matches": true
+      },
+      "v1:reference": {
+        "expected_sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "expected_size": 167506,
+        "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+        "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+        "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "sha256_matches": true,
+        "size": 167506,
+        "size_matches": true
+      },
+      "v2:low_cost": {
+        "expected_sha256": "0d0625c09141c71a31c46b8d01034a9404552b1780837a8bb6d512b7958f00ea",
+        "expected_size": 28646916,
+        "file_id": "cdb6582f-204e-4de2-a2c3-b2aacfadcf15",
+        "filename": "lowcost_hourly_airquality_data.csv",
+        "sha256": "0d0625c09141c71a31c46b8d01034a9404552b1780837a8bb6d512b7958f00ea",
+        "sha256_matches": true,
+        "size": 28646916,
+        "size_matches": true
+      },
+      "v2:reference": {
+        "expected_sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "expected_size": 167506,
+        "file_id": "8943a245-4115-4fd5-bcec-13523d91cbf1",
+        "filename": "reference_grade_monitor_hourly_airquality_data.csv",
+        "sha256": "daa489d068973bb790907a935f0db5aa6cd3e6978d26a3276566544e26889da3",
+        "sha256_matches": true,
+        "size": 167506,
+        "size_matches": true
+      }
+    }
+  },
+  "kind": "aeroloop-east-africa-public-evidence-v1",
+  "metrics": {
+    "time_split_20pct": {
+      "fraction": 0.2,
+      "holdout_rows": 2462,
+      "holdout_window": {
+        "end": "2020-12-31T11:00Z",
+        "start": "2020-08-10T10:00Z"
+      },
+      "params": {
+        "bias": -0.296129,
+        "scale": 0.709586
+      },
+      "tune_rows": 616,
+      "tune_window": {
+        "end": "2020-08-10T09:00Z",
+        "start": "2020-07-15T10:00Z"
+      },
+      "v1_scale_bias_corrected_holdout": {
+        "bias": -0.679,
+        "mae": 6.003,
+        "n": 2462,
+        "rmse": 8.695
+      },
+      "v1_uncorrected_holdout": {
+        "bias": 13.457,
+        "mae": 13.816,
+        "n": 2462,
+        "rmse": 16.645
+      },
+      "v2_calibrated_context_same_holdout": {
+        "bias": -0.511,
+        "mae": 3.683,
+        "n": 2450,
+        "rmse": 5.779
+      }
+    },
+    "v1_epa_style": {
+      "failed_checks": [
+        "completeness_ge_75pct",
+        "rmse_le_7_or_nrmse_le_30pct"
+      ],
+      "status": "unfit",
+      "total_days": 168,
+      "valid_days": 122
+    },
+    "v1_vs_reference": {
+      "bias": 14.5,
+      "mae": 14.806,
+      "paired_hours": 3078,
+      "rmse": 17.829
+    },
+    "v2_epa_style": {
+      "failed_checks": [
+        "completeness_ge_75pct"
+      ],
+      "status": "unfit",
+      "total_days": 169,
+      "valid_days": 123
+    },
+    "v2_vs_reference": {
+      "bias": -0.348,
+      "mae": 3.593,
+      "paired_hours": 3074,
+      "rmse": 5.566
+    }
+  },
+  "probe": {
+    "circularity_warning": "Version 2 is not independent validation of AirQo's calibration because the published calibration work used BAM-collocated data overlapping this period/network.",
+    "evidence_artifact": "submission/evidence/uganda-mendeley-airqo-probe-2026-12-29.json",
+    "status": "evidence_probe_not_audit_verdict",
+    "trust_standard_note": "EPA-style trust scores are indicative comparisons, not certification.",
+    "version1_status": "appears_pre_calibration_or_less_processed_unconfirmed",
+    "version2_status": "metadata_explicitly_labels_low_cost_series_calibrated"
+  },
+  "site": {
+    "country": "Uganda",
+    "distance_to_reference_m": 0.0,
+    "latitude": 0.332947,
+    "longitude": 32.568017,
+    "low_cost_hardware": "dual Plantower PMS5003 sensors (per dataset metadata)",
+    "reference_instrument": "Met One BAM-1022",
+    "site_id": "site_88",
+    "species": "PM25"
+  }
+}

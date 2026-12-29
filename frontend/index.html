@@ -30,6 +30,7 @@
     @keyframes drift { from { transform: translate3d(0,0,0) scale(1); }
       to { transform: translate3d(24px,-18px,0) scale(1.04); } }
     header.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
+      flex-wrap: wrap; row-gap: 8px;
       padding: 12px 24px; background: rgba(250,251,247,.88); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line); }
     header.top h1 { margin: 0; font-size: 17px; letter-spacing: .02em; font-weight: 700; }
@@ -208,6 +209,7 @@
     #guide{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft);padding:8px 2px}
     details.params{font-size:12px;color:var(--muted)}details.params summary{cursor:pointer;color:var(--air)}
     @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { header.top .sub { display: none; } header.top a.ghost { font-size: 11px; padding: 6px 9px; } }
   </style>
 </head>
 <body>
@@ -217,7 +219,8 @@
     <span class="dot" aria-hidden="true"></span>
     <h1>AeroLoop</h1>
     <span class="sub">the independent auditor for air-quality data</span>
-    <a class="ghost navfirst" href="/static/subnet-evidence.html">Bittensor subnet evidence →</a>
+    <a class="ghost navfirst" href="/east-africa">Uganda evidence — new →</a>
+    <a class="ghost" href="/static/subnet-evidence.html">Bittensor subnet evidence →</a>
     <a class="ghost" href="/scene">Ghost Over London — night scene →</a>
     <button class="theme" id="btnDashTheme" onclick="toggleDashTheme()" title="toggle light / dark">☾ dark</button>
   </header>

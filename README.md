@@ -31,7 +31,9 @@ printable certificates (`?certificate={uid}`), embed badges (`?embed={uid}`),
 the correction tournament with rejected-idea ghosts, and the anchor proof trail.
 A ①②③ guided tour pill walks first-timers from pair → proof → tournament.
 `POST /demo-day` simulates a day of predictions fully offline; `POST
-/tournament` runs the multi-proposer correction tournament.
+/tournament` runs the multi-proposer correction tournament. `/east-africa` is
+the evidence-first Uganda public probe: interactive PM2.5 series, provenance
+caveats, and no audit verdict.
 
 ## What it does
 
