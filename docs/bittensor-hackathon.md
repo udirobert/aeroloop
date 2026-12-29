@@ -870,6 +870,25 @@ leaderboard and PM10 report now show ranked results rather than pending
 boards. All participating miners remain team-operated, disclosed on the
 leaderboard; no independent operators had joined by scoring time.
 
+### Post-reveal weight readback and submission deadline — 2026-12-29
+
+The wave-2 weight commit revealed and the chain row was read back within
+u16 quantization of the evidence weights (`matches: true`): UID 1
+0.29090400, UID 2 0.39022401, UID 3 0.31887199 against evidence weights
+0.29090547 / 0.39022243 / 0.31887210. Artifact:
+`submission/evidence/forward-wave2-post-reveal-weights.json`. This closes
+the loop documented for the first live round: frozen rounds, independent
+scoring, reviewed aggregate, operator-approved submission, revealed chain
+state matching the evidence.
+
+The 2026 Bittensor Global Hackathon registration/submission window closes
+**19 January 2027 15:59 UTC** (checked on the HackQuest schedule tab,
+29 December). The project page shows 100% info complete with the demo video
+already linked; the submission form itself (prize tracks, name, project
+name, Telegram) is not yet filled. The January 5–11 daily-challenge cohort
+would finish scoring around 12 January, inside the window with a week to
+spare.
+
 ### Protocol-confidence pass — 2026-12-25
 
 The current transport choice was re-checked against the official Bittensor v11
