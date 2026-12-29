@@ -6,100 +6,48 @@
   <meta name="description" content="AeroLoop's public evidence probe of a Uganda low-cost air sensor beside a reference-grade monitor." />
   <title>AeroLoop — Uganda evidence probe</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230E7C9E'/></svg>" />
+  <link rel="stylesheet" href="/static/aeroloop-system.css" />
   <style>
-    :root {
-      color-scheme: light;
-      --bg: #f6f2e9;
-      --surface: #fffdf8;
-      --surface-strong: #ffffff;
-      --surface-soft: rgba(255, 253, 248, .72);
-      --ink: #17211c;
-      --muted: #627066;
-      --faint: #8b968d;
-      --line: rgba(33, 48, 40, .14);
-      --line-strong: rgba(33, 48, 40, .24);
-      --teal: #0e7c9e;
-      --teal-soft: rgba(14, 124, 158, .1);
-      --reference: #5951e8;
-      --reference-soft: rgba(89, 81, 232, .1);
-      --v1: #bc6714;
+    :root { color-scheme: light; }
+    body {
+      --bg: var(--al-bg);
+      --surface: var(--al-surface);
+      --surface-strong: var(--al-surface-strong);
+      --surface-soft: var(--al-surface-soft);
+      --ink: var(--al-ink);
+      --muted: var(--al-muted);
+      --faint: var(--al-faint);
+      --line: var(--al-line);
+      --line-strong: var(--al-line-strong);
+      --teal: var(--al-teal);
+      --teal-soft: var(--al-teal-soft);
+      --reference: var(--al-violet);
+      --reference-soft: var(--al-violet-soft);
+      --v1: #a85508;
       --v1-soft: rgba(188, 103, 20, .12);
-      --v2: #0e7c9e;
-      --v2-soft: rgba(14, 124, 158, .1);
-      --good: #197241;
-      --good-soft: rgba(25, 114, 65, .11);
-      --wait: #6f3f00;
-      --wait-soft: rgba(154, 93, 7, .13);
-      --missing: #a33d31;
-      --missing-soft: rgba(163, 61, 49, .12);
-      --shadow: 0 24px 80px rgba(42, 55, 46, .11);
-      --shadow-soft: 0 12px 42px rgba(42, 55, 46, .08);
-      --radius-xl: 32px;
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --v2: var(--al-teal);
+      --v2-soft: var(--al-teal-soft);
+      --good: var(--al-good);
+      --good-soft: var(--al-good-soft);
+      --wait: var(--al-warn);
+      --wait-soft: var(--al-warn-soft);
+      --missing: var(--al-bad);
+      --missing-soft: var(--al-bad-soft);
+      --shadow: var(--al-shadow);
+      --shadow-soft: var(--al-shadow-soft);
+      --radius-xl: var(--al-radius-xl);
+      --radius-lg: var(--al-radius-lg);
+      --radius-md: var(--al-radius-md);
+      --mono: var(--al-mono);
     }
     body[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0d1210;
-      --surface: #151d19;
-      --surface-strong: #1a251f;
-      --surface-soft: rgba(21, 29, 25, .78);
-      --ink: #edf4ee;
-      --muted: #aebbb0;
-      --faint: #77867c;
-      --line: rgba(237, 244, 238, .13);
-      --line-strong: rgba(237, 244, 238, .25);
-      --teal: #6cc4dd;
-      --teal-soft: rgba(108, 196, 221, .12);
-      --reference: #a9a2ff;
-      --reference-soft: rgba(169, 162, 255, .13);
       --v1: #e5a250;
       --v1-soft: rgba(229, 162, 80, .13);
-      --v2: #6cc4dd;
-      --v2-soft: rgba(108, 196, 221, .12);
-      --good: #75c894;
-      --good-soft: rgba(117, 200, 148, .13);
-      --wait: #e2ae59;
-      --wait-soft: rgba(226, 174, 89, .14);
-      --missing: #e08276;
-      --missing-soft: rgba(224, 130, 118, .13);
-      --shadow: 0 28px 90px rgba(0, 0, 0, .34);
-      --shadow-soft: 0 14px 46px rgba(0, 0, 0, .26);
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      background:
-        radial-gradient(720px 420px at 8% -6%, rgba(14, 124, 158, .12), transparent 68%),
-        radial-gradient(680px 430px at 96% 4%, rgba(89, 81, 232, .11), transparent 70%),
-        radial-gradient(800px 560px at 50% 108%, rgba(25, 114, 65, .09), transparent 72%),
-        var(--bg);
-      color: var(--ink);
-      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
-      transition: background .35s ease, color .35s ease;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .32;
-      background-image: linear-gradient(rgba(100, 112, 102, .05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(100, 112, 102, .04) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: linear-gradient(to bottom, black, transparent 68%);
-    }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--teal) 70%, white);
-      outline-offset: 4px;
-      border-radius: 12px;
-    }
     .skip {
       position: absolute;
       left: -999px;
@@ -111,62 +59,6 @@
       border-radius: 0 0 12px 0;
     }
     .skip:focus { left: 0; }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
-      backdrop-filter: blur(18px);
-    }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 13px 0;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-weight: 760;
-      letter-spacing: -.02em;
-    }
-    .brand-mark {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #99e5f5, var(--teal) 58%, #075a73);
-      box-shadow: 0 0 0 6px var(--teal-soft), 0 0 24px rgba(14, 124, 158, .36);
-    }
-    .topbar nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .navlink, .theme-toggle {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 12px;
-      color: var(--muted);
-      background: var(--surface-soft);
-      font-size: 12.5px;
-      line-height: 1;
-      text-decoration: none;
-      cursor: pointer;
-      transition: border-color .18s ease, color .18s ease, transform .18s ease;
-    }
-    .navlink:hover, .theme-toggle:hover {
-      color: var(--ink);
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
-    }
     main {
       position: relative;
       z-index: 1;
@@ -181,32 +73,9 @@
       min-height: calc(100vh - 64px);
       padding: clamp(56px, 8vw, 110px) 0 clamp(36px, 6vw, 80px);
     }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      width: fit-content;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 11px;
-      color: var(--teal);
-      background: var(--surface-soft);
-      font-size: 12px;
-      font-weight: 730;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 0 5px var(--teal-soft);
-    }
     h1, h2, h3 {
       margin: 0;
-      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      font-family: var(--al-serif);
       font-weight: 640;
       letter-spacing: -.045em;
     }
@@ -232,57 +101,12 @@
       gap: 12px;
       margin-top: 31px;
     }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 0 19px;
-      font-weight: 720;
-      font-size: 14px;
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .button:hover { transform: translateY(-2px); }
-    .button.primary {
-      color: #fff;
-      background: var(--ink);
-      box-shadow: 0 14px 34px rgba(23, 33, 28, .2);
-    }
-    body[data-theme="dark"] .button.primary { color: #111915; background: #edf4ee; }
-    .button.secondary {
-      color: var(--ink);
-      border-color: var(--line-strong);
-      background: var(--surface-soft);
-    }
     .state-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       max-width: 620px;
       margin-top: 32px;
-    }
-    .state-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      background: var(--surface-soft);
-    }
-    .state-card span {
-      display: block;
-      color: var(--faint);
-      font-size: 11px;
-      font-weight: 760;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    .state-card strong {
-      display: block;
-      margin-top: 5px;
-      font-size: 14px;
-      line-height: 1.3;
     }
     .hero-visual {
       position: relative;
@@ -357,11 +181,8 @@
     section { scroll-margin-top: 92px; }
     .panel {
       margin: clamp(24px, 4vw, 48px) 0;
-      border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       padding: clamp(24px, 4vw, 46px);
-      background: var(--surface-soft);
-      box-shadow: var(--shadow-soft);
     }
     .section-head {
       display: grid;
@@ -375,14 +196,7 @@
       color: var(--muted);
       font-size: 15.5px;
     }
-    .kicker {
-      margin-bottom: 11px;
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
+    .panel .kicker { margin-bottom: 11px; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -429,7 +243,7 @@
     }
     .kpi-value {
       margin-top: 23px;
-      font-family: ui-serif, Georgia, serif;
+      font-family: var(--al-serif);
       font-size: clamp(52px, 6vw, 76px);
       line-height: .85;
       letter-spacing: -.055em;
@@ -437,7 +251,7 @@
     .kpi-unit {
       margin-left: 6px;
       color: var(--muted);
-      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      font-family: var(--al-sans);
       font-size: 13px;
       letter-spacing: 0;
     }
@@ -743,10 +557,18 @@
       .navlink, .theme-toggle { padding: 7px 8px; font-size: 11.2px; }
       .hero { padding-top: 32px; }
       h1 { font-size: clamp(43px, 15vw, 70px); }
-      .state-grid, .inspector { grid-template-columns: 1fr; }
+      .inspector { grid-template-columns: 1fr; }
+      .hero > div { min-width: 0; }
+      .state-grid { display: flex; width: 100%; min-width: 0; gap: 8px; margin-top: 22px; overflow-x: auto; scrollbar-width: none; }
+      .state-grid::-webkit-scrollbar { display: none; }
+      .state-card { flex: 0 0 178px; padding: 12px; border-radius: 16px; }
+      .state-card strong { font-size: 12.5px; line-height: 1.25; }
       .panel { padding: 20px; border-radius: 24px; }
+      .hero { gap: 22px; padding-bottom: 30px; }
       .hero-visual { padding: 14px; border-radius: 24px; }
       .hero-chart-shell { padding: 8px; }
+      .chart-caption { font-size: 12px; line-height: 1.35; }
+      .loading-note { min-height: 180px; }
       .chart-toolbar { align-items: stretch; flex-direction: column; }
       .segmented, .series-controls { width: 100%; justify-content: center; flex-wrap: wrap; border-radius: 18px; }
       .ladder-step { grid-template-columns: 42px 1fr; }
@@ -767,18 +589,21 @@
   </style>
 </head>
 <body>
+  <script src="/static/aeroloop-theme-boot.js"></script>
   <a class="skip" href="#evidence">Skip to the evidence</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/" aria-label="AeroLoop home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>AeroLoop</span>
+        <span class="brand-sub">independent air evidence</span>
       </a>
-      <nav aria-label="Page navigation">
+      <nav aria-label="Primary navigation">
         <a class="navlink" href="/">Dashboard</a>
+        <a class="navlink" aria-current="page" href="/east-africa">Uganda evidence</a>
         <a class="navlink" href="/static/east-africa-evidence.json"><span class="optional-label">Evidence </span>JSON</a>
-        <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
     </div>
   </header>
 
@@ -1060,17 +885,19 @@
     const NS = 'http://www.w3.org/2000/svg';
 
     function initTheme() {
-      const stored = localStorage.getItem('aeroloop-east-africa-theme');
+      const q = new URLSearchParams(location.search).get('theme');
+      const stored = localStorage.getItem('aeroloop-theme') || localStorage.getItem('aeroloop-east-africa-theme');
       const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.body.dataset.theme = stored || preferred;
+      document.body.dataset.theme = q || stored || preferred;
       syncThemeButton();
     }
     function syncThemeButton() {
+      document.documentElement.style.colorScheme = document.body.dataset.theme;
       document.getElementById('themeToggle').textContent = document.body.dataset.theme === 'dark' ? 'Light' : 'Dark';
     }
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('aeroloop-east-africa-theme', document.body.dataset.theme);
+      localStorage.setItem('aeroloop-theme', document.body.dataset.theme);
       syncThemeButton();
       renderAll();
     });

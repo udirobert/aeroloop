@@ -5,21 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroLoop — the independent auditor for air-quality data</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230E7C9E'/></svg>" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link rel="stylesheet" href="/static/aeroloop-system.css" />
   <style>
-    :root {
-      --paper: #FAFBF7; --card: #FFFFFF; --ink: #1A2B22; --muted: #5C6B62;
-      --faint: #8A978E; --line: #E3EAE3; --line-soft: #EDF0EB;
-      --air: #0E7C9E; --beam: #7C5CF6; --moss: #1B7A3D; --moss-bg: #E3F2E6;
-      --pollen: #B7791F; --pollen-bg: #FBF0D3; --brick: #C0392B; --brick-bg: #FBE3DF;
-      --slate-bg: #EFF4EF;
+    body {
+      --paper: var(--al-bg); --card: var(--al-surface-strong); --ink: var(--al-ink); --muted: var(--al-muted);
+      --faint: var(--al-faint); --line: var(--al-line); --line-soft: color-mix(in srgb, var(--al-line) 62%, transparent);
+      --air: var(--al-teal); --beam: var(--al-violet); --moss: var(--al-good); --moss-bg: var(--al-good-soft);
+      --pollen: var(--al-warn); --pollen-bg: var(--al-warn-soft); --brick: var(--al-bad); --brick-bg: var(--al-bad-soft);
+      --slate-bg: var(--al-neutral-soft);
     }
     * { box-sizing: border-box; }
-    body { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; margin: 0;
-           background: var(--paper); color: var(--ink); line-height: 1.5; }
     /* breathing air field */
     .air { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
       background:
@@ -29,27 +24,10 @@
       animation: drift 40s ease-in-out infinite alternate; }
     @keyframes drift { from { transform: translate3d(0,0,0) scale(1); }
       to { transform: translate3d(24px,-18px,0) scale(1.04); } }
-    header.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
-      flex-wrap: wrap; row-gap: 8px;
-      padding: 12px 24px; background: rgba(250,251,247,.88); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line); }
-    header.top h1 { margin: 0; font-size: 17px; letter-spacing: .02em; font-weight: 700; }
-    header.top .dot { width: 10px; height: 10px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #a78bfa, #7C5CF6 70%); box-shadow: 0 0 12px rgba(124,92,246,.7); }
-    header.top .sub { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
-    header.top a.ghost { font-size: 12px; color: var(--air); text-decoration: none;
-      border: 1px solid var(--line); border-radius: 20px; padding: 6px 13px; background: #fff; }
-    header.top a.ghost:hover { border-color: var(--air); }
-    header.top button.theme { margin-left: 8px; border-radius: 20px; font-size: 12px; }
-    header.top a.ghost.navfirst { margin-left: auto; }
-    body[data-theme=dark] { --paper: #0A0E1A; --card: #0F1420; --ink: #E6EDF3; --muted: #9AA3B8;
-      --faint: #6B7386; --line: #232A3A; --line-soft: #1A2133; --slate-bg: #0D1220; }
-    body[data-theme=dark] header.top { background: rgba(10,14,26,.88); }
     body[data-theme=dark] .air { opacity: .35; }
-    body[data-theme=dark] .hero-card, body[data-theme=dark] .card, body[data-theme=dark] #intro,
+    body[data-theme=dark] .card,
     body[data-theme=dark] #scatterPanel { box-shadow: 0 8px 30px rgba(0,0,0,.35); }
-    body { transition: background .5s ease, color .5s ease; }
-    .hero-card, .card, #scatterPanel { transition: background .5s ease, border-color .4s ease, transform .25s ease, box-shadow .25s ease; }
+    .card, #scatterPanel, .panel, details.fold { transition: background .5s ease, border-color .4s ease, transform .25s ease, box-shadow .25s ease; }
     .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.in { opacity: 1; transform: none; }
     .pair-tile { transition: border-color .2s, transform .22s cubic-bezier(.2,.7,.3,1.2), box-shadow .22s ease, opacity .3s ease; }
@@ -66,38 +44,25 @@
       background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
     .ghost-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
     .ghost-card { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; background: var(--slate-bg); font-size: 12.5px; }
-    @media print { header.top, #foldNav, .hero, #statBand, #intro, #foldEngine, #foldDemo, footer.site, #passport { display: none !important; } .wrap { max-width: 720px; } #certificate { display: block !important; } }
+    @media print { .topbar, .hero, #statBand, #foldEngine, #foldDemo, footer.site, #passport { display: none !important; } .wrap { max-width: 720px; } #certificate { display: block !important; } }
     #certificate { display: none; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; margin: 12px 0; }
     .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 14px;border-radius:0 0 10px 0;z-index:99}
     .skip:focus{left:0}
-    :focus-visible{outline:2px solid var(--beam);outline-offset:2px;border-radius:6px}
     button{cursor:pointer}button.primary:hover{filter:brightness(1.06)}button.primary:active{transform:translateY(1px)}
     ::selection{background:#CDE7D2}
     html{scroll-behavior:smooth}
-    body.embed .wrap, body.embed header.top, body.embed #passport { display: none; }
+    body.embed .wrap, body.embed .topbar, body.embed #passport { display: none; }
     #embedBadge { display: none; }
     body.embed #embedBadge { display: block; padding: 12px; }
     .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
     /* hero */
     .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: stretch;
       margin: 26px 0 18px; }
-    .hero-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-      padding: 26px 26px 22px; box-shadow: 0 12px 40px rgba(26,43,34,.07); }
-    .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
-    .hero h2 { margin: 0 0 8px; font-size: 34px; line-height: 1.08; letter-spacing: -.02em; }
     .hero p.lede { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 56ch; }
     .hero-search { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-search input { flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px;
       border: 1px solid var(--line); font-size: 14px; background: var(--paper); color: var(--ink); }
     .hero-proof { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
-    .breath-card { display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; }
-    .breath { width: 110px; height: 110px; border-radius: 50%; margin-bottom: 12px;
-      background: radial-gradient(circle at 35% 30%, #fff, #DFF0F5 55%, #BFE3EE);
-      border: 1px solid var(--line); animation: breathe 4s ease-in-out infinite; position: relative; }
-    .breath::after { content: ""; position: absolute; inset: 14px; border-radius: 50%;
-      border: 1px dashed rgba(14,124,158,.4); }
-    @keyframes breathe { 0%,100% { transform: scale(.92); } 50% { transform: scale(1.06); } }
     #verdictLine { font-size: 14px; color: var(--ink); }
     #verdictLine b { font-weight: 700; }
     main { display: flex; flex-direction: column; gap: 16px; }
@@ -106,12 +71,11 @@
     .card h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
     .card h2 .plain { color: var(--faint); font-weight: 400; text-transform: none; letter-spacing: 0; }
     .wide { width: 100%; }
-    button { background: #fff; color: var(--ink); border: 1px solid var(--line); padding: 8px 14px;
+    button { background: var(--card); color: var(--ink); border: 1px solid var(--line); padding: 8px 14px;
              border-radius: 9px; cursor: pointer; font-size: 13px; }
     button:hover { border-color: var(--air); }
     button.primary { background: var(--beam); border-color: var(--beam); color: #fff; font-weight: 600; }
-    button.primary:hover { background: #6a48e8; }
-    select, input[type=number] { background: #fff; color: var(--ink); border: 1px solid var(--line);
+    select, input[type=number] { background: var(--card); color: var(--ink); border: 1px solid var(--line);
       padding: 7px 10px; border-radius: 9px; font-size: 13px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .controls label { font-size: 12px; color: var(--muted); margin-left: 8px; }
@@ -119,10 +83,6 @@
     .metric { display: inline-block; margin-right: 32px; }
     .metric .val { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .metric .lbl { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .badge.kept { background: var(--moss-bg); color: var(--moss); border: 1px solid #BFE0C6; }
-    .badge.rejected { background: var(--brick-bg); color: var(--brick); border: 1px solid #EFC2BB; }
-    .badge.drifting { background: var(--pollen-bg); color: var(--pollen); border: 1px solid #EAD9A8; }
     .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; font-size: 13px; }
     .report-grid dt { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 2px; }
     .report-grid dd { margin: 0 0 6px; }
@@ -145,7 +105,7 @@
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @keyframes tilePulse { 0% { box-shadow: 0 0 0 2px var(--beam), 0 0 0 0 rgba(124,92,246,.35); }
                            100% { box-shadow: 0 0 0 2px var(--beam), 0 0 0 12px rgba(124,92,246,0); } }
-    .pair-tile { background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    .pair-tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
                  padding: 13px 14px; cursor: pointer; animation: fadeUp .28s ease-out both;
                  transition: border-color .15s, transform .18s ease-out, box-shadow .18s ease-out; }
     .pair-tile:hover { border-color: var(--air); transform: translateY(-2px);
@@ -155,12 +115,12 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important;
                                transition-duration: .01ms !important; scroll-behavior: auto !important; }
-      .air, .breath { animation: none !important; }
+      .air { animation: none !important; }
     }
     .pair-tile .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
     .pair-tile .uid { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
     .pair-tile .verdict { font-size: 11.5px; color: var(--muted); margin-top: 6px; min-height: 32px; }
-    .pair-tile .meta { font-size: 11px; color: var(--faint); margin-top: 6px; }
+    .pair-tile .meta { font-size: 11px; color: var(--muted); margin-top: 6px; }
     .checks { display: flex; gap: 5px; margin-top: 8px; }
     .check { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center;
              justify-content: center; font-size: 10px; font-weight: 700; }
@@ -170,12 +130,6 @@
     .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
     .swatch { width: 10px; height: 10px; display: inline-block; border-radius: 3px; }
-    #intro { display: flex; align-items: baseline; gap: 12px; padding: 11px 16px;
-             background: #fff; border: 1px solid var(--line); border-radius: 12px;
-             font-size: 12.5px; color: var(--muted); }
-    #intro b { color: var(--ink); }
-    #intro .dismiss { margin-left: auto; background: none; border: none; color: var(--faint);
-                      cursor: pointer; font-size: 14px; padding: 0 4px; }
     details.fold > summary { cursor: pointer; list-style: none; background: var(--card);
       border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px;
       display: flex; align-items: baseline; gap: 10px; }
@@ -184,15 +138,12 @@
     details.fold[open] > summary::before { content: '▾'; }
     details.fold .fold-title { font-size: 15px; font-weight: 700; color: var(--ink); }
     details.fold .fold-sub { font-size: 12.5px; color: var(--muted); font-weight: 400; }
-    details.fold > .fold-body { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
-    #foldNav { display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; }
-    #foldNav a { font-size: 12px; color: var(--muted); text-decoration: none; border: 1px solid var(--line);
-                 border-radius: 20px; padding: 5px 12px; background: #fff; }
-    #foldNav a:hover { border-color: var(--air); color: var(--ink); }
+    details.fold > .fold-body { display: none; flex-direction: column; gap: 16px; margin-top: 16px; }
+    details.fold[open] > .fold-body { display: flex; }
     .ladder { display: flex; flex-direction: column; gap: 0; margin: 10px 0 14px; }
     .rung { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
     .rung .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #C4CFC7;
-                 flex-shrink: 0; background: #fff; }
+                 flex-shrink: 0; background: var(--card); }
     .rung .dot.ok { background: var(--moss-bg); border-color: var(--moss); }
     .rung .dot.pending { border-color: var(--pollen); }
     .rung .stem { width: 2px; height: 14px; background: var(--line); margin-left: 5px; }
@@ -202,105 +153,427 @@
     .commit-head { font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
     footer.site { margin-top: 26px; font-size: 11.5px; color: var(--faint); line-height: 1.7; }
     footer.site a { color: var(--air); }
-    #scatterPanel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    #scatterPanel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
     .audit-dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35);position:relative}
     .audit-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;opacity:.45;animation:ping 2s ease-out infinite}
     @keyframes ping{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.15);opacity:0}}
-    #guide{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft);padding:8px 2px}
     details.params{font-size:12px;color:var(--muted)}details.params summary{cursor:pointer;color:var(--air)}
-    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
-    @media (max-width: 760px) { header.top .sub { display: none; } header.top a.ghost { font-size: 11px; padding: 6px 9px; } }
+    .air { opacity: .18; }
+    .wrap { width: min(1180px, calc(100% - 32px)); max-width: none; padding: 0 0 72px; }
+    .hero {
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, .72fr);
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+      margin: 0;
+      padding: clamp(48px, 7vw, 92px) 0 clamp(28px, 4vw, 46px);
+    }
+    .hero-copy h1 {
+      max-width: 760px;
+      margin: 22px 0 0;
+      font-family: var(--al-serif);
+      font-size: clamp(46px, 6.2vw, 78px);
+      font-weight: 640;
+      letter-spacing: -.05em;
+      line-height: .94;
+    }
+    .hero-copy .lede {
+      max-width: 680px;
+      margin: 23px 0 0;
+      color: var(--al-muted);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.48;
+    }
+    .hero-copy .lede strong { color: var(--al-ink); }
+    .hero-search {
+      display: flex;
+      gap: 10px;
+      max-width: 650px;
+      margin-top: 30px;
+      padding: 7px;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      background: var(--al-surface-soft);
+      box-shadow: var(--al-shadow-soft);
+    }
+    .hero-search input {
+      min-width: 180px;
+      flex: 1;
+      border: 0;
+      padding: 0 8px 0 14px;
+      color: var(--al-ink);
+      background: transparent;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .hero-proof {
+      max-width: 680px;
+      margin-top: 16px;
+      color: var(--al-muted);
+      font-size: 13px;
+    }
+    .hero-proof b { color: var(--al-ink); font-variant-numeric: tabular-nums; }
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--al-line);
+      border-radius: var(--al-radius-xl);
+      padding: clamp(20px, 3vw, 28px);
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--al-surface-strong) 92%, transparent), var(--al-surface-soft)),
+        var(--al-surface);
+      box-shadow: var(--al-shadow);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: -35% -20% auto auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--al-teal-soft), transparent 68%);
+      pointer-events: none;
+    }
+    .instrument-svg { position: relative; color: var(--al-ink); width: min(220px, 100%); }
+    .visual-kicker {
+      position: relative;
+      margin-top: 12px;
+      color: var(--al-faint);
+      font-size: 11px;
+      font-weight: 760;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .visual-title {
+      position: relative;
+      margin-top: 8px;
+      font-family: var(--al-serif);
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 640;
+      letter-spacing: -.035em;
+      line-height: 1.05;
+    }
+    .console-copy { position: relative; margin: 10px 0 0; color: var(--al-muted); font-size: 13.5px; }
+    .journey {
+      position: relative;
+      display: grid;
+      gap: 8px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .gstep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: var(--al-muted);
+      background: color-mix(in srgb, var(--al-surface) 72%, transparent);
+      font-size: 12.5px;
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+    }
+    .gstep span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      color: var(--al-teal);
+      background: var(--al-teal-soft);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .gstep.now { color: var(--al-ink); border-color: color-mix(in srgb, var(--al-teal) 48%, var(--al-line)); }
+    .gstep.done { color: var(--al-good); border-color: color-mix(in srgb, var(--al-good) 36%, var(--al-line)); }
+    .gstep.done span { color: var(--al-good); background: var(--al-good-soft); }
+    .stat-band {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      border-radius: var(--al-radius-md);
+      padding: 13px 14px;
+      background: var(--al-surface-soft);
+      box-shadow: none;
+    }
+    .chip b {
+      margin: 0;
+      font-family: var(--al-serif);
+      font-size: 31px;
+      font-weight: 640;
+      letter-spacing: -.04em;
+    }
+    .chip span span, .chip > span:not(.sub) {
+      color: var(--al-muted);
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+    .chip small { display: block; margin-top: 3px; color: var(--al-faint); font-size: 10.5px; font-weight: 500; }
+    #audits, details.fold { scroll-margin-top: 96px; }
+    .panel.audit-panel { padding: clamp(20px, 3vw, 30px); }
+    .audit-controls {
+      flex-wrap: nowrap;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      background: var(--al-surface-soft);
+    }
+    .audit-controls label { margin: 0; font-weight: 650; }
+    select, input[type=number] {
+      border-color: var(--al-line);
+      color: var(--al-ink);
+      background: var(--al-surface-strong);
+    }
+    .audit-status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -4px 0 18px;
+    }
+    .audit-species-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--al-muted);
+      background: var(--al-surface-soft);
+      font-size: 12px;
+    }
+    .pair-browser {
+      border: 1px solid var(--al-line);
+      border-radius: var(--al-radius-lg);
+      padding: 15px;
+      background: color-mix(in srgb, var(--al-surface-soft) 74%, transparent);
+    }
+    .browser-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 13px;
+      padding: 0 3px;
+    }
+    .browser-head strong { font-size: 14px; }
+    .browser-head span { color: var(--al-muted); font-size: 12px; text-align: right; }
+    .pair-grid { grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 10px; }
+    .pair-tile {
+      border-color: var(--al-line);
+      border-radius: var(--al-radius-md);
+      background: var(--al-surface);
+      box-shadow: none;
+    }
+    .pair-tile:hover {
+      border-color: color-mix(in srgb, var(--al-teal) 46%, var(--al-line));
+      box-shadow: 0 12px 30px rgba(42, 55, 46, .1);
+    }
+    .pair-tile.selected {
+      border-color: var(--al-violet);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--al-violet) 74%, white);
+    }
+    #scatterPanel {
+      grid-template-columns: minmax(280px, 480px) minmax(260px, 1fr);
+      gap: 22px;
+      margin-top: 16px;
+      border-color: var(--al-line);
+      border-radius: var(--al-radius-lg);
+      background: var(--al-surface);
+      box-shadow: var(--al-shadow-soft);
+    }
+    button {
+      border-color: var(--al-line);
+      color: var(--al-ink);
+      background: var(--al-surface-strong);
+    }
+    button.primary {
+      border-color: transparent;
+      color: #fff;
+      background: var(--al-ink);
+    }
+    body[data-theme=dark] button.primary { color: #111915; background: #edf4ee; }
+    details.fold {
+      overflow: hidden;
+      border: 1px solid var(--al-line);
+      border-radius: var(--al-radius-lg);
+      background: color-mix(in srgb, var(--al-surface) 94%, transparent);
+      box-shadow: var(--al-shadow-soft);
+    }
+    details.fold > summary {
+      position: relative;
+      border: 0;
+      border-radius: 0;
+      padding: 19px 22px;
+      background: transparent;
+      box-shadow: none;
+    }
+    details.fold > summary:hover { background: var(--al-surface-soft); }
+    details.fold .fold-title {
+      font-family: var(--al-serif);
+      font-size: clamp(20px, 2vw, 27px);
+      font-weight: 640;
+      letter-spacing: -.03em;
+    }
+    details.fold .fold-sub { font-size: 12.5px; line-height: 1.45; }
+    details.fold > .fold-body { padding: 0 18px 18px; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--al-line); }
+    details.fold .card {
+      border-color: var(--al-line);
+      border-radius: var(--al-radius-md);
+      background: var(--al-surface);
+      box-shadow: none;
+    }
+    .card h2 { color: var(--al-muted); }
+    .map-fold { margin-top: 0; }
+    .map-card { padding: 12px; }
+    footer.site {
+      max-width: 860px;
+      margin: 34px auto 0;
+      color: var(--al-faint);
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 42px; }
+      .stat-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      details.fold > summary { flex-wrap: wrap; align-items: flex-start; row-gap: 4px; }
+      details.fold .fold-title { flex: 1 1 auto; display: block; }
+      details.fold .fold-sub { flex: 0 0 100%; display: block; margin-left: 22px; }
+      .hero-search { align-items: stretch; border-radius: var(--al-radius-lg); flex-direction: column; }
+      .hero-search input { min-height: 42px; }
+      .hero-search .button { width: 100%; }
+      .stat-band { grid-template-columns: 1fr; }
+      .browser-head { display: block; }
+      .browser-head span { display: block; margin-top: 3px; text-align: left; }
+      #scatterPanel { grid-template-columns: 1fr; }
+      .panel.audit-panel { padding: 16px; }
+      .pair-browser { padding: 10px; }
+      .instrument-svg, .console-copy { display: none; }
+      .hero-visual { padding: 16px; }
+      .visual-title { font-size: 22px; }
+      .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+      .gstep { justify-content: center; border-radius: 14px; padding: 7px 6px; font-size: 10.8px; line-height: 1.15; text-align: center; }
+      .gstep span { width: 17px; height: 17px; font-size: 9.5px; }
+    }
   </style>
 </head>
 <body>
+  <script src="/static/aeroloop-theme-boot.js"></script>
   <a class="skip" href="#pairGrid">Skip to sensor pairs</a>
   <div class="air" aria-hidden="true"></div>
-  <header class="top">
-    <span class="dot" aria-hidden="true"></span>
-    <h1>AeroLoop</h1>
-    <span class="sub">the independent auditor for air-quality data</span>
-    <a class="ghost navfirst" href="/east-africa">Uganda evidence — new →</a>
-    <a class="ghost" href="/static/subnet-evidence.html">Bittensor subnet evidence →</a>
-    <a class="ghost" href="/scene">Ghost Over London — night scene →</a>
-    <button class="theme" id="btnDashTheme" onclick="toggleDashTheme()" title="toggle light / dark">☾ dark</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="AeroLoop home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>AeroLoop</span>
+        <span class="brand-sub">independent air evidence</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="navlink" aria-current="page" href="/">Dashboard</a>
+        <a class="navlink" href="/east-africa">Uganda evidence</a>
+        <a class="navlink" href="/static/subnet-evidence.html">Subnet evidence</a>
+        <a class="navlink" href="/scene">Night scene</a>
+      </nav>
+      <button class="theme-toggle" id="btnDashTheme" onclick="toggleDashTheme()" title="toggle light / dark" type="button">Dark</button>
+    </div>
   </header>
   <div class="wrap">
-    <section class="hero">
-      <div class="hero-card">
-        <div class="eyebrow">Proof of Air · scored on future data it never tuned on</div>
-        <h2>Is this sensor telling the truth?</h2>
-        <p class="lede">Pick a low-cost sensor beside an official reference monitor. We show you if it's
-          <b>fit</b>, <b>drifting</b>, or <b>unfit</b> — with the held-out proof, not the sales sheet.</p>
-        <div class="hero-search">
+    <section class="hero" aria-labelledby="dashboardTitle">
+      <div class="hero-copy">
+        <div class="eyebrow">Independent audit · held-out proof</div>
+        <h1 id="dashboardTitle">Is this sensor telling the truth?</h1>
+        <p class="lede">Pick a low-cost sensor beside an official reference monitor. AeroLoop shows whether it is
+          <strong>fit</strong>, <strong>drifting</strong>, or <strong>unfit</strong> — using future data the correction never tuned on.</p>
+        <div class="hero-search" role="search">
+          <label class="sr-only" for="heroSearch">Search sensor id</label>
           <input id="heroSearch" placeholder="Search sensor id — e.g. SDS011…" oninput="filterPairs(this.value)" />
-          <button class="primary" onclick="tryExample()">Try an example</button>
+          <button class="button primary" type="button" onclick="tryExample()">Try an example</button>
         </div>
         <div class="hero-proof" id="heroProof" aria-live="polite">Loading proof counts…</div>
       </div>
-      <div class="hero-card breath-card">
-        <svg width="220" height="70" viewBox="0 0 220 70" aria-hidden="true" style="margin-bottom:6px">
+      <div class="hero-visual verdict-console" role="group" aria-label="Audit journey and selected verdict">
+        <svg width="220" height="70" viewBox="0 0 220 70" aria-hidden="true" class="instrument-svg">
           <g fill="none" stroke-width="1.6">
             <path class="wind" d="M4 18 H120" stroke="#0E7C9E" opacity=".6"/>
-            <path class="wind" d="M4 34 H140" stroke="#7C5CF6" opacity=".5"/>
-            <path class="wind" d="M4 50 H110" stroke="#1B7A3D" opacity=".5"/>
+            <path class="wind" d="M4 34 H140" stroke="#5951e8" opacity=".5"/>
+            <path class="wind" d="M4 50 H110" stroke="#197241" opacity=".5"/>
           </g>
-          <rect x="138" y="22" width="14" height="26" rx="3" fill="#fff" stroke="#0E7C9E" stroke-width="1.6"/>
+          <rect x="138" y="22" width="14" height="26" rx="3" fill="var(--al-surface-strong)" stroke="#0E7C9E" stroke-width="1.6"/>
           <circle cx="145" cy="18" r="3" fill="#0E7C9E"/>
-          <rect x="168" y="14" width="34" height="42" rx="4" fill="#fff" stroke="#1A2B22" stroke-width="1.6"/>
-          <circle cx="185" cy="30" r="5" fill="#1B7A3D"/>
-          <rect x="174" y="40" width="22" height="4" rx="2" fill="#E3EAE3"/>
+          <rect x="168" y="14" width="34" height="42" rx="4" fill="var(--al-surface-strong)" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="185" cy="30" r="5" fill="#197241"/>
+          <rect x="174" y="40" width="22" height="4" rx="2" fill="var(--al-line)"/>
         </svg>
-        <div class="breath" aria-hidden="true"></div>
-        <div id="verdictLine">Breathe in. The verdict appears here.</div>
-        <div class="hint">Daylight twin of the night Ghost — same city, same wind, same math.</div>
+        <div class="visual-kicker">Live verdict console</div>
+        <div class="visual-title" id="verdictLine">Choose a pair. The verdict appears here.</div>
+        <p class="console-copy">Colour is the verdict; the proof is the held-out comparison underneath it.</p>
+        <ol class="journey" aria-label="How to read the dashboard">
+          <li class="gstep" id="gs1"><span>1</span>Choose a pair</li>
+          <li class="gstep" id="gs2"><span>2</span>Read the proof</li>
+          <li class="gstep" id="gs3"><span>3</span>Open deeper evidence</li>
+        </ol>
       </div>
     </section>
-    <div id="guide" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px" aria-label="guided tour">
-      <span class="gstep" id="gs1">① Pick a pair below — start with amber or red</span>
-      <span class="gstep" id="gs2">② Read the held-out proof</span>
-      <span class="gstep" id="gs3">③ Run the tournament → check the anchor trail</span>
-    </div>
-    <style>.gstep{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;transition:all .3s}.gstep.done{color:#1B7A3D;border-color:#1B7A3D;background:#E3F2E6}.gstep.now{color:#0E7C9E;border-color:#0E7C9E;box-shadow:0 0 0 3px rgba(14,124,158,.15)}</style>
-    <div id="statBand"></div>
-    <div id="intro" style="display:none">
-      <b>Start here.</b>
-      <span>Each card is a <b>pair</b> — a low-cost sensor beside an official reference monitor. Colour is the audit verdict:
-        <span class="badge kept">fit</span> <span class="badge drifting">drifting</span> <span class="badge rejected">unfit</span>.
-        Click a card for the calibration proof; the dots show which EPA checks passed.</span>
-      <button class="dismiss" onclick="dismissIntro()" title="dismiss">✕</button>
-    </div>
-    <nav id="foldNav">
-      <a href="#foldEngine" onclick="return jumpFold('foldEngine')">Inside the correction engine</a>
-      <a href="#foldProof" onclick="return jumpFold('foldProof')">Verification trail</a>
-      <a href="#foldDemo" onclick="return jumpFold('foldDemo')">Live demo — London</a>
-    </nav>
+
     <main>
-      <div class="card wide">
-        <h2>Where we have proof <span class="plain">— green = fit, amber = drifting, red = unfit. Grey = listed but not yet audited.</span></h2>
-        <div id="mapDiv" style="height:420px;border-radius:12px;border:1px solid var(--line)"></div>
-        <div class="legend" id="mapLegend">
-          <span><i class="swatch" style="background:#0E7C9E"></i> qualifying reference site</span>
-          <span><i class="swatch" style="background:#1B7A3D"></i> audited sensor — fit</span>
-          <span><i class="swatch" style="background:#B7791F"></i> audited — drifting</span>
-          <span><i class="swatch" style="background:#C0392B"></i> audited — unfit</span>
-          <span><i class="swatch" style="background:#D4DAD4"></i> listed sensor (unaudited)</span>
+      <section class="panel audit-panel reveal" id="audits" aria-labelledby="auditsTitle">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Step 1 · choose evidence</div>
+            <h2 id="auditsTitle">Pick a sensor–reference pair.</h2>
+            <p class="section-lede">Each tile is one low-cost sensor beside a reference monitor. Start with amber or red:
+              failures are usually the clearest way to understand what the audit is protecting you from.</p>
+          </div>
+          <div class="controls audit-controls">
+            <label for="auditSpecies">Species</label>
+            <select id="auditSpecies" onchange="loadSensorTrust()">
+              <option value="PM25">PM2.5</option>
+              <option value="PM10">PM10</option>
+            </select>
+          </div>
         </div>
-      </div>
-      <div class="card wide">
-        <h2>Sensor audits <span class="plain">— each card is a sensor↔reference pair; click for the plain-English proof</span></h2>
-        <div class="controls">
-          <label>Species</label>
-          <select id="auditSpecies" onchange="loadSensorTrust()">
-            <option value="PM25">PM2.5</option>
-            <option value="PM10">PM10</option>
-          </select>
-          <span id="auditSummary" style="font-size:12px;color:var(--muted)"></span>
+        <div class="audit-status-strip" id="auditStatusStrip" role="group" aria-label="Audit status counts"></div>
+        <div class="pair-browser">
+          <div class="browser-head">
+            <strong>Audited pairs</strong>
+            <span id="auditSummary">Loading audits…</span>
+          </div>
+          <div class="pair-grid" id="pairGrid"></div>
+          <div id="scatterPanel" style="display:none"></div>
         </div>
-        <div class="pair-grid" id="pairGrid" style="margin-top:12px"></div>
-        <div id="scatterPanel" style="display:none;margin-top:16px"></div>
         <div class="hint" id="auditNote"></div>
-      </div>
-      <details class="fold wide" id="foldEngine" data-kind="engine" ontoggle="onFold(this)" open>
+      </section>
+
+      <details class="fold wide map-fold" id="foldMap" ontoggle="onMapFold(this)">
+        <summary><span class="fold-title">Map of proof coverage</span>
+          <span class="fold-sub">— where the audited pairs and qualifying reference sites are</span></summary>
+        <div class="fold-body">
+          <div id="statBand" class="stat-band" role="group" aria-label="Evidence inventory"></div>
+          <div class="card wide map-card">
+            <div id="mapDiv" style="height:380px;border-radius:12px;border:1px solid var(--line)"></div>
+            <div class="legend" id="mapLegend">
+              <span><i class="swatch" style="background:var(--al-teal)"></i> qualifying reference site</span>
+              <span><i class="swatch" style="background:var(--al-good-accent)"></i> audited sensor — fit</span>
+              <span><i class="swatch" style="background:var(--al-warn-accent)"></i> audited — drifting</span>
+              <span><i class="swatch" style="background:var(--al-bad-accent)"></i> audited — unfit</span>
+              <span><i class="swatch" style="background:#B9C6BD"></i> listed sensor (unaudited)</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="fold wide" id="foldEngine" data-kind="engine" ontoggle="onFold(this)">
         <summary><span class="fold-title">Inside the correction engine</span>
           <span class="fold-sub">— proposers vs the incumbent on held-out data; kept and rejected strategies stay on record</span></summary>
         <div class="fold-body">
@@ -313,7 +586,7 @@
             <div style="overflow-x:auto">
             <table style="margin-top:12px;min-width:640px">
               <thead><tr>
-                <th></th><th>Proposer</th><th>Status</th>
+                <th><span class="sr-only">details</span></th><th>Proposer</th><th>Status</th>
                 <th>Holdout MAE</th><th>Window lanes</th><th>Windows won</th><th>Eligible</th>
                 <th>Soundness gate</th>
               </tr></thead>
@@ -343,7 +616,7 @@
             <details style="margin-top:10px">
               <summary style="font-size:12px;color:var(--muted);cursor:pointer">Verify a specific prediction id</summary>
               <div class="controls" style="margin-top:8px">
-                <label>Prediction id</label>
+                <label for="commitId">Prediction id</label>
                 <input id="commitId" type="number" min="1" style="width:90px" />
                 <button onclick="lookupCommitment()">Verify</button>
               </div>
@@ -357,7 +630,7 @@
           <div class="card">
             <h2>Model trust <span class="plain">— model output vs reference sites, indicative, not certification</span></h2>
             <div class="controls">
-              <label>Subject</label>
+              <label for="trustSubject">Subject</label>
               <select id="trustSubject" onchange="loadTrust()">
                 <option value="cams_raw">cams_raw</option>
                 <option value="incumbent">incumbent (holdout only)</option>
@@ -378,14 +651,14 @@
           <div class="card">
             <h2>Live demo — London stations</h2>
             <div class="controls">
-              <label>Station</label>
+              <label for="station">Station</label>
               <select id="station">
                 <option value="bloomsbury">Bloomsbury</option>
                 <option value="marylebone">Marylebone</option>
                 <option value="north_kensington">North Kensington</option>
                 <option value="westminster">Westminster</option>
               </select>
-              <label>Strategy</label>
+              <label for="strategy">Strategy</label>
               <select id="strategy"><option value="latest">latest (incumbent)</option><option value="v1-baseline">v1-baseline</option></select>
               <button onclick="demoDay()">Simulate 24h (all stations)</button>
               <button onclick="predict()">Predict PM2.5</button>
@@ -424,16 +697,20 @@
   <script>
     try {
       const q = new URLSearchParams(location.search).get('theme');
-      document.body.dataset.theme = q || localStorage.getItem('aeroloop-dash-theme') || 'light';
+      const legacy = localStorage.getItem('aeroloop-dash-theme');
+      const stored = localStorage.getItem('aeroloop-theme') || legacy;
+      const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.body.dataset.theme = q || stored || preferred;
     } catch (e) { document.body.dataset.theme = 'light'; }
     const API = '';
     function syncThemeBtn() {
+      document.documentElement.style.colorScheme = document.body.dataset.theme;
       const b = document.getElementById('btnDashTheme');
-      if (b) b.textContent = document.body.dataset.theme === 'dark' ? '☀ light' : '☾ dark';
+      if (b) b.textContent = document.body.dataset.theme === 'dark' ? 'Light' : 'Dark';
     }
     function toggleDashTheme() {
       document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('aeroloop-dash-theme', document.body.dataset.theme); } catch (e) {}
+      try { localStorage.setItem('aeroloop-theme', document.body.dataset.theme); } catch (e) {}
       syncThemeBtn();
       try {
         if (window._tileLayer) {
@@ -441,10 +718,19 @@
           window._tileLayer.setUrl(dark
             ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
             : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png');
+          drawMap();
         }
+        document.querySelectorAll('.pair-tile').forEach(tile => {
+          const row = pairCache[tile.id.replace(/^tile-/, '')];
+          const status = (row && row.score || {}).status;
+          if (status) tile.style.borderLeftColor = statusColor(status);
+        });
       } catch (e) {}
       const sc = document.getElementById('scatterPanel');
-      if (sc && sc.style.display !== 'none') { sc.classList.remove('swap'); void sc.offsetWidth; sc.classList.add('swap'); }
+      if (sc && sc.style.display !== 'none') {
+        if (selectedPairUid && pairCache[selectedPairUid]) renderScatter(pairCache[selectedPairUid]);
+        sc.classList.remove('swap'); void sc.offsetWidth; sc.classList.add('swap');
+      }
     }
     function countUp(el, to) {
       if (!el || !isFinite(to)) return;
@@ -461,14 +747,19 @@
       const io = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       }), { threshold: .12 });
-      document.querySelectorAll('.hero-card, .card, details.fold').forEach(el => {
+      document.querySelectorAll('.hero-visual, .panel, details.fold').forEach(el => {
         el.classList.add('reveal'); io.observe(el);
       });
     }
     const status = t => document.getElementById('status').textContent = t;
-    const STATUS_COLOR = { fit: '#1B7A3D', drifting: '#B7791F', unfit: '#C0392B',
-                           insufficient_evidence: '#8A978E' };
-    const badgeClass = s => s === 'fit' ? 'kept' : s === 'drifting' ? 'drifting' : 'rejected';
+    const STATUS_TOKEN = { fit: '--al-good-accent', drifting: '--al-warn-accent', unfit: '--al-bad-accent',
+                           insufficient_evidence: '--al-neutral-accent' };
+    const statusColor = s => {
+      const token = STATUS_TOKEN[s] || '--al-neutral-accent';
+      return getComputedStyle(document.body).getPropertyValue(token).trim() || '#8A978E';
+    };
+    const badgeClass = s => s === 'fit' ? 'kept' : s === 'drifting' ? 'drifting' : s === 'insufficient_evidence' ? 'insufficient' : 'rejected';
+    const statusLabel = s => s === 'insufficient_evidence' ? 'insufficient evidence' : (s || '—');
     const fmt = (v, d=3) => (v === null || v === undefined || Number.isNaN(v)) ? '—' : (+v).toFixed(d).replace(/\.?0+$/, '');
 
     const foldsLoaded = {};
@@ -488,6 +779,15 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return false;
     }
+    function onMapFold(el) {
+      if (!el.open) return;
+      loadMap().then(() => {
+        if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 80);
+      }).catch(() => {
+        document.getElementById('mapDiv').innerHTML =
+          '<div class="hint" style="padding:18px">Map tiles could not be loaded. The audited pairs above remain available.</div>';
+      });
+    }
     function filterPairs(q) {
       q = (q || '').toLowerCase();
       document.querySelectorAll('.pair-tile').forEach(t => {
@@ -506,7 +806,6 @@
 
     async function refresh() {
       loadStatsBand();
-      loadMap();
       loadSensorTrust();
       if (foldsLoaded.demo) refreshDemo();
     }
@@ -541,19 +840,21 @@
       const sensors = Object.values(d.sensors || {}).reduce((a, s) => a + s.total, 0);
       const audits = Object.values(d.sensor_audits || {}).reduce((a, s) => a + s.scored, 0);
       const chips = [
-        `<span class="chip"><b data-count="${nets.length}">0</b>reference networks<span class="sub">${nets.map(([n]) => n).join(' · ')}</span></span>`,
-        `<span class="chip"><b data-count="${q}">0</b>qualifying reference sites<span class="sub">probed, not metadata</span></span>`,
-        `<span class="chip"><b data-count="${sensors}">0</b>sensors listed</span>`,
-        `<span class="chip"><b data-count="${audits}">0</b>audited pairs</span>`,
+        `<span class="chip"><b data-count="${nets.length}">0</b><span>reference networks<small>${nets.map(([n]) => n).join(' · ')}</small></span></span>`,
+        `<span class="chip"><b data-count="${q}">0</b><span>qualifying reference sites<small>probed, not metadata</small></span></span>`,
+        `<span class="chip"><b data-count="${sensors}">0</b><span>sensors listed<small>public network inventory</small></span></span>`,
+        `<span class="chip"><b data-count="${audits}">0</b><span>audited pairs<small>scored on held-out data</small></span></span>`,
       ];
-      Object.entries(d.sensor_audits || {}).forEach(([sp, a]) => {
+      const auditChips = Object.entries(d.sensor_audits || {}).map(([sp, a]) => {
         const parts = Object.entries(a.statuses).map(([st, n]) =>
-          `<span class="badge ${badgeClass(st)}" style="margin-left:4px">${st} ${n}</span>`).join('');
-        chips.push(`<span class="chip">${sp === 'PM25' ? 'PM2.5' : sp} audits${parts}</span>`);
+          `<span class="badge ${badgeClass(st)}">${statusLabel(st)} ${n}</span>`).join('');
+        return `<span class="audit-species-chip">${sp === 'PM25' ? 'PM2.5' : sp} audits ${parts}</span>`;
       });
       document.getElementById('statBand').innerHTML = chips.join('');
+      const statusStrip = document.getElementById('auditStatusStrip');
+      if (statusStrip) statusStrip.innerHTML = auditChips.join('');
       document.getElementById('heroProof').innerHTML =
-        `<b data-count="${sensors}">0</b> sensors sniffed · <b data-count="${q}">0</b> qualifying references · <b data-count="${audits}">0</b> audited pairs · scored on future data it never tuned on`;
+        `<b data-count="${sensors}">0</b> sensors listed · <b data-count="${q}">0</b> qualifying references · <b data-count="${audits}">0</b> audited pairs — every audit scored on future data the correction never tuned on`;
       try {
         document.querySelectorAll('#statBand [data-count], #heroProof [data-count]').forEach(el =>
           countUp(el, +el.dataset.count));
@@ -569,8 +870,30 @@
     let leafletMap = null, bgLayers = null, auditLayers = null, bgDrawn = false; let fittedSp = {};
     function prettyParams(p){ if(!p||typeof p!=='object') return '—'; const keep=['bias','humidity_coef','wind_coef','precip_coef','kind']; const parts=[]; if(p.kind) parts.push(p.kind); ['bias','humidity_coef','wind_coef','precip_coef'].forEach(k=>{ if(p[k]!==undefined) parts.push(`${k.replace('_coef','')} ${p[k]}`); }); if(p.features) parts.push(p.features.length+' feats'); return parts.slice(0,4).join(' · ')||'—'; }
     let mapData = null;
+    let leafletPromise = null;
+    function ensureLeaflet() {
+      if (window.L) return Promise.resolve();
+      if (leafletPromise) return leafletPromise;
+      leafletPromise = new Promise((resolve, reject) => {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+        css.crossOrigin = '';
+        document.head.appendChild(css);
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+        script.crossOrigin = '';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+      leafletPromise = leafletPromise.catch(err => { leafletPromise = null; throw err; });
+      return leafletPromise;
+    }
     async function loadMap() {
-      if (typeof L === 'undefined') return;
+      await ensureLeaflet();
       if (!mapData) mapData = await (await fetch(API + '/map-data')).json();
       if (!leafletMap) {
         leafletMap = L.map('mapDiv', { scrollWheelZoom: false, preferCanvas: true }).setView([52.1, 2.6], 6);
@@ -610,8 +933,8 @@
           if (r.lat == null || r.lon == null || seenRef.has(r.code)) return;
           seenRef.add(r.code);
           const icon = L.divIcon({ className: '', iconSize: [9, 9],
-            html: '<div style="width:9px;height:9px;background:#0E7C9E;border:1px solid #fff;box-shadow:0 0 0 1px #0E7C9E"></div>' });
-          L.marker([r.lat, r.lon], { icon })
+            html: '<div style="width:9px;height:9px;background:var(--al-teal);border:1px solid #fff;box-shadow:0 0 0 1px var(--al-teal)"></div>' });
+          L.marker([r.lat, r.lon], { icon, title: `Reference monitor ${r.code} · ${r.name || 'unnamed'} · ${r.network}` })
             .bindTooltip(`${r.code} · ${r.name || ''} · ${r.network}`)
             .addTo(bgLayers);
           bounds.push([r.lat, r.lon]);
@@ -620,18 +943,18 @@
       auditLayers.clearLayers();
       audits.forEach(a => {
         if (a.sensor_lat == null || a.ref_lat == null) return;
-        const col = STATUS_COLOR[a.status] || '#8A978E';
+        const col = statusColor(a.status);
         L.polyline([[a.sensor_lat, a.sensor_lon], [a.ref_lat, a.ref_lon]],
           { color: col, weight: 1.5, opacity: .55, dashArray: '4 3' }).addTo(auditLayers);
       });
       const auditBounds = [];
       audits.forEach(a => {
         if (a.sensor_lat == null) return;
-        const col = STATUS_COLOR[a.status] || '#8A978E';
+        const col = statusColor(a.status);
         const icon = L.divIcon({ className: '', iconSize: [16, 16],
           html: `<div class="audit-dot" style="background:${col};color:${col}"></div>` });
-        const m = L.marker([a.sensor_lat, a.sensor_lon], { icon });
-        m.bindTooltip(`${a.uid} → ${a.reference} (${Math.round(a.distance_m)} m) · ${a.status}`);
+        const m = L.marker([a.sensor_lat, a.sensor_lon], { icon, title: `Sensor ${a.uid} paired with ${a.reference} · ${statusLabel(a.status)}` });
+        m.bindTooltip(`${a.uid} → ${a.reference} (${Math.round(a.distance_m)} m) · ${statusLabel(a.status)}`);
         m.on('click', () => {
           const sel = document.getElementById('auditSpecies');
           if (sel.value !== a.species) { sel.value = a.species; loadSensorTrust(); }
@@ -646,6 +969,7 @@
     }
 
     let pairCache = {};
+    let selectedPairUid = null;
     function shortVerdict(r) {
       const s = r.score || {}, dl = s.daily || {};
       if (s.status === 'insufficient_evidence') return `Not enough days (${s.n_days}/${s.total_days}) to score.`;
@@ -664,7 +988,7 @@
       const counts = {};
       rows.forEach(r => { const s = (r.score || {}).status || '?'; counts[s] = (counts[s] || 0) + 1; });
       document.getElementById('auditSummary').textContent = rows.length
-        ? `${rows.length} pairs · ` + Object.entries(counts).map(([s, n]) => `${n} ${s}`).join(' · ') +
+        ? `${rows.length} pairs · ` + Object.entries(counts).map(([s, n]) => `${n} ${statusLabel(s)}`).join(' · ') +
           (rows[0].window_start ? ` · ${rows[0].window_start} → ${rows[0].window_end}` : '')
         : '';
       document.getElementById('pairGrid').innerHTML = rows.length
@@ -674,11 +998,6 @@
         ? (rows[0].score || {}).standard || '' : '';
       document.getElementById('scatterPanel').style.display = 'none';
       drawMap();
-      if (rows.length) {
-        const firstFit = rows.find(r => (r.score||{}).status === 'fit')
-          || rows.find(r => (r.score||{}).status === 'drifting') || rows[0];
-        selectPair(firstFit.uid, false);
-      }
     }
 
     const CHECKS = [
@@ -697,15 +1016,17 @@
         const cls = v === true ? 'pass' : v === false ? 'fail' : 'na';
         return `<span class="check ${cls}" title="${lbl}">${v === true ? '✓' : v === false ? '✗' : '·'}</span>`;
       }).join('');
-      const rail = STATUS_COLOR[s.status] || '#E3EAE3';
-      return `<div class="pair-tile" id="tile-${r.uid}" onclick="selectPair('${r.uid}', true)"
+      const rail = statusColor(s.status);
+      return `<div class="pair-tile" id="tile-${r.uid}" role="button" tabindex="0" aria-current="false"
+        onclick="selectPair('${r.uid}', true)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPair('${r.uid}', true)}"
         style="border-left:5px solid ${rail};animation-delay:${Math.min(i * 25, 250)}ms">
         <div class="head">
           <span class="uid">${r.uid}</span>
-          <span class="badge ${badgeClass(s.status)}">${s.status || '—'}</span>
+          <span class="badge ${badgeClass(s.status)}">${statusLabel(s.status)}</span>
         </div>
         ${spark}
-        <div class="verdict">${shortVerdict(r)} <a href="#/sensor/${r.uid}" onclick="event.stopPropagation();openPassport('${r.uid}')" style="font-size:11px">Passport →</a></div>
+        <div class="verdict">${shortVerdict(r)}</div>
         <div class="checks">${checks}</div>
         <div class="meta">${r.sensor_type || ''} · ${Math.round(r.distance_m)} m from ${r.reference} · ${r.paired_hours} paired h</div>
       </div>`;
@@ -734,13 +1055,14 @@
       } catch (e) {}
     }
     async function selectPair(uid, scroll) {
+      selectedPairUid = uid;
       const r = pairCache[uid] ||
         (await (await fetch(API + '/sensor-trust?species=' + document.getElementById('auditSpecies').value)).json())
           .find(x => x.uid === uid);
       if (!r) return;
-      document.querySelectorAll('.pair-tile').forEach(t => t.classList.remove('selected'));
+      document.querySelectorAll('.pair-tile').forEach(t => { t.classList.remove('selected'); t.setAttribute('aria-current', 'false'); });
       const tile = document.getElementById('tile-' + uid);
-      if (tile) { void tile.offsetWidth; tile.classList.add('selected'); }
+      if (tile) { void tile.offsetWidth; tile.classList.add('selected'); tile.setAttribute('aria-current', 'true'); }
       renderScatter(r);
       try { setVerdict(uid, shortVerdict(r)); } catch (e) {}
       try { markGuide(2); } catch (e) {}
@@ -749,6 +1071,11 @@
 
     function renderScatter(r) {
       const s = r.score || {}, pts = s.daily_points || [], dl = s.daily || {};
+      const cs = getComputedStyle(document.body);
+      const gridCol = document.body.dataset.theme === 'dark' ? 'rgba(237,244,238,.18)' : '#EDF0EB';
+      const axisCol = cs.getPropertyValue('--al-faint').trim() || '#8A978E';
+      const tealCol = cs.getPropertyValue('--al-teal').trim() || '#0E7C9E';
+      const violetCol = cs.getPropertyValue('--al-violet').trim() || '#7C5CF6';
       const W = 460, H = 300, pad = 42;
       const vals = pts.flatMap(p => [p.subject, p.reference]);
       const hi = Math.max(8, Math.ceil(Math.max(...vals) * 1.15));
@@ -757,19 +1084,19 @@
       const m = 5;
       const grid = Array.from({ length: m + 1 }, (_, i) => {
         const v = hi * i / m;
-        return `<line x1="${x(v)}" y1="${y(v)}" x2="${x(v)}" y2="${y(0)}" stroke="#EDF0EB"/>
-                <line x1="${x(0)}" y1="${y(v)}" x2="${x(hi)}" y2="${y(v)}" stroke="#EDF0EB"/>
-                <text x="${x(v)}" y="${y(0) + 14}" fill="#8A978E" font-size="9" text-anchor="middle">${v.toFixed(0)}</text>
-                <text x="${x(0) - 6}" y="${y(v) + 3}" fill="#8A978E" font-size="9" text-anchor="end">${v.toFixed(0)}</text>`;
+        return `<line x1="${x(v)}" y1="${y(v)}" x2="${x(v)}" y2="${y(0)}" stroke="${gridCol}"/>
+                <line x1="${x(0)}" y1="${y(v)}" x2="${x(hi)}" y2="${y(v)}" stroke="${gridCol}"/>
+                <text x="${x(v)}" y="${y(0) + 14}" fill="${axisCol}" font-size="9" text-anchor="middle">${v.toFixed(0)}</text>
+                <text x="${x(0) - 6}" y="${y(v) + 3}" fill="${axisCol}" font-size="9" text-anchor="end">${v.toFixed(0)}</text>`;
       }).join('');
       const band = `<polygon points="${x(0)},${y(0 * .65)} ${x(hi)},${y(hi * .65)} ${x(hi)},${y(hi * 1.35)} ${x(0)},${y(0 * 1.35)}"
         fill="#1B7A3D" opacity="0.08"/>`;
-      const eq = `<line x1="${x(0)}" y1="${y(0)}" x2="${x(hi)}" y2="${y(hi)}" stroke="#8A978E" stroke-dasharray="5,4"/>`;
+      const eq = `<line x1="${x(0)}" y1="${y(0)}" x2="${x(hi)}" y2="${y(hi)}" stroke="${axisCol}" stroke-dasharray="5,4"/>`;
       const fit = (dl.slope != null && dl.intercept != null)
         ? `<line x1="${x(0)}" y1="${y(dl.intercept)}" x2="${x(hi)}"
-             y2="${y(dl.slope * hi + dl.intercept)}" stroke="#7C5CF6" stroke-width="2"/>` : '';
+             y2="${y(dl.slope * hi + dl.intercept)}" stroke="${violetCol}" stroke-width="2"/>` : '';
       const dots = pts.map(p =>
-        `<circle cx="${x(p.reference)}" cy="${y(p.subject)}" r="4.5" fill="#0E7C9E" opacity=".85">
+        `<circle cx="${x(p.reference)}" cy="${y(p.subject)}" r="4.5" fill="${tealCol}" opacity=".85">
            <title>${p.day}: sensor ${p.subject.toFixed(1)} vs ref ${p.reference.toFixed(1)} (${p.n_hours} h)</title></circle>`).join('');
       const checksHtml = CHECKS.map(([k, lbl]) => {
         const v = s.epa_checks ? s.epa_checks[k] : undefined;
@@ -790,20 +1117,18 @@
       const el = document.getElementById('scatterPanel');
       el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
       el.style.display = 'grid';
-      el.style.gridTemplateColumns = '460px 1fr';
-      el.style.gap = '20px';
       el.innerHTML = `
-        <svg width="${W}" height="${H}" style="background:#FAFBF7;border:1px solid var(--line);border-radius:12px" role="img" aria-label="Sensor vs reference daily means">${grid}${band}${eq}${fit}${dots}
-          <text x="${W/2}" y="${H-8}" fill="#8A978E" font-size="10" text-anchor="middle">reference daily mean (µg/m³)</text>
-          <text x="12" y="${H/2}" fill="#8A978E" font-size="10" text-anchor="middle" transform="rotate(-90 12 ${H/2})">sensor daily mean</text>
+        <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="background:var(--al-surface);border:1px solid var(--line);border-radius:12px;max-width:100%;height:auto" role="img" aria-label="Sensor vs reference daily means">${grid}${band}${eq}${fit}${dots}
+          <text x="${W/2}" y="${H-8}" fill="${axisCol}" font-size="10" text-anchor="middle">reference daily mean (µg/m³)</text>
+          <text x="12" y="${H/2}" fill="${axisCol}" font-size="10" text-anchor="middle" transform="rotate(-90 12 ${H/2})">sensor daily mean</text>
         </svg>
         <div>
           <div style="font-size:15px;font-weight:700;margin-bottom:4px">${r.uid}
             <span style="color:var(--muted);font-weight:400">vs ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''}</span>
-            <span class="badge ${badgeClass(s.status)}" style="margin-left:8px">${s.status}</span></div>
+            <span class="badge ${badgeClass(s.status)}" style="margin-left:8px">${statusLabel(s.status)}</span></div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${r.sensor_type || ''} · ${Math.round(r.distance_m)} m ·
             ${r.paired_hours} paired h · ${s.n_days}/${s.total_days} days · window ${r.window_start} → ${r.window_end}</div>
-          <div style="font-size:14px;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-left:5px solid ${STATUS_COLOR[s.status] || '#C4CFC7'};padding:10px 12px;border-radius:0 10px 10px 0">${why}</div>
+          <div style="font-size:14px;margin-bottom:12px;background:var(--al-surface-soft);color:var(--al-ink);border:1px solid var(--line);border-left:5px solid ${statusColor(s.status)};padding:10px 12px;border-radius:0 10px 10px 0">${why}</div>
           <div class="controls" style="margin-bottom:10px">
             <button onclick="openPassport('${r.uid}')">Passport</button>
             <button onclick="renderCertificate('${r.uid}')">Certificate</button>
@@ -981,7 +1306,7 @@
           p.params ? `<details class="params"><summary>why these params — ${prettyParams(p.params)}</summary><code>${JSON.stringify(p.params)}</code></details>` : null,
         ].filter(Boolean).join(' · ') || 'no detail';
         const rowCls = p.status === 'skipped' || p.status === 'error' ? 'prop-row rejected' : 'prop-row';
-        return `<tr class="${rowCls}" onclick="togglePropDetail(${i})" style="cursor:pointer" tabindex="0">
+        return `<tr class="${rowCls}" onclick="togglePropDetail(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePropDetail(${i})}" style="cursor:pointer" tabindex="0">
           <td style="color:var(--faint);font-size:11px" id="pc-${i}">▸</td>
           <td><code>${p.proposer}</code></td>
           <td>${statusCell}</td>
@@ -1028,7 +1353,7 @@
       const rows = Object.entries(d.sites || {});
       document.getElementById('trustTable').innerHTML = rows.length ? rows.map(([site, s]) => `
         <tr><td><code>${site}</code></td>
-        <td><span class="badge ${badgeClass(s.status)}">${s.status}</span></td>
+        <td><span class="badge ${badgeClass(s.status)}">${statusLabel(s.status)}</span></td>
         <td>${s.n_days}</td><td>${f(s.daily && s.daily.r2)}</td>
         <td>${f(s.daily && s.daily.slope)}</td><td>${f(s.daily && s.daily.intercept)}</td>
         <td>${f(s.daily && s.daily.rmse)}</td><td>${f(s.daily && s.daily.nrmse)}</td>
@@ -1076,7 +1401,7 @@
       const s = r.score || {}, dl = s.daily || {};
       document.getElementById('passportSheet').innerHTML = `
         <div class="eyebrow">Sensor passport · persistent URL below</div>
-        <h3 style="margin:4px 0 8px">${r.uid} <span class="badge ${badgeClass(s.status)}">${s.status || '—'}</span></h3>
+        <h3 style="margin:4px 0 8px">${r.uid} <span class="badge ${badgeClass(s.status)}">${statusLabel(s.status)}</span></h3>
         <div style="font-size:13px;color:var(--muted)">${r.sensor_type || ''} · ${Math.round(r.distance_m)} m from ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''} · ${r.paired_hours} paired h · ${s.n_days}/${s.total_days} days</div>
         <div style="font-size:14px;margin:12px 0;padding:10px 12px;background:var(--slate-bg);border-radius:10px">${shortVerdict(r)}</div>
         <div style="font-size:12.5px;color:var(--muted);line-height:1.9">slope ${fmt(dl.slope, 2)} · intercept ${fmt(dl.intercept, 2)} · R² ${fmt(dl.r2, 2)} · RMSE ${fmt(dl.rmse, 2)} · bias ${dl.bias != null ? fmt(dl.bias, 1) : '—'} µg/m³${s.drift && s.drift.drift_flag ? ' · <b>drift flagged</b> (AeroLoop heuristic)' : ''}</div>
@@ -1099,7 +1424,7 @@
       const s = r.score || {}, dl = s.daily || {};
       document.getElementById('certificate').innerHTML = `
         <div class="eyebrow">AeroLoop audit certificate — indicative, not certification</div>
-        <h2 style="margin:4px 0">${r.uid} → ${s.status || 'unscored'}</h2>
+        <h2 style="margin:4px 0">${r.uid} → ${statusLabel(s.status || 'unscored')}</h2>
         <div style="font-size:13px">${shortVerdict(r)}</div>
         <div style="font-size:12.5px;margin-top:8px">vs ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''} · ${r.paired_hours} paired h · window ${r.window_start} → ${r.window_end}<br>
         slope ${fmt(dl.slope, 2)} · R² ${fmt(dl.r2, 2)} · RMSE ${fmt(dl.rmse, 2)} · bias ${dl.bias != null ? fmt(dl.bias, 1) : '—'} µg/m³ · scored on held-out data it never tuned on</div>
@@ -1109,7 +1434,7 @@
       document.getElementById('certificate').scrollIntoView({ behavior: 'smooth' });
     }
     function copyEmbed(uid) {
-      const code = `<iframe src="${location.origin}${location.pathname}?embed=${encodeURIComponent(uid)}" width="280" height="120" style="border:1px solid #E3EAE3;border-radius:12px"></iframe>`;
+      const code = `<iframe src="${location.origin}${location.pathname}?embed=${encodeURIComponent(uid)}" width="280" height="120" style="border:1px solid var(--al-line);border-radius:12px"></iframe>`;
       try { navigator.clipboard.writeText(code); status('Embed badge copied — paste into any dashboard.'); } catch (e) { prompt('Copy embed code:', code); }
     }
     async function loadGhosts() {
@@ -1155,12 +1480,6 @@
       ctx.fillStyle = '#8A978E'; ctx.fillText(`min ${lo.toFixed(1)} / max ${hi.toFixed(1)} ug/m3`, W - 150, 14);
     }
 
-    function dismissIntro() {
-      localStorage.setItem('aeroloop-intro-dismissed', '1');
-      document.getElementById('intro').style.display = 'none';
-    }
-    if (!localStorage.getItem('aeroloop-intro-dismissed'))
-      document.getElementById('intro').style.display = 'flex';
     try {
       const emb = new URLSearchParams(location.search).get('embed');
       const cert = new URLSearchParams(location.search).get('certificate');
@@ -1171,9 +1490,9 @@
           if (!r) return;
           const s = r.score || {};
           document.getElementById('embedBadge').innerHTML =
-            `<div style="border:1px solid #E3EAE3;border-radius:12px;padding:10px 12px;background:#fff;font-size:12px">
-              <b>AeroLoop</b> · ${r.uid} → <b>${s.status || '—'}</b><br>
-              <span style="color:#5C6B62">scored on held-out data · <a href="${sensorUrl(r.uid)}">verify →</a></span></div>`;
+            `<div style="border:1px solid var(--al-line);border-radius:12px;padding:10px 12px;background:var(--al-surface-strong);color:var(--al-ink);font-size:12px">
+              <b>AeroLoop</b> · ${r.uid} → <b>${statusLabel(s.status)}</b><br>
+              <span style="color:var(--al-muted)">scored on held-out data · <a href="${sensorUrl(r.uid)}">verify →</a></span></div>`;
         });
         window.__embedMode = true;
       } else {

@@ -11,11 +11,18 @@
   says which path ran. Also gridded field fetchers for the scene:
   `fetch_wind_field()` / `fetch_aq_field()` — one multi-coordinate Open-Meteo
   call each, mem-cache → `data/cache/` → labelled synthetic fallback.
-- **frontend/index.html** — Pristine Air dashboard: verdict-first single column,
-  guided ①②③ tour, pulsing audit map (unaudited dimmed), pair cards → scatter
-  proof, sensor passports (`#/sensor/{uid}`), certificates (`?certificate=`),
-  embed badges (`?embed=`), tournament lanes + ghost graveyard. Light/dark via
-  `?theme=` + toggle. No backend changes; all integrity rules hold.
+- **frontend/aeroloop-system.css + aeroloop-theme-boot.js** — shared design
+  primitives: cross-page color/type/spacing tokens, navigation, panels, badges,
+  evidence-state treatments, and an early theme bootstrap using the shared
+  `aeroloop-theme` preference (with migration from older page-specific keys).
+- **frontend/index.html** — Pristine Air dashboard: verdict-first hero, pair
+  cards → on-demand scatter proof, keyboard-operable audit tiles, sensor
+  passports (`#/sensor/{uid}`), certificates (`?certificate=`), embed badges
+  (`?embed=`), tournament lanes + ghost graveyard. Progressive disclosure keeps
+  the evidence inventory, map, correction engine, verification trail, and demo
+  closed until requested; Leaflet itself lazy-loads only when the coverage map
+  is opened. Light/dark via `?theme=` + toggle. No backend changes; all
+  integrity rules hold.
 - **frontend/scene.html + scene.js** — "The Ghost Over London": spectral 3D
   scene (vendored three.js, no build step, no CDN). Real OSM buildings/roads
   as wireframe traces, modelled PM2.5 as wind-advected haze, station beacons,
