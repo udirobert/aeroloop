@@ -44,7 +44,9 @@
          text-transform: uppercase; color: #e7e3ff;
          text-shadow: 0 0 18px rgba(167,139,250,.55); }
     .sub { margin-top: 5px; font-size: 11.5px; letter-spacing: .06em; color: #7d87ab; line-height: 1.45; }
-    #sources { padding: 0 28px; font-size: 10.5px; color: #5d6684; letter-spacing: .04em; line-height: 1.6; }
+    #sources { padding: 5px 12px 9px; font-size: 10.5px; color: #5d6684; letter-spacing: .04em; line-height: 1.6;
+               background: rgba(10,12,26,.55); border: 1px solid #232a4a; border-top: 0; border-radius: 0 0 10px 10px;
+               margin: 0 0 8px; backdrop-filter: blur(8px); }
     #sources span { margin-right: 18px; }
     #sources b { color: #9aa3c8; font-weight: 500; }
     .bottom { display: grid; grid-template-columns: minmax(270px, 350px) minmax(330px, 470px) minmax(0, 1fr);
@@ -65,7 +67,9 @@
     button:hover, select:hover { background: rgba(38,44,84,.8); color: #e7e3ff; }
     button.active { border-color: #7c5cf6; color: #d9ccff; background: rgba(58,48,112,.72); }
     button.primary, #introPlay { border-color: #67e8f9; color: #dffbff; background: rgba(14,124,158,.32); }
-    #legend { font-size: 10.5px; color: #5d6684; line-height: 1.9; letter-spacing: .04em; max-width: 440px; }
+    #legend { font-size: 10.5px; color: #5d6684; line-height: 1.9; letter-spacing: .04em; max-width: 440px;
+              background: rgba(10,12,26,.55); border: 1px solid #232a4a; border-bottom: 0; border-radius: 10px 10px 0 0;
+              padding: 8px 12px 5px; backdrop-filter: blur(8px); }
     #legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
     #legend .legend-note { color: #7580a2; }
     #verdict { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) rotate(-4deg);
@@ -142,9 +146,11 @@
     body[data-theme=day] #sources, body[data-theme=day] #timeLabel,
     body[data-theme=day] #auditSplit, body[data-theme=day] #splitText { color: #5C6B62; }
     body[data-theme=day] #sources b { color: #1A2B22; }
+    body[data-theme=day] #legend { border-bottom-color: #D4DCD4; }
     body[data-theme=day] #caption { color: #1A2B22; text-shadow: 0 1px 0 #fff, 0 2px 18px rgba(255,255,255,.8); }
     body[data-theme=day] #controls button, body[data-theme=day] #controls select,
     body[data-theme=day] #scrubber, body[data-theme=day] #auditSplit,
+    body[data-theme=day] #legend, body[data-theme=day] #sources,
     body[data-theme=day] #inspector, body[data-theme=day] #intro {
       background: rgba(255,255,255,.86); color: #1A2B22; border-color: #D4DCD4; }
     body[data-theme=day] .mode-switch { background: rgba(255,255,255,.86); border-color: #D4DCD4; }
@@ -174,7 +180,8 @@
       .scene-exit { padding: 7px 9px; font-size: 10px; gap: 6px; }
       .scene-exit-dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(103,232,249,.12); }
       .bottom { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0 14px 12px; }
-      #legend { font-size: 9.5px; line-height: 1.45; max-width: calc(100vw - 28px); max-height: 58px; overflow: hidden; }
+      #legend { font-size: 9.5px; line-height: 1.45; max-width: calc(100vw - 28px); max-height: 58px; overflow: hidden;
+                border-bottom: 1px solid #232a4a; border-radius: 10px; }
       #sources { display: none; padding: 0; font-size: 9px; }
       #sources span { display: inline-block; margin: 0 10px 4px 0; }
       #controls { flex-wrap: wrap; max-width: 100%; gap: 6px; justify-content: flex-start; order: 3; }
