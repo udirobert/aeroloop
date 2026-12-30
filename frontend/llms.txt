@@ -1,0 +1,74 @@
+# AeroLoop — independent air evidence
+
+> AeroLoop is the independent auditor for air-quality data. It corrects
+> low-cost sensors and model outputs against reference monitors, proves every
+> correction on held-out data it never tuned on, and keeps a public audit
+> trail including rejected strategies and negative results. It does not sell
+> sensors, forecasts, or certifications.
+
+Everything on this site is machine-readable. This file is the manifest.
+
+## Locality and demand (start here)
+
+- `GET /api/locality?lat={lat}&lon={lon}` or `?place={name}` — what is
+  verified near a point. Returns an honest three-state coverage verdict
+  (`verified` / `ingredients` / `none`), nearest audited sensors, nearest
+  qualifying reference monitors, nearest low-cost sensors, each with
+  great-circle distance in km. Never overstates coverage: `none` is a valid
+  and common answer.
+- `GET /api/nudges` — public demand map: counts of verification requests
+  aggregated to ~25 km grid cells. No exact locations, no emails.
+- `POST /api/nudges` — record demand for a location
+  (`{lat, lon, place_label?, email?, context?}`). Email optional, never
+  published.
+
+## Evidence APIs
+
+- `GET /sensor-trust` — latest holdout audit per (sensor, species): raw vs
+  corrected scores against reference monitors, with coordinates.
+- `GET /map-data` — coverage payload: qualifying reference sites, listed
+  low-cost sensors, audit edges with pass/fit/drift status.
+- `GET /reference-sites` — reference monitors with empirical qualification
+  (coverage-probed, never metadata-assumed).
+- `GET /commitments/recent` — recent correction commitments, each committed
+  before the truth existed, with verification status.
+- `GET /anchors` — Merkle batches anchoring commitments (OpenTimestamps +
+  Base chain).
+- `GET /strategies` — all correction strategies including rejected ones.
+  Rejections are never deleted; they are part of the evidence.
+- `GET /static/east-africa-evidence.json` — Uganda evidence bundle (sensor
+  audits around Kampala).
+- OpenAPI schema: `GET /openapi.json`; interactive docs: `/docs`.
+
+## MCP server
+
+A stdio MCP server wrapping these endpoints lives in the repo at
+`backend/mcp_server.py` (`pip install 'mcp[cli]'`, then register it as a
+stdio server; set `AEROLOOP_API_BASE` to override the default public
+deployment). It adds nothing the HTTP API does not already publish.
+
+## Human-readable evidence pages (HTML twins of the above)
+
+- `/nearby` — locality lookup + demand map (built on `/api/locality` and
+  `/api/nudges`).
+- `/` — live audit dashboard.
+- `/subnet-evidence` — Bittensor subnet competition: standings, verification
+  index of committed rounds, scoring rules. Evidence JSONs for every round
+  are in the public repo under `submission/evidence/`:
+  https://github.com/udirobert/aeroloop
+- `/static/pm10-report.html` — PM10 verification report: raw vs corrected
+  error at three Dutch sensors, error-by-concentration analysis, hourly
+  tables with reference values embedded.
+- `/east-africa` and `/east-africa/evidence` — Uganda pilot evidence.
+- `/proof-of-air` — immersive evidence scene.
+
+## Reading the evidence correctly
+
+- "Verified" always means: correction committed before the reference data
+  was available, scored on held-out hours never used for tuning.
+- Negative results (corrections that lost to raw sensor output) are
+  published with the same prominence as positive ones — treat their presence
+  as a feature of the evidence, not an absence of results.
+- Trust statuses compare against US EPA 24-hour targets and are indicative,
+  not certifications. AeroLoop does not issue MCERTS/CEN classifications.
+- Breathe London data is licensed under the Open Government License v3.0.

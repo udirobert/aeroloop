@@ -30,6 +30,7 @@ import data_sources
 import db
 import evaluation
 import live
+import locality as locality_mod
 import prediction
 import trust
 from models import ErrorRecord, GroundReading, Prediction, Strategy
@@ -491,6 +492,51 @@ def map_data():
                      "indoor": s["indoor"]} for s in sensors.values()],
         "audits": audits,
     }
+
+
+@app.get("/api/locality")
+def locality_lookup(lat: Optional[float] = None, lon: Optional[float] = None,
+                    place: Optional[str] = None):
+    """What does AeroLoop know near a point — honest three-state verdict."""
+    if lat is None or lon is None:
+        if not place:
+            raise HTTPException(400, "pass lat & lon, or a place name")
+        hit = locality_mod.geocode_place(place)
+        if hit is None:
+            raise HTTPException(404, "place not found or geocoder unavailable — try lat & lon")
+        lat, lon = hit["lat"], hit["lon"]
+        place = hit.get("display") or place
+    if not (-90 <= lat <= 90) or not (-180 <= lon <= 180):
+        raise HTTPException(400, "coordinates out of range")
+    return locality_mod.locality_report(lat, lon, place=place)
+
+
+class NudgeRequest(BaseModel):
+    lat: float
+    lon: float
+    place_label: Optional[str] = None
+    email: Optional[str] = None
+    context: Optional[str] = None
+
+
+@app.post("/api/nudges", status_code=201)
+def create_nudge(n: NudgeRequest):
+    """Capture demand for a locality. Email is optional; the click counts
+    either way. Exact coordinates and emails are never exposed publicly."""
+    if not (-90 <= n.lat <= 90) or not (-180 <= n.lon <= 180):
+        raise HTTPException(400, "coordinates out of range")
+    if n.email is not None and ("@" not in n.email or len(n.email) > 200):
+        raise HTTPException(400, "invalid email")
+    rowid = db.save_nudge(n.lat, n.lon, n.place_label, n.email, n.context)
+    grid = db.get_nudge_grid()
+    return {"recorded": True, "id": rowid, "total_nudges": grid["total"]}
+
+
+@app.get("/api/nudges")
+def nudge_grid():
+    """Public demand map: nudge counts aggregated to ~25 km grid cells.
+    No emails, no exact locations, no labels."""
+    return db.get_nudge_grid()
 
 
 @app.get("/commitments/recent")
@@ -1150,6 +1196,16 @@ def east_africa():
         with open(html_path) as f:
             return f.read()
     return HTMLResponse("<h1>east africa evidence page not found</h1>", status_code=404)
+
+
+@app.get("/nearby", response_class=HTMLResponse)
+def nearby_page():
+    return FileResponse(os.path.join(FRONTEND_DIR, "nearby.html"))
+
+
+@app.get("/llms.txt")
+def llms_txt():
+    return FileResponse(os.path.join(FRONTEND_DIR, "llms.txt"), media_type="text/plain")
 
 
 @app.get("/", response_class=HTMLResponse)

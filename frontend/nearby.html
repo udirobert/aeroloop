@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<title>What’s verified near you — AeroLoop</title>
+<link rel="stylesheet" href="/static/aeroloop-system.css">
+<style>
+  *{box-sizing:border-box}
+  main{position:relative;max-width:900px;margin:0 auto;padding:0 24px 72px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  h1,h2,h3{font-family:var(--al-serif)}
+  .hero{padding:clamp(40px,6vw,64px) 0 clamp(16px,2.5vw,26px)}
+  .hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:0 0 14px;max-width:18ch}
+  .lede{color:var(--al-muted);max-width:62ch;font-size:clamp(15px,1.8vw,17.5px);line-height:1.55;margin:0}
+  a{color:var(--al-teal)}
+  code,.mono{font-family:var(--al-mono);font-size:12px;overflow-wrap:anywhere}
+  .panel{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2.4vw,26px);margin:18px 0;box-shadow:var(--al-shadow-soft)}
+  .panel h2{font-size:clamp(19px,2.2vw,25px);letter-spacing:-.015em;margin:0 0 12px;font-weight:700}
+  .note{color:var(--al-muted);font-size:13px;line-height:1.55}
+
+  .lookup{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .lookup input[type=text]{flex:1 1 260px;min-width:0;font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;border:1px solid var(--al-line);background:var(--al-surface-strong);color:var(--al-ink)}
+  .lookup input[type=text]:focus{outline:2px solid color-mix(in srgb, var(--al-teal) 55%, transparent);border-color:var(--al-teal)}
+  .lookup .hint{flex-basis:100%;font-size:12px;color:var(--al-faint);margin-top:2px}
+
+  .verdict-panel{position:relative;overflow:hidden;border-radius:var(--al-radius-xl);background:var(--al-surface-strong);border:1px solid var(--al-line);padding:clamp(20px,3vw,30px);margin:18px 0;box-shadow:var(--al-shadow-soft);display:none}
+  .verdict-panel.show{display:block}
+  .verdict-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--al-line)}
+  .verdict-panel[data-status=verified]::before{background:linear-gradient(90deg,var(--al-teal),var(--al-good-accent,var(--al-teal)))}
+  .verdict-panel[data-status=ingredients]::before{background:linear-gradient(90deg,var(--al-warn-accent),var(--al-teal))}
+  .verdict-panel[data-status=none]::before{background:linear-gradient(90deg,var(--al-violet),var(--al-faint))}
+  .verdict-stamp{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;border-radius:8px;padding:5px 12px;transform:rotate(-1.5deg);margin-bottom:12px;border:1.5px solid var(--al-faint);color:var(--al-faint)}
+  .verdict-panel[data-status=verified] .verdict-stamp{color:var(--al-teal);border-color:var(--al-teal)}
+  .verdict-panel[data-status=ingredients] .verdict-stamp{color:var(--al-warn-accent);border-color:var(--al-warn-accent)}
+  .verdict-panel[data-status=none] .verdict-stamp{color:var(--al-violet);border-color:var(--al-violet)}
+  .verdict-panel h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;margin:0 0 10px;max-width:34ch}
+  .verdict-panel p{color:var(--al-muted);font-size:14.5px;line-height:1.6;max-width:64ch;margin:0 0 8px}
+  .verdict-panel p b{color:var(--al-ink)}
+
+  .near-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+  .near-col{min-width:0;border:1px solid var(--al-line);border-radius:var(--al-radius-md);padding:12px 14px;background:var(--al-surface-soft)}
+  .near-col h4{font-family:var(--al-sans);font-size:12.5px;margin:0 0 8px}
+  .near-col ul{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.5}
+  .near-col li{padding:5px 0;border-bottom:1px solid var(--al-line);display:flex;justify-content:space-between;gap:8px}
+  .near-col li:last-child{border-bottom:none}
+  .near-col .dist{color:var(--al-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .near-col .empty{color:var(--al-faint);font-size:12px}
+  @media(max-width:820px){.near-grid{grid-template-columns:minmax(0,1fr)}}
+
+  .nudge-panel{display:none}
+  .nudge-panel.show{display:block}
+  .nudge-form{display:grid;gap:10px;margin-top:12px;max-width:520px}
+  .nudge-form input,.nudge-form textarea{font:inherit;font-size:14px;padding:10px 13px;border-radius:10px;border:1px solid var(--al-line);background:var(--al-surface-strong);color:var(--al-ink)}
+  .nudge-form textarea{resize:vertical;min-height:64px}
+  .nudge-form label{font-size:12px;color:var(--al-faint);margin-bottom:-6px}
+  .nudge-done{display:none;font-size:14.5px;color:var(--al-ink);margin-top:10px}
+  .nudge-done.show{display:block}
+
+  #demand-map{height:340px;border-radius:var(--al-radius-md);border:1px solid var(--al-line);margin-top:12px;background:var(--al-surface-soft)}
+  .demand-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--al-muted);margin-top:10px}
+  .demand-meta b{color:var(--al-ink);font-variant-numeric:tabular-nums}
+
+  .api-example{background:var(--al-surface-soft);border:1px solid var(--al-line);border-radius:var(--al-radius-sm);padding:12px 14px;font-family:var(--al-mono);font-size:11.5px;line-height:1.7;overflow-x:auto;white-space:pre;color:var(--al-muted);margin-top:10px}
+  footer{color:var(--al-faint);font-size:11.5px;margin-top:32px;line-height:1.6}
+  @media print{.topbar,.lookup,#demand-map{display:none!important}}
+</style>
+</head>
+<body>
+<script src="/static/aeroloop-theme-boot.js"></script>
+<script src="/static/aeroloop-atmosphere.js" defer></script>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="AeroLoop home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>AeroLoop</span>
+      <span class="brand-sub">independent air evidence</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
+      <a class="navlink" href="/nearby" aria-label="What is verified near you" aria-current="page"><span class="nav-full" aria-hidden="true">Near you</span><span class="nav-short" aria-hidden="true">Near</span></a>
+      <a class="navlink" href="/east-africa" aria-label="Uganda evidence"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
+      <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
+      <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
+    </nav>
+    <button class="theme-toggle" type="button">Light</button>
+  </div>
+</header>
+<main id="main">
+<header class="hero">
+  <div class="eyebrow">Locality · honest coverage</div>
+  <h1>What’s verified near you?</h1>
+  <p class="lede">Type a place or use your location. You get the truthful answer —
+  verified sensors if they exist, the ingredients if they don’t, and a way to
+  tell us your area matters either way.</p>
+  <form class="lookup" id="lookup-form">
+    <input type="text" id="lookup-input" placeholder="Leeds, Kampala, or 52.07, 4.30" aria-label="Place or coordinates" autocomplete="off">
+    <button class="button" type="submit">Look up</button>
+    <button class="button secondary" type="button" id="geolocate">Use my location</button>
+    <span class="hint">Answers are honest about the negative case: most places have no verified coverage yet — that is exactly what the nudge is for.</span>
+  </form>
+</header>
+
+<section class="verdict-panel" id="verdict" aria-live="polite">
+  <span class="verdict-stamp" id="verdict-stamp"></span>
+  <h2 id="verdict-title"></h2>
+  <p id="verdict-summary"></p>
+  <p class="note" id="verdict-place"></p>
+  <div class="near-grid" id="near-grid" style="display:none">
+    <div class="near-col"><h4>Nearest verified sensors</h4><ul id="near-audits"></ul></div>
+    <div class="near-col"><h4>Nearest reference monitors</h4><ul id="near-refs"></ul></div>
+    <div class="near-col"><h4>Nearest low-cost sensors</h4><ul id="near-sensors"></ul></div>
+  </div>
+</section>
+
+<section class="panel nudge-panel" id="nudge-panel">
+  <h2 id="nudge-title">Tell us this place matters</h2>
+  <p class="note">A nudge is one click, counted publicly on the demand map below.
+  Demand is real input to what gets verified next — we don’t promise timelines,
+  and we won’t pretend the map is denser than it is. Leave an email only if you
+  want to hear when your area gets verified; it is never published.</p>
+  <form class="nudge-form" id="nudge-form">
+    <label for="nudge-email">Email (optional, never published)</label>
+    <input type="email" id="nudge-email" placeholder="you@example.org">
+    <label for="nudge-context">Why here? (optional — a site, a school, a dispute)</label>
+    <textarea id="nudge-context" placeholder="Construction starts on our street in March…"></textarea>
+    <div><button class="button" type="submit" id="nudge-submit">Nudge us</button></div>
+  </form>
+  <p class="nudge-done" id="nudge-done"></p>
+</section>
+
+<section class="panel">
+  <h2>The demand map</h2>
+  <p class="note">Where people have asked for verification, aggregated to ~25 km cells.
+  Exact locations and emails never leave the private table. It is sparse because
+  we just started counting — that is the honest state, not a rendering bug.</p>
+  <div id="demand-map" role="img" aria-label="Map of verification demand"></div>
+  <div class="demand-meta">
+    <span><b id="demand-total">0</b> <span id="demand-total-word">nudges</span> so far</span>
+    <span><b id="demand-cells">0</b> <span id="demand-cells-word">places</span> asked for</span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>For agents and developers</h2>
+  <p class="note">Everything this page does runs on two public endpoints — use them
+  directly, or point an agent at <a href="/llms.txt"><code>/llms.txt</code></a> for the
+  machine-readable manifest of all evidence surfaces.</p>
+  <div class="api-example"># what is verified near a point (honest three-state verdict)
+curl 'https://aeroloop.fly.dev/api/locality?place=Leeds'
+curl 'https://aeroloop.fly.dev/api/locality?lat=52.07&lon=4.30'
+
+# the public demand map (aggregated, anonymous)
+curl 'https://aeroloop.fly.dev/api/nudges'</div>
+</section>
+
+<footer>
+  Coverage data: qualifying reference monitors (LAQN, RIVM), listed low-cost sensors
+  and holdout audits from the AeroLoop corpus. Distances are great-circle.
+  Geocoding by OpenStreetMap Nominatim. Contains Breathe London data licensed under
+  the <a href="https://www.breathelondon.org/">Open Government License v3.0</a>.
+</footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let currentLookup = null;
+
+function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function renderList(el, rows, fmt, emptyText){
+  if(!rows.length){ el.innerHTML = '<li class="empty">' + emptyText + '</li>'; return; }
+  el.innerHTML = rows.map(fmt).join('');
+}
+
+async function lookup(params){
+  const qs = new URLSearchParams(params).toString();
+  $('verdict').classList.remove('show');
+  let data;
+  try{
+    const r = await fetch('/api/locality?' + qs);
+    if(!r.ok){
+      const err = await r.json().catch(() => ({}));
+      throw new Error(err.detail || ('lookup failed (' + r.status + ')'));
+    }
+    data = await r.json();
+  }catch(e){
+    showVerdict('none', 'Lookup failed', esc(e.message) + ' — try coordinates like <span class="mono">52.07, 4.30</span>.', '');
+    return;
+  }
+  currentLookup = { lat: data.query.lat, lon: data.query.lon, place: data.query.place || params.place || '' };
+  const st = data.coverage.status;
+  const titles = {
+    verified: 'Verified sensors near you',
+    ingredients: 'The ingredients exist — nothing verified yet',
+    none: 'Nothing here yet — your nudge counts double',
+  };
+  const stamps = { verified: 'verified nearby', ingredients: 'unverified — ingredients exist', none: 'no coverage yet' };
+  showVerdict(st, titles[st], '<b>' + esc(data.coverage.summary) + '</b>',
+    'Answer for ' + esc(data.query.place || (data.query.lat.toFixed(3) + ', ' + data.query.lon.toFixed(3))) +
+    ' · corpus: ' + data.counts.references_total + ' reference monitors, ' +
+    data.counts.sensors_total + ' sensors, ' + data.counts.audited_pairs_total + ' audited pairs');
+
+  const grid = $('near-grid');
+  grid.style.display = 'grid';
+  renderList($('near-audits'), data.audits_nearby, a =>
+    '<li><span>' + esc(a.uid) + ' · ' + esc(a.species) + '</span><span class="dist">' + a.distance_km + ' km</span></li>',
+    'none within the corpus');
+  renderList($('near-refs'), data.references_nearby, r =>
+    '<li><span>' + esc(r.name || r.code) + '</span><span class="dist">' + r.distance_km + ' km</span></li>',
+    'none known nearby');
+  renderList($('near-sensors'), data.sensors_nearby.filter(s => !s.indoor).slice(0, 5), s =>
+    '<li><span>' + esc(s.uid) + '</span><span class="dist">' + s.distance_km + ' km</span></li>',
+    'none listed nearby');
+
+  $('nudge-panel').classList.add('show');
+  $('nudge-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function showVerdict(status, title, summaryHtml, placeLine){
+  const v = $('verdict');
+  v.dataset.status = status;
+  $('verdict-stamp').textContent = { verified: 'verified nearby', ingredients: 'unverified — ingredients exist', none: 'no coverage yet' }[status] || status;
+  $('verdict-title').textContent = title;
+  $('verdict-summary').innerHTML = summaryHtml;
+  $('verdict-place').textContent = placeLine;
+  v.classList.add('show');
+}
+
+$('lookup-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = $('lookup-input').value.trim();
+  if(!q) return;
+  const coord = q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if(coord) lookup({ lat: coord[1], lon: coord[2] });
+  else lookup({ place: q });
+});
+
+$('geolocate').addEventListener('click', () => {
+  if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    (pos) => lookup({ lat: pos.coords.latitude.toFixed(4), lon: pos.coords.longitude.toFixed(4) }),
+    () => {}, { timeout: 8000 });
+});
+
+$('nudge-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if(!currentLookup) return;
+  $('nudge-submit').disabled = true;
+  try{
+    const r = await fetch('/api/nudges', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        lat: currentLookup.lat, lon: currentLookup.lon,
+        place_label: currentLookup.place || null,
+        email: $('nudge-email').value.trim() || null,
+        context: $('nudge-context').value.trim() || null,
+      }),
+    });
+    if(!r.ok) throw new Error('failed');
+    const out = await r.json();
+    $('nudge-form').style.display = 'none';
+    const done = $('nudge-done');
+    done.textContent = 'Counted. You are nudge #' + out.total_nudges + ' — the map below updates within a minute.';
+    done.classList.add('show');
+    loadDemandMap(true);
+  }catch(e){
+    $('nudge-submit').disabled = false;
+  }
+});
+
+/* demand map — lazy Leaflet, same pattern as the dashboard */
+let leafletPromise = null;
+function ensureLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(leafletPromise) return leafletPromise;
+  leafletPromise = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    css.crossOrigin = '';
+    document.head.appendChild(css);
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    script.crossOrigin = '';
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  leafletPromise = leafletPromise.catch(err => { leafletPromise = null; throw err; });
+  return leafletPromise;
+}
+
+let demandMap = null, demandLayer = null;
+async function loadDemandMap(force){
+  let data;
+  try{
+    data = await (await fetch('/api/nudges' + (force ? '?_=' + Date.now() : ''))).json();
+  }catch(e){ return; }
+  $('demand-total').textContent = data.total;
+  $('demand-total-word').textContent = data.total === 1 ? 'nudge' : 'nudges';
+  $('demand-cells').textContent = data.cells.length;
+  $('demand-cells-word').textContent = data.cells.length === 1 ? 'place' : 'places';
+  const isDark = document.body.dataset.theme === 'dark';
+  try{
+    await ensureLeaflet();
+    if(!demandMap){
+      demandMap = L.map('demand-map', { scrollWheelZoom: false, preferCanvas: true }).setView([52.5, 2.0], 4);
+      demandMap.attributionControl.setPrefix(false);
+      demandLayer = L.layerGroup().addTo(demandMap);
+    }
+    demandMap.eachLayer(l => { if(l instanceof L.TileLayer) demandMap.removeLayer(l); });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (isDark ? 'dark_all' : 'light_all') + '/{z}/{x}/{y}{r}.png',
+      { attribution: '© OpenStreetMap © CARTO', maxZoom: 12 }).addTo(demandMap);
+    demandLayer.clearLayers();
+    for(const cell of data.cells){
+      const r = 9000 + Math.min(cell.n, 20) * 2500;
+      L.circle([cell.grid_lat, cell.grid_lon], {
+        radius: r, color: 'transparent',
+        fillColor: isDark ? '#7c6cf0' : '#5a4fcf', fillOpacity: 0.35,
+      }).bindTooltip(cell.n + ' nudge' + (cell.n === 1 ? '' : 's') + ' in this cell').addTo(demandLayer);
+    }
+    if(data.cells.length && !loadDemandMap._fitted){
+      const bounds = L.latLngBounds(data.cells.map(c => [c.grid_lat, c.grid_lon])).pad(0.5);
+      demandMap.fitBounds(bounds);
+      loadDemandMap._fitted = true;
+    }
+  }catch(e){ /* map is progressive enhancement — counts above still render */ }
+}
+loadDemandMap();
+</script>
+</body>
+</html>

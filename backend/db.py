@@ -199,6 +199,17 @@ def init_db() -> None:
             anchor_id INTEGER,
             provider_evidence TEXT
         );
+        CREATE TABLE IF NOT EXISTS nudges (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            lat REAL NOT NULL,
+            lon REAL NOT NULL,
+            grid_lat REAL NOT NULL,
+            grid_lon REAL NOT NULL,
+            place_label TEXT,
+            email TEXT,
+            context TEXT
+        );
         """
     )
     cols = {r["name"] for r in c.execute("PRAGMA table_info(proposals)")}
@@ -889,3 +900,36 @@ def get_anchor(anchor_id: int) -> Optional[Dict[str, Any]]:
     d = dict(row)
     d["leaf_ids"] = json.loads(d["leaf_ids"]) if d.get("leaf_ids") else []
     return d
+
+
+def save_nudge(lat: float, lon: float, place_label: Optional[str] = None,
+               email: Optional[str] = None, context: Optional[str] = None) -> int:
+    """Record a locality nudge. Grid coords (0.25 deg, ~25 km) are the only
+    location the public API ever exposes; exact coords and emails never leave
+    the private table."""
+    grid_lat = round(lat * 4) / 4
+    grid_lon = round(lon * 4) / 4
+    c = _conn()
+    cur = c.execute(
+        "INSERT INTO nudges (created_at, lat, lon, grid_lat, grid_lon, place_label, email, context)"
+        " VALUES (?,?,?,?,?,?,?,?)",
+        (_utcnow(), lat, lon, grid_lat, grid_lon,
+         (place_label or "")[:200] or None, (email or "")[:200] or None, (context or "")[:500] or None),
+    )
+    c.commit()
+    rowid = cur.lastrowid
+    c.close()
+    return rowid
+
+
+def get_nudge_grid() -> Dict[str, Any]:
+    """Public aggregate: nudge counts per coarse grid cell. No emails, no
+    exact coordinates, no labels."""
+    c = _conn()
+    rows = c.execute(
+        "SELECT grid_lat, grid_lon, COUNT(*) AS n, MIN(created_at) AS first_at"
+        " FROM nudges GROUP BY grid_lat, grid_lon ORDER BY n DESC"
+    ).fetchall()
+    total = c.execute("SELECT COUNT(*) AS n FROM nudges").fetchone()["n"]
+    c.close()
+    return {"cells": [dict(r) for r in rows], "total": total}

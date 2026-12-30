@@ -44,6 +44,10 @@ When changing product, demo or docs, check the change against the vision:
   compliance verdict.
 - Market numbers in docs must trace to a source in the research report; label
   hypotheses (e.g. pricing) as hypotheses.
+- Nudge capture (`/api/nudges`): exact coordinates, place labels and emails stay
+  in the private table; public output is counts aggregated to 0.25-degree grid
+  cells only. Coverage verdicts (`/api/locality`) must stay honestly three-state —
+  never widen the verified radius or soften the empty case to look busier.
 
 ## Commands
 
