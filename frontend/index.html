@@ -32,8 +32,6 @@
       background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
     @media print { .topbar, .hero, #statBand, #foldEngine, #foldDemo, footer.site, #passport { display: none !important; } .wrap { max-width: 720px; } #certificate { display: block !important; } }
     #certificate { display: none; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; margin: 12px 0; }
-    .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 14px;border-radius:0 0 10px 0;z-index:99}
-    .skip:focus{left:0}
     button{cursor:pointer}button.primary:hover{filter:brightness(1.06)}button.primary:active{transform:translateY(1px)}
     ::selection{background:#CDE7D2}
     html{scroll-behavior:smooth}
@@ -813,7 +811,7 @@
 <body>
   <script src="/static/aeroloop-theme-boot.js"></script>
   <script src="/static/aeroloop-atmosphere.js" defer></script>
-  <a class="skip" href="#pairGrid">Skip to sensor pairs</a>
+  <a class="skip" href="#main">Skip to main content</a>
   <div class="air" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner">
@@ -823,15 +821,16 @@
         <span class="brand-sub">independent air evidence</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a class="navlink" aria-current="page" href="/">Dashboard</a>
-        <a class="navlink" href="/east-africa">Uganda evidence</a>
-        <a class="navlink" href="/static/subnet-evidence.html">Subnet evidence</a>
-        <a class="navlink" href="/scene">Night scene</a>
+        <a class="navlink" href="/" aria-label="Audit dashboard" aria-current="page"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
+        <a class="navlink" href="/east-africa" aria-label="Uganda evidence"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
+        <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
+        <a class="navlink" href="/scene" aria-label="Night scene"><span class="nav-full" aria-hidden="true">Night scene</span><span class="nav-short" aria-hidden="true">Scene</span></a>
       </nav>
-      <button class="theme-toggle" id="btnDashTheme" onclick="toggleDashTheme()" title="toggle light / dark" type="button">Dark</button>
+      <button class="theme-toggle" type="button">Light</button>
     </div>
   </header>
   <div class="wrap">
+    <main id="main">
     <section class="hero" aria-labelledby="dashboardTitle">
       <div class="hero-copy">
         <div class="eyebrow">Independent audit · held-out proof</div>
@@ -887,7 +886,6 @@
       </div>
     </section>
 
-    <main>
       <section class="panel audit-panel reveal" id="audits" aria-labelledby="auditsTitle">
         <div class="section-head">
           <div>
@@ -1085,23 +1083,8 @@
   <div id="passport" role="dialog" aria-modal="true"><div class="shade" onclick="closePassport()"></div><div class="sheet" id="passportSheet"></div></div>
   <div id="embedBadge"></div>
   <script>
-    try {
-      const q = new URLSearchParams(location.search).get('theme');
-      const legacy = localStorage.getItem('aeroloop-dash-theme');
-      const stored = localStorage.getItem('aeroloop-theme') || legacy;
-      const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.body.dataset.theme = q || stored || preferred;
-    } catch (e) { document.body.dataset.theme = 'light'; }
     const API = '';
-    function syncThemeBtn() {
-      document.documentElement.style.colorScheme = document.body.dataset.theme;
-      const b = document.getElementById('btnDashTheme');
-      if (b) b.textContent = document.body.dataset.theme === 'dark' ? 'Light' : 'Dark';
-    }
-    function toggleDashTheme() {
-      document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('aeroloop-theme', document.body.dataset.theme); } catch (e) {}
-      syncThemeBtn();
+    function handleThemePresentation() {
       try {
         if (window._tileLayer) {
           const dark = document.body.dataset.theme === 'dark';
@@ -1122,6 +1105,7 @@
         sc.classList.remove('swap'); void sc.offsetWidth; sc.classList.add('swap');
       }
     }
+    document.addEventListener('aeroloop:themechange', handleThemePresentation);
     function countUp(el, to) {
       if (!el || !isFinite(to)) return;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1984,7 +1968,6 @@
         if (en.target.id === 'foldProof') markGuide(4); }); }, { threshold: .25 });
       ['foldEngine','foldProof'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
     } catch (e) {}
-    syncThemeBtn();
     try { observeReveals(); } catch (e) {}
     document.getElementById('strategy').addEventListener('change', refresh);
     window.addEventListener('resize', () => { if (foldsLoaded.demo) drawChart(); if (leafletMap) leafletMap.invalidateSize(); });

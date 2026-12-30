@@ -20,17 +20,6 @@
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
-    .skip {
-      position: absolute;
-      left: -999px;
-      top: 0;
-      z-index: 99;
-      padding: 10px 16px;
-      color: #fff;
-      background: var(--al-ink);
-      border-radius: 0 0 12px 0;
-    }
-    .skip:focus { left: 0; }
     main {
       position: relative;
       z-index: 1;
@@ -225,19 +214,37 @@
     }
     .pack-nav {
       position: sticky;
-      top: 58px;
+      top: 64px;
       z-index: 20;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       margin: 0 0 26px;
       padding: 10px 0;
       background: linear-gradient(color-mix(in srgb, var(--al-bg) 88%, transparent), color-mix(in srgb, var(--al-bg) 72%, transparent));
       backdrop-filter: blur(16px);
+    }
+    .pack-breadcrumb {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      color: var(--al-faint);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .pack-breadcrumb a { color: var(--al-muted); font-weight: 680; text-decoration: none; }
+    .pack-breadcrumb a:hover { color: var(--al-ink); }
+    .pack-breadcrumb [aria-current] { color: var(--al-ink); font-weight: 760; }
+    .pack-sections {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
       scrollbar-width: none;
     }
-    .pack-nav::-webkit-scrollbar { display: none; }
-    .pack-nav a {
+    .pack-sections::-webkit-scrollbar { display: none; }
+    .pack-sections a {
       flex: 0 0 auto;
       border: 1px solid var(--al-line);
       border-radius: 999px;
@@ -248,7 +255,7 @@
       font-weight: 650;
       text-decoration: none;
     }
-    .pack-nav a:hover { color: var(--al-ink); border-color: var(--al-line-strong); }
+    .pack-sections a:hover { color: var(--al-ink); border-color: var(--al-line-strong); }
     .section {
       margin: 0 0 clamp(28px, 5vw, 58px);
       padding: clamp(22px, 4vw, 42px);
@@ -734,7 +741,9 @@
       .proof-grid { grid-template-columns: 1fr; }
       .diagnostic-cards { grid-template-columns: 1fr; }
       .hash-ledger, .boundary-list, .dataset-strip { grid-template-columns: 1fr; }
-      .pack-nav { top: 52px; }
+      .pack-nav { position: relative; top: auto; flex-direction: column; align-items: flex-start; }
+      .pack-sections { width: 100%; }
+      .section { scroll-margin-top: 24px; }
     }
     @media (max-width: 620px) {
       main, footer { width: min(100% - 22px, 1180px); }
@@ -747,6 +756,8 @@
       .metric-bar { grid-template-columns: 1fr; gap: 6px; }
       .metric-bar .value { text-align: left; }
       .section { padding: 18px; border-radius: 22px; }
+      .series-card header { flex-direction: column; gap: 8px; }
+      .series-card .status { width: fit-content; }
       .raw-toolbar { display: grid; }
       .json-explorer { font-size: 11px; padding: 10px; }
       .json-details { margin-left: 6px; }
@@ -764,7 +775,7 @@
 <body>
   <script src="/static/aeroloop-theme-boot.js"></script>
   <script src="/static/aeroloop-atmosphere.js" defer></script>
-  <a class="skip" href="#meaning">Skip to the evidence reading</a>
+  <a class="skip" href="#main">Skip to main content</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/" aria-label="AeroLoop home">
@@ -773,15 +784,16 @@
         <span class="brand-sub">independent air evidence</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a class="navlink" href="/">Dashboard</a>
-        <a class="navlink" href="/east-africa">Uganda evidence</a>
-        <a class="navlink" aria-current="page" href="/east-africa/evidence">Evidence pack</a>
+        <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
+        <a class="navlink is-section" href="/east-africa" aria-label="Uganda evidence"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
+        <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
+        <a class="navlink" href="/scene" aria-label="Night scene"><span class="nav-full" aria-hidden="true">Night scene</span><span class="nav-short" aria-hidden="true">Scene</span></a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
+      <button class="theme-toggle" type="button">Light</button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" aria-labelledby="pageTitle">
       <div>
         <div class="eyebrow">Evidence pack · Uganda probe · PM2.5</div>
@@ -829,13 +841,20 @@
       </div>
     </section>
 
-    <nav class="pack-nav" aria-label="Evidence pack sections">
-      <a href="#meaning">Meaning</a>
-      <a href="#comparison">Version comparison</a>
-      <a href="#diagnostic">Forward diagnostic</a>
-      <a href="#boundaries">Boundaries</a>
-      <a href="#integrity">Integrity ledger</a>
-      <a href="#raw">Inspectable JSON</a>
+    <nav class="pack-nav" aria-label="Evidence pack navigation">
+      <div class="pack-breadcrumb">
+        <a href="/east-africa">Uganda evidence</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Evidence pack</span>
+      </div>
+      <div class="pack-sections">
+        <a href="#meaning">Meaning</a>
+        <a href="#comparison">Version comparison</a>
+        <a href="#diagnostic">Forward diagnostic</a>
+        <a href="#boundaries">Boundaries</a>
+        <a href="#integrity">Integrity ledger</a>
+        <a href="#raw">Inspectable JSON</a>
+      </div>
     </nav>
 
     <div class="load-error" id="loadError" hidden>
@@ -1065,19 +1084,6 @@
       if (size > 1024) return `${(size / 1024).toFixed(1)} KB`;
       return `${size} bytes`;
     }
-
-    function initTheme() {
-      syncThemeButton();
-    }
-    function syncThemeButton() {
-      document.documentElement.style.colorScheme = document.body.dataset.theme;
-      document.getElementById('themeToggle').textContent = document.body.dataset.theme === 'dark' ? 'Light' : 'Dark';
-    }
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('aeroloop-theme', document.body.dataset.theme);
-      syncThemeButton();
-    });
 
     function renderHero() {
       const checks = evidence.integrity?.checks || {};
@@ -1386,7 +1392,6 @@
       document.getElementById('fullJsonText').textContent = JSON.stringify(evidence, null, 2);
     });
 
-    initTheme();
     loadEvidence();
   </script>
 </body>

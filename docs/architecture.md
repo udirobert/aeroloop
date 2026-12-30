@@ -15,6 +15,11 @@
   primitives: cross-page color/type/spacing tokens, navigation, panels, badges,
   evidence-state treatments, and an early theme bootstrap using the shared
   `aeroloop-theme` preference (with migration from older page-specific keys).
+  The shell pages keep one stable destination order — audit dashboard, Uganda
+  evidence, subnet evidence, Night scene — with compressed mobile labels in a
+  visible second navigation row rather than hidden horizontal scrolling, plus
+  `aria-current`/section-state rules; document-local navigation (such as the
+  evidence-pack contents) is visually secondary to that product navigation.
   The visual language is air-specific rather than generic SaaS chrome: a
   low-power WebGL aerosol field (with CSS/reduced-motion fallbacks), subtle
   wind-stream linework, particulate texture, and translucent instrument panels.
@@ -33,12 +38,24 @@
   evidence and its human-readable evidence pack. `/east-africa` is the narrative
   evidence page; `/east-africa/evidence` turns the machine JSON into a guided
   artifact with metrics, provenance boundaries, source-hash receipts, and a lazy
-  structured JSON explorer. Browser address-bar visits to the JSON URL redirect
-  there, while `?raw=1` and non-HTML clients keep exact machine access.
+  structured JSON explorer. The pack is a child of the Uganda evidence section:
+  the global nav keeps the Uganda section state while a breadcrumb and compact
+  contents links provide document-local wayfinding. Browser address-bar visits
+  to the JSON URL redirect there, while `?raw=1` and non-HTML clients keep exact
+  machine access.
+- **frontend/subnet-evidence.html + aeroloop_subnet/subnet_evidence_template.html** —
+  generated Bittensor evidence artifact served through the product route
+  `/subnet-evidence`. The template uses the shared shell, navigation, theme,
+  atmosphere, skip link and main landmark while retaining the round-by-round
+  verified/unverified commitment evidence. Artifact-internal links use explicit
+  `/static/...` targets so they still resolve from the product route.
 - **frontend/scene.html + scene.js** — "The Ghost Over London": spectral 3D
   scene (vendored three.js, no build step, no CDN). Real OSM buildings/roads
   as wireframe traces, modelled PM2.5 as wind-advected haze, station beacons,
-  error wisps, scripted film mode with captions + real-verdict stamp.
+  error wisps, scripted film mode with captions + real-verdict stamp. It is a
+  deliberate immersive exception to the shell: a labelled `main` landmark,
+  explicit exit control, shared light/dark preference mapped to day/night, and
+  mobile constraints rather than the standard topbar.
 - **tools/bake_city.py** — one-off Overpass bake → `frontend/london-city.json`
   (26k buildings, 10k roads, ~7MB; heights from OSM tags or seeded estimate).
 - **prediction.py** — `v1-baseline` (model + humidity correction) and `v2-improved`
@@ -136,7 +153,8 @@
   /appendix/{uid}?species=&format=json|html (standalone printable
   verification appendix; asserts OGL attribution when the reference is
   Breathe London), /wind-field, /aq-field, /fields-timeline, /scene-state,
-  dashboard (/), scene (/scene), /health.
+  dashboard (/), Uganda evidence (/east-africa and /east-africa/evidence),
+  subnet evidence (/subnet-evidence), immersive scene (/scene), /health.
 - **connectors/** (repo root) — TimeNet dataset connector
   (`aeroloop/pm-sensor-audit`): exports each audit window as a TimeF record
   (paired low-cost + reference hourly signals, verdict annotations) with

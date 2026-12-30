@@ -4,33 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AeroLoop subnet evidence — Bittensor testnet 778</title>
+  <link rel="stylesheet" href="/static/aeroloop-system.css">
   <style>
-    :root{--paper:#FAFBF7;--card:#fff;--ink:#1A2B22;--muted:#5C6B62;--faint:#8A978E;--line:#E3EAE3;--air:#0E7C9E;--beam:#7C5CF6;--moss:#1B7A3D;--moss-bg:#E3F2E6;--pollen:#B7791F;--pollen-bg:#FBF0D3}
+    body{--paper:var(--al-bg);--card:var(--al-surface-strong);--ink:var(--al-ink);--muted:var(--al-muted);--faint:var(--al-faint);--line:var(--al-line);--air:var(--al-teal);--beam:var(--al-violet);--moss:var(--al-good-accent);--moss-bg:var(--al-good-soft);--pollen:var(--al-warn-accent);--pollen-bg:var(--al-warn-soft)}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.5}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px 300px at 12% 8%,rgba(14,124,158,.08),transparent 70%),radial-gradient(640px 360px at 88% 22%,rgba(124,92,246,.07),transparent 70%),radial-gradient(700px 420px at 50% 95%,rgba(27,122,61,.06),transparent 70%)}
-    header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 24px;background:rgba(250,251,247,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-    .dot{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a78bfa,#7C5CF6 70%);box-shadow:0 0 12px rgba(124,92,246,.7)}
-    h1{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted)}header>a{margin-left:auto;color:var(--air);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 13px;background:#fff}
     main{position:relative;max-width:1120px;margin:0 auto;padding:28px 24px 64px;overflow-wrap:anywhere}
-    nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font-size:12px}nav.toc a{color:var(--air);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:#fff}
+    nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font-size:12px}nav.toc a{color:var(--air);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:var(--card)}
     .hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 40px rgba(26,43,34,.07);margin-bottom:18px}
-    .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}.hero h2{font-size:32px;line-height:1.1;margin:0 0 8px}.hero p{color:var(--muted);max-width:76ch}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+    .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.hero h1{font-family:var(--al-serif);font-size:clamp(34px,4.8vw,54px);line-height:.98;letter-spacing:-.045em;font-weight:760;margin:0 0 12px}.hero p{color:var(--muted);max-width:76ch}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
     section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 6px 24px rgba(26,43,34,.05)}section[id]{scroll-margin-top:110px}section h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
     .notice{border-radius:12px;padding:12px 14px;margin:8px 0 12px}.notice.pending{background:var(--pollen-bg);border:1px solid #E8CF91}.notice.ok{background:var(--moss-bg);border:1px solid #B8DDC1}
     .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.pill{font-size:11px;border-radius:999px;padding:4px 9px;white-space:nowrap}.pill.ok{background:var(--moss-bg);color:var(--moss);border:1px solid #B8DDC1}.pill.pending{background:var(--pollen-bg);color:var(--pollen);border:1px solid #E8CF91}
-    .rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.round-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;min-width:0}.round-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}.round-card h3{font-size:15px;margin:0 0 3px}.mono,code{font-family:"SF Mono",ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.facts div{border-top:1px solid var(--line);padding-top:6px;min-width:0}.facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.facts dd{margin:0;font-size:12px;overflow-wrap:anywhere}.hash{display:flex;flex-direction:column;gap:3px;margin:10px 0}.hash span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.hash code{font-size:11px;word-break:break-all;background:#F3F6F2;border-radius:8px;padding:7px}
+    .rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.round-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);min-width:0}.round-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}.round-card h3{font-size:15px;margin:0 0 3px}.mono,code{font-family:"SF Mono",ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.facts div{border-top:1px solid var(--line);padding-top:6px;min-width:0}.facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.facts dd{margin:0;font-size:12px;overflow-wrap:anywhere}.hash{display:flex;flex-direction:column;gap:3px;margin:10px 0}.hash span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.hash code{font-size:11px;word-break:break-all;background:var(--al-neutral-soft);border-radius:8px;padding:7px}
     details{margin:8px 0}summary{cursor:pointer;font-size:12px;color:var(--muted)}.table-wrap{overflow-x:auto;max-width:100%}.round-card details table{min-width:640px}
     table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th{text-align:left;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.08em}th,td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}a{color:var(--air)}
-    pre{white-space:pre-wrap;background:#111A16;color:#DDF2E5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-width:100%}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.list li{margin:6px 0}footer{color:var(--faint);font-size:11px;margin-top:22px}
-    @media(max-width:900px){.rounds,.two,.grid{grid-template-columns:1fr}.hero h2{font-size:26px}}
+    pre{white-space:pre-wrap;background:#111A16;color:#DDF2E5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-width:100%}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.list li{margin:6px 0}footer{color:var(--muted);font-size:11px;margin-top:22px}
+    @media(max-width:900px){.rounds,.two,.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-<header><span class="dot"></span><h1>AeroLoop subnet evidence</h1><span class="sub">Bittensor testnet NetUID 778</span><a href="/">← AeroLoop dashboard</a></header>
-<main>
+<script src="/static/aeroloop-theme-boot.js"></script>
+<script src="/static/aeroloop-atmosphere.js" defer></script>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="AeroLoop home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>AeroLoop</span>
+      <span class="brand-sub">independent air evidence</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
+      <a class="navlink" href="/east-africa" aria-label="Uganda evidence"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
+      <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence" aria-current="page"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
+      <a class="navlink" href="/scene" aria-label="Night scene"><span class="nav-full" aria-hidden="true">Night scene</span><span class="nav-short" aria-hidden="true">Scene</span></a>
+    </nav>
+    <button class="theme-toggle" type="button">Light</button>
+  </div>
+</header>
+<main id="main">
   <div class="hero">
-    <div class="eyebrow">Commit before truth · testnet evidence</div>
-    <h2>Environmental sensor correction, with the timing evidence exposed.</h2>
+    <div class="eyebrow">Commit before truth · Bittensor testnet NetUID 778</div>
+    <h1>Environmental sensor correction, with the timing evidence exposed.</h1>
     <p>Miners propose corrections for real low-cost PM2.5 and PM10 sensor series using only pre-cutoff data. Responses are frozen before future reference truth is available and the bundles are anchored as Bittensor channel commitments. Each card below shows a green timing badge only when the saved commitment evidence verifies locally against the frozen files; anything else is marked unverified rather than assumed.</p>
     <div class="grid">
       <div class="stat"><b>778</b><span>testnet NetUID</span></div>
@@ -40,7 +55,7 @@
     </div>
   </div>
 
-  <nav class="toc"><a href="#wave-forward-rounds">Wave 1</a> · <a href="#wave-forward-rounds-wave2">Wave 2</a> · <a href="#chain-identities">chain identities</a><a href="pm10-report.html">PM10 report</a><a href="pm10-report.html#leaderboard">miner leaderboard</a></nav>
+  <nav class="toc"><a href="#wave-forward-rounds">Wave 1</a> · <a href="#wave-forward-rounds-wave2">Wave 2</a> · <a href="#chain-identities">chain identities</a><a href="/static/pm10-report.html">PM10 report</a><a href="/static/pm10-report.html#leaderboard">miner leaderboard</a></nav>
 
   <section id="wave-forward-rounds">
     <h2>Wave 1 · PM2.5 · holdout 2026-12-26</h2>
@@ -368,7 +383,7 @@ btcli --network test --json query channel-commitment \
     <p>Full details and operational caveats: <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-hackathon.md">complete hackathon evidence</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md">miner quickstart</a></p>
   </section>
 
-  <footer>Generated at 2026-12-29T15:15:51.444421+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
+  <footer>Generated at 2026-12-30T03:32:40.438069+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
 </main>
 </body>
 </html>

@@ -258,4 +258,12 @@ def test_subnet_evidence_page_writes_output(tmp_path):
     result = build_page(tmp_path, out)
 
     assert result == out
-    assert "Bittensor testnet NetUID 778" in out.read_text()
+    html = out.read_text()
+    assert "Bittensor testnet NetUID 778" in html
+    assert '/static/aeroloop-system.css' in html
+    assert 'body{--paper:var(--al-bg)' in html
+    assert 'class="topbar"' in html
+    assert 'href="/subnet-evidence"' in html
+    assert 'href="/static/pm10-report.html"' in html
+    assert '<h1>Environmental sensor correction' in html
+    assert 'Skip to main content' in html

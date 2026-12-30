@@ -878,6 +878,15 @@ def scene():
     return HTMLResponse("<h1>scene not found</h1>", status_code=404)
 
 
+@app.get("/subnet-evidence", response_class=HTMLResponse)
+def subnet_evidence():
+    html_path = os.path.join(FRONTEND_DIR, "subnet-evidence.html")
+    if os.path.exists(html_path):
+        with open(html_path) as f:
+            return f.read()
+    return HTMLResponse("<h1>subnet evidence not found</h1>", status_code=404)
+
+
 @app.get("/east-africa/evidence", response_class=HTMLResponse)
 def east_africa_evidence_pack():
     html_path = os.path.join(FRONTEND_DIR, "east-africa-evidence.html")

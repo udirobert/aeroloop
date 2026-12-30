@@ -48,17 +48,6 @@
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
-    .skip {
-      position: absolute;
-      left: -999px;
-      top: 0;
-      z-index: 20;
-      padding: 10px 16px;
-      color: #fff;
-      background: var(--ink);
-      border-radius: 0 0 12px 0;
-    }
-    .skip:focus { left: 0; }
     main {
       position: relative;
       z-index: 1;
@@ -551,7 +540,6 @@
     }
     @media (max-width: 620px) {
       .topbar-inner, main { width: min(100% - 22px, 1180px); }
-      .optional-label { display: none; }
       .topbar-inner { gap: 8px; }
       .topbar nav { gap: 4px; }
       .navlink, .theme-toggle { padding: 7px 8px; font-size: 11.2px; }
@@ -591,7 +579,7 @@
 <body>
   <script src="/static/aeroloop-theme-boot.js"></script>
   <script src="/static/aeroloop-atmosphere.js" defer></script>
-  <a class="skip" href="#evidence">Skip to the evidence</a>
+  <a class="skip" href="#main">Skip to main content</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/" aria-label="AeroLoop home">
@@ -600,15 +588,16 @@
         <span class="brand-sub">independent air evidence</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a class="navlink" href="/">Dashboard</a>
-        <a class="navlink" aria-current="page" href="/east-africa">Uganda evidence</a>
-        <a class="navlink" href="/east-africa/evidence"><span class="optional-label">Evidence </span>pack</a>
+        <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
+        <a class="navlink" href="/east-africa" aria-label="Uganda evidence" aria-current="page"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
+        <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
+        <a class="navlink" href="/scene" aria-label="Night scene"><span class="nav-full" aria-hidden="true">Night scene</span><span class="nav-short" aria-hidden="true">Scene</span></a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
+      <button class="theme-toggle" type="button">Light</button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" aria-labelledby="pageTitle">
       <div>
         <div class="eyebrow">Public evidence probe · Uganda · PM2.5</div>
@@ -620,9 +609,10 @@
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#evidence">Read the evidence</a>
+          <a class="button secondary" href="/east-africa/evidence">Inspect the evidence pack</a>
           <a class="button secondary" href="#unknowns">What we still do not know</a>
         </div>
-        <div class="state-grid" role="group" aria-label="Evidence state summary">
+        <div class="state-grid" role="group" aria-label="Evidence state summary" tabindex="0">
           <div class="state-card"><span>Evidence state</span><strong>Probe — no audit verdict yet</strong></div>
           <div class="state-card"><span>Pollutant</span><strong>PM2.5 only — not construction PM10</strong></div>
           <div class="state-card"><span>Version 1</span><strong>Provenance being confirmed</strong></div>
@@ -885,23 +875,7 @@
     };
     const NS = 'http://www.w3.org/2000/svg';
 
-    function initTheme() {
-      const q = new URLSearchParams(location.search).get('theme');
-      const stored = localStorage.getItem('aeroloop-theme') || localStorage.getItem('aeroloop-east-africa-theme');
-      const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.body.dataset.theme = q || stored || preferred;
-      syncThemeButton();
-    }
-    function syncThemeButton() {
-      document.documentElement.style.colorScheme = document.body.dataset.theme;
-      document.getElementById('themeToggle').textContent = document.body.dataset.theme === 'dark' ? 'Light' : 'Dark';
-    }
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('aeroloop-theme', document.body.dataset.theme);
-      syncThemeButton();
-      renderAll();
-    });
+    document.addEventListener('aeroloop:themechange', renderAll);
 
     function valueOrDash(value, digits = 1) {
       return Number.isFinite(value) ? value.toFixed(digits) : '—';
@@ -1120,7 +1094,6 @@
       renderMainChart();
     });
 
-    initTheme();
     loadEvidence();
   </script>
 </body>

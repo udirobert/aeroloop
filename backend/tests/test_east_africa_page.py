@@ -107,6 +107,20 @@ def test_evidence_pack_is_human_first_and_preserves_machine_access():
     assert 'details.dataset.loaded' in html
 
 
+def test_backend_serves_subnet_evidence_product_route(temp_db):
+    from fastapi.testclient import TestClient
+    import main
+
+    main_py = (ROOT / "backend" / "main.py").read_text()
+    assert '@app.get("/subnet-evidence", response_class=HTMLResponse)' in main_py
+    with TestClient(main.app) as client:
+        response = client.get("/subnet-evidence")
+        assert response.status_code == 200
+        assert 'class="topbar"' in response.text
+        assert '/static/aeroloop-system.css' in response.text
+        assert 'aria-label="Subnet evidence" aria-current="page"' in response.text
+
+
 def test_evidence_json_content_negotiation(temp_db):
     from fastapi.testclient import TestClient
     import main

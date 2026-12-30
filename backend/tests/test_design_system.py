@@ -6,6 +6,10 @@ EAST_PATH = ROOT / "frontend" / "east-africa.html"
 SYSTEM_PATH = ROOT / "frontend" / "aeroloop-system.css"
 ATMOSPHERE_PATH = ROOT / "frontend" / "aeroloop-atmosphere.js"
 EVIDENCE_PATH = ROOT / "frontend" / "east-africa-evidence.html"
+SUBNET_PATH = ROOT / "frontend" / "subnet-evidence.html"
+SCENE_PATH = ROOT / "frontend" / "scene.html"
+SCENE_JS_PATH = ROOT / "frontend" / "scene.js"
+THEME_BOOT_PATH = ROOT / "frontend" / "aeroloop-theme-boot.js"
 
 
 def test_shared_design_system_is_present_and_linked():
@@ -15,6 +19,11 @@ def test_shared_design_system_is_present_and_linked():
 
     assert "--al-bg" in css
     assert "--al-ink" in css
+    assert ".skip {" in css
+    assert "background: var(--al-ink);" in css
+    assert "padding: 7px 6px; font-size: 11.2px;" in css
+    assert "flex: 0 0 100%;" in css
+    assert ".brand-sub { display: none; }" not in css
     assert "--al-good-accent" in css
     assert ".topbar" in css
     assert ".navlink" in css
@@ -23,6 +32,7 @@ def test_shared_design_system_is_present_and_linked():
     assert "a:focus-visible" in css
     assert '/static/aeroloop-system.css' in home
     assert '/static/aeroloop-system.css' in east
+    assert '/static/aeroloop-system.css' in SUBNET_PATH.read_text()
     assert '/static/aeroloop-theme-boot.js' in home
     assert '/static/aeroloop-theme-boot.js' in east
     assert (ROOT / "frontend" / "aeroloop-theme-boot.js").exists()
@@ -48,18 +58,77 @@ def test_home_uses_progressive_disclosure_by_default():
     assert home.index('id="statBand"') > home.index('id="foldMap"')
 
 
-def test_theme_and_navigation_are_consistent_across_pages():
-    home = HOME_PATH.read_text()
-    east = EAST_PATH.read_text()
+def primary_nav(html):
+    start = html.index('<nav aria-label="Primary navigation">')
+    end = html.index('</nav>', start)
+    return html[start:end]
 
-    for html in (home, east):
-        assert 'aeroloop-theme' in html
-        assert 'class="topbar"' in html
-        assert 'brand-sub' in html
-        assert 'href="/east-africa"' in html
 
-    assert 'aria-current="page" href="/"' in home
-    assert 'aria-current="page" href="/east-africa"' in east
+def test_global_navigation_is_stable_across_shell_pages():
+    expected_hrefs = ['/', '/east-africa', '/subnet-evidence', '/scene']
+    pages = {
+        'home': HOME_PATH.read_text(),
+        'east': EAST_PATH.read_text(),
+        'evidence': EVIDENCE_PATH.read_text(),
+        'subnet': SUBNET_PATH.read_text(),
+    }
+
+    for name, html in pages.items():
+        nav = primary_nav(html)
+        assert [part.split('"', 1)[0] for part in nav.split('href="')[1:]] == expected_hrefs, name
+        assert nav.count('class="nav-full"') == 4
+        assert nav.count('class="nav-short"') == 4
+        assert '<main id="main">' in html
+        assert 'href="#main">Skip to main content</a>' in html
+        assert '<button class="theme-toggle" type="button">' in html
+        assert 'onclick="toggleDashTheme()"' not in html
+
+    assert 'href="/" aria-label="Audit dashboard" aria-current="page"' in pages['home']
+    assert 'href="/east-africa" aria-label="Uganda evidence" aria-current="page"' in pages['east']
+    assert 'href="/subnet-evidence" aria-label="Subnet evidence" aria-current="page"' in pages['subnet']
+
+    evidence_nav = primary_nav(pages['evidence'])
+    assert 'class="navlink is-section" href="/east-africa"' in evidence_nav
+    assert 'aria-current="page"' not in evidence_nav
+    assert 'Evidence pack' not in evidence_nav
+    assert '<span aria-current="page">Evidence pack</span>' in pages['evidence']
+    assert 'class="pack-breadcrumb"' in pages['evidence']
+    assert '.series-card header { flex-direction: column' in pages['evidence']
+    assert 'class="state-grid" role="group" aria-label="Evidence state summary" tabindex="0"' in pages['east']
+
+
+def test_shared_theme_contract_is_centralized():
+    boot = THEME_BOOT_PATH.read_text()
+    assert 'window.__aeroloopTheme' in boot
+    assert 'aeroloop:themechange' in boot
+    assert 'aria-pressed' in boot
+    assert 'aria-label' in boot
+    assert 'aeroloop-dash-theme' in boot
+    assert 'aeroloop-east-africa-theme' in boot
+    assert 'bubbles: true' in boot
+    for path in (HOME_PATH, EAST_PATH, EVIDENCE_PATH, SUBNET_PATH):
+        html = path.read_text()
+        assert '/static/aeroloop-theme-boot.js' in html
+        assert 'function initTheme' not in html
+        assert 'id="themeToggle"' not in html
+        assert 'id="btnDashTheme"' not in html
+
+
+def test_scene_is_a_deliberate_immersive_exception():
+    scene = SCENE_PATH.read_text()
+    scene_js = SCENE_JS_PATH.read_text()
+
+    assert '<main class="scene-shell" id="main"' in scene
+    assert 'class="scene-exit"' in scene
+    assert 'Exit scene' in scene
+    assert 'data view →' not in scene
+    assert '@media (max-width: 720px)' in scene
+    assert '#scrubber input[type=range] { width: 100%; min-width: 0; flex: 1; }' in scene
+    assert 'aeroloop-theme' in scene
+    assert "|| shared || legacy || 'night'" in scene
+    assert "localStorage.setItem('aeroloop-theme'" in scene_js
+    assert 'aria-label' in scene_js
+    assert 'aria-label="Hour of day"' in scene
 
 def test_deep_dashboard_controls_have_accessible_names():
     home = HOME_PATH.read_text()

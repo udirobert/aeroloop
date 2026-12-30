@@ -29,7 +29,7 @@ const COL = {
 // Daybreak Audit — daylight twin, same sim. Toggle via HUD button or ?theme=day.
 const COL_DAY = { bg: 0xEAF2F0, buildings: 0x8AA0B5, towers: 0x4A6B8A, roads: 0x9DB8AD, beacon: 0x0E7C9E, wisp: 0x8A978E };
 let DAY = false;
-try { DAY = (new URLSearchParams(location.search).get('theme') || document.body.dataset.theme) === 'day'; } catch (e) {}
+try { DAY = document.body.dataset.theme === 'day'; } catch (e) {}
 function spectralDay(t) { tmpC.setHSL(0.13 - 0.11 * t, 0.72, 0.52 - 0.12 * t); return tmpC; }
 
 const WIND_VIS_SPEED = 9;   // real direction, dramatized pace
@@ -496,11 +496,16 @@ if (CAPTURE) {
   tick();
 }
 
-function applyTheme() {
+function applyTheme(persist = false) {
   document.body.dataset.theme = DAY ? 'day' : 'night';
-  try { localStorage.setItem('aeroloop-scene-theme', DAY ? 'day' : 'night'); } catch (e) {}
+  if (persist) {
+    try { localStorage.setItem('aeroloop-theme', DAY ? 'light' : 'dark'); } catch (e) {}
+  }
   const b = document.getElementById('btnTheme');
-  if (b) b.textContent = DAY ? '☾ night' : '☀ day';
+  if (b) {
+    b.textContent = DAY ? '☾ night' : '☀ day';
+    b.setAttribute('aria-label', DAY ? 'Switch to the night scene' : 'Switch to the day scene');
+  }
   renderer.setClearColor(DAY ? COL_DAY.bg : COL.bg);
   scene.background = new THREE.Color(DAY ? COL_DAY.bg : COL.bg);
   scene.fog.color.set(DAY ? COL_DAY.bg : COL.bg);
@@ -513,7 +518,7 @@ function applyTheme() {
   haze.material.needsUpdate = true;
 }
 const btnTheme = document.getElementById('btnTheme');
-if (btnTheme) btnTheme.onclick = () => { DAY = !DAY; applyTheme(); };
+if (btnTheme) btnTheme.onclick = () => { DAY = !DAY; applyTheme(true); };
 applyTheme();
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;

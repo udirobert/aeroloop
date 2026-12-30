@@ -12,6 +12,29 @@
     #hud { position: fixed; inset: 0; pointer-events: none; display: flex;
            flex-direction: column; justify-content: space-between; }
     header { padding: 22px 28px 0; }
+    main.scene-shell { display: block; }
+    .scene-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .scene-title { min-width: 0; }
+    .scene-exit {
+      pointer-events: auto;
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #2e3557;
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: #b9c2e8;
+      background: rgba(20,24,48,.68);
+      backdrop-filter: blur(8px);
+      font-size: 11.5px;
+      font-weight: 650;
+      letter-spacing: .05em;
+      text-decoration: none;
+    }
+    .scene-exit:hover { color: #e7e3ff; border-color: #7c5cf6; }
+    .scene-exit:focus-visible { outline: 3px solid #67e8f9; outline-offset: 3px; }
+    .scene-exit-dot { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #99e5f5, #0E7C9E 60%, #075a73); box-shadow: 0 0 0 5px rgba(103,232,249,.12); }
     h1 { font-size: 15px; font-weight: 600; letter-spacing: .28em;
          text-transform: uppercase; color: #e7e3ff;
          text-shadow: 0 0 18px rgba(167,139,250,.55); }
@@ -71,17 +94,45 @@
     body[data-theme=day] #controls button:hover { border-color: #0E7C9E; }
     body[data-theme=day] #controls button.active { border-color: #0E7C9E; color: #0E7C9E; }
     body[data-theme=day] a.back { color: #5C6B62; }
+    body[data-theme=day] .scene-exit { color: #1A2B22; background: rgba(255,255,255,.84); border-color: #D4DCD4; }
+    body[data-theme=day] .scene-exit:hover { border-color: #0E7C9E; }
     body[data-theme=day] #verdict { text-shadow: 0 0 24px currentColor; }
     body[data-theme=day] #loading { background: #EAF2F0; }
+    @media (max-width: 720px) {
+      header { padding: 16px 16px 0; }
+      .scene-head { gap: 10px; }
+      h1 { font-size: 11px; letter-spacing: .18em; }
+      .sub { max-width: 54vw; font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
+      .scene-exit { padding: 7px 9px; font-size: 10px; gap: 6px; }
+      .scene-exit-dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(103,232,249,.12); }
+      .bottom { flex-direction: column; align-items: flex-start; gap: 10px; padding: 0 16px 78px; }
+      #legend { font-size: 9.5px; line-height: 1.55; }
+      #sources { padding: 0; font-size: 9px; }
+      #sources span { display: inline-block; margin: 0 10px 4px 0; }
+      #controls { flex-wrap: wrap; max-width: 100%; gap: 6px; }
+      #controls button { padding: 6px 9px; font-size: 10px; }
+      #scrubber { left: 12px; right: 12px; bottom: 10px; transform: none; width: auto; padding: 7px 9px; gap: 7px; }
+      #scrubber input[type=range] { width: 100%; min-width: 0; flex: 1; }
+      #timeLabel { min-width: 76px; font-size: 9px; }
+      #caption { width: calc(100% - 32px); bottom: 132px; font-size: 14px; }
+      #lineage { display: none; }
+      #verdict { width: calc(100% - 32px); text-align: center; font-size: 28px; }
+    }
   </style>
 </head>
 <body>
   <div id="loading"><div>summoning the ghost…</div></div>
+  <main class="scene-shell" id="main" aria-label="The Ghost Over London immersive scene">
   <div id="scene"></div>
   <div id="hud">
     <header>
-      <h1>The Ghost Over London</h1>
-      <div class="sub">AeroLoop — the independent auditor for air-quality data. Haze is modelled CAMS PM2.5; beacons are reference monitors.</div>
+      <div class="scene-head">
+        <div class="scene-title">
+          <h1>The Ghost Over London</h1>
+          <div class="sub">AeroLoop — the independent auditor for air-quality data. Haze is modelled CAMS PM2.5; beacons are reference monitors.</div>
+        </div>
+        <a class="scene-exit" href="/" aria-label="Exit the night scene and return to the audit dashboard"><span class="scene-exit-dot" aria-hidden="true"></span><span>AeroLoop</span><span>Exit scene</span></a>
+      </div>
     </header>
     <div class="bottom">
       <div>
@@ -98,7 +149,6 @@
         <button id="btnLabels" class="active">labels</button>
         <button id="btnDemo">+ memories</button>
         <button id="btnTheme" title="toggle day / night">☀ day</button>
-        <a class="back" href="/" style="align-self:center">data view →</a>
       </div>
     </div>
   </div>
@@ -107,15 +157,22 @@
   <div id="lineage"></div>
   <div id="scrubber">
     <button id="btnTime" title="replay the day">▶</button>
-    <input type="range" id="scrub" min="0" max="23" value="23" />
+    <input type="range" id="scrub" min="0" max="23" value="23" aria-label="Hour of day" />
     <span id="timeLabel"></span>
   </div>
+  </main>
   <script>
-    // early theme so first paint matches ?theme=day and stored choice
+    // early theme so first paint matches ?theme=day and the shared product preference
+    function normalizeSceneTheme(value) {
+      if (value === 'day' || value === 'light') return 'day';
+      if (value === 'night' || value === 'dark') return 'night';
+      return null;
+    }
     try {
-      const q = new URLSearchParams(location.search).get('theme');
-      const t = q || localStorage.getItem('aeroloop-scene-theme') || 'night';
-      document.body.dataset.theme = t === 'day' ? 'day' : 'night';
+      const q = normalizeSceneTheme(new URLSearchParams(location.search).get('theme'));
+      const shared = normalizeSceneTheme(localStorage.getItem('aeroloop-theme'));
+      const legacy = normalizeSceneTheme(localStorage.getItem('aeroloop-scene-theme'));
+      document.body.dataset.theme = q || shared || legacy || 'night';
     } catch (e) { document.body.dataset.theme = 'night'; }
   </script>
   <script type="importmap">
