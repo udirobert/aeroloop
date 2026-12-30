@@ -20,7 +20,12 @@
     details{margin:8px 0}summary{cursor:pointer;font-size:12px;color:var(--muted)}.table-wrap{overflow-x:auto;max-width:100%}.round-card details table{min-width:640px}
     table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th{text-align:left;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.08em}th,td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}a{color:var(--air)}
     pre{white-space:pre-wrap;background:#111A16;color:#DDF2E5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-width:100%}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.list li{margin:6px 0}footer{color:var(--muted);font-size:11px;margin-top:22px}
-    @media(max-width:900px){.rounds,.two,.grid{grid-template-columns:1fr}}
+    .cta{display:inline-block;background:var(--air);color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:600;font-size:14px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--al-neutral-soft);color:var(--muted)}
+    .lifecycle{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.step{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--al-neutral-soft)}.step b{display:block;font-size:12px;margin-bottom:4px}.step span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
+    .subhead{font-size:13px;margin:18px 0 8px;color:var(--ink)}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}.cal-day{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--al-neutral-soft);min-width:0}.cal-day-label{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}.cal-cell{border-top:1px solid var(--line);padding:6px 0;display:flex;flex-direction:column;gap:3px}.cal-species{font-size:11px;font-weight:700}.cal-sensor{font-size:10px;color:var(--faint);font-family:"SF Mono",ui-monospace,Menlo,monospace}.cal-cell .pill{font-size:9px;padding:2px 7px;align-self:flex-start}
+    @media(max-width:900px){.rounds,.two,.grid,.lifecycle{grid-template-columns:1fr}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -46,17 +51,24 @@
 <main id="main">
   <div class="hero">
     <div class="eyebrow">Commit before truth · Bittensor testnet NetUID 778</div>
-    <h1>Environmental sensor correction, with the timing evidence exposed.</h1>
-    <p>Miners propose corrections for real low-cost PM2.5 and PM10 sensor series using only pre-cutoff data. Responses are frozen before future reference truth is available and the bundles are anchored as Bittensor channel commitments. Each card below shows a green timing badge only when the saved commitment evidence verifies locally against the frozen files; anything else is marked unverified rather than assumed.</p>
-    <div class="grid">
-      <div class="stat"><b>778</b><span>testnet NetUID</span></div>
-      <div class="stat"><b>$verified_count / $round_count</b><span>verified commitments</span></div>
-      <div class="stat"><b>3</b><span>registered miners</span></div>
-      <div class="stat"><b>$channel_count</b><span>verified channels</span></div>
+    <h1>Correct the sensor. Prove it before truth exists.</h1>
+    <p>AeroLoop is a competitive correction subnet: miners improve real low-cost PM2.5 and PM10 sensor series against Dutch reference monitors. Every response is frozen and anchored on-chain before the measured day exists — then scored against reference data nobody had when they committed. Cohort 1 runs daily rounds January 5–11; the next freeze deadline is in <b id="next-freeze">…</b>.</p>
+    <p><a class="cta" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md#try-the-six-practice-cases">Try the practice rounds — no wallet needed</a></p>
+    <div class="chips">
+      <span class="chip">CPU only</span>
+      <span class="chip">no GPU · no API keys</span>
+      <span class="chip">testnet — no rewards promised</span>
+      <span class="chip">$verified_count / $round_count commitments verified below</span>
     </div>
   </div>
 
-  <nav class="toc">$nav_html<a href="/static/pm10-report.html">PM10 report</a><a href="/static/pm10-report.html#leaderboard">miner leaderboard</a></nav>
+  <nav class="toc"><a href="#compete">compete</a><a href="#standings">standings</a><a href="#join">join</a>$nav_html<a href="/static/pm10-report.html">PM10 report</a></nav>
+
+  $competition_html
+
+  $standings_html
+
+  $join_html
 
   $wave_sections_html
 
@@ -113,5 +125,6 @@ btcli --network test --json query channel-commitment \
 
   <footer>Generated at $generated_at from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
 </main>
+  $cohort_script
 </body>
 </html>

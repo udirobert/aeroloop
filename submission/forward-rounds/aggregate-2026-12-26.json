@@ -1,0 +1,191 @@
+{
+  "kind": "aeroloop-subnet-forward-aggregate-v1",
+  "incentive_version": "aeroloop-incentive/0.3+forward-multi-round/0.1",
+  "generated_at": "2026-12-27T08:44:08.494975+00:00",
+  "synthetic": false,
+  "round_count": 4,
+  "aggregation_rule": {
+    "within_round": "use raw_credit after median-window quality, duplicate, validity, and latency rules",
+    "across_rounds": "normalize positive raw credit within each round, assign zero for missing/non-positive participation, then take the unweighted mean across rounds",
+    "final_weights": "normalize mean round shares across miners",
+    "why_equal_round_influence": "equal round influence prevents a high-error site or window from dominating only because its error scale is larger"
+  },
+  "rounds": [
+    {
+      "round_index": 0,
+      "round_id": "fw-sc89661-nl49680-pm25-2026-12-26",
+      "round_dir": "round1",
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:89661"
+      },
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL49680"
+      },
+      "timing": {
+        "holdout_end": "2026-12-26T23:00:00+00:00",
+        "holdout_start": "2026-12-26T00:00:00+00:00",
+        "response_deadline": "2026-12-25T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-18T00:00:00+00:00"
+      },
+      "pretruth_sha256": "3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e",
+      "anchor_extrinsic": "8739570-0006",
+      "anchor_chain_timestamp": "2026-12-25T17:17:48+00:00",
+      "round_weights": {
+        "miner-a": 0.0,
+        "miner-b": 0.0
+      },
+      "positive_raw_credit_total": 0.0
+    },
+    {
+      "round_index": 1,
+      "round_id": "fw-sc83819-nl50011-pm25-2026-12-26-fly",
+      "round_dir": "round2f-sc83819",
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:83819"
+      },
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL50011"
+      },
+      "timing": {
+        "holdout_end": "2026-12-26T23:00:00+00:00",
+        "holdout_start": "2026-12-26T00:00:00+00:00",
+        "response_deadline": "2026-12-25T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-18T00:00:00+00:00"
+      },
+      "pretruth_sha256": "f7ad9ca4a877b6ebb0fb64d0aa9b08480f70aec95daf6f317aff344f1b23321d",
+      "anchor_extrinsic": "8739712-0006",
+      "anchor_chain_timestamp": "2026-12-25T17:46:12+00:00",
+      "round_weights": {
+        "miner-a": 0.0,
+        "miner-b": 1.0
+      },
+      "positive_raw_credit_total": 0.988
+    },
+    {
+      "round_index": 2,
+      "round_id": "fw-sc58553-nl10937-pm25-2026-12-26-fly",
+      "round_dir": "round3f-sc58553",
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:58553"
+      },
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL10937"
+      },
+      "timing": {
+        "holdout_end": "2026-12-26T23:00:00+00:00",
+        "holdout_start": "2026-12-26T00:00:00+00:00",
+        "response_deadline": "2026-12-25T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-18T00:00:00+00:00"
+      },
+      "pretruth_sha256": "a39377a27df1193f9b011067976cbbde72db577c478736dfa48147cb2d3be62e",
+      "anchor_extrinsic": "8739708-0007",
+      "anchor_chain_timestamp": "2026-12-25T17:45:24.003000+00:00",
+      "round_weights": {
+        "miner-a": 0.0,
+        "miner-b": 0.0
+      },
+      "positive_raw_credit_total": 0.0
+    },
+    {
+      "round_index": 3,
+      "round_id": "fw-sc93588-nl01493-pm25-2026-12-26-fly",
+      "round_dir": "round4f-sc93588",
+      "subject": {
+        "source": "sensor.community archive CSV hourly means",
+        "type": "sds011",
+        "uid": "sc:93588"
+      },
+      "reference": {
+        "source": "RIVM Luchtmeetnet open API hourly measurements",
+        "station": "NL01493"
+      },
+      "timing": {
+        "holdout_end": "2026-12-26T23:00:00+00:00",
+        "holdout_start": "2026-12-26T00:00:00+00:00",
+        "response_deadline": "2026-12-25T20:00:00+00:00",
+        "tune_end": "2026-12-24T23:00:00+00:00",
+        "tune_start": "2026-12-18T00:00:00+00:00"
+      },
+      "pretruth_sha256": "3651a445aaddea37d4a1eb50df9de81e50c28ffe4580d96fc2653ab10f969d86",
+      "anchor_extrinsic": "8739710-0006",
+      "anchor_chain_timestamp": "2026-12-25T17:45:48+00:00",
+      "round_weights": {
+        "miner-a": 0.66644693,
+        "miner-b": 0.33355307
+      },
+      "positive_raw_credit_total": 4.551
+    }
+  ],
+  "miners": [
+    {
+      "miner_id": "miner-a",
+      "round_shares": {
+        "fw-sc89661-nl49680-pm25-2026-12-26": 0.0,
+        "fw-sc83819-nl50011-pm25-2026-12-26-fly": 0.0,
+        "fw-sc58553-nl10937-pm25-2026-12-26-fly": 0.0,
+        "fw-sc93588-nl01493-pm25-2026-12-26-fly": 0.66644693
+      },
+      "round_raw_credits": {
+        "fw-sc89661-nl49680-pm25-2026-12-26": 0.0,
+        "fw-sc83819-nl50011-pm25-2026-12-26-fly": 0.0,
+        "fw-sc58553-nl10937-pm25-2026-12-26-fly": 0.0,
+        "fw-sc93588-nl01493-pm25-2026-12-26-fly": 3.033
+      },
+      "round_statuses": {
+        "fw-sc89661-nl49680-pm25-2026-12-26": "scored",
+        "fw-sc83819-nl50011-pm25-2026-12-26-fly": "scored",
+        "fw-sc58553-nl10937-pm25-2026-12-26-fly": "scored",
+        "fw-sc93588-nl01493-pm25-2026-12-26-fly": "scored"
+      },
+      "positive_rounds": 1,
+      "mean_round_share": 0.16661173,
+      "positive_round_fraction": 0.25
+    },
+    {
+      "miner_id": "miner-b",
+      "round_shares": {
+        "fw-sc89661-nl49680-pm25-2026-12-26": 0.0,
+        "fw-sc83819-nl50011-pm25-2026-12-26-fly": 1.0,
+        "fw-sc58553-nl10937-pm25-2026-12-26-fly": 0.0,
+        "fw-sc93588-nl01493-pm25-2026-12-26-fly": 0.33355307
+      },
+      "round_raw_credits": {
+        "fw-sc89661-nl49680-pm25-2026-12-26": 0.0,
+        "fw-sc83819-nl50011-pm25-2026-12-26-fly": 0.988,
+        "fw-sc58553-nl10937-pm25-2026-12-26-fly": 0.0,
+        "fw-sc93588-nl01493-pm25-2026-12-26-fly": 1.518
+      },
+      "round_statuses": {
+        "fw-sc89661-nl49680-pm25-2026-12-26": "scored",
+        "fw-sc83819-nl50011-pm25-2026-12-26-fly": "scored",
+        "fw-sc58553-nl10937-pm25-2026-12-26-fly": "scored",
+        "fw-sc93588-nl01493-pm25-2026-12-26-fly": "scored"
+      },
+      "positive_rounds": 2,
+      "mean_round_share": 0.33338827,
+      "positive_round_fraction": 0.5
+    }
+  ],
+  "weights": {
+    "miner-a": 0.33322346,
+    "miner-b": 0.66677654
+  },
+  "integrity_notes": [
+    "every input round was independently validated as commit-before-truth before aggregation",
+    "pretruth hashes were rechecked against the files on disk before aggregation",
+    "rounds without a qualifying Bittensor channel commitment are refused rather than silently included",
+    "equal round influence is an aggregation choice, not a claim that all sites have equal physical difficulty"
+  ]
+}

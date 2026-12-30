@@ -1097,6 +1097,9 @@ After activation:
    ticks resume from the previous checkpoint automatically.
 3. As each day's archive publishes, that wave scores automatically; the
    per-wave exports land in the `cohort-778-jan-2027` workflow artifact.
+   Regenerate the subnet evidence page as artifacts land so the public
+   calendar and standings stay current:
+   `.venv-subnet/bin/python -m aeroloop_subnet.subnet_evidence_page`
 4. Final cohort weights: after all waves reach AWAITING_APPROVAL, aggregate
    across every scored round directory with
    `python -m aeroloop_subnet.forward_aggregate --round-dir ... (all 42)`.

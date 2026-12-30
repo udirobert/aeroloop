@@ -1,0 +1,86 @@
+{
+  "kind": "historical-practice",
+  "competition_evidence": false,
+  "fit_days_utc": "2026-12-19 to 2026-12-22",
+  "test_days_utc": "2026-12-23 to 2026-12-24",
+  "cases": [
+    {
+      "species": "PM10",
+      "sensor": "sc:58553",
+      "station": "NL10937",
+      "model": "starter-median-offset-v1",
+      "tune_hours": 96,
+      "test_hours": 45,
+      "raw_mae": 7.0591,
+      "corrected_mae": 9.6764,
+      "mae_gain": -2.6174,
+      "quality_credit": 0.0,
+      "response_sha256": "a5f0fac900495ec26545aa555461503bc51e0d7109e649989dfdf80594eb1832"
+    },
+    {
+      "species": "PM10",
+      "sensor": "sc:83819",
+      "station": "NL50011",
+      "model": "starter-median-offset-v1",
+      "tune_hours": 96,
+      "test_hours": 45,
+      "raw_mae": 3.472,
+      "corrected_mae": 4.9556,
+      "mae_gain": -1.4836,
+      "quality_credit": 0.0,
+      "response_sha256": "b0bddd58b54dc5ab119aeb391a1e323d5baf6c8bd5ee64a4c7a929a3eb055773"
+    },
+    {
+      "species": "PM10",
+      "sensor": "sc:89661",
+      "station": "NL49680",
+      "model": "starter-median-offset-v1",
+      "tune_hours": 96,
+      "test_hours": 45,
+      "raw_mae": 4.784,
+      "corrected_mae": 5.2793,
+      "mae_gain": -0.4953,
+      "quality_credit": 0.0,
+      "response_sha256": "d0e6f6a529d49943cc9c5d249e09bd1a6dbcbb61904d5a7f22c5c0639c48b4ae"
+    },
+    {
+      "species": "PM25",
+      "sensor": "sc:58553",
+      "station": "NL10937",
+      "model": "starter-median-offset-v1",
+      "tune_hours": 96,
+      "test_hours": 45,
+      "raw_mae": 2.5093,
+      "corrected_mae": 0.954,
+      "mae_gain": 1.5553,
+      "quality_credit": 1.542,
+      "response_sha256": "526cb87b1010b53c8991cc5d8102e10c40a51bcd0377cd0eb3187b7671026fe1"
+    },
+    {
+      "species": "PM25",
+      "sensor": "sc:83819",
+      "station": "NL50011",
+      "model": "starter-median-offset-v1",
+      "tune_hours": 96,
+      "test_hours": 45,
+      "raw_mae": 7.5265,
+      "corrected_mae": 4.9691,
+      "mae_gain": 2.5574,
+      "quality_credit": 2.557,
+      "response_sha256": "53d6e64d0c7da3b6114f27bc659b118009f6c77f9fc6490c3e4163cd831e25cc"
+    },
+    {
+      "species": "PM25",
+      "sensor": "sc:89661",
+      "station": "NL49680",
+      "model": "starter-median-offset-v1",
+      "tune_hours": 96,
+      "test_hours": 45,
+      "raw_mae": 6.7215,
+      "corrected_mae": 6.0413,
+      "mae_gain": 0.6802,
+      "quality_credit": 0.733,
+      "response_sha256": "f90a6dea7e4cc1c09223419c1e996e8c6eae526beb0d5762bba5d40973f8be5e"
+    }
+  ]
+}

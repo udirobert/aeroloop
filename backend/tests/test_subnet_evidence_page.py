@@ -138,7 +138,7 @@ def test_page_renders_both_waves_with_pending_dates(tmp_path):
     assert html.count(">before truth<") == 2
     assert "proof unverified" not in html
     assert "123-0001" in html
-    assert ">2 / 2<" in html
+    assert "2 / 2 commitments verified below" in html
 
 
 def test_local_aggregate_is_not_claimed_as_chain_commitment(tmp_path):
@@ -265,5 +265,12 @@ def test_subnet_evidence_page_writes_output(tmp_path):
     assert 'class="topbar"' in html
     assert 'href="/subnet-evidence"' in html
     assert 'href="/static/pm10-report.html"' in html
-    assert '<h1>Environmental sensor correction' in html
+    assert '<h1>Correct the sensor. Prove it before truth exists.' in html
     assert 'Skip to main content' in html
+    assert 'id="compete"' in html
+    assert 'id="standings"' in html
+    assert 'id="join"' in html
+    assert 'id="cohort-calendar"' in html
+    assert 'id="next-freeze"' in html
+    assert 'daily-2027-01-05-pm25-sc58553' in html
+    assert 'Try the practice rounds' in html
