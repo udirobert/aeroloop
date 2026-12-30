@@ -100,18 +100,43 @@ def collect_rounds(rounds_dir: Path, parent_name: str) -> List[Dict[str, Any]]:
     return rounds
 
 
-def render_round(round_row: Dict[str, Any]) -> str:
+
+def _holdout_gap_hours(round_row, holdout_day: str) -> str:
+    """Human phrasing of how long before the holdout the round froze."""
+    try:
+        frozen = datetime.fromisoformat(round_row["frozen_at"])
+        holdout = datetime.fromisoformat(holdout_day + "T00:00:00+00:00")
+        hours = (holdout - frozen).total_seconds() / 3600
+        if hours <= 0:
+            return ""
+        return f"{hours:.0f}h" if hours < 48 else f"{hours / 24:.1f}d"
+    except (TypeError, ValueError):
+        return ""
+
+
+def render_vrow(round_row: Dict[str, Any], holdout_day: str) -> str:
+    """One verification-index row: what was verified in words, detail on demand."""
     artifact_base = (
         f"{GITHUB_BLOB}/submission/{round_row['artifact_parent']}"
         f"/{quote(round_row['directory'], safe='')}"
     )
     proof = round_row["proof"]
+    gap = _holdout_gap_hours(round_row, holdout_day)
     if proof is not None:
-        badge = '<span class="pill ok">before truth</span>'
-        if round_row["recovered"]:
-            badge += ' <span class="pill ok">recovered</span>'
+        state = "ok"
+        state_label = "verified" + (" · recovered" if round_row["recovered"] else "")
+        gap_phrase = f" — anchored {gap} before the holdout began" if gap else ""
+        frozen_h = esc((round_row["frozen_at"] or "?")[:16].replace("T", " "))
+        chain_h = esc((str(proof.get("chain_timestamp")) or "?")[:16].replace("T", " "))
+        proof_text = (
+            f"frozen {frozen_h} UTC → chain inclusion "
+            f"{chain_h} UTC{gap_phrase}; "
+            f"commitment <code>{esc(proof.get('extrinsic_id'))}</code> verifies against the frozen files"
+        )
     else:
-        badge = '<span class="pill pending">proof unverified</span>'
+        state = "pending"
+        state_label = "unverified"
+        proof_text = "commitment evidence missing or failed local verification — treat this round as unproven"
     response_rows = "\n".join(
         "<tr>"
         f"<td>{esc(response['miner_id'])}</td>"
@@ -126,10 +151,7 @@ def render_round(round_row: Dict[str, Any]) -> str:
         "</tr>"
         for response in round_row["responses"]
     )
-    facts = [
-        ("frozen", round_row["frozen_at"]),
-        ("status", round_row["status"]),
-    ]
+    facts = [("frozen", round_row["frozen_at"]), ("status", round_row["status"])]
     if proof is not None:
         facts += [
             ("channel", proof.get("channel")),
@@ -144,102 +166,30 @@ def render_round(round_row: Dict[str, Any]) -> str:
     if round_row["recovered"]:
         recovery_link = f' · <a href="{artifact_base}/chain-recovery.json">chain-recovery.json (recovered)</a>'
     return f"""
-      <article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>{esc(round_row['species'])} · {esc(round_row['subject'])} vs {esc(round_row['reference'])}</h3>
-            <div class="muted mono">{esc(round_row['round_id'])}</div>
-          </div>
-          <div class="badges">{badge}</div>
-        </div>
+    <details class="vrow">
+      <summary>
+        <span class="vr-name"><b>{esc(round_row['species'])} · {esc(round_row['subject'])}</b>
+        <span>vs {esc(round_row['reference'])} · {esc(round_row['round_id'])}</span></span>
+        <span class="vr-proof">{proof_text}</span>
+        <span class="vr-state {state}">{state_label}</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts">{facts_html}</dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>{esc(round_row['sha256'] or 'unavailable')}</code></div>
-        <details>
-          <summary>Miner responses ({len(round_row['responses'])})</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody>{response_rows}</tbody>
-            </table>
-          </div>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>{esc(round_row['sha256'] or 'unavailable')}</code></div>
+        <details class="responses">
+        <summary>Miner responses ({len(round_row['responses'])}) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody>{response_rows}</tbody>
+          </table></div>
         </details>
         <a href="{artifact_base}/pretruth.json">pretruth.json</a>
         · <a href="{artifact_base}/round.json">round.json</a>
         · <a href="{artifact_base}/chain-anchor.json">chain-anchor.json</a>{recovery_link}
-      </article>
-    """
-
-
-def render_wave_aggregate(
-    parent_name: str,
-    day: str,
-    aggregate: Optional[Dict[str, Any]],
-    aggregate_path: Path,
-    post_reveal: Optional[Dict[str, Any]],
-) -> str:
-    artifact_base = f"{GITHUB_BLOB}/submission/{parent_name}"
-    if aggregate is None:
-        return f"""
-        <div class="notice pending"><b>Forward scoring is pending.</b>
-        No aggregate is published here yet for the {esc(day)} holdout.
-        <code>aggregate-{esc(day)}.json</code> will appear here after delayed-truth scoring and aggregation.</div>
-        """
-    weights = "\n".join(
-        f"<tr><td>{esc(miner)}</td><td><code>{esc(weight)}</code></td></tr>"
-        for miner, weight in sorted((aggregate.get("weights") or {}).items())
-    )
-    chain = aggregate.get("chain") or {}
-    result = chain.get("set_weights_result") or {}
-    submitted_extrinsic = result.get("extrinsic_id")
-    if not (chain.get("weights_submitted") is True and result.get("success") is True
-            and chain.get("netuid") == 778 and submitted_extrinsic):
-        submitted_extrinsic = None
-    if submitted_extrinsic:
-        commitment_html = f"""
-        <div class="notice ok"><b>Aggregate weight commitment submitted.</b>
-        Commitment extrinsic: <code>{esc(submitted_extrinsic)}</code></div>
-        """
-    else:
-        commitment_html = """
-        <div class="notice pending"><b>Local aggregate only.</b>
-        Weights were computed locally; no successful chain commitment is claimed for this wave.</div>
-        """
-    reveal_html = ""
-    reveal_url = f"{artifact_base}/aggregate-{day}-post-reveal.json"
-    if post_reveal is not None:
-        aggregate_digest = _sha256_file(aggregate_path)
-        verified = (
-            post_reveal.get("matches_expected_within_0_005") is True
-            and aggregate_digest is not None
-            and post_reveal.get("round_evidence_sha256") == aggregate_digest
-            and bool(submitted_extrinsic)
-            and post_reveal.get("commit_extrinsic") == submitted_extrinsic
-            and post_reveal.get("netuid") == 778
-            and post_reveal.get("network") == "test"
-            and post_reveal.get("validator_uid") == 0
-            and post_reveal.get("validator_hotkey") == DEFAULT_VALIDATOR_HOTKEY_SS58
-        )
-        if verified:
-            reveal_html = """
-            <div class="notice ok"><b>Chain weight row matches aggregate.</b>
-            The saved on-chain weight row matches this aggregate file within chain quantization
-            tolerance; a matching row is not independent proof of reveal timing.</div>
-            """
-        else:
-            reveal_html = """
-            <div class="notice pending"><b>Chain weight row unverified.</b>
-            The saved readback does not match this aggregate file or its submitted commitment;
-            treat it as stale or mismatched evidence.</div>
-            """
-        reveal_html += f"""
-        <div class="muted mono">chain row: {esc(json.dumps(post_reveal.get('chain_weight_row'), sort_keys=True))}</div>
-        <p><a href="{reveal_url}">post-reveal evidence JSON</a></p>
-        """
-    return f"""
-      {commitment_html}
-      <table><thead><tr><th>miner</th><th>aggregate weight</th></tr></thead><tbody>{weights}</tbody></table>
-      <p><a href="{artifact_base}/aggregate-{esc(day)}.json">aggregate evidence JSON</a></p>
-      {reveal_html}
+      </div>
+    </details>
     """
 
 
@@ -252,30 +202,80 @@ def _matches_wave(aggregate: Dict[str, Any], rounds: List[Dict[str, Any]]) -> bo
             and {row.get("round_id"): row.get("pretruth_sha256") for row in entries} == expected)
 
 
-def render_wave_section(repo_root: Path, parent: str, day: str, title: str, species: str) -> Optional[Dict[str, Any]]:
+def render_wave_status(
+    parent_name: str,
+    day: str,
+    aggregate: Optional[Dict[str, Any]],
+    aggregate_path: Path,
+    post_reveal: Optional[Dict[str, Any]],
+) -> str:
+    """Compact wave-level status line for the verification index header."""
+    artifact_base = f"{GITHUB_BLOB}/submission/{parent_name}"
+    if aggregate is None:
+        return (
+            "<span class='faint'>Forward scoring is pending — "
+            f"<code>aggregate-{esc(day)}.json</code> appears after delayed-truth scoring.</span>"
+        )
+    chain = aggregate.get("chain") or {}
+    result = chain.get("set_weights_result") or {}
+    submitted = bool(
+        chain.get("weights_submitted") is True and result.get("success") is True
+        and chain.get("netuid") == 778 and result.get("extrinsic_id")
+    )
+    if submitted:
+        status = (
+            f"weights committed on-chain — extrinsic <code>{esc(result['extrinsic_id'])}</code>"
+        )
+        if post_reveal is not None:
+            aggregate_digest = _sha256_file(aggregate_path)
+            verified = (
+                post_reveal.get("matches_expected_within_0_005") is True
+                and aggregate_digest is not None
+                and post_reveal.get("round_evidence_sha256") == aggregate_digest
+                and post_reveal.get("commit_extrinsic") == result.get("extrinsic_id")
+                and post_reveal.get("netuid") == 778
+                and post_reveal.get("network") == "test"
+                and post_reveal.get("validator_uid") == 0
+                and post_reveal.get("validator_hotkey") == DEFAULT_VALIDATOR_HOTKEY_SS58
+            )
+            if verified:
+                status += "; post-reveal chain row matches the aggregate within quantization tolerance"
+            else:
+                status += '; <span class="faint">post-reveal readback does not match — treat as stale</span>'
+    else:
+        status = (
+            "local aggregate only — never committed on-chain"
+            " (one weight vector per subnet; the latest full-roster wave is the one on chain)"
+        )
+    return f"{status} · <a href='{artifact_base}/aggregate-{esc(day)}.json'>aggregate JSON</a>"
+
+
+def render_wave_index(repo_root: Path, parent: str, day: str, title: str, species: str) -> Optional[Dict[str, Any]]:
     directory = repo_root / "submission" / parent
     if not directory.exists():
         return None
     aggregate_path = directory / f"aggregate-{day}.json"
     reveal_path = directory / f"aggregate-{day}-post-reveal.json"
     rounds = collect_rounds(directory, parent)
-    round_html = "\n".join(render_round(round_row).strip() for round_row in rounds)
     aggregate = load_optional_json(aggregate_path)
     if aggregate is not None and not _matches_wave(aggregate, rounds):
-        aggregate_html = (
-            '<div class="notice pending"><b>Aggregate unverified.</b>'
-            " Round evidence is incomplete or mismatched.</div>"
+        wave_status = (
+            '<span class="faint">Aggregate unverified — round evidence incomplete or mismatched.</span>'
         )
     else:
-        aggregate_html = render_wave_aggregate(
+        wave_status = render_wave_status(
             parent, day, aggregate, aggregate_path, load_optional_json(reveal_path)
         )
+    rows = "\n".join(render_vrow(row, day).strip() for row in rounds)
+    miner_count = len({r["miner_id"] for row in rounds for r in row["responses"]})
+    verified_count = sum(1 for row in rounds if row["proof"])
     html_block = f"""
-  <section id="wave-{esc(parent)}">
-    <h2>{esc(title)} · {esc(species)} · holdout {esc(day)}</h2>
-    {aggregate_html}
-    <div class="rounds">{round_html}</div>
-  </section>
+    <div class="vindex-wave">
+      <h3>{esc(title)} · {esc(species)} · holdout {esc(day)}</h3>
+      <div class="wave-meta">{len(rounds)} rounds · {miner_count} miners ·
+      {verified_count} of {len(rounds)} commitments verified — {wave_status}</div>
+    </div>
+    {rows}
     """
     return {
         "parent": parent,
@@ -311,32 +311,28 @@ def render_page(repo_root: Path) -> str:
     sections = [
         section
         for parent, day, title, species in WAVES
-        if (section := render_wave_section(repo_root, parent, day, title, species)) is not None
+        if (section := render_wave_index(repo_root, parent, day, title, species)) is not None
     ]
     matrix = load_optional_json(
         repo_root / "submission" / "evidence" / "bittensor-subnet-incentive-v03-adversarial-matrix.json"
     )
     generated_at = datetime.now(timezone.utc).isoformat()
     proofs = [row["proof"] for section in sections for row in section["rounds"] if row["proof"]]
-    nav = " · ".join(
-        f'<a href="#wave-{esc(section["parent"])}">{esc(section["title"])}</a>' for section in sections
-    ) + ' · <a href="#chain-identities">chain identities</a>'
     cohort = cohort_rounds_data(repo_root)
     template = Template((Path(__file__).with_name("subnet_evidence_template.html")).read_text())
     page = template.substitute(
         verified_count=len(proofs),
         round_count=sum(len(section["rounds"]) for section in sections),
-        channel_count=len({proof["channel"] for proof in proofs}),
-        nav_html=nav,
-        competition_html=render_competition(cohort),
-        standings_html=render_standings(repo_root).replace(
-            '<div id="practice-benchmark"></div>', render_practice(repo_root)),
+        mechanism_html=render_mechanism(),
+        week_html=render_week(cohort),
+        scoreboard_html=render_scoreboard(repo_root),
+        verdict_html=render_verdict(),
         join_html=render_join(),
-        cohort_script=client_script(cohort),
-        wave_sections_html="\n".join(section["html"].strip() for section in sections),
+        vindex_html=render_vindex_section(sections),
         adversarial_html=render_adversarial(matrix),
         generated_at=generated_at,
         github=GITHUB_BLOB,
+        cohort_script=client_script(cohort),
     )
     return "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
 
@@ -395,63 +391,88 @@ def cohort_rounds_data(repo_root: Path) -> List[Dict[str, Any]]:
     return rounds
 
 
-def render_competition(rounds: List[Dict[str, Any]]) -> str:
-    days = sorted({row["day"] for row in rounds})
-    first_freeze = min(row["freeze"] for row in rounds) if rounds else ""
-    if first_freeze:
-        dt = datetime.fromisoformat(first_freeze)
-        first_freeze = f"{dt.strftime('%B %-d %Y, %H:%M')} UTC"
-    activated = sum(1 for row in rounds if row["artifact"])
-    calendar_note = (
-        f"{activated} of {len(rounds)} rounds frozen on-chain."
-        if activated else
-        "Scheduled; rounds freeze on-chain in one batch before the first deadline."
-    )
-    return f"""
-  <section id="compete">
-    <h2>The competition · cohort 1</h2>
-    <p><b>Correct the sensor better than it reads itself.</b> Each round pits your correction
-    of a real low-cost PM sensor against a Dutch reference monitor. You tune only on data published
-    before the freeze; your response is anchored on-chain before the measured day exists; scoring
-    happens days later when reference archives publish. Nobody — including the validator — can
-    tune to the answer.</p>
-    <div class="lifecycle">
-      <div class="step"><b>1 · tune</b><span>pre-freeze sensor, reference and weather history
-      is published in the round challenge</span></div>
-      <div class="step"><b>2 · freeze</b><span>your correction parameters are frozen and anchored
-      as a chain commitment before the holdout day</span></div>
-      <div class="step"><b>3 · measure</b><span>the holdout day happens; nobody can change anything</span></div>
-      <div class="step"><b>4 · score</b><span>reference archives publish days later; scoring pays
-      only verified improvement</span></div>
+STRATEGIES = {
+    "miner-a": "heuristic reference strategy",
+    "miner-b": "conservative reference strategy",
+    "miner-c": "adaptive weather-aware robust strategy",
+}
+
+
+def render_mechanism() -> str:
+    return """
+  <section id="mechanism">
+    <div class="section-head">
+      <h2>Frozen first, measured later — nobody can tune to the answer</h2>
+      <p class="section-lede">You correct a real low-cost sensor series against a Dutch reference
+      monitor. The timing is the whole game, and it is enforced on-chain:</p>
     </div>
-    <h3 class="subhead">How scoring pays — incentive v0.4</h3>
-    <ul class="list">
-      <li><b>Pay is proportional to error reduction</b> against the raw sensor reading, measured
-      on held-out hours you never tuned on.</li>
-      <li><b>Hurting overall accuracy pays zero.</b> If your correction improves some hours but makes
-      the day worse overall, you earn nothing — in wave 2's PM10 round at sc:58553 the raw sensor was
-      already accurate (MAE 0.88) and every correction made it worse, so every miner earned zero
-      for that round.</li>
-      <li><b>Copying splits credit.</b> Identical or near-identical correction parameters are grouped;
-      only one response in each group earns.</li>
-      <li><b>Missing a round scores zero for that round.</b> Every round influences your weight
-      equally — consistency beats occasional brilliance.</li>
-    </ul>
-    <h3 class="subhead">Round calendar · 7 days × 6 rounds · {esc(days[0])} to {esc(days[-1])}</h3>
-    <p class="muted">{esc(calendar_note)} First freeze deadline <code>{esc(first_freeze)}</code>.
-    Phases below derive from the fixed schedule; frozen and scored states appear as evidence lands.</p>
-    <div id="cohort-calendar" class="calendar-grid"></div>
+    <div class="timeline">
+      <div class="tl-step"><div class="tl-dot"></div><b>tune</b>
+        <div class="tl-when">before Jan 2 · data published</div>
+        <span>pre-freeze sensor, reference and weather history ships inside the round challenge</span></div>
+      <div class="tl-step"><div class="tl-dot"></div><b>freeze</b>
+        <div class="tl-when">Jan 4, 20:00 UTC · on-chain</div>
+        <span>your correction parameters are anchored as a chain commitment before the measured day exists</span></div>
+      <div class="tl-step"><div class="tl-dot"></div><b>measure</b>
+        <div class="tl-when">Jan 5–11 · holdout days</div>
+        <span>the measured day happens; nobody — including the validator — can change anything</span></div>
+      <div class="tl-step"><div class="tl-dot"></div><b>score</b>
+        <div class="tl-when">days later · archives publish</div>
+        <span>reference data nobody had at commitment time scores the frozen corrections</span></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Pay is proportional to error reduction</b>
+      against the raw sensor reading, measured on held-out hours you never tuned on.</div>
+      <div class="rule"><b>Hurting overall accuracy pays zero</b>
+      improve some hours but make the day worse overall and you earn nothing — it happened to every
+      miner in wave 2's PM10 round at sc:58553.</div>
+      <div class="rule"><b>Copying splits credit</b>
+      identical or near-identical parameters are grouped; only one response in each group earns.</div>
+      <div class="rule"><b>Missing a round scores zero</b>
+      every round influences your weight equally — consistency beats occasional brilliance.</div>
+    </div>
   </section>
     """
 
 
-def render_standings(repo_root: Path) -> str:
+def render_week(rounds: List[Dict[str, Any]]) -> str:
+    if not rounds:
+        return ""
+    activated = sum(1 for row in rounds if row["artifact"])
+    note = (
+        f"{activated} of {len(rounds)} rounds frozen on-chain. "
+        if activated else
+        "Rounds freeze on-chain in one batch before the first deadline. "
+    )
+    return f"""
+  <section id="week">
+    <div class="section-head">
+      <h2>Cohort 1 · January 5–11 · seven days, six sensors-species pairs</h2>
+      <p class="section-lede">Each dot is one competitive round. Phases derive from the fixed schedule;
+      frozen and scored states appear as evidence lands — this page never pretends otherwise.</p>
+    </div>
+    <div class="week-wrap">
+      <div id="cohort-calendar" class="weekgrid"></div>
+      <div class="wg-legend">
+        <span><i style="background:var(--al-neutral-accent);opacity:.45"></i>scheduled</span>
+        <span><i style="background:var(--al-violet)"></i>frozen on-chain</span>
+        <span><i style="background:var(--al-warn-accent)"></i>measuring</span>
+        <span><i style="background:var(--al-teal)"></i>awaiting archives</span>
+        <span><i style="background:var(--al-good-accent)"></i>scored</span>
+      </div>
+    </div>
+    <p class="week-note">{esc(note)}Hover any dot for the round id and its freeze deadline.</p>
+  </section>
+    """
+
+
+def render_scoreboard(repo_root: Path) -> str:
     rows = []
     for parent, day, title, _species in WAVES:
         aggregate = load_optional_json(repo_root / "submission" / parent / f"aggregate-{day}.json")
         if aggregate is None:
             continue
-        # Standings must not amplify an aggregate the wave evidence rejects.
+        # The board must not amplify an aggregate the wave evidence rejects.
         rounds = collect_rounds(repo_root / "submission" / parent, parent)
         if not _matches_wave(aggregate, rounds):
             continue
@@ -461,47 +482,54 @@ def render_standings(repo_root: Path) -> str:
         rows.append({"title": title, "day": day, "weights": weights, "submitted": submitted,
                      "extrinsic": (chain.get("set_weights_result") or {}).get("extrinsic_id")})
     if not rows:
-        return """
-  <section id="standings">
-    <h2>Standings · frozen waves</h2>
+        board = """
     <div class="notice pending"><b>No scored waves yet.</b>
     Standings appear here after delayed-truth scoring and reviewed aggregation.</div>
-  </section>
         """
-    miners = sorted({miner for row in rows for miner in row["weights"]})
-    header = "".join(f"<th>{esc(row['title'])}<br><span class='muted'>{esc(row['day'])}</span></th>" for row in rows)
-    body = []
-    for miner in miners:
-        cells = []
-        for row in rows:
-            weight = row["weights"].get(miner)
-            cells.append(
-                f"<td><code>{weight:.4f}</code></td>" if weight is not None else '<td class="muted">—</td>'
+    else:
+        latest = rows[-1]
+        ranked = sorted(latest["weights"], key=lambda m: latest["weights"][m], reverse=True)
+        cards = []
+        for rank, miner in enumerate(ranked, 1):
+            weight = latest["weights"][miner]
+            prior_notes = []
+            for row in rows[:-1]:
+                if miner in row["weights"]:
+                    prior_notes.append(f"{row['title']} {row['weights'][miner]:.4f}")
+                else:
+                    prior_notes.append(f"not yet registered in {row['title']}")
+            prior = " · ".join(prior_notes)
+            cards.append(f"""
+      <div class="board-card{' leader' if rank == 1 else ''}">
+        <div class="board-rank">{'leader' if rank == 1 else f'rank {rank}'} · {esc(latest['title'])}</div>
+        <div class="board-name">{esc(miner)}</div>
+        <div class="board-strat">{esc(STRATEGIES.get(miner, 'independent strategy'))}</div>
+        <div class="board-weight">{weight:.4f}<small> weight</small></div>
+        <div class="board-note">{esc(prior)}</div>
+      </div>
+            """)
+        if latest["submitted"] and latest["extrinsic"]:
+            provenance = (
+                f"committed on-chain — extrinsic <code>{esc(latest['extrinsic'])}</code>"
             )
-        body.append(f"<tr><td><b>{esc(miner)}</b></td>{''.join(cells)}</tr>")
-    def chain_note(row):
-        if row["submitted"]:
-            return (
-                f"{row['title']} weights committed on-chain,"
-                f" extrinsic <code>{esc(row['extrinsic'])}</code>, post-reveal chain row verified."
-            )
-        return (
-            f"{row['title']} weights are a reviewed local aggregate, not submitted"
-            " (a single weight vector exists per subnet;"
-            " the most recent full-roster wave is the one on chain)."
-        )
-
-    chain_notes = " ".join(chain_note(row) for row in rows)
+        else:
+            provenance = "a reviewed local aggregate, not yet committed on-chain"
+        board = f"""
+    <div class="board">{''.join(cards)}</div>
+    <p class="board-disclosure">Weights from the most recent full-roster wave ({esc(latest['title'])},
+    holdout {esc(latest['day'])}), {provenance}. All three are team-operated reference
+    strategies, disclosed so independent operators know exactly what they are up against;
+    independent miners join the board as they register.</p>
+        """
     return f"""
-  <section id="standings">
-    <h2>Standings · frozen waves</h2>
-    <div class="table-wrap">
-      <table><thead><tr><th>miner</th>{header}</tr></thead><tbody>{''.join(body)}</tbody></table>
+  <section id="scoreboard">
+    <div class="section-head">
+      <h2>The scoreboard</h2>
+      <p class="section-lede">Current subnet weights from the frozen pilot waves — the bar any
+      new miner has to clear.</p>
     </div>
-    <p class="muted">All three miners are team-operated reference strategies (heuristic, conservative,
-    adaptive weather-aware robust) — disclosed so independent operators know exactly what they are up against.
-    {chain_notes}</p>
-    <div id="practice-benchmark"></div>
+    {board}
+    {render_practice(repo_root)}
   </section>
     """
 
@@ -510,23 +538,58 @@ def render_practice(repo_root: Path) -> str:
     practice = load_optional_json(repo_root / "submission" / "evidence" / "practice-starter-results.json")
     if practice is None:
         return ""
-    rows = "\n".join(
-        "<tr>"
-        f"<td>{esc(case['species'])}</td><td><code>{esc(case['sensor'])}</code></td>"
-        f"<td><code>{esc(case['raw_mae'])}</code></td><td><code>{esc(case['corrected_mae'])}</code></td>"
-        f"<td>{esc('improved' if case['mae_gain'] > 0 else 'worse')}</td>"
-        "</tr>"
-        for case in practice.get("cases", [])
-    )
+    cases = practice.get("cases", [])
+    peak = max(
+        max(float(case["raw_mae"]), float(case["corrected_mae"])) for case in cases
+    ) if cases else 1.0
+    rows = []
+    for case in cases:
+        raw = float(case["raw_mae"])
+        corrected = float(case["corrected_mae"])
+        gain = case["mae_gain"] > 0
+        cls = "starter-better" if gain else "starter-worse"
+        outcome = f"{'−' if gain else '+'}{abs(corrected - raw):.2f}"
+        rows.append(f"""
+      <div class="bar-row">
+        <div class="bar-label"><b>{esc(case['species'])} · {esc(case['sensor'])}</b>
+        <span>raw {esc(case['raw_mae'])} → starter {esc(case['corrected_mae'])} ({outcome})</span></div>
+        <div class="bar-track">
+          <div class="bar raw" style="width:{raw / peak * 100:.1f}%"></div>
+          <div class="bar {cls}" style="width:{corrected / peak * 100:.1f}%"></div>
+        </div>
+      </div>
+        """)
     return f"""
-    <h3 class="subhead">The score to beat — starter miner on the six practice rounds</h3>
-    <p class="muted">Historical replay of the frozen wave-2 rounds ({esc(practice.get('test_days_utc'))} test window),
-    run offline with <code>miner_starter</code>. Not competition evidence — practice cases only.
-    The starter improves every PM2.5 case and loses on every PM10 case.</p>
-    <div class="table-wrap">
-      <table><thead><tr><th>species</th><th>sensor</th><th>raw MAE</th><th>starter MAE</th><th>outcome</th></tr></thead>
-      <tbody>{rows}</tbody></table>
+    <h3 style="font-family:var(--al-serif);font-size:clamp(19px,2.2vw,26px);
+    letter-spacing:-.01em;margin:26px 0 0">The score to beat</h3>
+    <p class="section-lede">The starter miner replayed offline on the six practice rounds
+    ({esc(practice.get('test_days_utc'))} window — the frozen wave-2 rounds). Lower MAE is better;
+    <b>green beats the raw sensor, red loses to it</b>. The starter sweeps PM2.5 and loses every
+    PM10 case — that gap is the open invitation. Not competition evidence: practice cases only.</p>
+    <div class="bars">{''.join(rows)}</div>
+    <div class="bar-key">
+      <span><i style="background:var(--al-neutral-accent);opacity:.55"></i>raw sensor MAE</span>
+      <span><i style="background:var(--al-good-accent)"></i>starter — improved</span>
+      <span><i style="background:var(--al-bad-accent)"></i>starter — worse</span>
     </div>
+    """
+
+
+def render_verdict() -> str:
+    return """
+  <section id="verdict">
+    <div class="verdict-panel">
+      <div class="verdict-stamp">every correction lost</div>
+      <h3>Wave 2, PM10 at sc:58553: the raw sensor read MAE 0.88 — and every miner earned zero.</h3>
+      <p>The sensor was already accurate that day. All three corrections made the holdout worse,
+      so the incentive paid nothing to anyone — including the team-operated miners. <b>That is the
+      game working as designed:</b> the subnet pays for verified improvement, not activity. If your
+      correction can't beat the sensor, the honest outcome is zero — which means the non-zero
+      scores everywhere else on this page actually mean something.</p>
+      <p class="faint" style="font-size:12.5px">Round evidence in the verification index below;
+      scoring rule replayed adversarially in the matrix further down.</p>
+    </div>
+  </section>
     """
 
 
@@ -538,29 +601,53 @@ def render_join() -> str:
     quickstart_url = "https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md"
     return f"""
   <section id="join">
-    <h2>Join as a miner</h2>
-    <div class="lifecycle">
-      <div class="step"><b>1 · practice</b><span>run the six historical cases offline on any CPU —
-      no wallet, no registration, no server</span></div>
-      <div class="step"><b>2 · register</b><span>create a testnet hotkey and register on NetUID 778;
-      the faucet covers registration cost</span></div>
-      <div class="step"><b>3 · serve</b><span>point your axon at the correction endpoint; the validator
-      discovers it on-chain each round</span></div>
+    <div class="section-head">
+      <h2>Join as a miner</h2>
+      <p class="section-lede">Three steps, one afternoon. The practice cases need nothing but a CPU.</p>
     </div>
-    <div class="table-wrap">
-      <table><thead><tr><th>requirement</th><th>what you need</th></tr></thead><tbody>
-        <tr><td>compute</td><td>any CPU — laptop, small VPS or a Mac; no GPU, no API keys</td></tr>
-        <tr><td>cost</td><td>testnet registration only; use the public faucet — no rewards are
-        promised, this is a research pilot</td></tr>
-        <tr><td>endpoint</td><td>one public port serving the correction API; the starter is a single
-        Python file</td></tr>
-      </tbody></table>
+    <div class="join-steps">
+      <div class="join-step"><div class="stepnum">1</div><b>practice offline</b>
+        <span>run the six historical cases on any CPU — no wallet, no registration, no server;
+        see exactly how scoring treats your corrections</span></div>
+      <div class="join-step"><div class="stepnum">2</div><b>register on 778</b>
+        <span>create a testnet hotkey and register on NetUID 778; the public faucet covers
+        registration cost</span></div>
+      <div class="join-step"><div class="stepnum">3</div><b>serve your axon</b>
+        <span>expose one public port running the correction endpoint; the validator discovers
+        it on-chain each round</span></div>
     </div>
-    <p><a class="cta" href="{practice_url}">Try the practice rounds</a></p>
-    <p class="muted">Full guide: <a href="{quickstart_url}">miner quickstart</a> ·
-    recruitment and questions: <a href="https://github.com/udirobert/aeroloop/issues/1">issue #1</a> ·
-    testnet faucet: <a href="https://taoswap.org/testnet-faucet">taoswap.org/testnet-faucet</a>.
+    <div class="req-grid">
+      <div class="req"><b>compute</b>any CPU — laptop, small VPS or a Mac; no GPU, no API keys</div>
+      <div class="req"><b>cost</b>testnet registration only, via the public faucet — no rewards
+      promised, this is a research pilot</div>
+      <div class="req"><b>endpoint</b>one open port serving the correction API; the starter is
+      a single Python file</div>
+    </div>
+    <div class="hero-actions">
+      <a class="button primary" href="{practice_url}">Try the practice rounds</a>
+      <a class="button secondary" href="{quickstart_url}">Miner quickstart</a>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-top:14px">Recruitment and questions:
+    <a href="https://github.com/udirobert/aeroloop/issues/1">issue #1</a> · testnet faucet:
+    <a href="https://taoswap.org/testnet-faucet">taoswap.org/testnet-faucet</a>.
     If you get stuck, the guide is wrong — say where and it gets fixed.</p>
+  </section>
+    """
+
+
+def render_vindex_section(sections: List[Dict[str, Any]]) -> str:
+    if not sections:
+        return ""
+    body = "\n".join(section["html"].strip() for section in sections)
+    return f"""
+  <section id="evidence-index">
+    <div class="section-head">
+      <h2>The verification index</h2>
+      <p class="section-lede">Every frozen round, what was actually verified about it, and the files
+      to check it yourself. Expand any row for the full detail — the hashes are recomputed from the
+      repository files, never copied from metadata.</p>
+    </div>
+    <div class="vindex">{body}</div>
   </section>
     """
 
@@ -572,45 +659,91 @@ def client_script(rounds: List[Dict[str, Any]]) -> str:
 (function () {
   var rounds = __ROUNDS__;
   var grid = document.getElementById('cohort-calendar');
-  if (!grid || !rounds.length) return;
-  var now = Date.now();
   function t(s) { return Date.parse(s); }
-  function phase(r) {
-    if (r.artifact === 'scored') return ['scored', 'ok'];
-    if (r.artifact) return ['frozen on-chain', 'ok'];
-    if (now < t(r.freeze)) return ['scheduled', 'pending'];
-    if (now < t(r.holdout_start)) return ['freeze passed — not activated', 'pending'];
-    if (now < t(r.holdout_end)) return ['measuring', 'pending'];
-    return ['awaiting reference data', 'pending'];
+  function phase(r, now) {
+    if (r.artifact === 'scored') return ['scored', 'scored'];
+    if (r.artifact) return ['frozen on-chain', 'frozen'];
+    if (now < t(r.freeze)) return ['scheduled', 'scheduled'];
+    if (now < t(r.holdout_start)) return ['freeze passed — not activated', 'missed'];
+    if (now < t(r.holdout_end)) return ['measuring', 'measuring'];
+    return ['awaiting reference archives', 'awaiting'];
   }
-  var days = {};
-  rounds.forEach(function (r) { (days[r.day] = days[r.day] || []).push(r); });
-  var html = '';
-  Object.keys(days).sort().forEach(function (day) {
-    html += '<div class="cal-day"><div class="cal-day-label">' + day.slice(5) + '</div>';
-    days[day].forEach(function (r) {
-      var p = phase(r);
-      html += '<div class="cal-cell" title="' + r.id + ' · freeze ' + r.freeze + '">' +
-        '<span class="cal-species">' + r.species + '</span>' +
-        '<span class="cal-sensor">' + r.sensor.replace('sc:', 's·') + '</span>' +
-        '<span class="pill ' + p[1] + '">' + p[0] + '</span></div>';
+  if (grid && rounds.length) {
+    var now = Date.now();
+    var pairs = {};
+    var days = [];
+    rounds.forEach(function (r) {
+      var key = r.species + ' · ' + r.sensor;
+      (pairs[key] = pairs[key] || {})[r.day] = r;
+      if (days.indexOf(r.day) < 0) days.push(r.day);
     });
-    html += '</div>';
-  });
-  grid.innerHTML = html;
-  var target = document.getElementById('next-freeze');
-  if (target) {
-    var upcoming = rounds.map(function (r) { return t(r.freeze); }).filter(function (x) { return x > now; }).sort();
-    if (upcoming.length) {
-      var delta = Math.max(0, upcoming[0] - now);
-      var d = Math.floor(delta / 86400000), h = Math.floor((delta % 86400000) / 3600000);
-      target.textContent = (d ? d + 'd ' : '') + h + 'h';
+    days.sort();
+    var today = new Date().toISOString().slice(0, 10);
+    var html = '<div class="wg-corner">round · sensor</div>';
+    days.forEach(function (d) {
+      html += '<div class="wg-day' + (d === today ? ' today' : '') + '">' + d.slice(5) + '</div>';
+    });
+    Object.keys(pairs).sort().forEach(function (key) {
+      var rowMap = pairs[key];
+      var first = rowMap[days[0]];
+      var station = first ? first.station : '';
+      html += '<div class="wg-row-label"><b>' + key.split(' · ')[0] + '</b><span>' +
+        key.split(' · ')[1] + ' vs ' + station + '</span></div>';
+      days.forEach(function (d) {
+        var r = rowMap[d];
+        if (!r) { html += '<div class="wg-cell"></div>'; return; }
+        var p = phase(r, now);
+        html += '<div class="wg-cell"><span class="wg-dot ' + p[1] + '" title="' + r.id +
+          ' — ' + p[0] + ' · freeze ' + r.freeze.slice(0, 16).replace('T', ' ') + ' UTC"></span></div>';
+      });
+    });
+    grid.innerHTML = html;
+  }
+  function fmt(delta) {
+    var d = Math.floor(delta / 86400000);
+    var h = Math.floor((delta % 86400000) / 3600000);
+    var m = Math.floor((delta % 3600000) / 60000);
+    if (d > 0) return d + 'd ' + h + 'h';
+    if (h > 0) return h + 'h ' + m + 'm';
+    return m + 'm';
+  }
+  function tick() {
+    var big = document.getElementById('countdown-big');
+    var label = document.getElementById('countdown-label');
+    var endpoint = document.getElementById('countdown-endpoint');
+    if (!big || !rounds.length) return;
+    var now = Date.now();
+    var freezes = rounds.map(function (r) { return t(r.freeze); }).sort();
+    var firstFreeze = freezes[0];
+    var lastEnd = Math.max.apply(null, rounds.map(function (r) { return t(r.holdout_end); }));
+    var upcoming = freezes.filter(function (x) { return x > now; });
+    if (now < firstFreeze) {
+      label.textContent = 'Roster locks in';
+      big.textContent = fmt(firstFreeze - now);
+      endpoint.innerHTML = 'the first freeze deadline is <b>January 4, 20:00 UTC</b>' +
+        ' — register before it to compete in week one';
+    } else if (now < lastEnd) {
+      label.textContent = 'Cohort 1 is live';
+      if (upcoming.length) {
+        big.textContent = fmt(upcoming[0] - now);
+        endpoint.innerHTML = '<b>next freeze</b> — daily rounds lock at 20:00 UTC; scoring follows the archives';
+      } else {
+        big.textContent = 'final rounds';
+        endpoint.innerHTML = 'measuring the last holdout days — <b>scoring follows the archives</b>';
+      }
     } else {
-      target.textContent = 'closed';
+      label.textContent = 'Cohort complete';
+      big.textContent = 'scoring';
+      endpoint.innerHTML = 'reference archives publish days after each round —' +
+        ' <b>weights update as evidence lands below</b>';
     }
   }
+  tick();
+  setInterval(tick, 30000);
 })();
 </script>
     """.replace("__ROUNDS__", payload)
+
+
 if __name__ == "__main__":
     main()

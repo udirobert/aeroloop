@@ -4,28 +4,172 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <title>AeroLoop subnet evidence — Bittensor testnet 778</title>
+  <title>AeroLoop subnet — Bittensor testnet 778</title>
   <link rel="stylesheet" href="/static/aeroloop-system.css">
   <style>
-    body{--paper:var(--al-bg);--card:var(--al-surface-strong);--ink:var(--al-ink);--muted:var(--al-muted);--faint:var(--al-faint);--line:var(--al-line);--air:var(--al-teal);--beam:var(--al-violet);--moss:var(--al-good-accent);--moss-bg:var(--al-good-soft);--pollen:var(--al-warn-accent);--pollen-bg:var(--al-warn-soft)}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.5}
-    main{position:relative;max-width:1120px;margin:0 auto;padding:28px 24px 64px;overflow-wrap:anywhere}
-    nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font-size:12px}nav.toc a{color:var(--air);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:var(--card)}
-    .hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 40px rgba(26,43,34,.07);margin-bottom:18px}
-    .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.hero h1{font-family:var(--al-serif);font-size:clamp(34px,4.8vw,54px);line-height:.98;letter-spacing:-.045em;font-weight:760;margin:0 0 12px}.hero p{color:var(--muted);max-width:76ch}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
-    section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 6px 24px rgba(26,43,34,.05)}section[id]{scroll-margin-top:110px}section h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-    .notice{border-radius:12px;padding:12px 14px;margin:8px 0 12px}.notice.pending{background:var(--pollen-bg);border:1px solid #E8CF91}.notice.ok{background:var(--moss-bg);border:1px solid #B8DDC1}
-    .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.pill{font-size:11px;border-radius:999px;padding:4px 9px;white-space:nowrap}.pill.ok{background:var(--moss-bg);color:var(--moss);border:1px solid #B8DDC1}.pill.pending{background:var(--pollen-bg);color:var(--pollen);border:1px solid #E8CF91}
-    .rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.round-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);min-width:0}.round-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}.round-card h3{font-size:15px;margin:0 0 3px}.mono,code{font-family:"SF Mono",ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.facts div{border-top:1px solid var(--line);padding-top:6px;min-width:0}.facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.facts dd{margin:0;font-size:12px;overflow-wrap:anywhere}.hash{display:flex;flex-direction:column;gap:3px;margin:10px 0}.hash span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.hash code{font-size:11px;word-break:break-all;background:var(--al-neutral-soft);border-radius:8px;padding:7px}
-    details{margin:8px 0}summary{cursor:pointer;font-size:12px;color:var(--muted)}.table-wrap{overflow-x:auto;max-width:100%}.round-card details table{min-width:640px}
-    table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th{text-align:left;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.08em}th,td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}a{color:var(--air)}
-    pre{white-space:pre-wrap;background:#111A16;color:#DDF2E5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-width:100%}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.list li{margin:6px 0}footer{color:var(--muted);font-size:11px;margin-top:22px}
-    .cta{display:inline-block;background:var(--air);color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:600;font-size:14px}
-    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--al-neutral-soft);color:var(--muted)}
-    .lifecycle{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.step{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--al-neutral-soft)}.step b{display:block;font-size:12px;margin-bottom:4px}.step span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
-    .subhead{font-size:13px;margin:18px 0 8px;color:var(--ink)}
-    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}.cal-day{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--al-neutral-soft);min-width:0}.cal-day-label{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}.cal-cell{border-top:1px solid var(--line);padding:6px 0;display:flex;flex-direction:column;gap:3px}.cal-species{font-size:11px;font-weight:700}.cal-sensor{font-size:10px;color:var(--faint);font-family:"SF Mono",ui-monospace,Menlo,monospace}.cal-cell .pill{font-size:9px;padding:2px 7px;align-self:flex-start}
-    @media(max-width:900px){.rounds,.two,.grid,.lifecycle{grid-template-columns:1fr}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    *{box-sizing:border-box}
+    main{position:relative;max-width:1060px;margin:0 auto;padding:0 24px 64px;overflow-wrap:anywhere}
+    .mono,code{font-family:var(--al-mono);overflow-wrap:anywhere}
+    .muted{color:var(--al-muted)}
+    .faint{color:var(--al-faint)}
+
+    /* ————— hero: editorial, the stem begins ————— */
+    .hero{padding:clamp(44px,7vw,86px) 0 clamp(26px,4vw,42px)}
+    .hero h1{font-family:var(--al-serif);font-size:clamp(40px,5.6vw,68px);line-height:.99;letter-spacing:-.03em;font-weight:700;margin:0 0 18px;max-width:16ch}
+    .hero .lede{font-size:clamp(16px,1.9vw,20px);color:var(--al-muted);max-width:52ch;margin:0 0 26px;line-height:1.5}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,54px);align-items:end}
+    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+    .chip{font-size:11.5px;border:1px solid var(--al-line);border-radius:999px;padding:4px 11px;color:var(--al-muted);background:var(--al-surface-soft)}
+    .countdown-panel{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(18px,2.5vw,26px);box-shadow:var(--al-shadow-soft)}
+    .countdown-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--al-faint);margin-bottom:8px}
+    .countdown-big{font-family:var(--al-serif);font-size:clamp(38px,4.6vw,56px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .countdown-endpoint{margin-top:10px;font-size:13px;color:var(--al-muted);line-height:1.45}
+    .countdown-endpoint b{color:var(--al-ink)}
+
+    /* ————— section rhythm ————— */
+    section{margin:clamp(30px,4.5vw,52px) 0}
+    section[id]{scroll-margin-top:110px}
+    .section-head{margin-bottom:16px}
+    .section-lede{color:var(--al-muted);font-size:15px;max-width:44ch;margin:8px 0 0;line-height:1.55}
+
+    /* ————— mechanism timeline ————— */
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 6px;position:relative}
+    .timeline::before{content:"";position:absolute;top:9px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--al-teal),var(--al-violet),var(--al-good-accent));opacity:.5;border-radius:2px}
+    .tl-step{padding:0 14px;text-align:center;position:relative}
+    .tl-dot{width:18px;height:18px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--al-surface-strong);box-shadow:0 0 0 2px var(--al-line-strong)}
+    .tl-step:nth-child(1) .tl-dot{background:var(--al-teal)}
+    .tl-step:nth-child(2) .tl-dot{background:var(--al-violet)}
+    .tl-step:nth-child(3) .tl-dot{background:var(--al-warn-accent)}
+    .tl-step:nth-child(4) .tl-dot{background:var(--al-good-accent)}
+    .tl-step b{display:block;font-size:14px;margin-bottom:5px}
+    .tl-step .tl-when{font-size:11px;color:var(--al-faint);font-variant-numeric:tabular-nums;margin-bottom:6px}
+    .tl-step span{font-size:12.5px;color:var(--al-muted);line-height:1.45;display:block}
+    .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+    .rule{border:1px solid var(--al-line);border-radius:var(--al-radius-md);padding:13px 15px;background:var(--al-surface-strong);font-size:13px;line-height:1.5;color:var(--al-muted)}
+    .rule b{color:var(--al-ink);display:block;margin-bottom:3px;font-size:13.5px}
+
+    /* ————— week grid: axis-compressed, dot-matrix ————— */
+    .week-wrap{overflow-x:auto;background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(14px,2vw,22px);box-shadow:var(--al-shadow-soft)}
+    .weekgrid{display:grid;grid-template-columns:minmax(120px,1.1fr) repeat(7,minmax(64px,1fr));gap:4px;min-width:640px}
+    .wg-corner{font-size:10.5px;color:var(--al-faint);text-transform:uppercase;letter-spacing:.08em;align-self:end;padding-bottom:6px}
+    .wg-day{font-size:11px;font-weight:650;color:var(--al-muted);text-align:center;padding-bottom:6px;border-bottom:2px solid transparent;font-variant-numeric:tabular-nums}
+    .wg-day.today{color:var(--al-ink);border-bottom-color:var(--al-teal)}
+    .wg-row-label{font-size:12px;padding:8px 10px 8px 0;line-height:1.3;min-width:0}
+    .wg-row-label b{display:block;font-size:12.5px}
+    .wg-row-label span{color:var(--al-faint);font-size:10.5px;font-family:var(--al-mono)}
+    .wg-cell{display:flex;align-items:center;justify-content:center;padding:8px 0;border-radius:8px}
+    .wg-dot{width:13px;height:13px;border-radius:50%;background:var(--al-neutral-accent);opacity:.45}
+    .wg-dot.scheduled{background:var(--al-neutral-accent);opacity:.4}
+    .wg-dot.frozen{background:var(--al-violet);opacity:1;box-shadow:0 0 0 3px var(--al-violet-soft)}
+    .wg-dot.measuring{background:var(--al-warn-accent);opacity:1;box-shadow:0 0 0 3px var(--al-warn-soft)}
+    .wg-dot.awaiting{background:var(--al-teal);opacity:.75}
+    .wg-dot.scored{background:var(--al-good-accent);opacity:1;box-shadow:0 0 0 3px var(--al-good-soft)}
+    .wg-dot.missed{background:transparent;border:2px dashed var(--al-line-strong);opacity:.7}
+    .wg-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:11.5px;color:var(--al-muted)}
+    .wg-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+    .week-note{font-size:12.5px;color:var(--al-muted);margin:12px 2px 0}
+
+    /* ————— scoreboard ————— */
+    .board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .board-card{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2.2vw,24px);position:relative;box-shadow:var(--al-shadow-soft)}
+    .board-card.leader{border-color:color-mix(in srgb, var(--al-teal) 45%, var(--al-line));box-shadow:var(--al-shadow)}
+    .board-rank{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--al-faint)}
+    .board-card.leader .board-rank{color:var(--al-teal)}
+    .board-name{font-family:var(--al-serif);font-size:clamp(19px,2vw,24px);font-weight:700;margin:4px 0 2px}
+    .board-strat{font-size:12px;color:var(--al-faint);margin-bottom:12px}
+    .board-weight{font-family:var(--al-serif);font-size:clamp(30px,3.4vw,42px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+    .board-weight small{font-size:.42em;color:var(--al-faint);font-family:var(--al-sans);letter-spacing:0}
+    .board-note{font-size:11.5px;color:var(--al-muted);margin-top:10px;line-height:1.4}
+    .board-disclosure{font-size:12px;color:var(--al-muted);margin-top:14px}
+
+    /* ————— practice bars ————— */
+    .bars{margin:16px 0;display:flex;flex-direction:column;gap:9px}
+    .bar-row{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:12px;align-items:center}
+    .bar-label{font-size:12px;line-height:1.3}
+    .bar-label b{display:block;font-size:12.5px}
+    .bar-label span{color:var(--al-faint);font-size:10.5px;font-family:var(--al-mono)}
+    .bar-track{position:relative;height:30px}
+    .bar{position:absolute;top:0;height:13px;border-radius:5px;min-width:3px}
+    .bar.raw{background:var(--al-neutral-accent);opacity:.55;top:0}
+    .bar.starter-better{background:var(--al-good-accent);top:16px}
+    .bar.starter-worse{background:var(--al-bad-accent);top:16px}
+    .bar-key{display:flex;gap:16px;font-size:11.5px;color:var(--al-muted);margin-top:4px}
+    .bar-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+    .practice-verdict{font-size:13.5px;color:var(--al-muted);margin:14px 0 0;line-height:1.55}
+    .practice-verdict b{color:var(--al-ink)}
+
+    /* ————— verdict narrative ————— */
+    .verdict-panel{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-xl);padding:clamp(24px,3.5vw,40px);box-shadow:var(--al-shadow-soft);position:relative;overflow:hidden}
+    .verdict-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--al-warn-accent),var(--al-bad-accent))}
+    .verdict-stamp{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--al-bad-accent);border:1.5px solid var(--al-bad-accent);border-radius:8px;padding:5px 12px;transform:rotate(-1.5deg);margin-bottom:14px}
+    .verdict-panel h3{font-family:var(--al-serif);font-size:clamp(21px,2.4vw,29px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;max-width:26ch}
+    .verdict-panel p{color:var(--al-muted);font-size:14.5px;line-height:1.6;max-width:62ch;margin:0 0 10px}
+    .verdict-panel p b{color:var(--al-ink)}
+
+    /* ————— join ————— */
+    .join-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .join-step{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2vw,22px);box-shadow:var(--al-shadow-soft)}
+    .join-step .stepnum{font-family:var(--al-serif);font-size:26px;color:var(--al-teal);line-height:1}
+    .join-step b{display:block;font-size:14.5px;margin:8px 0 5px}
+    .join-step span{font-size:13px;color:var(--al-muted);line-height:1.5;display:block}
+    .req-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+    .req{border-left:3px solid var(--al-teal);padding:8px 12px;font-size:12.5px;color:var(--al-muted);line-height:1.45}
+    .req b{display:block;color:var(--al-ink);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+
+    /* ————— verification index: small multiples ————— */
+    .vindex{border:1px solid var(--al-line);border-radius:var(--al-radius-lg);background:var(--al-surface-strong);box-shadow:var(--al-shadow-soft);overflow:hidden;margin-top:16px}
+    .vindex-wave{padding:14px 18px 12px;background:var(--al-surface-soft);border-bottom:1px solid var(--al-line)}
+    .vindex-wave h3{font-family:var(--al-serif);font-size:17px;margin:0 0 3px;letter-spacing:-.01em}
+    .vindex-wave .wave-meta{font-size:12px;color:var(--al-muted);line-height:1.5}
+    .vrow{border-bottom:1px solid var(--al-line)}
+    .vrow:last-child{border-bottom:0}
+    .vrow>summary{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:11px 18px;cursor:pointer;list-style:none;font-size:12.5px}
+    .vrow>summary::-webkit-details-marker{display:none}
+    .vrow>summary:hover{background:var(--al-surface-soft)}
+    .vrow .vr-name{min-width:0}
+    .vrow .vr-name b{display:block;font-size:13px}
+    .vrow .vr-name span{color:var(--al-faint);font-size:10.5px;font-family:var(--al-mono)}
+    .vrow .vr-proof{color:var(--al-muted);font-size:12px;line-height:1.4;min-width:0}
+    .vr-state{font-size:10.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+    .vr-state::before{content:"";width:8px;height:8px;border-radius:50%}
+    .vr-state.ok{color:var(--al-good-accent)}.vr-state.ok::before{background:var(--al-good-accent)}
+    .vr-state.pending{color:var(--al-warn-accent)}.vr-state.pending::before{background:var(--al-warn-accent)}
+    .vr-detail{padding:6px 18px 16px;font-size:12.5px;color:var(--al-muted)}
+    .vr-detail .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+    .vr-detail .facts div{border-top:1px solid var(--al-line);padding-top:6px;min-width:0}
+    .vr-detail .facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--al-faint)}
+    .vr-detail .facts dd{margin:0;font-size:12px;overflow-wrap:anywhere}
+    .vr-detail .hash code{font-size:10.5px;word-break:break-all;background:var(--al-neutral-soft);border-radius:7px;padding:5px 7px;display:block;margin-top:3px}
+    .vr-detail .hash span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--al-faint)}
+    details.responses{margin:8px 0}
+    details.responses summary{font-size:12px;color:var(--al-muted);cursor:pointer;padding:4px 0}
+
+    /* ————— tables, notices, misc ————— */
+    .table-wrap{overflow-x:auto;max-width:100%}
+    table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+    th{text-align:left;color:var(--al-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+    th,td{border-top:1px solid var(--al-line);padding:8px 8px 8px 0;vertical-align:top;overflow-wrap:anywhere}
+    a{color:var(--al-teal)}
+    .notice{border-radius:var(--al-radius-sm);padding:10px 13px;margin:8px 0;font-size:13px;line-height:1.5}
+    .notice.pending{background:var(--al-warn-soft);border:1px solid color-mix(in srgb, var(--al-warn-accent) 35%, transparent)}
+    .notice.ok{background:var(--al-good-soft);border:1px solid color-mix(in srgb, var(--al-good-accent) 30%, transparent)}
+    .notice.bad{background:var(--al-bad-soft);border:1px solid color-mix(in srgb, var(--al-bad-accent) 30%, transparent)}
+    pre{white-space:pre-wrap;background:var(--al-surface-strong);border:1px solid var(--al-line);color:var(--al-ink);border-radius:var(--al-radius-md);padding:14px;font-size:11.5px;overflow:auto;max-width:100%}
+    .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+    .two h3{font-size:13px;margin:4px 0 8px}
+    .list{font-size:13.5px;color:var(--al-muted);line-height:1.55}
+    .list li{margin:7px 0}
+    footer{color:var(--al-faint);font-size:11.5px;margin-top:40px;line-height:1.6}
+    .panel-body{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2.2vw,24px);box-shadow:var(--al-shadow-soft)}
+
+    @media(max-width:900px){
+      .hero-grid,.two,.rules,.board,.join-steps,.req-grid{grid-template-columns:1fr}
+      .timeline{grid-template-columns:repeat(2,1fr);row-gap:20px}
+      .timeline::before{display:none}
+      .vrow>summary{grid-template-columns:minmax(0,1fr) auto}
+      .vrow .vr-proof{grid-column:1/-1;order:3}
+    }
   </style>
 </head>
 <body>
@@ -50,48 +194,66 @@
 </header>
 <main id="main">
   <div class="hero">
-    <div class="eyebrow">Commit before truth · Bittensor testnet NetUID 778</div>
-    <h1>Correct the sensor. Prove it before truth exists.</h1>
-    <p>AeroLoop is a competitive correction subnet: miners improve real low-cost PM2.5 and PM10 sensor series against Dutch reference monitors. Every response is frozen and anchored on-chain before the measured day exists — then scored against reference data nobody had when they committed. Cohort 1 runs daily rounds January 5–11; the next freeze deadline is in <b id="next-freeze">…</b>.</p>
-    <p><a class="cta" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md#try-the-six-practice-cases">Try the practice rounds — no wallet needed</a></p>
-    <div class="chips">
-      <span class="chip">CPU only</span>
-      <span class="chip">no GPU · no API keys</span>
-      <span class="chip">testnet — no rewards promised</span>
-      <span class="chip">$verified_count / $round_count commitments verified below</span>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Bittensor testnet · NetUID 778 · commit before truth</div>
+        <h1>Correct the sensor. Prove it before truth exists.</h1>
+        <p class="lede">A competitive correction subnet: miners improve real low-cost air-quality sensors against Dutch reference monitors — every response frozen on-chain before the measured day exists.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md#try-the-six-practice-cases">Try the practice rounds</a>
+          <span class="faint" style="font-size:12.5px">offline · any CPU · no wallet needed</span>
+        </div>
+        <div class="chips">
+          <span class="chip">CPU only — no GPU, no API keys</span>
+          <span class="chip">testnet — no rewards promised</span>
+          <span class="chip">$verified_count of $round_count frozen commitments verified below</span>
+        </div>
+      </div>
+      <div class="countdown-panel" id="countdown-panel">
+        <div class="countdown-label" id="countdown-label">Roster locks in</div>
+        <div class="countdown-big" id="countdown-big">…</div>
+        <div class="countdown-endpoint" id="countdown-endpoint">the first freeze deadline is <b>January 4, 20:00 UTC</b> — join before it to compete in week one</div>
+      </div>
     </div>
   </div>
 
-  <nav class="toc"><a href="#compete">compete</a><a href="#standings">standings</a><a href="#join">join</a>$nav_html<a href="/static/pm10-report.html">PM10 report</a></nav>
+  $mechanism_html
 
-  $competition_html
+  $week_html
 
-  $standings_html
+  $scoreboard_html
+
+  $verdict_html
 
   $join_html
 
-  $wave_sections_html
+  $vindex_html
 
   <section id="chain-identities">
-    <h2>Chain identities</h2>
-    <div class="table-wrap">
+    <div class="section-head"><h2>Chain identities</h2>
+    <p class="section-lede">Every key and endpoint is public on the testnet — the same chain data anyone can query.</p></div>
+    <div class="panel-body table-wrap">
       <table><thead><tr><th>role</th><th>UID</th><th>hotkey</th></tr></thead><tbody>
         <tr><td>owner / validator</td><td>0</td><td><code>5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT</code></td></tr>
         <tr><td>miner-a heuristic</td><td>1</td><td><code>5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G</code></td></tr>
         <tr><td>miner-b conservative</td><td>2</td><td><code>5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ</code></td></tr>
         <tr><td>miner-c adaptive weather-aware robust</td><td>3</td><td><code>5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL</code></td></tr>
       </tbody></table>
+      <p class="muted" style="font-size:12.5px">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison: <a href="$github/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence: <a href="$github/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="$github/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
     </div>
-    <p class="muted">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison is recorded in <a href="$github/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence is in <a href="$github/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="$github/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
   </section>
 
-  <section>
-    <h2>Adversarial incentive replay</h2>
+  <section id="adversarial">
+    <div class="section-head"><h2>The incentive, attacked</h2>
+    <p class="section-lede">The scoring code replayed against scripted cheats — copiers, repeat offenders, padding, silence. Each earns what it should: nothing.</p></div>
+    <div class="panel-body">
     $adversarial_html
+    </div>
   </section>
 
-  <section>
-    <h2>Verify independently</h2>
+  <section id="verify">
+    <div class="section-head"><h2>Don't trust this page — check it</h2>
+    <p class="section-lede">Every claim above recomputes offline from the repository files, or queries the testnet directly.</p></div>
     <div class="two">
       <div>
         <h3>Offline proof check</h3>
@@ -110,17 +272,16 @@ btcli --network test --json query channel-commitment \
       </div>
     </div>
     <ul class="list">
-      <li>Every green badge requires the saved commitment evidence to verify locally against the frozen files, including the exact extrinsic index inside the recorded inclusion block.</li>
+      <li>Every verified row requires the saved commitment evidence to verify locally against the frozen files, including the exact extrinsic index inside the recorded inclusion block.</li>
       <li>Every pretruth hash shown is the SHA-256 of the actual repository file, not a value copied from metadata.</li>
       <li>OpenTimestamps receipts are secondary pending proofs; the Bittensor channel commitments are the primary timing evidence.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Interpretation and limits</h2>
-    <p>This is a mechanism proof, not a broad accuracy benchmark: wave 1 has two miners and four Dutch PM2.5 pairs; wave 2 adds miner-c, three PM10 rounds and real weather covariates. It demonstrates forward commitment, immutable response evidence and the aggregation/copy-penalty design; the status in each wave distinguishes pending scores, local aggregates and submitted weights.</p>
-    <p>The buyer-facing interpretation is independent correction evidence for low-cost PM sensors used in construction/demolition dust monitoring and EU air-quality compliance workflows.</p>
-    <p>Full details and operational caveats: <a href="$github/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="$github/docs/bittensor-hackathon.md">complete hackathon evidence</a> · <a href="$github/docs/bittensor-miner-quickstart.md">miner quickstart</a></p>
+  <section id="limits">
+    <div class="section-head"><h2>Interpretation and limits</h2></div>
+    <p class="section-lede" style="max-width:70ch">This is a mechanism proof, not a broad accuracy benchmark: wave 1 has two miners and four Dutch PM2.5 pairs; wave 2 adds miner-c, three PM10 rounds and real weather covariates. It demonstrates forward commitment, immutable response evidence and the aggregation/copy-penalty design; the status in each wave distinguishes pending scores, local aggregates and submitted weights. The buyer-facing interpretation is independent correction evidence for low-cost PM sensors used in construction/demolition dust monitoring and EU air-quality compliance workflows.</p>
+    <p class="muted" style="font-size:13px">Full details and operational caveats: <a href="$github/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="$github/docs/bittensor-hackathon.md">complete hackathon evidence</a> · <a href="$github/docs/bittensor-miner-quickstart.md">miner quickstart</a> · <a href="/static/pm10-report.html">PM10 report</a></p>
   </section>
 
   <footer>Generated at $generated_at from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>

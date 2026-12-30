@@ -4,28 +4,172 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <title>AeroLoop subnet evidence — Bittensor testnet 778</title>
+  <title>AeroLoop subnet — Bittensor testnet 778</title>
   <link rel="stylesheet" href="/static/aeroloop-system.css">
   <style>
-    body{--paper:var(--al-bg);--card:var(--al-surface-strong);--ink:var(--al-ink);--muted:var(--al-muted);--faint:var(--al-faint);--line:var(--al-line);--air:var(--al-teal);--beam:var(--al-violet);--moss:var(--al-good-accent);--moss-bg:var(--al-good-soft);--pollen:var(--al-warn-accent);--pollen-bg:var(--al-warn-soft)}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.5}
-    main{position:relative;max-width:1120px;margin:0 auto;padding:28px 24px 64px;overflow-wrap:anywhere}
-    nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font-size:12px}nav.toc a{color:var(--air);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:var(--card)}
-    .hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 40px rgba(26,43,34,.07);margin-bottom:18px}
-    .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.hero h1{font-family:var(--al-serif);font-size:clamp(34px,4.8vw,54px);line-height:.98;letter-spacing:-.045em;font-weight:760;margin:0 0 12px}.hero p{color:var(--muted);max-width:76ch}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
-    section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 6px 24px rgba(26,43,34,.05)}section[id]{scroll-margin-top:110px}section h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-    .notice{border-radius:12px;padding:12px 14px;margin:8px 0 12px}.notice.pending{background:var(--pollen-bg);border:1px solid #E8CF91}.notice.ok{background:var(--moss-bg);border:1px solid #B8DDC1}
-    .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.pill{font-size:11px;border-radius:999px;padding:4px 9px;white-space:nowrap}.pill.ok{background:var(--moss-bg);color:var(--moss);border:1px solid #B8DDC1}.pill.pending{background:var(--pollen-bg);color:var(--pollen);border:1px solid #E8CF91}
-    .rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.round-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);min-width:0}.round-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}.round-card h3{font-size:15px;margin:0 0 3px}.mono,code{font-family:"SF Mono",ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.facts div{border-top:1px solid var(--line);padding-top:6px;min-width:0}.facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.facts dd{margin:0;font-size:12px;overflow-wrap:anywhere}.hash{display:flex;flex-direction:column;gap:3px;margin:10px 0}.hash span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}.hash code{font-size:11px;word-break:break-all;background:var(--al-neutral-soft);border-radius:8px;padding:7px}
-    details{margin:8px 0}summary{cursor:pointer;font-size:12px;color:var(--muted)}.table-wrap{overflow-x:auto;max-width:100%}.round-card details table{min-width:640px}
-    table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th{text-align:left;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.08em}th,td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}a{color:var(--air)}
-    pre{white-space:pre-wrap;background:#111A16;color:#DDF2E5;border-radius:12px;padding:14px;font-size:12px;overflow:auto;max-width:100%}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.list li{margin:6px 0}footer{color:var(--muted);font-size:11px;margin-top:22px}
-    .cta{display:inline-block;background:var(--air);color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:600;font-size:14px}
-    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--al-neutral-soft);color:var(--muted)}
-    .lifecycle{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.step{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--al-neutral-soft)}.step b{display:block;font-size:12px;margin-bottom:4px}.step span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
-    .subhead{font-size:13px;margin:18px 0 8px;color:var(--ink)}
-    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}.cal-day{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--al-neutral-soft);min-width:0}.cal-day-label{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}.cal-cell{border-top:1px solid var(--line);padding:6px 0;display:flex;flex-direction:column;gap:3px}.cal-species{font-size:11px;font-weight:700}.cal-sensor{font-size:10px;color:var(--faint);font-family:"SF Mono",ui-monospace,Menlo,monospace}.cal-cell .pill{font-size:9px;padding:2px 7px;align-self:flex-start}
-    @media(max-width:900px){.rounds,.two,.grid,.lifecycle{grid-template-columns:1fr}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    *{box-sizing:border-box}
+    main{position:relative;max-width:1060px;margin:0 auto;padding:0 24px 64px;overflow-wrap:anywhere}
+    .mono,code{font-family:var(--al-mono);overflow-wrap:anywhere}
+    .muted{color:var(--al-muted)}
+    .faint{color:var(--al-faint)}
+
+    /* ————— hero: editorial, the stem begins ————— */
+    .hero{padding:clamp(44px,7vw,86px) 0 clamp(26px,4vw,42px)}
+    .hero h1{font-family:var(--al-serif);font-size:clamp(40px,5.6vw,68px);line-height:.99;letter-spacing:-.03em;font-weight:700;margin:0 0 18px;max-width:16ch}
+    .hero .lede{font-size:clamp(16px,1.9vw,20px);color:var(--al-muted);max-width:52ch;margin:0 0 26px;line-height:1.5}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,54px);align-items:end}
+    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+    .chip{font-size:11.5px;border:1px solid var(--al-line);border-radius:999px;padding:4px 11px;color:var(--al-muted);background:var(--al-surface-soft)}
+    .countdown-panel{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(18px,2.5vw,26px);box-shadow:var(--al-shadow-soft)}
+    .countdown-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--al-faint);margin-bottom:8px}
+    .countdown-big{font-family:var(--al-serif);font-size:clamp(38px,4.6vw,56px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .countdown-endpoint{margin-top:10px;font-size:13px;color:var(--al-muted);line-height:1.45}
+    .countdown-endpoint b{color:var(--al-ink)}
+
+    /* ————— section rhythm ————— */
+    section{margin:clamp(30px,4.5vw,52px) 0}
+    section[id]{scroll-margin-top:110px}
+    .section-head{margin-bottom:16px}
+    .section-lede{color:var(--al-muted);font-size:15px;max-width:44ch;margin:8px 0 0;line-height:1.55}
+
+    /* ————— mechanism timeline ————— */
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 6px;position:relative}
+    .timeline::before{content:"";position:absolute;top:9px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--al-teal),var(--al-violet),var(--al-good-accent));opacity:.5;border-radius:2px}
+    .tl-step{padding:0 14px;text-align:center;position:relative}
+    .tl-dot{width:18px;height:18px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--al-surface-strong);box-shadow:0 0 0 2px var(--al-line-strong)}
+    .tl-step:nth-child(1) .tl-dot{background:var(--al-teal)}
+    .tl-step:nth-child(2) .tl-dot{background:var(--al-violet)}
+    .tl-step:nth-child(3) .tl-dot{background:var(--al-warn-accent)}
+    .tl-step:nth-child(4) .tl-dot{background:var(--al-good-accent)}
+    .tl-step b{display:block;font-size:14px;margin-bottom:5px}
+    .tl-step .tl-when{font-size:11px;color:var(--al-faint);font-variant-numeric:tabular-nums;margin-bottom:6px}
+    .tl-step span{font-size:12.5px;color:var(--al-muted);line-height:1.45;display:block}
+    .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+    .rule{border:1px solid var(--al-line);border-radius:var(--al-radius-md);padding:13px 15px;background:var(--al-surface-strong);font-size:13px;line-height:1.5;color:var(--al-muted)}
+    .rule b{color:var(--al-ink);display:block;margin-bottom:3px;font-size:13.5px}
+
+    /* ————— week grid: axis-compressed, dot-matrix ————— */
+    .week-wrap{overflow-x:auto;background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(14px,2vw,22px);box-shadow:var(--al-shadow-soft)}
+    .weekgrid{display:grid;grid-template-columns:minmax(120px,1.1fr) repeat(7,minmax(64px,1fr));gap:4px;min-width:640px}
+    .wg-corner{font-size:10.5px;color:var(--al-faint);text-transform:uppercase;letter-spacing:.08em;align-self:end;padding-bottom:6px}
+    .wg-day{font-size:11px;font-weight:650;color:var(--al-muted);text-align:center;padding-bottom:6px;border-bottom:2px solid transparent;font-variant-numeric:tabular-nums}
+    .wg-day.today{color:var(--al-ink);border-bottom-color:var(--al-teal)}
+    .wg-row-label{font-size:12px;padding:8px 10px 8px 0;line-height:1.3;min-width:0}
+    .wg-row-label b{display:block;font-size:12.5px}
+    .wg-row-label span{color:var(--al-faint);font-size:10.5px;font-family:var(--al-mono)}
+    .wg-cell{display:flex;align-items:center;justify-content:center;padding:8px 0;border-radius:8px}
+    .wg-dot{width:13px;height:13px;border-radius:50%;background:var(--al-neutral-accent);opacity:.45}
+    .wg-dot.scheduled{background:var(--al-neutral-accent);opacity:.4}
+    .wg-dot.frozen{background:var(--al-violet);opacity:1;box-shadow:0 0 0 3px var(--al-violet-soft)}
+    .wg-dot.measuring{background:var(--al-warn-accent);opacity:1;box-shadow:0 0 0 3px var(--al-warn-soft)}
+    .wg-dot.awaiting{background:var(--al-teal);opacity:.75}
+    .wg-dot.scored{background:var(--al-good-accent);opacity:1;box-shadow:0 0 0 3px var(--al-good-soft)}
+    .wg-dot.missed{background:transparent;border:2px dashed var(--al-line-strong);opacity:.7}
+    .wg-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:11.5px;color:var(--al-muted)}
+    .wg-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+    .week-note{font-size:12.5px;color:var(--al-muted);margin:12px 2px 0}
+
+    /* ————— scoreboard ————— */
+    .board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .board-card{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2.2vw,24px);position:relative;box-shadow:var(--al-shadow-soft)}
+    .board-card.leader{border-color:color-mix(in srgb, var(--al-teal) 45%, var(--al-line));box-shadow:var(--al-shadow)}
+    .board-rank{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--al-faint)}
+    .board-card.leader .board-rank{color:var(--al-teal)}
+    .board-name{font-family:var(--al-serif);font-size:clamp(19px,2vw,24px);font-weight:700;margin:4px 0 2px}
+    .board-strat{font-size:12px;color:var(--al-faint);margin-bottom:12px}
+    .board-weight{font-family:var(--al-serif);font-size:clamp(30px,3.4vw,42px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+    .board-weight small{font-size:.42em;color:var(--al-faint);font-family:var(--al-sans);letter-spacing:0}
+    .board-note{font-size:11.5px;color:var(--al-muted);margin-top:10px;line-height:1.4}
+    .board-disclosure{font-size:12px;color:var(--al-muted);margin-top:14px}
+
+    /* ————— practice bars ————— */
+    .bars{margin:16px 0;display:flex;flex-direction:column;gap:9px}
+    .bar-row{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:12px;align-items:center}
+    .bar-label{font-size:12px;line-height:1.3}
+    .bar-label b{display:block;font-size:12.5px}
+    .bar-label span{color:var(--al-faint);font-size:10.5px;font-family:var(--al-mono)}
+    .bar-track{position:relative;height:30px}
+    .bar{position:absolute;top:0;height:13px;border-radius:5px;min-width:3px}
+    .bar.raw{background:var(--al-neutral-accent);opacity:.55;top:0}
+    .bar.starter-better{background:var(--al-good-accent);top:16px}
+    .bar.starter-worse{background:var(--al-bad-accent);top:16px}
+    .bar-key{display:flex;gap:16px;font-size:11.5px;color:var(--al-muted);margin-top:4px}
+    .bar-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+    .practice-verdict{font-size:13.5px;color:var(--al-muted);margin:14px 0 0;line-height:1.55}
+    .practice-verdict b{color:var(--al-ink)}
+
+    /* ————— verdict narrative ————— */
+    .verdict-panel{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-xl);padding:clamp(24px,3.5vw,40px);box-shadow:var(--al-shadow-soft);position:relative;overflow:hidden}
+    .verdict-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--al-warn-accent),var(--al-bad-accent))}
+    .verdict-stamp{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--al-bad-accent);border:1.5px solid var(--al-bad-accent);border-radius:8px;padding:5px 12px;transform:rotate(-1.5deg);margin-bottom:14px}
+    .verdict-panel h3{font-family:var(--al-serif);font-size:clamp(21px,2.4vw,29px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;max-width:26ch}
+    .verdict-panel p{color:var(--al-muted);font-size:14.5px;line-height:1.6;max-width:62ch;margin:0 0 10px}
+    .verdict-panel p b{color:var(--al-ink)}
+
+    /* ————— join ————— */
+    .join-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .join-step{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2vw,22px);box-shadow:var(--al-shadow-soft)}
+    .join-step .stepnum{font-family:var(--al-serif);font-size:26px;color:var(--al-teal);line-height:1}
+    .join-step b{display:block;font-size:14.5px;margin:8px 0 5px}
+    .join-step span{font-size:13px;color:var(--al-muted);line-height:1.5;display:block}
+    .req-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+    .req{border-left:3px solid var(--al-teal);padding:8px 12px;font-size:12.5px;color:var(--al-muted);line-height:1.45}
+    .req b{display:block;color:var(--al-ink);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+
+    /* ————— verification index: small multiples ————— */
+    .vindex{border:1px solid var(--al-line);border-radius:var(--al-radius-lg);background:var(--al-surface-strong);box-shadow:var(--al-shadow-soft);overflow:hidden;margin-top:16px}
+    .vindex-wave{padding:14px 18px 12px;background:var(--al-surface-soft);border-bottom:1px solid var(--al-line)}
+    .vindex-wave h3{font-family:var(--al-serif);font-size:17px;margin:0 0 3px;letter-spacing:-.01em}
+    .vindex-wave .wave-meta{font-size:12px;color:var(--al-muted);line-height:1.5}
+    .vrow{border-bottom:1px solid var(--al-line)}
+    .vrow:last-child{border-bottom:0}
+    .vrow>summary{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:11px 18px;cursor:pointer;list-style:none;font-size:12.5px}
+    .vrow>summary::-webkit-details-marker{display:none}
+    .vrow>summary:hover{background:var(--al-surface-soft)}
+    .vrow .vr-name{min-width:0}
+    .vrow .vr-name b{display:block;font-size:13px}
+    .vrow .vr-name span{color:var(--al-faint);font-size:10.5px;font-family:var(--al-mono)}
+    .vrow .vr-proof{color:var(--al-muted);font-size:12px;line-height:1.4;min-width:0}
+    .vr-state{font-size:10.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+    .vr-state::before{content:"";width:8px;height:8px;border-radius:50%}
+    .vr-state.ok{color:var(--al-good-accent)}.vr-state.ok::before{background:var(--al-good-accent)}
+    .vr-state.pending{color:var(--al-warn-accent)}.vr-state.pending::before{background:var(--al-warn-accent)}
+    .vr-detail{padding:6px 18px 16px;font-size:12.5px;color:var(--al-muted)}
+    .vr-detail .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+    .vr-detail .facts div{border-top:1px solid var(--al-line);padding-top:6px;min-width:0}
+    .vr-detail .facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--al-faint)}
+    .vr-detail .facts dd{margin:0;font-size:12px;overflow-wrap:anywhere}
+    .vr-detail .hash code{font-size:10.5px;word-break:break-all;background:var(--al-neutral-soft);border-radius:7px;padding:5px 7px;display:block;margin-top:3px}
+    .vr-detail .hash span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--al-faint)}
+    details.responses{margin:8px 0}
+    details.responses summary{font-size:12px;color:var(--al-muted);cursor:pointer;padding:4px 0}
+
+    /* ————— tables, notices, misc ————— */
+    .table-wrap{overflow-x:auto;max-width:100%}
+    table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+    th{text-align:left;color:var(--al-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+    th,td{border-top:1px solid var(--al-line);padding:8px 8px 8px 0;vertical-align:top;overflow-wrap:anywhere}
+    a{color:var(--al-teal)}
+    .notice{border-radius:var(--al-radius-sm);padding:10px 13px;margin:8px 0;font-size:13px;line-height:1.5}
+    .notice.pending{background:var(--al-warn-soft);border:1px solid color-mix(in srgb, var(--al-warn-accent) 35%, transparent)}
+    .notice.ok{background:var(--al-good-soft);border:1px solid color-mix(in srgb, var(--al-good-accent) 30%, transparent)}
+    .notice.bad{background:var(--al-bad-soft);border:1px solid color-mix(in srgb, var(--al-bad-accent) 30%, transparent)}
+    pre{white-space:pre-wrap;background:var(--al-surface-strong);border:1px solid var(--al-line);color:var(--al-ink);border-radius:var(--al-radius-md);padding:14px;font-size:11.5px;overflow:auto;max-width:100%}
+    .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+    .two h3{font-size:13px;margin:4px 0 8px}
+    .list{font-size:13.5px;color:var(--al-muted);line-height:1.55}
+    .list li{margin:7px 0}
+    footer{color:var(--al-faint);font-size:11.5px;margin-top:40px;line-height:1.6}
+    .panel-body{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2.2vw,24px);box-shadow:var(--al-shadow-soft)}
+
+    @media(max-width:900px){
+      .hero-grid,.two,.rules,.board,.join-steps,.req-grid{grid-template-columns:1fr}
+      .timeline{grid-template-columns:repeat(2,1fr);row-gap:20px}
+      .timeline::before{display:none}
+      .vrow>summary{grid-template-columns:minmax(0,1fr) auto}
+      .vrow .vr-proof{grid-column:1/-1;order:3}
+    }
   </style>
 </head>
 <body>
@@ -50,408 +194,540 @@
 </header>
 <main id="main">
   <div class="hero">
-    <div class="eyebrow">Commit before truth · Bittensor testnet NetUID 778</div>
-    <h1>Correct the sensor. Prove it before truth exists.</h1>
-    <p>AeroLoop is a competitive correction subnet: miners improve real low-cost PM2.5 and PM10 sensor series against Dutch reference monitors. Every response is frozen and anchored on-chain before the measured day exists — then scored against reference data nobody had when they committed. Cohort 1 runs daily rounds January 5–11; the next freeze deadline is in <b id="next-freeze">…</b>.</p>
-    <p><a class="cta" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md#try-the-six-practice-cases">Try the practice rounds — no wallet needed</a></p>
-    <div class="chips">
-      <span class="chip">CPU only</span>
-      <span class="chip">no GPU · no API keys</span>
-      <span class="chip">testnet — no rewards promised</span>
-      <span class="chip">10 / 10 commitments verified below</span>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Bittensor testnet · NetUID 778 · commit before truth</div>
+        <h1>Correct the sensor. Prove it before truth exists.</h1>
+        <p class="lede">A competitive correction subnet: miners improve real low-cost air-quality sensors against Dutch reference monitors — every response frozen on-chain before the measured day exists.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md#try-the-six-practice-cases">Try the practice rounds</a>
+          <span class="faint" style="font-size:12.5px">offline · any CPU · no wallet needed</span>
+        </div>
+        <div class="chips">
+          <span class="chip">CPU only — no GPU, no API keys</span>
+          <span class="chip">testnet — no rewards promised</span>
+          <span class="chip">10 of 10 frozen commitments verified below</span>
+        </div>
+      </div>
+      <div class="countdown-panel" id="countdown-panel">
+        <div class="countdown-label" id="countdown-label">Roster locks in</div>
+        <div class="countdown-big" id="countdown-big">…</div>
+        <div class="countdown-endpoint" id="countdown-endpoint">the first freeze deadline is <b>January 4, 20:00 UTC</b> — join before it to compete in week one</div>
+      </div>
     </div>
   </div>
 
-  <nav class="toc"><a href="#compete">compete</a><a href="#standings">standings</a><a href="#join">join</a><a href="#wave-forward-rounds">Wave 1</a> · <a href="#wave-forward-rounds-wave2">Wave 2</a> · <a href="#chain-identities">chain identities</a><a href="/static/pm10-report.html">PM10 report</a></nav>
 
-
-  <section id="compete">
-    <h2>The competition · cohort 1</h2>
-    <p><b>Correct the sensor better than it reads itself.</b> Each round pits your correction
-    of a real low-cost PM sensor against a Dutch reference monitor. You tune only on data published
-    before the freeze; your response is anchored on-chain before the measured day exists; scoring
-    happens days later when reference archives publish. Nobody — including the validator — can
-    tune to the answer.</p>
-    <div class="lifecycle">
-      <div class="step"><b>1 · tune</b><span>pre-freeze sensor, reference and weather history
-      is published in the round challenge</span></div>
-      <div class="step"><b>2 · freeze</b><span>your correction parameters are frozen and anchored
-      as a chain commitment before the holdout day</span></div>
-      <div class="step"><b>3 · measure</b><span>the holdout day happens; nobody can change anything</span></div>
-      <div class="step"><b>4 · score</b><span>reference archives publish days later; scoring pays
-      only verified improvement</span></div>
+  <section id="mechanism">
+    <div class="section-head">
+      <h2>Frozen first, measured later — nobody can tune to the answer</h2>
+      <p class="section-lede">You correct a real low-cost sensor series against a Dutch reference
+      monitor. The timing is the whole game, and it is enforced on-chain:</p>
     </div>
-    <h3 class="subhead">How scoring pays — incentive v0.4</h3>
-    <ul class="list">
-      <li><b>Pay is proportional to error reduction</b> against the raw sensor reading, measured
-      on held-out hours you never tuned on.</li>
-      <li><b>Hurting overall accuracy pays zero.</b> If your correction improves some hours but makes
-      the day worse overall, you earn nothing — in wave 2's PM10 round at sc:58553 the raw sensor was
-      already accurate (MAE 0.88) and every correction made it worse, so every miner earned zero
-      for that round.</li>
-      <li><b>Copying splits credit.</b> Identical or near-identical correction parameters are grouped;
-      only one response in each group earns.</li>
-      <li><b>Missing a round scores zero for that round.</b> Every round influences your weight
-      equally — consistency beats occasional brilliance.</li>
-    </ul>
-    <h3 class="subhead">Round calendar · 7 days × 6 rounds · 2027-01-05 to 2027-01-11</h3>
-    <p class="muted">Scheduled; rounds freeze on-chain in one batch before the first deadline. First freeze deadline <code>January 4 2027, 20:00 UTC</code>.
-    Phases below derive from the fixed schedule; frozen and scored states appear as evidence lands.</p>
-    <div id="cohort-calendar" class="calendar-grid"></div>
+    <div class="timeline">
+      <div class="tl-step"><div class="tl-dot"></div><b>tune</b>
+        <div class="tl-when">before Jan 2 · data published</div>
+        <span>pre-freeze sensor, reference and weather history ships inside the round challenge</span></div>
+      <div class="tl-step"><div class="tl-dot"></div><b>freeze</b>
+        <div class="tl-when">Jan 4, 20:00 UTC · on-chain</div>
+        <span>your correction parameters are anchored as a chain commitment before the measured day exists</span></div>
+      <div class="tl-step"><div class="tl-dot"></div><b>measure</b>
+        <div class="tl-when">Jan 5–11 · holdout days</div>
+        <span>the measured day happens; nobody — including the validator — can change anything</span></div>
+      <div class="tl-step"><div class="tl-dot"></div><b>score</b>
+        <div class="tl-when">days later · archives publish</div>
+        <span>reference data nobody had at commitment time scores the frozen corrections</span></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Pay is proportional to error reduction</b>
+      against the raw sensor reading, measured on held-out hours you never tuned on.</div>
+      <div class="rule"><b>Hurting overall accuracy pays zero</b>
+      improve some hours but make the day worse overall and you earn nothing — it happened to every
+      miner in wave 2's PM10 round at sc:58553.</div>
+      <div class="rule"><b>Copying splits credit</b>
+      identical or near-identical parameters are grouped; only one response in each group earns.</div>
+      <div class="rule"><b>Missing a round scores zero</b>
+      every round influences your weight equally — consistency beats occasional brilliance.</div>
+    </div>
   </section>
 
 
 
-  <section id="standings">
-    <h2>Standings · frozen waves</h2>
-    <div class="table-wrap">
-      <table><thead><tr><th>miner</th><th>Wave 1<br><span class='muted'>2026-12-26</span></th><th>Wave 2<br><span class='muted'>2026-12-27</span></th></tr></thead><tbody><tr><td><b>miner-a</b></td><td><code>0.3332</code></td><td><code>0.2909</code></td></tr><tr><td><b>miner-b</b></td><td><code>0.6668</code></td><td><code>0.3902</code></td></tr><tr><td><b>miner-c</b></td><td class="muted">—</td><td><code>0.3189</code></td></tr></tbody></table>
+  <section id="week">
+    <div class="section-head">
+      <h2>Cohort 1 · January 5–11 · seven days, six sensors-species pairs</h2>
+      <p class="section-lede">Each dot is one competitive round. Phases derive from the fixed schedule;
+      frozen and scored states appear as evidence lands — this page never pretends otherwise.</p>
     </div>
-    <p class="muted">All three miners are team-operated reference strategies (heuristic, conservative,
-    adaptive weather-aware robust) — disclosed so independent operators know exactly what they are up against.
-    Wave 1 weights are a reviewed local aggregate, not submitted (a single weight vector exists per subnet; the most recent full-roster wave is the one on chain). Wave 2 weights committed on-chain, extrinsic <code>8767765-0006</code>, post-reveal chain row verified.</p>
+    <div class="week-wrap">
+      <div id="cohort-calendar" class="weekgrid"></div>
+      <div class="wg-legend">
+        <span><i style="background:var(--al-neutral-accent);opacity:.45"></i>scheduled</span>
+        <span><i style="background:var(--al-violet)"></i>frozen on-chain</span>
+        <span><i style="background:var(--al-warn-accent)"></i>measuring</span>
+        <span><i style="background:var(--al-teal)"></i>awaiting archives</span>
+        <span><i style="background:var(--al-good-accent)"></i>scored</span>
+      </div>
+    </div>
+    <p class="week-note">Rounds freeze on-chain in one batch before the first deadline. Hover any dot for the round id and its freeze deadline.</p>
+  </section>
 
-    <h3 class="subhead">The score to beat — starter miner on the six practice rounds</h3>
-    <p class="muted">Historical replay of the frozen wave-2 rounds (2026-12-23 to 2026-12-24 test window),
-    run offline with <code>miner_starter</code>. Not competition evidence — practice cases only.
-    The starter improves every PM2.5 case and loses on every PM10 case.</p>
-    <div class="table-wrap">
-      <table><thead><tr><th>species</th><th>sensor</th><th>raw MAE</th><th>starter MAE</th><th>outcome</th></tr></thead>
-      <tbody><tr><td>PM10</td><td><code>sc:58553</code></td><td><code>7.0591</code></td><td><code>9.6764</code></td><td>worse</td></tr>
-<tr><td>PM10</td><td><code>sc:83819</code></td><td><code>3.472</code></td><td><code>4.9556</code></td><td>worse</td></tr>
-<tr><td>PM10</td><td><code>sc:89661</code></td><td><code>4.784</code></td><td><code>5.2793</code></td><td>worse</td></tr>
-<tr><td>PM25</td><td><code>sc:58553</code></td><td><code>2.5093</code></td><td><code>0.954</code></td><td>improved</td></tr>
-<tr><td>PM25</td><td><code>sc:83819</code></td><td><code>7.5265</code></td><td><code>4.9691</code></td><td>improved</td></tr>
-<tr><td>PM25</td><td><code>sc:89661</code></td><td><code>6.7215</code></td><td><code>6.0413</code></td><td>improved</td></tr></tbody></table>
+
+
+  <section id="scoreboard">
+    <div class="section-head">
+      <h2>The scoreboard</h2>
+      <p class="section-lede">Current subnet weights from the frozen pilot waves — the bar any
+      new miner has to clear.</p>
     </div>
 
+    <div class="board">
+      <div class="board-card leader">
+        <div class="board-rank">leader · Wave 2</div>
+        <div class="board-name">miner-b</div>
+        <div class="board-strat">conservative reference strategy</div>
+        <div class="board-weight">0.3902<small> weight</small></div>
+        <div class="board-note">Wave 1 0.6668</div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-rank">rank 2 · Wave 2</div>
+        <div class="board-name">miner-c</div>
+        <div class="board-strat">adaptive weather-aware robust strategy</div>
+        <div class="board-weight">0.3189<small> weight</small></div>
+        <div class="board-note">not yet registered in Wave 1</div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-rank">rank 3 · Wave 2</div>
+        <div class="board-name">miner-a</div>
+        <div class="board-strat">heuristic reference strategy</div>
+        <div class="board-weight">0.2909<small> weight</small></div>
+        <div class="board-note">Wave 1 0.3332</div>
+      </div>
+            </div>
+    <p class="board-disclosure">Weights from the most recent full-roster wave (Wave 2,
+    holdout 2026-12-27), committed on-chain — extrinsic <code>8767765-0006</code>. All three are team-operated reference
+    strategies, disclosed so independent operators know exactly what they are up against;
+    independent miners join the board as they register.</p>
+
+
+    <h3 style="font-family:var(--al-serif);font-size:clamp(19px,2.2vw,26px);
+    letter-spacing:-.01em;margin:26px 0 0">The score to beat</h3>
+    <p class="section-lede">The starter miner replayed offline on the six practice rounds
+    (2026-12-23 to 2026-12-24 window — the frozen wave-2 rounds). Lower MAE is better;
+    <b>green beats the raw sensor, red loses to it</b>. The starter sweeps PM2.5 and loses every
+    PM10 case — that gap is the open invitation. Not competition evidence: practice cases only.</p>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label"><b>PM10 · sc:58553</b>
+        <span>raw 7.0591 → starter 9.6764 (+2.62)</span></div>
+        <div class="bar-track">
+          <div class="bar raw" style="width:73.0%"></div>
+          <div class="bar starter-worse" style="width:100.0%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label"><b>PM10 · sc:83819</b>
+        <span>raw 3.472 → starter 4.9556 (+1.48)</span></div>
+        <div class="bar-track">
+          <div class="bar raw" style="width:35.9%"></div>
+          <div class="bar starter-worse" style="width:51.2%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label"><b>PM10 · sc:89661</b>
+        <span>raw 4.784 → starter 5.2793 (+0.50)</span></div>
+        <div class="bar-track">
+          <div class="bar raw" style="width:49.4%"></div>
+          <div class="bar starter-worse" style="width:54.6%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label"><b>PM25 · sc:58553</b>
+        <span>raw 2.5093 → starter 0.954 (−1.56)</span></div>
+        <div class="bar-track">
+          <div class="bar raw" style="width:25.9%"></div>
+          <div class="bar starter-better" style="width:9.9%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label"><b>PM25 · sc:83819</b>
+        <span>raw 7.5265 → starter 4.9691 (−2.56)</span></div>
+        <div class="bar-track">
+          <div class="bar raw" style="width:77.8%"></div>
+          <div class="bar starter-better" style="width:51.4%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label"><b>PM25 · sc:89661</b>
+        <span>raw 6.7215 → starter 6.0413 (−0.68)</span></div>
+        <div class="bar-track">
+          <div class="bar raw" style="width:69.5%"></div>
+          <div class="bar starter-better" style="width:62.4%"></div>
+        </div>
+      </div>
+        </div>
+    <div class="bar-key">
+      <span><i style="background:var(--al-neutral-accent);opacity:.55"></i>raw sensor MAE</span>
+      <span><i style="background:var(--al-good-accent)"></i>starter — improved</span>
+      <span><i style="background:var(--al-bad-accent)"></i>starter — worse</span>
+    </div>
+
+  </section>
+
+
+
+  <section id="verdict">
+    <div class="verdict-panel">
+      <div class="verdict-stamp">every correction lost</div>
+      <h3>Wave 2, PM10 at sc:58553: the raw sensor read MAE 0.88 — and every miner earned zero.</h3>
+      <p>The sensor was already accurate that day. All three corrections made the holdout worse,
+      so the incentive paid nothing to anyone — including the team-operated miners. <b>That is the
+      game working as designed:</b> the subnet pays for verified improvement, not activity. If your
+      correction can't beat the sensor, the honest outcome is zero — which means the non-zero
+      scores everywhere else on this page actually mean something.</p>
+      <p class="faint" style="font-size:12.5px">Round evidence in the verification index below;
+      scoring rule replayed adversarially in the matrix further down.</p>
+    </div>
   </section>
 
 
 
   <section id="join">
-    <h2>Join as a miner</h2>
-    <div class="lifecycle">
-      <div class="step"><b>1 · practice</b><span>run the six historical cases offline on any CPU —
-      no wallet, no registration, no server</span></div>
-      <div class="step"><b>2 · register</b><span>create a testnet hotkey and register on NetUID 778;
-      the faucet covers registration cost</span></div>
-      <div class="step"><b>3 · serve</b><span>point your axon at the correction endpoint; the validator
-      discovers it on-chain each round</span></div>
+    <div class="section-head">
+      <h2>Join as a miner</h2>
+      <p class="section-lede">Three steps, one afternoon. The practice cases need nothing but a CPU.</p>
     </div>
-    <div class="table-wrap">
-      <table><thead><tr><th>requirement</th><th>what you need</th></tr></thead><tbody>
-        <tr><td>compute</td><td>any CPU — laptop, small VPS or a Mac; no GPU, no API keys</td></tr>
-        <tr><td>cost</td><td>testnet registration only; use the public faucet — no rewards are
-        promised, this is a research pilot</td></tr>
-        <tr><td>endpoint</td><td>one public port serving the correction API; the starter is a single
-        Python file</td></tr>
-      </tbody></table>
+    <div class="join-steps">
+      <div class="join-step"><div class="stepnum">1</div><b>practice offline</b>
+        <span>run the six historical cases on any CPU — no wallet, no registration, no server;
+        see exactly how scoring treats your corrections</span></div>
+      <div class="join-step"><div class="stepnum">2</div><b>register on 778</b>
+        <span>create a testnet hotkey and register on NetUID 778; the public faucet covers
+        registration cost</span></div>
+      <div class="join-step"><div class="stepnum">3</div><b>serve your axon</b>
+        <span>expose one public port running the correction endpoint; the validator discovers
+        it on-chain each round</span></div>
     </div>
-    <p><a class="cta" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md#try-the-six-practice-cases">Try the practice rounds</a></p>
-    <p class="muted">Full guide: <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md">miner quickstart</a> ·
-    recruitment and questions: <a href="https://github.com/udirobert/aeroloop/issues/1">issue #1</a> ·
-    testnet faucet: <a href="https://taoswap.org/testnet-faucet">taoswap.org/testnet-faucet</a>.
+    <div class="req-grid">
+      <div class="req"><b>compute</b>any CPU — laptop, small VPS or a Mac; no GPU, no API keys</div>
+      <div class="req"><b>cost</b>testnet registration only, via the public faucet — no rewards
+      promised, this is a research pilot</div>
+      <div class="req"><b>endpoint</b>one open port serving the correction API; the starter is
+      a single Python file</div>
+    </div>
+    <div class="hero-actions">
+      <a class="button primary" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md#try-the-six-practice-cases">Try the practice rounds</a>
+      <a class="button secondary" href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md">Miner quickstart</a>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-top:14px">Recruitment and questions:
+    <a href="https://github.com/udirobert/aeroloop/issues/1">issue #1</a> · testnet faucet:
+    <a href="https://taoswap.org/testnet-faucet">taoswap.org/testnet-faucet</a>.
     If you get stuck, the guide is wrong — say where and it gets fixed.</p>
   </section>
 
 
-  <section id="wave-forward-rounds">
-    <h2>Wave 1 · PM2.5 · holdout 2026-12-26</h2>
 
-
-        <div class="notice pending"><b>Local aggregate only.</b>
-        Weights were computed locally; no successful chain commitment is claimed for this wave.</div>
-
-      <table><thead><tr><th>miner</th><th>aggregate weight</th></tr></thead><tbody><tr><td>miner-a</td><td><code>0.33322346</code></td></tr>
-<tr><td>miner-b</td><td><code>0.66677654</code></td></tr></tbody></table>
-      <p><a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/aggregate-2026-12-26.json">aggregate evidence JSON</a></p>
-
-
-    <div class="rounds"><article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM25 · sc:89661 vs NL49680</h3>
-            <div class="muted mono">fw-sc89661-nl49680-pm25-2026-12-26</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+  <section id="evidence-index">
+    <div class="section-head">
+      <h2>The verification index</h2>
+      <p class="section-lede">Every frozen round, what was actually verified about it, and the files
+      to check it yourself. Expand any row for the full detail — the hashes are recomputed from the
+      repository files, never copied from metadata.</p>
+    </div>
+    <div class="vindex"><div class="vindex-wave">
+      <h3>Wave 1 · PM2.5 · holdout 2026-12-26</h3>
+      <div class="wave-meta">4 rounds · 2 miners ·
+      4 of 4 commitments verified — local aggregate only — never committed on-chain (one weight vector per subnet; the latest full-roster wave is the one on chain) · <a href='https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/aggregate-2026-12-26.json'>aggregate JSON</a></div>
+    </div>
+    <details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM25 · sc:89661</b>
+        <span>vs NL49680 · fw-sc89661-nl49680-pm25-2026-12-26</span></span>
+        <span class="vr-proof">frozen 2026-12-25 17:13 UTC → chain inclusion 2026-12-25 17:17 UTC — anchored 7h before the holdout began; commitment <code>8739570-0006</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-25T17:13:11.513303+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>0</dd></div><div><dt>commitment</dt><dd>8739570-0006</dd></div><div><dt>chain time</dt><dd>2026-12-25T17:17:48+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e</code></div>
-        <details>
-          <summary>Miner responses (2)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>544 ms</td><td><code>0.7601</code></td><td><code>3.3124</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>3166c238c8191a782a79da5e16b63f3f1386ff8975c6d32292d78dc5701b769e</code></div>
+        <details class="responses">
+        <summary>Miner responses (2) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>544 ms</td><td><code>0.7601</code></td><td><code>3.3124</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>460 ms</td><td><code>0.88005</code></td><td><code>1.6562</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round1/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round1/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round1/chain-anchor.json">chain-anchor.json</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM25 · sc:83819 vs NL50011</h3>
-            <div class="muted mono">fw-sc83819-nl50011-pm25-2026-12-26-fly</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM25 · sc:83819</b>
+        <span>vs NL50011 · fw-sc83819-nl50011-pm25-2026-12-26-fly</span></span>
+        <span class="vr-proof">frozen 2026-12-25 17:44 UTC → chain inclusion 2026-12-25 17:46 UTC — anchored 6h before the holdout began; commitment <code>8739712-0006</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-25T17:44:39.283651+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>4</dd></div><div><dt>commitment</dt><dd>8739712-0006</dd></div><div><dt>chain time</dt><dd>2026-12-25T17:46:12+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>f7ad9ca4a877b6ebb0fb64d0aa9b08480f70aec95daf6f317aff344f1b23321d</code></div>
-        <details>
-          <summary>Miner responses (2)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>544 ms</td><td><code>1.4767</code></td><td><code>2.6752</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>f7ad9ca4a877b6ebb0fb64d0aa9b08480f70aec95daf6f317aff344f1b23321d</code></div>
+        <details class="responses">
+        <summary>Miner responses (2) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>544 ms</td><td><code>1.4767</code></td><td><code>2.6752</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>468 ms</td><td><code>1.23835</code></td><td><code>1.3376</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round2f-sc83819/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round2f-sc83819/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round2f-sc83819/chain-anchor.json">chain-anchor.json</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM25 · sc:58553 vs NL10937</h3>
-            <div class="muted mono">fw-sc58553-nl10937-pm25-2026-12-26-fly</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM25 · sc:58553</b>
+        <span>vs NL10937 · fw-sc58553-nl10937-pm25-2026-12-26-fly</span></span>
+        <span class="vr-proof">frozen 2026-12-25 17:44 UTC → chain inclusion 2026-12-25 17:45 UTC — anchored 6h before the holdout began; commitment <code>8739708-0007</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-25T17:44:42.175283+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>5</dd></div><div><dt>commitment</dt><dd>8739708-0007</dd></div><div><dt>chain time</dt><dd>2026-12-25T17:45:24.003000+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>a39377a27df1193f9b011067976cbbde72db577c478736dfa48147cb2d3be62e</code></div>
-        <details>
-          <summary>Miner responses (2)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>480 ms</td><td><code>0.7657</code></td><td><code>3.9945</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>a39377a27df1193f9b011067976cbbde72db577c478736dfa48147cb2d3be62e</code></div>
+        <details class="responses">
+        <summary>Miner responses (2) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>480 ms</td><td><code>0.7657</code></td><td><code>3.9945</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>451 ms</td><td><code>0.88285</code></td><td><code>1.99725</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round3f-sc58553/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round3f-sc58553/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round3f-sc58553/chain-anchor.json">chain-anchor.json</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM25 · sc:93588 vs NL01493</h3>
-            <div class="muted mono">fw-sc93588-nl01493-pm25-2026-12-26-fly</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM25 · sc:93588</b>
+        <span>vs NL01493 · fw-sc93588-nl01493-pm25-2026-12-26-fly</span></span>
+        <span class="vr-proof">frozen 2026-12-25 17:44 UTC → chain inclusion 2026-12-25 17:45 UTC — anchored 6h before the holdout began; commitment <code>8739710-0006</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-25T17:44:45.250189+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>6</dd></div><div><dt>commitment</dt><dd>8739710-0006</dd></div><div><dt>chain time</dt><dd>2026-12-25T17:45:48+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>3651a445aaddea37d4a1eb50df9de81e50c28ffe4580d96fc2653ab10f969d86</code></div>
-        <details>
-          <summary>Miner responses (2)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>504 ms</td><td><code>0.5002</code></td><td><code>1.2916</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>3651a445aaddea37d4a1eb50df9de81e50c28ffe4580d96fc2653ab10f969d86</code></div>
+        <details class="responses">
+        <summary>Miner responses (2) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>504 ms</td><td><code>0.5002</code></td><td><code>1.2916</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>501 ms</td><td><code>0.7501</code></td><td><code>0.6458</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round4f-sc93588/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round4f-sc93588/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/round4f-sc93588/chain-anchor.json">chain-anchor.json</a>
-      </article></div>
-  </section>
-<section id="wave-forward-rounds-wave2">
-    <h2>Wave 2 · PM2.5 + PM10 · holdout 2026-12-27</h2>
-
-
-        <div class="notice ok"><b>Aggregate weight commitment submitted.</b>
-        Commitment extrinsic: <code>8767765-0006</code></div>
-
-      <table><thead><tr><th>miner</th><th>aggregate weight</th></tr></thead><tbody><tr><td>miner-a</td><td><code>0.29090547</code></td></tr>
-<tr><td>miner-b</td><td><code>0.39022243</code></td></tr>
-<tr><td>miner-c</td><td><code>0.3188721</code></td></tr></tbody></table>
-      <p><a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/aggregate-2026-12-27.json">aggregate evidence JSON</a></p>
-
-            <div class="notice ok"><b>Chain weight row matches aggregate.</b>
-            The saved on-chain weight row matches this aggregate file within chain quantization
-            tolerance; a matching row is not independent proof of reveal timing.</div>
-
-        <div class="muted mono">chain row: {&quot;1&quot;: 0.29090400257231663, &quot;2&quot;: 0.3902240059068012, &quot;3&quot;: 0.3188719915208822}</div>
-        <p><a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/aggregate-2026-12-27-post-reveal.json">post-reveal evidence JSON</a></p>
-
-
-    <div class="rounds"><article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM10 · sc:58553 vs NL10937</h3>
-            <div class="muted mono">fw2-pm10-sc58553-nl10937-2026-12-27</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<div class="vindex-wave">
+      <h3>Wave 2 · PM2.5 + PM10 · holdout 2026-12-27</h3>
+      <div class="wave-meta">6 rounds · 3 miners ·
+      6 of 6 commitments verified — weights committed on-chain — extrinsic <code>8767765-0006</code>; post-reveal chain row matches the aggregate within quantization tolerance · <a href='https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/aggregate-2026-12-27.json'>aggregate JSON</a></div>
+    </div>
+    <details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM10 · sc:58553</b>
+        <span>vs NL10937 · fw2-pm10-sc58553-nl10937-2026-12-27</span></span>
+        <span class="vr-proof">frozen 2026-12-26 01:34 UTC → chain inclusion 2026-12-26 01:36 UTC — anchored 22h before the holdout began; commitment <code>8742063-0008</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-26T01:34:45.191807+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>10</dd></div><div><dt>commitment</dt><dd>8742063-0008</dd></div><div><dt>chain time</dt><dd>2026-12-26T01:36:24+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8</code></div>
-        <details>
-          <summary>Miner responses (3)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>524 ms</td><td><code>0.5</code></td><td><code>8.242</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>a004e733fdc17e10135828cbf10c388f1a201aa44c2e7fd5b39cbfc5211af9f8</code></div>
+        <details class="responses">
+        <summary>Miner responses (3) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>524 ms</td><td><code>0.5</code></td><td><code>8.242</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>543 ms</td><td><code>0.75</code></td><td><code>4.121</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>576 ms</td><td><code>0.5</code></td><td><code>1.5544</code></td><td><code>0.179</code></td><td><code>-0.181</code></td><td><code>-1.6367</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc58553/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc58553/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc58553/chain-anchor.json">chain-anchor.json</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM10 · sc:83819 vs NL50011</h3>
-            <div class="muted mono">fw2-pm10-sc83819-nl50011-2026-12-27</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM10 · sc:83819</b>
+        <span>vs NL50011 · fw2-pm10-sc83819-nl50011-2026-12-27</span></span>
+        <span class="vr-proof">frozen 2026-12-26 01:34 UTC → chain inclusion 2026-12-26 01:36 UTC — anchored 22h before the holdout began; commitment <code>8742065-0007</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-26T01:34:57.863846+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>11</dd></div><div><dt>commitment</dt><dd>8742065-0007</dd></div><div><dt>chain time</dt><dd>2026-12-26T01:36:48+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4</code></div>
-        <details>
-          <summary>Miner responses (3)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>570 ms</td><td><code>0.54</code></td><td><code>6.8145</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>9ac1dc6fc28adace7205accef07b7126ae475fdb46570c8a814ff77a425113f4</code></div>
+        <details class="responses">
+        <summary>Miner responses (3) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>570 ms</td><td><code>0.54</code></td><td><code>6.8145</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>496 ms</td><td><code>0.77</code></td><td><code>3.40725</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>505 ms</td><td><code>0.5717</code></td><td><code>5.9335</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc83819/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc83819/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc83819/chain-anchor.json">chain-anchor.json</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM10 · sc:89661 vs NL49680</h3>
-            <div class="muted mono">fw2-pm10-sc89661-nl49680-2026-12-27</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM10 · sc:89661</b>
+        <span>vs NL49680 · fw2-pm10-sc89661-nl49680-2026-12-27</span></span>
+        <span class="vr-proof">frozen 2026-12-26 01:35 UTC → chain inclusion 2026-12-26 01:37 UTC — anchored 22h before the holdout began; commitment <code>8742067-0006</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-26T01:35:10.293039+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>12</dd></div><div><dt>commitment</dt><dd>8742067-0006</dd></div><div><dt>chain time</dt><dd>2026-12-26T01:37:12+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741</code></div>
-        <details>
-          <summary>Miner responses (3)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>618 ms</td><td><code>0.5</code></td><td><code>7.3977</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>d8b98f8fc619a66bcb6010bc49afedfe3a96d7fd6436ace327c0e59182706741</code></div>
+        <details class="responses">
+        <summary>Miner responses (3) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>618 ms</td><td><code>0.5</code></td><td><code>7.3977</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>495 ms</td><td><code>0.75</code></td><td><code>3.69885</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>547 ms</td><td><code>0.5</code></td><td><code>6.1893</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc89661/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc89661/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm10-sc89661/chain-anchor.json">chain-anchor.json</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM25 · sc:58553 vs NL10937</h3>
-            <div class="muted mono">fw2-pm25-sc58553-nl10937-2026-12-27</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span> <span class="pill ok">recovered</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM25 · sc:58553</b>
+        <span>vs NL10937 · fw2-pm25-sc58553-nl10937-2026-12-27</span></span>
+        <span class="vr-proof">frozen 2026-12-26 01:35 UTC → chain inclusion 2026-12-26 01:38 UTC — anchored 22h before the holdout began; commitment <code>8742073-0007</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified · recovered</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-26T01:35:18.599748+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>13</dd></div><div><dt>commitment</dt><dd>8742073-0007</dd></div><div><dt>chain time</dt><dd>2026-12-26T01:38:24+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec</code></div>
-        <details>
-          <summary>Miner responses (3)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>546 ms</td><td><code>0.7564</code></td><td><code>4.1144</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>8ee63f11783e32cc9c8f4e5c7ff717b6a05342f5a3e95e77824c665634b63cec</code></div>
+        <details class="responses">
+        <summary>Miner responses (3) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>546 ms</td><td><code>0.7564</code></td><td><code>4.1144</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>510 ms</td><td><code>0.8782</code></td><td><code>2.0572</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>534 ms</td><td><code>0.8273</code></td><td><code>3.5607</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc58553/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc58553/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc58553/chain-anchor.json">chain-anchor.json</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc58553/chain-recovery.json">chain-recovery.json (recovered)</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM25 · sc:83819 vs NL50011</h3>
-            <div class="muted mono">fw2-pm25-sc83819-nl50011-2026-12-27</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM25 · sc:83819</b>
+        <span>vs NL50011 · fw2-pm25-sc83819-nl50011-2026-12-27</span></span>
+        <span class="vr-proof">frozen 2026-12-26 01:35 UTC → chain inclusion 2026-12-26 01:40 UTC — anchored 22h before the holdout began; commitment <code>8742081-0007</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-26T01:35:43.055198+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>14</dd></div><div><dt>commitment</dt><dd>8742081-0007</dd></div><div><dt>chain time</dt><dd>2026-12-26T01:40:00.001000+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f</code></div>
-        <details>
-          <summary>Miner responses (3)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>1131 ms</td><td><code>1.4526</code></td><td><code>3.0154</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>5007ea09ed2bf33c66cf3a14de228c4db85e0d8b0abe1adefa1f1977f166319f</code></div>
+        <details class="responses">
+        <summary>Miner responses (3) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>1131 ms</td><td><code>1.4526</code></td><td><code>3.0154</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>620 ms</td><td><code>1.2263</code></td><td><code>1.5077</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>727 ms</td><td><code>1.4318</code></td><td><code>2.3814</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc83819/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc83819/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc83819/chain-anchor.json">chain-anchor.json</a>
-      </article>
-<article class="round-card">
-        <div class="round-head">
-          <div>
-            <h3>PM25 · sc:89661 vs NL49680</h3>
-            <div class="muted mono">fw2-pm25-sc89661-nl49680-2026-12-27</div>
-          </div>
-          <div class="badges"><span class="pill ok">before truth</span></div>
-        </div>
+      </div>
+    </details>
+<details class="vrow">
+      <summary>
+        <span class="vr-name"><b>PM25 · sc:89661</b>
+        <span>vs NL49680 · fw2-pm25-sc89661-nl49680-2026-12-27</span></span>
+        <span class="vr-proof">frozen 2026-12-26 01:35 UTC → chain inclusion 2026-12-26 01:40 UTC — anchored 22h before the holdout began; commitment <code>8742083-0006</code> verifies against the frozen files</span>
+        <span class="vr-state ok">verified</span>
+      </summary>
+      <div class="vr-detail">
         <dl class="facts"><div><dt>frozen</dt><dd>2026-12-26T01:35:53.821692+00:00</dd></div><div><dt>status</dt><dd>responses_collected</dd></div><div><dt>channel</dt><dd>15</dd></div><div><dt>commitment</dt><dd>8742083-0006</dd></div><div><dt>chain time</dt><dd>2026-12-26T01:40:24.003000+00:00</dd></div></dl>
-        <div class="hash"><span>pretruth SHA-256</span><code>2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16</code></div>
-        <details>
-          <summary>Miner responses (3)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th><th>humidity</th><th>wind</th><th>precip</th></tr></thead>
-              <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>672 ms</td><td><code>0.7853</code></td><td><code>3.539</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
+        <div class="hash"><span>pretruth SHA-256 — recomputed from the repository file</span>
+        <code>2ad6371a14e5bfad49e4d1534e4e358b531479b2617bf77444b79cc948ca6d16</code></div>
+        <details class="responses">
+        <summary>Miner responses (3) — committed parameters</summary>
+          <div class="table-wrap"><table>
+            <thead><tr><th>miner</th><th>status</th><th>model</th><th>latency</th><th>scale</th><th>bias</th>
+            <th>humidity</th><th>wind</th><th>precip</th></tr></thead>
+            <tbody><tr><td>miner-a</td><td>response</td><td><code>deterministic-heuristic-ols-v1</code></td><td>672 ms</td><td><code>0.7853</code></td><td><code>3.539</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-b</td><td>response</td><td><code>deterministic-conservative-interpolation-v1</code></td><td>671 ms</td><td><code>0.8926499999999999</code></td><td><code>1.7695</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr>
 <tr><td>miner-c</td><td>response</td><td><code>deterministic-adaptive-robust-weather-v1</code></td><td>675 ms</td><td><code>0.8418</code></td><td><code>2.3862</code></td><td><code>0.0</code></td><td><code>0.0</code></td><td><code>0.0</code></td></tr></tbody>
-            </table>
-          </div>
+          </table></div>
         </details>
         <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc89661/pretruth.json">pretruth.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc89661/round.json">round.json</a>
         · <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds-wave2/pm25-sc89661/chain-anchor.json">chain-anchor.json</a>
-      </article></div>
+      </div>
+    </details></div>
   </section>
 
+
   <section id="chain-identities">
-    <h2>Chain identities</h2>
-    <div class="table-wrap">
+    <div class="section-head"><h2>Chain identities</h2>
+    <p class="section-lede">Every key and endpoint is public on the testnet — the same chain data anyone can query.</p></div>
+    <div class="panel-body table-wrap">
       <table><thead><tr><th>role</th><th>UID</th><th>hotkey</th></tr></thead><tbody>
         <tr><td>owner / validator</td><td>0</td><td><code>5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT</code></td></tr>
         <tr><td>miner-a heuristic</td><td>1</td><td><code>5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G</code></td></tr>
         <tr><td>miner-b conservative</td><td>2</td><td><code>5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ</code></td></tr>
         <tr><td>miner-c adaptive weather-aware robust</td><td>3</td><td><code>5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL</code></td></tr>
       </tbody></table>
+      <p class="muted" style="font-size:12.5px">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison: <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence: <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
     </div>
-    <p class="muted">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison is recorded in <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence is in <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
   </section>
 
-  <section>
-    <h2>Adversarial incentive replay</h2>
+  <section id="adversarial">
+    <div class="section-head"><h2>The incentive, attacked</h2>
+    <p class="section-lede">The scoring code replayed against scripted cheats — copiers, repeat offenders, padding, silence. Each earns what it should: nothing.</p></div>
+    <div class="panel-body">
 
       <p class="muted">Synthetic replay evidence under <code>aeroloop-incentive/0.3</code>;
       values are not measurements.</p>
@@ -465,10 +741,12 @@
 <tr><td><code>slow_valid_response</code></td><td>scored</td><td><code>0.31506849</code></td><td>valid independent response; latency reduces but does not erase correction-quality credit</td></tr></tbody></table>
       <p><a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json">matrix evidence JSON</a></p>
 
+    </div>
   </section>
 
-  <section>
-    <h2>Verify independently</h2>
+  <section id="verify">
+    <div class="section-head"><h2>Don't trust this page — check it</h2>
+    <p class="section-lede">Every claim above recomputes offline from the repository files, or queries the testnet directly.</p></div>
     <div class="two">
       <div>
         <h3>Offline proof check</h3>
@@ -487,63 +765,106 @@ btcli --network test --json query channel-commitment \
       </div>
     </div>
     <ul class="list">
-      <li>Every green badge requires the saved commitment evidence to verify locally against the frozen files, including the exact extrinsic index inside the recorded inclusion block.</li>
+      <li>Every verified row requires the saved commitment evidence to verify locally against the frozen files, including the exact extrinsic index inside the recorded inclusion block.</li>
       <li>Every pretruth hash shown is the SHA-256 of the actual repository file, not a value copied from metadata.</li>
       <li>OpenTimestamps receipts are secondary pending proofs; the Bittensor channel commitments are the primary timing evidence.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Interpretation and limits</h2>
-    <p>This is a mechanism proof, not a broad accuracy benchmark: wave 1 has two miners and four Dutch PM2.5 pairs; wave 2 adds miner-c, three PM10 rounds and real weather covariates. It demonstrates forward commitment, immutable response evidence and the aggregation/copy-penalty design; the status in each wave distinguishes pending scores, local aggregates and submitted weights.</p>
-    <p>The buyer-facing interpretation is independent correction evidence for low-cost PM sensors used in construction/demolition dust monitoring and EU air-quality compliance workflows.</p>
-    <p>Full details and operational caveats: <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-hackathon.md">complete hackathon evidence</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md">miner quickstart</a></p>
+  <section id="limits">
+    <div class="section-head"><h2>Interpretation and limits</h2></div>
+    <p class="section-lede" style="max-width:70ch">This is a mechanism proof, not a broad accuracy benchmark: wave 1 has two miners and four Dutch PM2.5 pairs; wave 2 adds miner-c, three PM10 rounds and real weather covariates. It demonstrates forward commitment, immutable response evidence and the aggregation/copy-penalty design; the status in each wave distinguishes pending scores, local aggregates and submitted weights. The buyer-facing interpretation is independent correction evidence for low-cost PM sensors used in construction/demolition dust monitoring and EU air-quality compliance workflows.</p>
+    <p class="muted" style="font-size:13px">Full details and operational caveats: <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-hackathon.md">complete hackathon evidence</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md">miner quickstart</a> · <a href="/static/pm10-report.html">PM10 report</a></p>
   </section>
 
-  <footer>Generated at 2026-12-30T06:00:32.596259+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
+  <footer>Generated at 2026-12-30T06:24:02.446324+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
 </main>
 
 <script>
 (function () {
   var rounds = [{"id":"daily-2027-01-05-pm25-sc58553","day":"2027-01-05","species":"PM25","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-04T20:00:00+00:00","holdout_start":"2027-01-05T00:00:00+00:00","holdout_end":"2027-01-05T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-05-pm10-sc58553","day":"2027-01-05","species":"PM10","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-04T20:00:00+00:00","holdout_start":"2027-01-05T00:00:00+00:00","holdout_end":"2027-01-05T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-05-pm25-sc83819","day":"2027-01-05","species":"PM25","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-04T20:00:00+00:00","holdout_start":"2027-01-05T00:00:00+00:00","holdout_end":"2027-01-05T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-05-pm10-sc83819","day":"2027-01-05","species":"PM10","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-04T20:00:00+00:00","holdout_start":"2027-01-05T00:00:00+00:00","holdout_end":"2027-01-05T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-05-pm25-sc89661","day":"2027-01-05","species":"PM25","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-04T20:00:00+00:00","holdout_start":"2027-01-05T00:00:00+00:00","holdout_end":"2027-01-05T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-05-pm10-sc89661","day":"2027-01-05","species":"PM10","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-04T20:00:00+00:00","holdout_start":"2027-01-05T00:00:00+00:00","holdout_end":"2027-01-05T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-06-pm25-sc58553","day":"2027-01-06","species":"PM25","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-05T20:00:00+00:00","holdout_start":"2027-01-06T00:00:00+00:00","holdout_end":"2027-01-06T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-06-pm10-sc58553","day":"2027-01-06","species":"PM10","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-05T20:00:00+00:00","holdout_start":"2027-01-06T00:00:00+00:00","holdout_end":"2027-01-06T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-06-pm25-sc83819","day":"2027-01-06","species":"PM25","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-05T20:00:00+00:00","holdout_start":"2027-01-06T00:00:00+00:00","holdout_end":"2027-01-06T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-06-pm10-sc83819","day":"2027-01-06","species":"PM10","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-05T20:00:00+00:00","holdout_start":"2027-01-06T00:00:00+00:00","holdout_end":"2027-01-06T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-06-pm25-sc89661","day":"2027-01-06","species":"PM25","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-05T20:00:00+00:00","holdout_start":"2027-01-06T00:00:00+00:00","holdout_end":"2027-01-06T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-06-pm10-sc89661","day":"2027-01-06","species":"PM10","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-05T20:00:00+00:00","holdout_start":"2027-01-06T00:00:00+00:00","holdout_end":"2027-01-06T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-07-pm25-sc58553","day":"2027-01-07","species":"PM25","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-06T20:00:00+00:00","holdout_start":"2027-01-07T00:00:00+00:00","holdout_end":"2027-01-07T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-07-pm10-sc58553","day":"2027-01-07","species":"PM10","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-06T20:00:00+00:00","holdout_start":"2027-01-07T00:00:00+00:00","holdout_end":"2027-01-07T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-07-pm25-sc83819","day":"2027-01-07","species":"PM25","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-06T20:00:00+00:00","holdout_start":"2027-01-07T00:00:00+00:00","holdout_end":"2027-01-07T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-07-pm10-sc83819","day":"2027-01-07","species":"PM10","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-06T20:00:00+00:00","holdout_start":"2027-01-07T00:00:00+00:00","holdout_end":"2027-01-07T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-07-pm25-sc89661","day":"2027-01-07","species":"PM25","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-06T20:00:00+00:00","holdout_start":"2027-01-07T00:00:00+00:00","holdout_end":"2027-01-07T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-07-pm10-sc89661","day":"2027-01-07","species":"PM10","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-06T20:00:00+00:00","holdout_start":"2027-01-07T00:00:00+00:00","holdout_end":"2027-01-07T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-08-pm25-sc58553","day":"2027-01-08","species":"PM25","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-07T20:00:00+00:00","holdout_start":"2027-01-08T00:00:00+00:00","holdout_end":"2027-01-08T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-08-pm10-sc58553","day":"2027-01-08","species":"PM10","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-07T20:00:00+00:00","holdout_start":"2027-01-08T00:00:00+00:00","holdout_end":"2027-01-08T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-08-pm25-sc83819","day":"2027-01-08","species":"PM25","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-07T20:00:00+00:00","holdout_start":"2027-01-08T00:00:00+00:00","holdout_end":"2027-01-08T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-08-pm10-sc83819","day":"2027-01-08","species":"PM10","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-07T20:00:00+00:00","holdout_start":"2027-01-08T00:00:00+00:00","holdout_end":"2027-01-08T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-08-pm25-sc89661","day":"2027-01-08","species":"PM25","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-07T20:00:00+00:00","holdout_start":"2027-01-08T00:00:00+00:00","holdout_end":"2027-01-08T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-08-pm10-sc89661","day":"2027-01-08","species":"PM10","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-07T20:00:00+00:00","holdout_start":"2027-01-08T00:00:00+00:00","holdout_end":"2027-01-08T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-09-pm25-sc58553","day":"2027-01-09","species":"PM25","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-08T20:00:00+00:00","holdout_start":"2027-01-09T00:00:00+00:00","holdout_end":"2027-01-09T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-09-pm10-sc58553","day":"2027-01-09","species":"PM10","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-08T20:00:00+00:00","holdout_start":"2027-01-09T00:00:00+00:00","holdout_end":"2027-01-09T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-09-pm25-sc83819","day":"2027-01-09","species":"PM25","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-08T20:00:00+00:00","holdout_start":"2027-01-09T00:00:00+00:00","holdout_end":"2027-01-09T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-09-pm10-sc83819","day":"2027-01-09","species":"PM10","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-08T20:00:00+00:00","holdout_start":"2027-01-09T00:00:00+00:00","holdout_end":"2027-01-09T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-09-pm25-sc89661","day":"2027-01-09","species":"PM25","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-08T20:00:00+00:00","holdout_start":"2027-01-09T00:00:00+00:00","holdout_end":"2027-01-09T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-09-pm10-sc89661","day":"2027-01-09","species":"PM10","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-08T20:00:00+00:00","holdout_start":"2027-01-09T00:00:00+00:00","holdout_end":"2027-01-09T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-10-pm25-sc58553","day":"2027-01-10","species":"PM25","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-09T20:00:00+00:00","holdout_start":"2027-01-10T00:00:00+00:00","holdout_end":"2027-01-10T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-10-pm10-sc58553","day":"2027-01-10","species":"PM10","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-09T20:00:00+00:00","holdout_start":"2027-01-10T00:00:00+00:00","holdout_end":"2027-01-10T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-10-pm25-sc83819","day":"2027-01-10","species":"PM25","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-09T20:00:00+00:00","holdout_start":"2027-01-10T00:00:00+00:00","holdout_end":"2027-01-10T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-10-pm10-sc83819","day":"2027-01-10","species":"PM10","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-09T20:00:00+00:00","holdout_start":"2027-01-10T00:00:00+00:00","holdout_end":"2027-01-10T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-10-pm25-sc89661","day":"2027-01-10","species":"PM25","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-09T20:00:00+00:00","holdout_start":"2027-01-10T00:00:00+00:00","holdout_end":"2027-01-10T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-10-pm10-sc89661","day":"2027-01-10","species":"PM10","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-09T20:00:00+00:00","holdout_start":"2027-01-10T00:00:00+00:00","holdout_end":"2027-01-10T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-11-pm25-sc58553","day":"2027-01-11","species":"PM25","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-10T20:00:00+00:00","holdout_start":"2027-01-11T00:00:00+00:00","holdout_end":"2027-01-11T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-11-pm10-sc58553","day":"2027-01-11","species":"PM10","sensor":"sc:58553","station":"NL10937","freeze":"2027-01-10T20:00:00+00:00","holdout_start":"2027-01-11T00:00:00+00:00","holdout_end":"2027-01-11T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-11-pm25-sc83819","day":"2027-01-11","species":"PM25","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-10T20:00:00+00:00","holdout_start":"2027-01-11T00:00:00+00:00","holdout_end":"2027-01-11T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-11-pm10-sc83819","day":"2027-01-11","species":"PM10","sensor":"sc:83819","station":"NL50011","freeze":"2027-01-10T20:00:00+00:00","holdout_start":"2027-01-11T00:00:00+00:00","holdout_end":"2027-01-11T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-11-pm25-sc89661","day":"2027-01-11","species":"PM25","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-10T20:00:00+00:00","holdout_start":"2027-01-11T00:00:00+00:00","holdout_end":"2027-01-11T23:00:00+00:00","artifact":""},{"id":"daily-2027-01-11-pm10-sc89661","day":"2027-01-11","species":"PM10","sensor":"sc:89661","station":"NL49680","freeze":"2027-01-10T20:00:00+00:00","holdout_start":"2027-01-11T00:00:00+00:00","holdout_end":"2027-01-11T23:00:00+00:00","artifact":""}];
   var grid = document.getElementById('cohort-calendar');
-  if (!grid || !rounds.length) return;
-  var now = Date.now();
   function t(s) { return Date.parse(s); }
-  function phase(r) {
-    if (r.artifact === 'scored') return ['scored', 'ok'];
-    if (r.artifact) return ['frozen on-chain', 'ok'];
-    if (now < t(r.freeze)) return ['scheduled', 'pending'];
-    if (now < t(r.holdout_start)) return ['freeze passed — not activated', 'pending'];
-    if (now < t(r.holdout_end)) return ['measuring', 'pending'];
-    return ['awaiting reference data', 'pending'];
+  function phase(r, now) {
+    if (r.artifact === 'scored') return ['scored', 'scored'];
+    if (r.artifact) return ['frozen on-chain', 'frozen'];
+    if (now < t(r.freeze)) return ['scheduled', 'scheduled'];
+    if (now < t(r.holdout_start)) return ['freeze passed — not activated', 'missed'];
+    if (now < t(r.holdout_end)) return ['measuring', 'measuring'];
+    return ['awaiting reference archives', 'awaiting'];
   }
-  var days = {};
-  rounds.forEach(function (r) { (days[r.day] = days[r.day] || []).push(r); });
-  var html = '';
-  Object.keys(days).sort().forEach(function (day) {
-    html += '<div class="cal-day"><div class="cal-day-label">' + day.slice(5) + '</div>';
-    days[day].forEach(function (r) {
-      var p = phase(r);
-      html += '<div class="cal-cell" title="' + r.id + ' · freeze ' + r.freeze + '">' +
-        '<span class="cal-species">' + r.species + '</span>' +
-        '<span class="cal-sensor">' + r.sensor.replace('sc:', 's·') + '</span>' +
-        '<span class="pill ' + p[1] + '">' + p[0] + '</span></div>';
+  if (grid && rounds.length) {
+    var now = Date.now();
+    var pairs = {};
+    var days = [];
+    rounds.forEach(function (r) {
+      var key = r.species + ' · ' + r.sensor;
+      (pairs[key] = pairs[key] || {})[r.day] = r;
+      if (days.indexOf(r.day) < 0) days.push(r.day);
     });
-    html += '</div>';
-  });
-  grid.innerHTML = html;
-  var target = document.getElementById('next-freeze');
-  if (target) {
-    var upcoming = rounds.map(function (r) { return t(r.freeze); }).filter(function (x) { return x > now; }).sort();
-    if (upcoming.length) {
-      var delta = Math.max(0, upcoming[0] - now);
-      var d = Math.floor(delta / 86400000), h = Math.floor((delta % 86400000) / 3600000);
-      target.textContent = (d ? d + 'd ' : '') + h + 'h';
+    days.sort();
+    var today = new Date().toISOString().slice(0, 10);
+    var html = '<div class="wg-corner">round · sensor</div>';
+    days.forEach(function (d) {
+      html += '<div class="wg-day' + (d === today ? ' today' : '') + '">' + d.slice(5) + '</div>';
+    });
+    Object.keys(pairs).sort().forEach(function (key) {
+      var rowMap = pairs[key];
+      var first = rowMap[days[0]];
+      var station = first ? first.station : '';
+      html += '<div class="wg-row-label"><b>' + key.split(' · ')[0] + '</b><span>' +
+        key.split(' · ')[1] + ' vs ' + station + '</span></div>';
+      days.forEach(function (d) {
+        var r = rowMap[d];
+        if (!r) { html += '<div class="wg-cell"></div>'; return; }
+        var p = phase(r, now);
+        html += '<div class="wg-cell"><span class="wg-dot ' + p[1] + '" title="' + r.id +
+          ' — ' + p[0] + ' · freeze ' + r.freeze.slice(0, 16).replace('T', ' ') + ' UTC"></span></div>';
+      });
+    });
+    grid.innerHTML = html;
+  }
+  function fmt(delta) {
+    var d = Math.floor(delta / 86400000);
+    var h = Math.floor((delta % 86400000) / 3600000);
+    var m = Math.floor((delta % 3600000) / 60000);
+    if (d > 0) return d + 'd ' + h + 'h';
+    if (h > 0) return h + 'h ' + m + 'm';
+    return m + 'm';
+  }
+  function tick() {
+    var big = document.getElementById('countdown-big');
+    var label = document.getElementById('countdown-label');
+    var endpoint = document.getElementById('countdown-endpoint');
+    if (!big || !rounds.length) return;
+    var now = Date.now();
+    var freezes = rounds.map(function (r) { return t(r.freeze); }).sort();
+    var firstFreeze = freezes[0];
+    var lastEnd = Math.max.apply(null, rounds.map(function (r) { return t(r.holdout_end); }));
+    var upcoming = freezes.filter(function (x) { return x > now; });
+    if (now < firstFreeze) {
+      label.textContent = 'Roster locks in';
+      big.textContent = fmt(firstFreeze - now);
+      endpoint.innerHTML = 'the first freeze deadline is <b>January 4, 20:00 UTC</b>' +
+        ' — register before it to compete in week one';
+    } else if (now < lastEnd) {
+      label.textContent = 'Cohort 1 is live';
+      if (upcoming.length) {
+        big.textContent = fmt(upcoming[0] - now);
+        endpoint.innerHTML = '<b>next freeze</b> — daily rounds lock at 20:00 UTC; scoring follows the archives';
+      } else {
+        big.textContent = 'final rounds';
+        endpoint.innerHTML = 'measuring the last holdout days — <b>scoring follows the archives</b>';
+      }
     } else {
-      target.textContent = 'closed';
+      label.textContent = 'Cohort complete';
+      big.textContent = 'scoring';
+      endpoint.innerHTML = 'reference archives publish days after each round —' +
+        ' <b>weights update as evidence lands below</b>';
     }
   }
+  tick();
+  setInterval(tick, 30000);
 })();
 </script>
 

@@ -129,16 +129,16 @@ def test_page_renders_both_waves_with_pending_dates(tmp_path):
 
     html = render_page(tmp_path)
 
-    assert 'id="wave-forward-rounds"' in html
-    assert 'id="wave-forward-rounds-wave2"' in html
-    assert 'href="#wave-forward-rounds"' in html
+    assert 'id="evidence-index"' in html
+    assert "Wave 1 · PM2.5 · holdout 2026-12-26" in html
+    assert "Wave 2 · PM2.5 + PM10 · holdout 2026-12-27" in html
     assert "aggregate-2026-12-26.json" in html
     assert "aggregate-2026-12-27.json" in html
-    assert "No aggregate is published here yet" in html
-    assert html.count(">before truth<") == 2
-    assert "proof unverified" not in html
+    assert "Forward scoring is pending" in html
+    assert html.count('class="vr-state ok"') == 2
+    assert "commitment evidence missing or failed local verification" not in html
     assert "123-0001" in html
-    assert "2 / 2 commitments verified below" in html
+    assert "2 of 2 frozen commitments verified below" in html
 
 
 def test_local_aggregate_is_not_claimed_as_chain_commitment(tmp_path):
@@ -150,8 +150,8 @@ def test_local_aggregate_is_not_claimed_as_chain_commitment(tmp_path):
 
     html = render_page(tmp_path)
 
-    assert "Local aggregate only" in html
-    assert "Aggregate weight commitment submitted" not in html
+    assert "local aggregate only" in html
+    assert "weights committed on-chain" not in html
 
 
 def test_aggregate_with_mismatched_round_entry_is_unverified(tmp_path):
@@ -165,7 +165,7 @@ def test_aggregate_with_mismatched_round_entry_is_unverified(tmp_path):
     html = render_page(tmp_path)
 
     assert "Aggregate unverified" in html
-    assert "Aggregate weight commitment submitted" not in html
+    assert "weights committed on-chain" not in html
     assert "900-0001" not in html
 
 
@@ -185,8 +185,8 @@ def test_submitted_aggregate_and_matching_readback(tmp_path):
 
     html = render_page(tmp_path)
 
-    assert "Aggregate weight commitment submitted" in html
-    assert "Chain weight row matches aggregate" in html
+    assert "weights committed on-chain" in html
+    assert "post-reveal chain row matches the aggregate" in html
     assert "900-0001" in html
 
 
@@ -201,8 +201,8 @@ def test_stale_or_mismatched_readback_is_unverified(tmp_path):
 
     html = render_page(tmp_path)
 
-    assert "Chain weight row unverified" in html
-    assert "Chain weight row matches aggregate" not in html
+    assert "post-reveal readback does not match" in html
+    assert "post-reveal chain row matches the aggregate" not in html
 
 
 def test_missing_and_bad_anchor_render_unverified_not_green(tmp_path):
@@ -214,8 +214,8 @@ def test_missing_and_bad_anchor_render_unverified_not_green(tmp_path):
 
     assert "round-missing" in html
     assert "round-bad" in html
-    assert html.count("proof unverified") == 2
-    assert ">before truth<" not in html
+    assert html.count('class="vr-state pending"') == 2
+    assert 'class="vr-state ok"' not in html
 
 
 def test_corrupted_pretruth_and_missing_round_json_render_unverified(tmp_path):
@@ -228,8 +228,8 @@ def test_corrupted_pretruth_and_missing_round_json_render_unverified(tmp_path):
 
     assert "round-corrupt" in html
     assert "round-nostate" in html
-    assert html.count("proof unverified") == 2
-    assert ">before truth<" not in html
+    assert html.count('class="vr-state pending"') == 2
+    assert 'class="vr-state ok"' not in html
 
 
 def test_real_recovered_bundle_gets_verified_recovered_badge(tmp_path):
@@ -241,14 +241,13 @@ def test_real_recovered_bundle_gets_verified_recovered_badge(tmp_path):
     html = render_page(tmp_path)
 
     assert "8742073-0007" in html
-    assert ">recovered<" in html
-    assert ">before truth<" in html
+    assert "verified · recovered" in html
     assert "chain-recovery.json" in html
 
     (copied / "pretruth.json").write_text('{"tampered": true}')
     html = render_page(tmp_path)
     assert "8742073-0007" not in html
-    assert "proof unverified" in html
+    assert 'class="vr-state pending"' in html
 
 
 def test_subnet_evidence_page_writes_output(tmp_path):
@@ -259,18 +258,20 @@ def test_subnet_evidence_page_writes_output(tmp_path):
 
     assert result == out
     html = out.read_text()
-    assert "Bittensor testnet NetUID 778" in html
+    assert "Bittensor testnet · NetUID 778" in html
     assert '/static/aeroloop-system.css' in html
-    assert 'body{--paper:var(--al-bg)' in html
     assert 'class="topbar"' in html
     assert 'href="/subnet-evidence"' in html
     assert 'href="/static/pm10-report.html"' in html
     assert '<h1>Correct the sensor. Prove it before truth exists.' in html
     assert 'Skip to main content' in html
-    assert 'id="compete"' in html
-    assert 'id="standings"' in html
+    assert 'id="mechanism"' in html
+    assert 'id="week"' in html
+    assert 'id="scoreboard"' in html
+    assert 'id="verdict"' in html
     assert 'id="join"' in html
+    assert 'id="evidence-index"' in html
     assert 'id="cohort-calendar"' in html
-    assert 'id="next-freeze"' in html
+    assert 'id="countdown-big"' in html
     assert 'daily-2027-01-05-pm25-sc58553' in html
     assert 'Try the practice rounds' in html
