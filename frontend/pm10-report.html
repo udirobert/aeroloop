@@ -3,92 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <title>PM10 verification report — AeroLoop</title>
+<link rel="stylesheet" href="/static/aeroloop-system.css">
 <style>
-  :root{--paper:#FAFBF7;--ink:#1A2B22;--muted:#5C6B62;--faint:#52675B;--line:#DCE4DC;--teal:#0E7C9E;--teal-bg:#E3F0F4;--rust:#B8561E;--rust-bg:#F7E8DD;--card:#FFFFFF}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
-  main{max-width:1080px;margin:0 auto;padding:32px 24px 72px}
-  h1,h2,h3,.display{font-family:Charter,"Bitstream Charter",Georgia,serif;font-weight:600}
-  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-  h1{font-size:44px;line-height:1.05;margin:6px 0 10px}
-  h2{font-size:22px;margin:0 0 12px}
-  h3{font-size:17px;margin:0 0 8px}
-  .lede{color:var(--muted);max-width:70ch}
-  a{color:var(--teal)}
-  code,.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywhere}
-  nav.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:28px;font-size:13px}
-  nav.top .brand{font-family:Charter,Georgia,serif;font-size:18px;color:var(--ink);text-decoration:none}
-  nav.top .links{display:flex;flex-wrap:wrap;gap:14px}
-  nav.top a{color:var(--teal);text-decoration:none}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
-  .decision{border-left:4px solid var(--teal)}
-  .decision b{font-family:Charter,Georgia,serif;font-size:19px}
-  .note{color:var(--muted);font-size:13px}
-  .notice{border-radius:10px;padding:12px 14px;margin:10px 0;border:1px solid var(--line)}
-  .notice.key{background:var(--teal-bg);border-color:#B4D8E3}
-  .notice.warn{background:var(--rust-bg);border-color:#EFC9AE}
+  main{position:relative;max-width:1060px;margin:0 auto;padding:0 24px 72px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  h1,h2,h3{font-family:var(--al-serif)}
+  .hero{padding:clamp(40px,6vw,72px) 0 clamp(20px,3vw,32px)}
+  .hero h1{font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.03em;font-weight:700;margin:0 0 14px}
+  .lede{color:var(--al-muted);max-width:64ch;font-size:clamp(15px,1.8vw,18px);line-height:1.55;margin:0}
+  a{color:var(--al-teal)}
+  code,.mono{font-family:var(--al-mono);font-size:12px;overflow-wrap:anywhere}
+  .panel{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);padding:clamp(16px,2.4vw,26px);margin:18px 0;box-shadow:var(--al-shadow-soft)}
+  .panel h2{font-size:clamp(19px,2.2vw,25px);letter-spacing:-.015em;margin:0 0 12px;font-weight:700}
+  .panel h3{font-size:16px;margin:0 0 8px;letter-spacing:-.01em}
+  .note{color:var(--al-muted);font-size:13px;line-height:1.55}
+  .notice{border-radius:var(--al-radius-sm);padding:12px 14px;margin:12px 0;border:1px solid var(--al-line);font-size:14px;line-height:1.55}
+  .notice.key{background:var(--al-teal-soft);border-color:color-mix(in srgb, var(--al-teal) 30%, transparent)}
+  .verdict-panel{position:relative;overflow:hidden;border-radius:var(--al-radius-xl);background:var(--al-surface-strong);border:1px solid var(--al-line);padding:clamp(20px,3vw,32px);margin:18px 0;box-shadow:var(--al-shadow-soft)}
+  .verdict-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--al-warn-accent),var(--al-bad-accent))}
+  .verdict-stamp{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--al-bad-accent);border:1.5px solid var(--al-bad-accent);border-radius:8px;padding:5px 12px;transform:rotate(-1.5deg);margin-bottom:12px}
+  .verdict-panel h2{font-size:clamp(21px,2.5vw,30px);letter-spacing:-.02em;margin:0 0 10px;max-width:32ch}
+  .verdict-panel p{color:var(--al-muted);font-size:14.5px;line-height:1.6;max-width:64ch;margin:0 0 8px}
+  .verdict-panel p b{color:var(--al-ink)}
   .bars{display:grid;gap:14px;margin-top:8px}
-  .bar-site{border-top:1px solid var(--line);padding-top:12px}
-  .bar-site .label{font-weight:600;margin-bottom:8px}
+  .bar-site{border-top:1px solid var(--al-line);padding-top:12px}
+  .bar-site .label{font-weight:650;margin-bottom:8px;font-size:14px}
   .bar-row{display:grid;grid-template-columns:88px 1fr 96px;gap:10px;align-items:center;margin:5px 0;font-size:12.5px}
-  .bar-track{background:#F1F4EF;border-radius:5px;height:18px;position:relative;min-width:0}
+  .bar-row>span:first-child{color:var(--al-muted)}
+  .bar-track{background:var(--al-neutral-soft);border-radius:5px;height:18px;position:relative;min-width:0}
   .bar-fill{height:100%;border-radius:5px;min-width:2px}
-  .bar-fill.raw{background:var(--rust)}
-  .bar-fill.corrected{background:var(--teal)}
-  .bar-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--muted);margin-top:14px}
+  .bar-fill.raw{background:var(--al-warn-accent)}
+  .bar-fill.corrected{background:var(--al-teal)}
+  .bar-num{text-align:right;font-variant-numeric:tabular-nums}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--al-muted);margin-top:14px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-  .table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:10px}
-  table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--card)}
-  th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
-  th{color:var(--faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;background:var(--paper)}
+  .table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--al-line);border-radius:var(--al-radius-sm);margin-top:10px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--al-surface-strong)}
+  th,td{padding:6px 10px;border-bottom:1px solid var(--al-line);text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+  th{color:var(--al-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;background:var(--al-surface-soft)}
   tr:last-child td{border-bottom:none}
   .site-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-  .site-meta div{border-top:1px solid var(--line);padding-top:6px}
-  .site-meta dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+  .site-meta div{border-top:1px solid var(--al-line);padding-top:6px}
+  .site-meta dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--al-faint)}
   .site-meta dd{margin:0;font-size:14px}
   .digest{word-break:break-all}
-  .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .board{min-width:0}
-  .board h3{margin-bottom:4px}
-  .board table{table-layout:fixed}
-  .board td,.board th{padding:8px 6px}
-  .board td{white-space:normal;overflow-wrap:anywhere}
-  .board th{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:10px}
-  .dash{color:var(--faint)}
-  summary{cursor:pointer;color:var(--teal)}
-  @media(max-width:900px){.boards{grid-template-columns:minmax(0,1fr)}}
-  @media(max-width:760px){h1{font-size:32px}.bar-row{grid-template-columns:70px 1fr 80px}}
-  @media(max-width:480px){main{padding:16px}.panel{padding:14px}}
+  summary{cursor:pointer;color:var(--al-teal)}
+  .crosslink{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--al-violet-soft);border:1px solid color-mix(in srgb, var(--al-violet) 30%, transparent);border-radius:var(--al-radius-md);padding:12px 16px;margin:14px 0 0;font-size:13.5px;color:var(--al-muted)}
+  .crosslink a{font-weight:650;text-decoration:none}
+  footer{color:var(--al-faint);font-size:11.5px;margin-top:32px;line-height:1.6}
+  @media(max-width:760px){.hero h1{font-size:32px}.bar-row{grid-template-columns:70px 1fr 80px}}
   @media print{
-    nav.top .links{display:none}
+    .topbar,.hero-actions{display:none!important}
     body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .panel,.notice,.table-wrap{break-inside:avoid}
-    .boards{grid-template-columns:minmax(0,1fr)}
+    body::before,.air{display:none!important}
+    .panel,.notice,.table-wrap,.verdict-panel{break-inside:avoid}
   }
 </style>
 </head>
 <body>
-<main>
-<nav class="top">
-  <a class="brand" href="subnet-evidence.html">AeroLoop</a>
-  <div class="links">
-    <a href="subnet-evidence.html">Subnet evidence</a>
-    <a href="#leaderboard">Leaderboard</a>
-    <button type="button" onclick="window.print()" style="background:none;border:none;padding:0;color:var(--teal);font:inherit;cursor:pointer;text-decoration:underline">Print</button>
+<script src="/static/aeroloop-theme-boot.js"></script>
+<script src="/static/aeroloop-atmosphere.js" defer></script>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="AeroLoop home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>AeroLoop</span>
+      <span class="brand-sub">independent air evidence</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
+      <a class="navlink" href="/east-africa" aria-label="Uganda evidence"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
+      <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
+      <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
+    </nav>
+    <button class="theme-toggle" type="button">Light</button>
   </div>
-</nav>
-
-<header>
+</header>
+<main id="main">
+<header class="hero">
   <div class="eyebrow">Netherlands · historical replay · 23–24 December 2026 UTC</div>
   <h1>PM10 verification report</h1>
   <p class="lede">A fixed, publicly described correction applied to three Dutch low-cost
   particulate sensors, measured against RIVM reference stations on 23–24 December.
   Mean absolute error (MAE) in µg/m³ — lower is better.</p>
+  <div class="hero-actions" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="button secondary" onclick="window.print()">Print report</button>
+    <a class="button secondary" href="/subnet-evidence" style="text-decoration:none">Subnet evidence</a>
+  </div>
 </header>
 
-<section class="panel decision"><b>Buyer decision:</b> keep the raw readings for this comparison — the corrected series had higher error at every site.</section><div class="notice key"><b>No reference events at or above 190 µg/m³.</b> The highest hourly reference reading was 27.00 µg/m³. These readings cannot show whether an alarm would catch a dust event at the UK action level.</div>
+<section class="verdict-panel">
+  <div class="verdict-stamp">correction lost at every site</div>
+  <h2>Buyer decision: keep the raw readings for this comparison.</h2>
+  <p>The corrected series had <b>higher error at all three sites</b> — the honest outcome of a
+  fixed, publicly described correction tested on hours it never saw. This is what verification
+  is for: the correction didn't help here, and the evidence says so plainly.</p>
+  <p style="font-size:13px">Wave 2's forward competition confirmed the same pattern at sc:58553
+  — every miner correction lost to the raw sensor and every miner earned zero for that round.</p>
+</section>
+<div class="notice key"><b>No reference events at or above 190 µg/m³.</b> The highest hourly reference reading was 27.00 µg/m³. These readings cannot show whether an alarm would catch a dust event at the UK action level.</div>
 
 <section class="panel">
   <h2>Raw vs corrected — hourly MAE, shared scale</h2>
@@ -143,7 +159,7 @@
     <summary>Hourly records — 45 hours, 23–24 December UTC</summary>
     <div class="table-wrap" role="region" aria-label="hourly sc:58553 records">
       <table>
-        <thead><tr><th>UTC</th><th>Raw (µg/m³)</th><th>Corrected (µg/m³)</th><th>Reference (µg/m³)</th></tr></thead>
+        <thead><tr><th>UTC</th><th>Raw <span style="text-transform:none">(µg/m³)</span></th><th>Corrected <span style="text-transform:none">(µg/m³)</span></th><th>Reference <span style="text-transform:none">(µg/m³)</span></th></tr></thead>
         <tbody><tr><td>2026-12-23T00:00:00+00:00</td><td>15.64</td><td>18.61</td><td>20.17</td></tr><tr><td>2026-12-23T01:00:00+00:00</td><td>16.64</td><td>19.61</td><td>20.10</td></tr><tr><td>2026-12-23T02:00:00+00:00</td><td>20.68</td><td>23.64</td><td>19.80</td></tr><tr><td>2026-12-23T03:00:00+00:00</td><td>23.49</td><td>26.46</td><td>18.39</td></tr><tr><td>2026-12-23T04:00:00+00:00</td><td>18.28</td><td>21.24</td><td>14.18</td></tr><tr><td>2026-12-23T05:00:00+00:00</td><td>14.95</td><td>17.91</td><td>12.26</td></tr><tr><td>2026-12-23T06:00:00+00:00</td><td>12.90</td><td>15.87</td><td>11.84</td></tr><tr><td>2026-12-23T07:00:00+00:00</td><td>14.64</td><td>17.61</td><td>12.34</td></tr><tr><td>2026-12-23T08:00:00+00:00</td><td>15.45</td><td>18.41</td><td>13.80</td></tr><tr><td>2026-12-23T09:00:00+00:00</td><td>17.20</td><td>20.16</td><td>14.50</td></tr><tr><td>2026-12-23T10:00:00+00:00</td><td>18.96</td><td>21.92</td><td>15.44</td></tr><tr><td>2026-12-23T11:00:00+00:00</td><td>17.23</td><td>20.19</td><td>14.75</td></tr><tr><td>2026-12-23T12:00:00+00:00</td><td>15.35</td><td>18.32</td><td>13.40</td></tr><tr><td>2026-12-23T13:00:00+00:00</td><td>10.04</td><td>13.01</td><td>10.56</td></tr><tr><td>2026-12-23T14:00:00+00:00</td><td>9.44</td><td>12.41</td><td>10.49</td></tr><tr><td>2026-12-23T15:00:00+00:00</td><td>10.63</td><td>13.59</td><td>10.98</td></tr><tr><td>2026-12-23T16:00:00+00:00</td><td>14.93</td><td>17.90</td><td>14.36</td></tr><tr><td>2026-12-23T17:00:00+00:00</td><td>21.15</td><td>24.12</td><td>17.33</td></tr><tr><td>2026-12-23T18:00:00+00:00</td><td>26.40</td><td>29.36</td><td>19.76</td></tr><tr><td>2026-12-23T19:00:00+00:00</td><td>26.96</td><td>29.92</td><td>17.39</td></tr><tr><td>2026-12-23T20:00:00+00:00</td><td>13.84</td><td>16.81</td><td>7.93</td></tr><tr><td>2026-12-23T21:00:00+00:00</td><td>37.33</td><td>40.30</td><td>19.93</td></tr><tr><td>2026-12-23T22:00:00+00:00</td><td>40.61</td><td>43.57</td><td>23.22</td></tr><tr><td>2026-12-23T23:00:00+00:00</td><td>38.97</td><td>41.94</td><td>21.32</td></tr><tr><td>2026-12-24T00:00:00+00:00</td><td>38.43</td><td>41.39</td><td>21.37</td></tr><tr><td>2026-12-24T01:00:00+00:00</td><td>38.85</td><td>41.82</td><td>20.29</td></tr><tr><td>2026-12-24T02:00:00+00:00</td><td>24.42</td><td>27.38</td><td>11.74</td></tr><tr><td>2026-12-24T03:00:00+00:00</td><td>11.91</td><td>14.88</td><td>6.78</td></tr><tr><td>2026-12-24T04:00:00+00:00</td><td>26.34</td><td>29.30</td><td>15.02</td></tr><tr><td>2026-12-24T05:00:00+00:00</td><td>20.53</td><td>23.50</td><td>14.06</td></tr><tr><td>2026-12-24T06:00:00+00:00</td><td>18.24</td><td>21.21</td><td>13.73</td></tr><tr><td>2026-12-24T07:00:00+00:00</td><td>24.09</td><td>27.06</td><td>16.23</td></tr><tr><td>2026-12-24T10:00:00+00:00</td><td>19.26</td><td>22.23</td><td>16.09</td></tr><tr><td>2026-12-24T11:00:00+00:00</td><td>17.34</td><td>20.31</td><td>13.67</td></tr><tr><td>2026-12-24T12:00:00+00:00</td><td>14.57</td><td>17.53</td><td>11.40</td></tr><tr><td>2026-12-24T13:00:00+00:00</td><td>12.84</td><td>15.81</td><td>10.31</td></tr><tr><td>2026-12-24T14:00:00+00:00</td><td>26.53</td><td>29.49</td><td>19.06</td></tr><tr><td>2026-12-24T15:00:00+00:00</td><td>36.63</td><td>39.59</td><td>23.92</td></tr><tr><td>2026-12-24T16:00:00+00:00</td><td>34.78</td><td>37.75</td><td>23.71</td></tr><tr><td>2026-12-24T17:00:00+00:00</td><td>33.49</td><td>36.45</td><td>22.66</td></tr><tr><td>2026-12-24T18:00:00+00:00</td><td>37.18</td><td>40.15</td><td>23.20</td></tr><tr><td>2026-12-24T19:00:00+00:00</td><td>34.68</td><td>37.64</td><td>22.09</td></tr><tr><td>2026-12-24T20:00:00+00:00</td><td>33.25</td><td>36.22</td><td>20.21</td></tr><tr><td>2026-12-24T21:00:00+00:00</td><td>29.05</td><td>32.02</td><td>16.72</td></tr><tr><td>2026-12-24T22:00:00+00:00</td><td>22.59</td><td>25.56</td><td>12.33</td></tr></tbody>
       </table>
     </div>
@@ -172,7 +188,7 @@
     <summary>Hourly records — 45 hours, 23–24 December UTC</summary>
     <div class="table-wrap" role="region" aria-label="hourly sc:83819 records">
       <table>
-        <thead><tr><th>UTC</th><th>Raw (µg/m³)</th><th>Corrected (µg/m³)</th><th>Reference (µg/m³)</th></tr></thead>
+        <thead><tr><th>UTC</th><th>Raw <span style="text-transform:none">(µg/m³)</span></th><th>Corrected <span style="text-transform:none">(µg/m³)</span></th><th>Reference <span style="text-transform:none">(µg/m³)</span></th></tr></thead>
         <tbody><tr><td>2026-12-23T00:00:00+00:00</td><td>21.77</td><td>24.93</td><td>16.00</td></tr><tr><td>2026-12-23T01:00:00+00:00</td><td>18.13</td><td>21.29</td><td>14.00</td></tr><tr><td>2026-12-23T02:00:00+00:00</td><td>23.13</td><td>26.29</td><td>20.00</td></tr><tr><td>2026-12-23T03:00:00+00:00</td><td>13.51</td><td>16.66</td><td>16.00</td></tr><tr><td>2026-12-23T04:00:00+00:00</td><td>15.03</td><td>18.19</td><td>17.00</td></tr><tr><td>2026-12-23T05:00:00+00:00</td><td>16.49</td><td>19.65</td><td>18.00</td></tr><tr><td>2026-12-23T06:00:00+00:00</td><td>15.07</td><td>18.23</td><td>18.00</td></tr><tr><td>2026-12-23T07:00:00+00:00</td><td>14.98</td><td>18.14</td><td>19.00</td></tr><tr><td>2026-12-23T08:00:00+00:00</td><td>14.88</td><td>18.04</td><td>19.00</td></tr><tr><td>2026-12-23T09:00:00+00:00</td><td>12.85</td><td>16.01</td><td>20.00</td></tr><tr><td>2026-12-23T10:00:00+00:00</td><td>11.69</td><td>14.85</td><td>15.00</td></tr><tr><td>2026-12-23T11:00:00+00:00</td><td>10.06</td><td>13.22</td><td>15.00</td></tr><tr><td>2026-12-23T12:00:00+00:00</td><td>9.48</td><td>12.64</td><td>12.00</td></tr><tr><td>2026-12-23T13:00:00+00:00</td><td>8.03</td><td>11.18</td><td>9.00</td></tr><tr><td>2026-12-23T14:00:00+00:00</td><td>6.40</td><td>9.55</td><td>7.00</td></tr><tr><td>2026-12-23T15:00:00+00:00</td><td>6.89</td><td>10.05</td><td>8.00</td></tr><tr><td>2026-12-23T16:00:00+00:00</td><td>7.18</td><td>10.34</td><td>10.00</td></tr><tr><td>2026-12-23T17:00:00+00:00</td><td>10.05</td><td>13.21</td><td>11.00</td></tr><tr><td>2026-12-23T18:00:00+00:00</td><td>12.40</td><td>15.56</td><td>14.00</td></tr><tr><td>2026-12-23T19:00:00+00:00</td><td>18.17</td><td>21.32</td><td>16.00</td></tr><tr><td>2026-12-23T20:00:00+00:00</td><td>21.18</td><td>24.34</td><td>18.00</td></tr><tr><td>2026-12-23T21:00:00+00:00</td><td>24.30</td><td>27.46</td><td>20.00</td></tr><tr><td>2026-12-23T22:00:00+00:00</td><td>29.56</td><td>32.72</td><td>23.00</td></tr><tr><td>2026-12-23T23:00:00+00:00</td><td>32.55</td><td>35.71</td><td>25.00</td></tr><tr><td>2026-12-24T00:00:00+00:00</td><td>28.93</td><td>32.09</td><td>25.00</td></tr><tr><td>2026-12-24T01:00:00+00:00</td><td>33.12</td><td>36.28</td><td>25.00</td></tr><tr><td>2026-12-24T02:00:00+00:00</td><td>29.41</td><td>32.57</td><td>23.00</td></tr><tr><td>2026-12-24T03:00:00+00:00</td><td>29.94</td><td>33.10</td><td>24.00</td></tr><tr><td>2026-12-24T04:00:00+00:00</td><td>29.04</td><td>32.19</td><td>24.00</td></tr><tr><td>2026-12-24T05:00:00+00:00</td><td>28.85</td><td>32.01</td><td>23.00</td></tr><tr><td>2026-12-24T06:00:00+00:00</td><td>25.70</td><td>28.86</td><td>20.00</td></tr><tr><td>2026-12-24T07:00:00+00:00</td><td>24.69</td><td>27.85</td><td>18.00</td></tr><tr><td>2026-12-24T10:00:00+00:00</td><td>27.00</td><td>30.16</td><td>24.00</td></tr><tr><td>2026-12-24T11:00:00+00:00</td><td>27.33</td><td>30.49</td><td>24.00</td></tr><tr><td>2026-12-24T12:00:00+00:00</td><td>24.28</td><td>27.43</td><td>21.00</td></tr><tr><td>2026-12-24T13:00:00+00:00</td><td>22.21</td><td>25.37</td><td>20.00</td></tr><tr><td>2026-12-24T14:00:00+00:00</td><td>17.88</td><td>21.04</td><td>20.00</td></tr><tr><td>2026-12-24T15:00:00+00:00</td><td>21.71</td><td>24.87</td><td>22.00</td></tr><tr><td>2026-12-24T16:00:00+00:00</td><td>25.41</td><td>28.57</td><td>24.00</td></tr><tr><td>2026-12-24T17:00:00+00:00</td><td>21.95</td><td>25.11</td><td>21.00</td></tr><tr><td>2026-12-24T18:00:00+00:00</td><td>15.07</td><td>18.23</td><td>15.00</td></tr><tr><td>2026-12-24T19:00:00+00:00</td><td>12.10</td><td>15.26</td><td>10.00</td></tr><tr><td>2026-12-24T20:00:00+00:00</td><td>8.59</td><td>11.75</td><td>8.00</td></tr><tr><td>2026-12-24T21:00:00+00:00</td><td>14.97</td><td>18.13</td><td>11.00</td></tr><tr><td>2026-12-24T22:00:00+00:00</td><td>23.43</td><td>26.58</td><td>18.00</td></tr></tbody>
       </table>
     </div>
@@ -201,7 +217,7 @@
     <summary>Hourly records — 45 hours, 23–24 December UTC</summary>
     <div class="table-wrap" role="region" aria-label="hourly sc:89661 records">
       <table>
-        <thead><tr><th>UTC</th><th>Raw (µg/m³)</th><th>Corrected (µg/m³)</th><th>Reference (µg/m³)</th></tr></thead>
+        <thead><tr><th>UTC</th><th>Raw <span style="text-transform:none">(µg/m³)</span></th><th>Corrected <span style="text-transform:none">(µg/m³)</span></th><th>Reference <span style="text-transform:none">(µg/m³)</span></th></tr></thead>
         <tbody><tr><td>2026-12-23T00:00:00+00:00</td><td>24.70</td><td>26.02</td><td>14.50</td></tr><tr><td>2026-12-23T01:00:00+00:00</td><td>21.63</td><td>22.96</td><td>12.60</td></tr><tr><td>2026-12-23T02:00:00+00:00</td><td>21.50</td><td>22.83</td><td>13.70</td></tr><tr><td>2026-12-23T03:00:00+00:00</td><td>10.00</td><td>11.32</td><td>10.70</td></tr><tr><td>2026-12-23T04:00:00+00:00</td><td>11.78</td><td>13.11</td><td>11.70</td></tr><tr><td>2026-12-23T05:00:00+00:00</td><td>12.19</td><td>13.52</td><td>14.00</td></tr><tr><td>2026-12-23T06:00:00+00:00</td><td>14.30</td><td>15.63</td><td>15.60</td></tr><tr><td>2026-12-23T07:00:00+00:00</td><td>13.64</td><td>14.96</td><td>15.20</td></tr><tr><td>2026-12-23T08:00:00+00:00</td><td>12.86</td><td>14.19</td><td>14.40</td></tr><tr><td>2026-12-23T09:00:00+00:00</td><td>12.62</td><td>13.95</td><td>14.20</td></tr><tr><td>2026-12-23T10:00:00+00:00</td><td>11.69</td><td>13.02</td><td>14.80</td></tr><tr><td>2026-12-23T11:00:00+00:00</td><td>12.62</td><td>13.94</td><td>11.50</td></tr><tr><td>2026-12-23T12:00:00+00:00</td><td>17.92</td><td>19.24</td><td>8.70</td></tr><tr><td>2026-12-23T13:00:00+00:00</td><td>17.24</td><td>18.57</td><td>9.10</td></tr><tr><td>2026-12-23T14:00:00+00:00</td><td>14.52</td><td>15.84</td><td>9.20</td></tr><tr><td>2026-12-23T15:00:00+00:00</td><td>16.90</td><td>18.23</td><td>12.60</td></tr><tr><td>2026-12-23T16:00:00+00:00</td><td>17.82</td><td>19.15</td><td>14.30</td></tr><tr><td>2026-12-23T17:00:00+00:00</td><td>16.47</td><td>17.80</td><td>14.30</td></tr><tr><td>2026-12-23T18:00:00+00:00</td><td>19.97</td><td>21.30</td><td>16.00</td></tr><tr><td>2026-12-23T19:00:00+00:00</td><td>28.23</td><td>29.56</td><td>19.10</td></tr><tr><td>2026-12-23T20:00:00+00:00</td><td>29.16</td><td>30.49</td><td>24.70</td></tr><tr><td>2026-12-23T21:00:00+00:00</td><td>25.85</td><td>27.18</td><td>27.00</td></tr><tr><td>2026-12-23T22:00:00+00:00</td><td>26.37</td><td>27.70</td><td>26.70</td></tr><tr><td>2026-12-23T23:00:00+00:00</td><td>23.07</td><td>24.40</td><td>24.80</td></tr><tr><td>2026-12-24T00:00:00+00:00</td><td>23.88</td><td>25.21</td><td>24.30</td></tr><tr><td>2026-12-24T01:00:00+00:00</td><td>25.56</td><td>26.89</td><td>23.90</td></tr><tr><td>2026-12-24T02:00:00+00:00</td><td>25.43</td><td>26.76</td><td>23.10</td></tr><tr><td>2026-12-24T03:00:00+00:00</td><td>23.15</td><td>24.48</td><td>21.90</td></tr><tr><td>2026-12-24T04:00:00+00:00</td><td>21.90</td><td>23.23</td><td>20.50</td></tr><tr><td>2026-12-24T05:00:00+00:00</td><td>21.55</td><td>22.88</td><td>21.00</td></tr><tr><td>2026-12-24T06:00:00+00:00</td><td>21.66</td><td>22.99</td><td>20.70</td></tr><tr><td>2026-12-24T07:00:00+00:00</td><td>22.66</td><td>23.98</td><td>20.30</td></tr><tr><td>2026-12-24T10:00:00+00:00</td><td>23.49</td><td>24.82</td><td>24.50</td></tr><tr><td>2026-12-24T11:00:00+00:00</td><td>21.86</td><td>23.19</td><td>24.40</td></tr><tr><td>2026-12-24T12:00:00+00:00</td><td>22.86</td><td>24.19</td><td>23.30</td></tr><tr><td>2026-12-24T13:00:00+00:00</td><td>22.63</td><td>23.96</td><td>23.70</td></tr><tr><td>2026-12-24T14:00:00+00:00</td><td>22.48</td><td>23.81</td><td>24.50</td></tr><tr><td>2026-12-24T15:00:00+00:00</td><td>16.98</td><td>18.30</td><td>19.40</td></tr><tr><td>2026-12-24T16:00:00+00:00</td><td>20.34</td><td>21.67</td><td>20.70</td></tr><tr><td>2026-12-24T17:00:00+00:00</td><td>21.41</td><td>22.74</td><td>19.70</td></tr><tr><td>2026-12-24T18:00:00+00:00</td><td>34.00</td><td>35.33</td><td>19.30</td></tr><tr><td>2026-12-24T19:00:00+00:00</td><td>42.27</td><td>43.59</td><td>18.50</td></tr><tr><td>2026-12-24T20:00:00+00:00</td><td>44.70</td><td>46.02</td><td>20.60</td></tr><tr><td>2026-12-24T21:00:00+00:00</td><td>45.62</td><td>46.95</td><td>22.00</td></tr><tr><td>2026-12-24T22:00:00+00:00</td><td>35.52</td><td>36.85</td><td>22.20</td></tr></tbody>
       </table>
     </div>
@@ -215,50 +231,27 @@
   <p class="note">23 test hours ·
     0 reference events at or above the 190 µg/m³ level</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Series</th><th>MAE µg/m³</th><th>Missed alarms</th><th>False alarms</th></tr></thead>
+    <thead><tr><th>Series</th><th>MAE <span style="text-transform:none">µg/m³</span></th><th>Missed alarms</th><th>False alarms</th></tr></thead>
     <tbody><tr><td>raw sensor</td><td>0.88</td><td>Not tested</td><td>0</td></tr><tr><td>miner-a</td><td>3.53</td><td>Not tested</td><td>0</td></tr><tr><td>miner-b</td><td>2.07</td><td>Not tested</td><td>0</td></tr><tr><td>miner-c</td><td>1.25</td><td>Not tested</td><td>0</td></tr></tbody></table></div>
   <h3>sc:83819</h3>
   <p class="note">23 test hours ·
     0 reference events at or above the 190 µg/m³ level</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Series</th><th>MAE µg/m³</th><th>Missed alarms</th><th>False alarms</th></tr></thead>
+    <thead><tr><th>Series</th><th>MAE <span style="text-transform:none">µg/m³</span></th><th>Missed alarms</th><th>False alarms</th></tr></thead>
     <tbody><tr><td>raw sensor</td><td>3.63</td><td>Not tested</td><td>0</td></tr><tr><td>miner-a</td><td>1.63</td><td>Not tested</td><td>0</td></tr><tr><td>miner-b</td><td>1.49</td><td>Not tested</td><td>0</td></tr><tr><td>miner-c</td><td>1.39</td><td>Not tested</td><td>0</td></tr></tbody></table></div>
   <h3>sc:89661</h3>
   <p class="note">23 test hours ·
     0 reference events at or above the 190 µg/m³ level</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Series</th><th>MAE µg/m³</th><th>Missed alarms</th><th>False alarms</th></tr></thead>
+    <thead><tr><th>Series</th><th>MAE <span style="text-transform:none">µg/m³</span></th><th>Missed alarms</th><th>False alarms</th></tr></thead>
     <tbody><tr><td>raw sensor</td><td>4.79</td><td>Not tested</td><td>0</td></tr><tr><td>miner-a</td><td>1.21</td><td>Not tested</td><td>0</td></tr><tr><td>miner-b</td><td>2.76</td><td>Not tested</td><td>0</td></tr><tr><td>miner-c</td><td>1.98</td><td>Not tested</td><td>0</td></tr></tbody></table></div>
 </section>
 
-<section class="panel" id="leaderboard">
-  <h2>Miner leaderboard</h2>
-  <p class="note">Three strategies, all currently operated by the AeroLoop team —
-  these are not independent miners. Proposed shares are staged review output,
-  not submitted chain weights. Credited counts rounds earning positive credit.
-  Shares use equal round influence. Frozen-round details:
-  <a href="subnet-evidence.html#wave-forward-rounds">wave 1</a> ·
-  <a href="subnet-evidence.html#wave-forward-rounds-wave2">wave 2</a>.
-  Independent miners can join future waves via
-  <a href="https://github.com/udirobert/aeroloop/issues/1">the pilot intake issue</a>.</p>
-  <div class="boards">
-<div class="board">
-  <h3>Wave 1 · PM2.5</h3>
-  <p class="note">2026-12-26 · 4 rounds · Ranked by proposed share ·
-    <a href="subnet-evidence.html#wave-forward-rounds">round evidence</a></p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Miner</th><th>Replies</th><th>Credited</th><th>Proposed share</th></tr></thead>
-    <tbody><tr><td>miner-b</td><td>4</td><td>2</td><td>0.66677654</td></tr><tr><td>miner-a</td><td>4</td><td>1</td><td>0.33322346</td></tr></tbody></table></div>
+<div class="crosslink">
+  <span>Miner standings, weights and the competition scoreboard now live on the subnet evidence page —
+  one canonical source, updated as cohorts score.</span>
+  <a href="/subnet-evidence#scoreboard">The scoreboard →</a>
 </div>
-<div class="board">
-  <h3>Wave 2 · PM2.5 + PM10</h3>
-  <p class="note">2026-12-27 · 6 rounds · Ranked by proposed share ·
-    <a href="subnet-evidence.html#wave-forward-rounds-wave2">round evidence</a></p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Miner</th><th>Replies</th><th>Credited</th><th>Proposed share</th></tr></thead>
-    <tbody><tr><td>miner-b</td><td>6</td><td>5</td><td>0.39022243</td></tr><tr><td>miner-c</td><td>6</td><td>5</td><td>0.3188721</td></tr><tr><td>miner-a</td><td>6</td><td>4</td><td>0.29090547</td></tr></tbody></table></div>
-</div></div>
-</section>
 
 <footer class="note" style="margin-top:28px">
   Generated from repository evidence artifacts.
