@@ -43,6 +43,15 @@
     .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: stretch;
       margin: 26px 0 18px; }
     .hero p.lede { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 56ch; }
+    .hero-doors { display: grid; gap: 10px; margin: 18px 0 4px; }
+    .door { display: block; text-decoration: none; color: inherit; background: var(--al-surface-strong, var(--card));
+      border: 1px solid var(--al-line, var(--line)); border-radius: 14px; padding: 13px 16px;
+      transition: border-color .15s ease, transform .15s ease; }
+    .door:hover { border-color: var(--al-teal, #0E7C9E); transform: translateY(-1px); }
+    .door-q { font-weight: 650; font-size: 15px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .door-q em { font-style: normal; color: var(--al-teal, #0E7C9E); font-size: 15px; }
+    .door-a { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.45; }
+    .hero-expert { margin-top: 14px; font-size: 12px; color: var(--faint); }
     .hero-search { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-search input { flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px;
       border: 1px solid var(--line); font-size: 14px; background: var(--paper); color: var(--ink); }
@@ -854,13 +863,28 @@
     <main id="main">
     <section class="hero" aria-labelledby="dashboardTitle">
       <div class="hero-copy">
-        <div class="eyebrow">Independent audit · held-out proof</div>
+        <div class="eyebrow">Independent audit · proof you can check</div>
         <h1 id="dashboardTitle">Is this sensor telling the truth?</h1>
         <p class="lede">Pick a low-cost sensor beside an official reference monitor. AeroLoop shows whether it is
           <strong>fit</strong>, <strong>drifting</strong>, or <strong>unfit</strong> — using future data the correction never tuned on.</p>
+        <div class="hero-doors" aria-label="Start here">
+          <a class="door" href="/nearby">
+            <span class="door-q">Can I trust the air quality near me? <em aria-hidden="true">&rarr;</em></span>
+            <span class="door-a">Type your place. You get an honest answer — verified sensors if they exist, the truth if they don&rsquo;t.</span>
+          </a>
+          <a class="door" href="/static/pm10-report.html">
+            <span class="door-q">I need air data I can defend. <em aria-hidden="true">&rarr;</em></span>
+            <span class="door-a">Construction sites, compliance reports, disputes — read what verification looks like when it&rsquo;s written down, failures included.</span>
+          </a>
+          <a class="door" href="#pairs" onclick="document.getElementById('auditsTitle').scrollIntoView({behavior:'smooth'});return false;">
+            <span class="door-q">Show me the technical proof. <em aria-hidden="true">&rarr;</em></span>
+            <span class="door-a">Go straight to the audit console — every verdict is scored on data the correction never tuned on.</span>
+          </a>
+        </div>
+        <div class="hero-expert">Or jump straight in:</div>
         <div class="hero-search" role="search">
           <label class="sr-only" for="heroSearch">Search sensor id</label>
-          <input id="heroSearch" placeholder="Search sensor id — e.g. SDS011…" oninput="filterPairs(this.value)" />
+          <input id="heroSearch" placeholder="Filter sensors — e.g. sc:58553…" oninput="filterPairs(this.value)" />
           <button class="button primary" type="button" onclick="tryExample()">Try an example</button>
         </div>
         <div class="hero-proof" id="heroProof" aria-live="polite">Loading proof counts…</div>
