@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroLoop — the independent auditor for air-quality data</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230E7C9E'/></svg>" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
   <link rel="stylesheet" href="/static/aeroloop-system.css" />
   <style>
     body {
@@ -298,6 +298,26 @@
       font-weight: 800;
     }
     .gstep.now { color: var(--al-ink); border-color: color-mix(in srgb, var(--al-teal) 48%, var(--al-line)); }
+    .proof-scene-cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 18px;
+      border: 1px solid color-mix(in srgb, var(--al-violet) 34%, var(--al-line));
+      border-radius: 19px 13px 21px 15px;
+      padding: 12px 14px;
+      color: var(--al-ink);
+      text-decoration: none;
+      background:
+        radial-gradient(circle at 90% 20%, var(--al-violet-soft), transparent 44%),
+        color-mix(in srgb, var(--al-surface-strong) 80%, transparent);
+    }
+    .proof-scene-cta strong { display: block; font-size: 13px; }
+    .proof-scene-cta span { display: block; margin-top: 3px; color: var(--al-muted); font-size: 11.5px; line-height: 1.35; }
+    .proof-scene-cta em { flex: 0 0 auto; color: var(--al-violet); font-style: normal; font-weight: 800; }
+    .proof-scene-cta:hover { border-color: var(--al-violet); }
     .gstep.done { color: var(--al-good); border-color: color-mix(in srgb, var(--al-good) 36%, var(--al-line)); }
     .gstep.done span { color: var(--al-good); background: var(--al-good-soft); }
     .stat-band {
@@ -824,7 +844,7 @@
         <a class="navlink" href="/" aria-label="Audit dashboard" aria-current="page"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
         <a class="navlink" href="/east-africa" aria-label="Uganda evidence"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
         <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
-        <a class="navlink" href="/scene" aria-label="Night scene"><span class="nav-full" aria-hidden="true">Night scene</span><span class="nav-short" aria-hidden="true">Scene</span></a>
+        <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
       </nav>
       <button class="theme-toggle" type="button">Light</button>
     </div>
@@ -883,7 +903,12 @@
           <li class="gstep" id="gs2"><span>2</span>Read the proof</li>
           <li class="gstep" id="gs3"><span>3</span>Open deeper evidence</li>
         </ol>
+        <a class="proof-scene-cta" href="/proof-of-air" aria-label="Watch proof happen in the immersive Proof of Air scene">
+          <span><strong>Watch proof happen</strong><span>Enter the cinematic evidence field — modelled claims, reference truth, trust atlas and the PM10 action lens.</span></span>
+          <em aria-hidden="true">→</em>
+        </a>
       </div>
+
     </section>
 
       <section class="panel audit-panel reveal" id="audits" aria-labelledby="auditsTitle">
@@ -1348,7 +1373,7 @@
     function shortVerdict(r) {
       const s = r.score || {}, dl = s.daily || {};
       if (s.status === 'insufficient_evidence') return `Not enough days (${s.n_days}/${s.total_days}) to score.`;
-      const failed = CHECKS.filter(([k]) => s.epa_checks && s.epa_checks[k] === false).map(([,l]) => l);
+      const failed = checksForSpecies(r.species).filter(([k]) => s.epa_checks && s.epa_checks[k] === false).map(([,l]) => l);
       const bias = dl.bias != null ? `${dl.bias >= 0 ? '+' : ''}${fmt(dl.bias,1)} µg/m³` : null;
       if (!failed.length && !(s.drift && s.drift.drift_flag))
         return `Tracks the reference${bias ? ` · bias ${bias}` : ''}. Fit.`;
@@ -1369,24 +1394,34 @@
       document.getElementById('pairGrid').innerHTML = rows.length
         ? rows.map((r, i) => pairTile(r, i)).join('')
         : '<span style="color:var(--faint)">No sensor audits yet — run backend/sensor_audit.py.</span>';
+      const rescored = rows.filter(r => (r.score || {}).rescored_from_stored_daily_points).length;
       document.getElementById('auditNote').textContent = rows.length
-        ? (rows[0].score || {}).standard || '' : '';
+        ? ((rows[0].score || {}).standard || '') +
+          (rescored ? ` · ${rescored} stored row(s) transparently rescored from daily points under this species band` : '')
+        : '';
       document.getElementById('scatterPanel').style.display = 'none';
       drawMap();
     }
 
-    const CHECKS = [
+    const CHECKS_PM25 = [
       ['completeness_ge_75pct', 'complete ≥75%'],
       ['r2_ge_0_70', 'R² ≥0.70'],
       ['slope_within_0_65_1_35', 'slope 0.65–1.35'],
       ['intercept_within_pm5', 'intercept ±5'],
       ['rmse_le_7_or_nrmse_le_30pct', 'RMSE ≤7 or NRMSE ≤30%'],
     ];
+    const CHECKS_PM10 = [
+      ['completeness_ge_75pct', 'complete ≥75%'],
+      ['r2_ge_0_70', 'R² ≥0.70'],
+      ['slope_within_0_65_1_35', 'slope 0.65–1.35'],
+      ['nrmse_le_30pct', 'NRMSE ≤30%'],
+    ];
+    function checksForSpecies(species) { return species === 'PM10' ? CHECKS_PM10 : CHECKS_PM25; }
 
     function pairTile(r, i) {
       const s = r.score || {}, pts = s.daily_points || [];
       const spark = sparkline(pts, 220, 46);
-      const checks = CHECKS.map(([k, lbl]) => {
+      const checks = checksForSpecies(r.species).map(([k, lbl]) => {
         const v = s.epa_checks ? s.epa_checks[k] : undefined;
         const cls = v === true ? 'pass' : v === false ? 'fail' : 'na';
         return `<span class="check ${cls}" title="${lbl}">${v === true ? '✓' : v === false ? '✗' : '·'}</span>`;
@@ -1473,13 +1508,13 @@
       const dots = pts.map(p =>
         `<circle cx="${x(p.reference)}" cy="${y(p.subject)}" r="4.5" fill="${tealCol}" opacity=".85">
            <title>${p.day}: sensor ${p.subject.toFixed(1)} vs ref ${p.reference.toFixed(1)} (${p.n_hours} h)</title></circle>`).join('');
-      const checksHtml = CHECKS.map(([k, lbl]) => {
+      const checksHtml = checksForSpecies(r.species).map(([k, lbl]) => {
         const v = s.epa_checks ? s.epa_checks[k] : undefined;
         const cls = v === true ? 'pass' : v === false ? 'fail' : 'na';
         return `<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)">
           <span class="check ${cls}">${v === true ? '✓' : v === false ? '✗' : '·'}</span>${lbl}</div>`;
       }).join('');
-      const failed = CHECKS.filter(([k]) => s.epa_checks && s.epa_checks[k] === false)
+      const failed = checksForSpecies(r.species).filter(([k]) => s.epa_checks && s.epa_checks[k] === false)
         .map(([, lbl]) => lbl);
       const why = s.status === 'insufficient_evidence'
         ? `Not enough qualifying days (${s.n_days} of ${s.total_days}) to score.`
@@ -1508,6 +1543,7 @@
             <button onclick="openPassport('${r.uid}')">Passport</button>
             <button onclick="renderCertificate('${r.uid}')">Certificate</button>
             <button onclick="copyEmbed('${r.uid}')">Embed</button>
+            <button onclick="location.href=proofSceneUrl(pairCache['${r.uid}'])">Proof scene</button>
           </div>
           <details><summary style="font-size:12px;color:var(--muted);cursor:pointer">Show EPA detail</summary>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:10px">
@@ -1834,6 +1870,10 @@
       } catch (e) {}
     }
     function sensorUrl(uid) { return location.origin + location.pathname + '#/sensor/' + encodeURIComponent(uid); }
+    function proofSceneUrl(r) {
+      const species = r.species || document.getElementById('auditSpecies').value || 'PM10';
+      return '/proof-of-air?mode=atlas&species=' + encodeURIComponent(species) + '&subject=' + encodeURIComponent(r.uid);
+    }
     function openPassport(uid) {
       const r = pairCache[uid];
       if (!r) { location.hash = '#/sensor/' + encodeURIComponent(uid); return; }
@@ -1847,6 +1887,7 @@
         <div class="controls" style="margin-top:12px">
           <button onclick="renderCertificate('${r.uid}')">Audit certificate (print)</button>
           <button onclick="copyEmbed('${r.uid}')">Copy embed badge</button>
+          <button onclick="location.href=proofSceneUrl(r)">Open in Proof of Air</button>
           <button onclick="closePassport()">Close</button>
         </div>
         <div style="font-size:11.5px;color:var(--faint);margin-top:10px;word-break:break-all">${sensorUrl(r.uid)}</div>

@@ -65,11 +65,14 @@ and is already live in `data/aeroloop.db`:
   against its RIVM reference over 1–9 Nov. All 11 produced valid scores
   (~154–169 paired h each, all 7 qualifying days, completeness 1.0). Honest
   mixed verdict — **PM2.5: 4 fit / 3 drifting / 4 unfit** (slope 0.52–1.91,
-  bias −8.3 to +13.8 µg/m³, drift flag on 7 of 11). **PM10: 11/11 unfit** —
+  bias −8.3 to +13.8 µg/m³, drift flag on 7 of 11). **PM10: initially 11/11 unfit** —
   driven by slope over-response (1.02–2.60, 9 of 11 above the 1.35 band); a
-  real signal that matches the known low-cost-PM10 over-read, scored
-  indicatively against the EPA PM2.5 yardstick (no dedicated PM10 band yet).
-  Evidence: `sensor-trust-nl-run1.json` (PM2.5), `sensor-trust-nl-pm10-run1.json`.
+  real signal that matches the known low-cost-PM10 over-read, initially scored
+  indicatively against the EPA PM2.5 yardstick before a dedicated PM10 band
+  existed. The band is now implemented; public surfaces transparently rescore
+  the stored daily points, changing this corpus to 2 fit / 9 unfit rather than
+  11/11 unfit. Evidence: `sensor-trust-nl-run1.json` (PM2.5),
+  `sensor-trust-nl-pm10-run1.json`.
 
 Fallbacks if needed later: Defra UK-AIR SOS (open, no key — any UK city);
 OpenAQ (free self-serve key, global coverage); PurpleAir (self-serve key).

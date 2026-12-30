@@ -16,7 +16,7 @@
   evidence-state treatments, and an early theme bootstrap using the shared
   `aeroloop-theme` preference (with migration from older page-specific keys).
   The shell pages keep one stable destination order — audit dashboard, Uganda
-  evidence, subnet evidence, Night scene — with compressed mobile labels in a
+  evidence, subnet evidence, Proof of Air — with compressed mobile labels in a
   visible second navigation row rather than hidden horizontal scrolling, plus
   `aria-current`/section-state rules; document-local navigation (such as the
   evidence-pack contents) is visually secondary to that product navigation.
@@ -49,13 +49,17 @@
   atmosphere, skip link and main landmark while retaining the round-by-round
   verified/unverified commitment evidence. Artifact-internal links use explicit
   `/static/...` targets so they still resolve from the product route.
-- **frontend/scene.html + scene.js** — "The Ghost Over London": spectral 3D
-  scene (vendored three.js, no build step, no CDN). Real OSM buildings/roads
-  as wireframe traces, modelled PM2.5 as wind-advected haze, station beacons,
-  error wisps, scripted film mode with captions + real-verdict stamp. It is a
-  deliberate immersive exception to the shell: a labelled `main` landmark,
-  explicit exit control, shared light/dark preference mapped to day/night, and
-  mobile constraints rather than the standard topbar.
+- **frontend/scene.html + scene.js** — **Proof of Air**, the cinematic proof
+  layer (vendored three.js, no build step, no CDN; canonical route
+  `/proof-of-air`, legacy `/scene` redirects). London mode separates modelled
+  claims, reference-evidenced directional errors, and explicitly synthetic demo
+  rows; trust-atlas mode exposes city-independent sensor evidence and the PM10
+  action-level context without implying compliance. Every inspectable object
+  exposes provenance/caveats and a copyable deep link. The scene remains a
+  deliberate immersive exception to the shell, with a labelled main landmark,
+  explicit exit control, shared theme mapping, and mobile constraints. Scene
+  semantics, query parameters, and capture hooks are consolidated in
+  [`docs/proof-of-air.md`](proof-of-air.md).
 - **tools/bake_city.py** — one-off Overpass bake → `frontend/london-city.json`
   (26k buildings, 10k roads, ~7MB; heights from OSM tags or seeded estimate).
 - **prediction.py** — `v1-baseline` (model + humidity correction) and `v2-improved`
@@ -110,7 +114,9 @@
   reference, US EPA 24-hr sensor targets (indicative, not certification) +
   AeroLoop drift heuristic → fit / drifting / unfit / insufficient_evidence.
   Species-aware: PM2.5 keeps the absolute RMSE/intercept checks, PM10 uses
-  completeness/R²/slope/NRMSE only. Physically invalid negative
+  completeness/R²/slope/NRMSE only. Stored audit rows from before the PM10
+  species band are transparently rescored from stored daily points when served
+  through public sensor-trust, appendix, and scene payloads. Physically invalid negative
   concentrations are dropped and counted (`quality_filter`).
   Subjects: `cams_raw`, `incumbent`.
 - **sensors/** — low-cost sensor adapters (listings + readings):
@@ -152,9 +158,11 @@
   /commitments/prediction/{id}, /commitments/recent,
   /appendix/{uid}?species=&format=json|html (standalone printable
   verification appendix; asserts OGL attribution when the reference is
-  Breathe London), /wind-field, /aq-field, /fields-timeline, /scene-state,
+  Breathe London), /wind-field, /aq-field, /fields-timeline, /scene-state
+  (station truth provenance, explicit synthetic/demo separation, correction
+  tune/hidden-holdout timeline, and normalized trust-atlas evidence),
   dashboard (/), Uganda evidence (/east-africa and /east-africa/evidence),
-  subnet evidence (/subnet-evidence), immersive scene (/scene), /health.
+  subnet evidence (/subnet-evidence), Proof of Air (/proof-of-air; legacy /scene redirects), /health.
 - **connectors/** (repo root) — TimeNet dataset connector
   (`aeroloop/pm-sensor-audit`): exports each audit window as a TimeF record
   (paired low-cost + reference hourly signals, verdict annotations) with

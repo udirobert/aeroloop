@@ -83,25 +83,21 @@ def _ols(x: List[float], y: List[float]) -> Tuple[float, float]:
     return slope, my - slope * mx
 
 
-def score_triples(triples: List[Triple],
-                  min_days: Optional[int] = None,
-                  species: str = "PM25") -> Dict[str, Any]:
-    """Full trust metrics for hourly (timestamp, subject, reference) triples."""
-    min_days = TRUST_MIN_DAYS if min_days is None else min_days
-    if species not in SPECIES:
-        raise ValueError(f"unknown species {species}")
+def _empty_quality_filter() -> Dict[str, Any]:
     dropped = {"negative_subject": 0, "negative_reference": 0}
-    kept: List[Triple] = []
-    for ts, sv, rv in triples:
-        if sv is not None and sv < 0:
-            dropped["negative_subject"] += 1
-            continue
-        if rv is not None and rv < 0:
-            dropped["negative_reference"] += 1
-            continue
-        kept.append((ts, sv, rv))
-    triples = kept
-    daily = daily_means(triples)
+    return {"rule": QUALITY_FILTER_RULE, "dropped": dropped, "dropped_total": 0}
+
+
+def _score_daily(daily: List[Tuple[str, float, float, int]],
+                 species: str,
+                 min_days: int,
+                 hourly: Dict[str, Any],
+                 quality_filter: Dict[str, Any]) -> Dict[str, Any]:
+    """Score already-aggregated UTC daily means.
+
+    This is the shared core used by fresh hourly evidence and by older stored
+    audit payloads whose daily points need to be reinterpreted under the
+    species-specific standard."""
     n_days = len(daily)
     # completeness: valid days / days spanned by the daily record
     if daily:
@@ -112,15 +108,6 @@ def score_triples(triples: List[Triple],
     else:
         total_days = 0
         completeness = 0.0
-
-    # hourly metrics (informational)
-    hp = [(s, r) for _, s, r in triples if s is not None and r is not None]
-    hourly = {
-        "n": len(hp),
-        "mae": (sum(abs(s - r) for s, r in hp) / len(hp)) if hp else None,
-        "rmse": (sum((s - r) ** 2 for s, r in hp) / len(hp)) ** 0.5 if hp else None,
-        "bias": (sum(s - r for s, r in hp) / len(hp)) if hp else None,
-    }
 
     if n_days >= 2:
         xs = [d[2] for d in daily]
@@ -183,12 +170,7 @@ def score_triples(triples: List[Triple],
             for d, s, r, n in daily
         ],
         "standard": standard_for(species),
-        "quality_filter": {
-            "rule": QUALITY_FILTER_RULE,
-            "dropped": dropped,
-            "dropped_total": dropped["negative_subject"]
-            + dropped["negative_reference"],
-        },
+        "quality_filter": quality_filter,
         "n_days": n_days,
         "total_days": total_days,
         "completeness": completeness,
@@ -207,6 +189,72 @@ def score_triples(triples: List[Triple],
         },
         "hourly": hourly,
     }
+
+
+def score_triples(triples: List[Triple],
+                  min_days: Optional[int] = None,
+                  species: str = "PM25") -> Dict[str, Any]:
+    """Full trust metrics for hourly (timestamp, subject, reference) triples."""
+    min_days = TRUST_MIN_DAYS if min_days is None else min_days
+    if species not in SPECIES:
+        raise ValueError(f"unknown species {species}")
+    dropped = {"negative_subject": 0, "negative_reference": 0}
+    kept: List[Triple] = []
+    for ts, sv, rv in triples:
+        if sv is not None and sv < 0:
+            dropped["negative_subject"] += 1
+            continue
+        if rv is not None and rv < 0:
+            dropped["negative_reference"] += 1
+            continue
+        kept.append((ts, sv, rv))
+    triples = kept
+    daily = daily_means(triples)
+
+    # hourly metrics (informational)
+    hp = [(s, r) for _, s, r in triples if s is not None and r is not None]
+    hourly = {
+        "n": len(hp),
+        "mae": (sum(abs(s - r) for s, r in hp) / len(hp)) if hp else None,
+        "rmse": (sum((s - r) ** 2 for s, r in hp) / len(hp)) ** 0.5 if hp else None,
+        "bias": (sum(s - r for s, r in hp) / len(hp)) if hp else None,
+    }
+    quality_filter = {
+        "rule": QUALITY_FILTER_RULE,
+        "dropped": dropped,
+        "dropped_total": dropped["negative_subject"]
+        + dropped["negative_reference"],
+    }
+    return _score_daily(daily, species, min_days, hourly, quality_filter)
+
+
+def rescore_stored_score(score: Dict[str, Any],
+                         species: str,
+                         min_days: Optional[int] = None) -> Dict[str, Any]:
+    """Reinterpret a stored audit's daily points under the correct species band.
+
+    Older PM10 audit rows were persisted before the species-specific PM10
+    target band existed. Their daily evidence is still valid; this recomputes
+    the daily target checks/status without inventing missing hourly or quality
+    filter data."""
+    if species not in SPECIES:
+        raise ValueError(f"unknown species {species}")
+    min_days = TRUST_MIN_DAYS if min_days is None else min_days
+    daily = [
+        (str(d["day"]), float(d["subject"]), float(d["reference"]), int(d.get("n_hours") or 0))
+        for d in (score.get("daily_points") or [])
+        if d.get("subject") is not None and d.get("reference") is not None
+    ]
+    if not daily:
+        return dict(score)
+    quality_filter = score.get("quality_filter") or _empty_quality_filter()
+    hourly = score.get("hourly") or {"n": None, "mae": None, "rmse": None, "bias": None}
+    rescored = _score_daily(daily, species, min_days, hourly, quality_filter)
+    if score.get("standard") != rescored.get("standard"):
+        rescored["rescored_from_stored_daily_points"] = True
+        rescored["original_standard"] = score.get("standard")
+        rescored["original_status"] = score.get("status")
+    return rescored
 
 
 def _incumbent_version() -> Optional[str]:

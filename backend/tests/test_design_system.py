@@ -65,7 +65,7 @@ def primary_nav(html):
 
 
 def test_global_navigation_is_stable_across_shell_pages():
-    expected_hrefs = ['/', '/east-africa', '/subnet-evidence', '/scene']
+    expected_hrefs = ['/', '/east-africa', '/subnet-evidence', '/proof-of-air']
     pages = {
         'home': HOME_PATH.read_text(),
         'east': EAST_PATH.read_text(),
@@ -114,14 +114,23 @@ def test_shared_theme_contract_is_centralized():
         assert 'id="btnDashTheme"' not in html
 
 
-def test_scene_is_a_deliberate_immersive_exception():
+def test_scene_is_a_deliberate_immersive_proof_experience():
     scene = SCENE_PATH.read_text()
     scene_js = SCENE_JS_PATH.read_text()
 
     assert '<main class="scene-shell" id="main"' in scene
     assert 'class="scene-exit"' in scene
-    assert 'Exit scene' in scene
+    assert 'Exit proof' in scene
     assert 'data view →' not in scene
+    assert 'The Ghost Over London' not in scene
+    assert 'Proof of Air' in scene
+    assert 'id="intro"' in scene
+    assert 'Play the 60-second proof' in scene
+    assert 'id="inspector"' in scene
+    assert 'id="auditSplit"' in scene
+    assert 'synthetic demo' in scene
+    assert 'Trust atlas' in scene
+    assert 'PM10 · action lens' in scene
     assert '@media (max-width: 720px)' in scene
     assert '#scrubber input[type=range] { width: 100%; min-width: 0; flex: 1; }' in scene
     assert 'aeroloop-theme' in scene
@@ -129,6 +138,30 @@ def test_scene_is_a_deliberate_immersive_exception():
     assert "localStorage.setItem('aeroloop-theme'" in scene_js
     assert 'aria-label' in scene_js
     assert 'aria-label="Hour of day"' in scene
+    assert 'The Ghost Over London' not in scene_js
+    assert 'synthetic demo — not evidence' in scene_js
+    assert 'openAuditInspector' in scene_js
+    assert 'copy evidence link' in scene_js
+    assert '190 µg/m³ PM10 action-level context' in scene_js
+    assert 'not a compliance verdict' in scene_js
+    assert 'Somewhere over the Atlantic, a ghost drifts east' not in scene_js
+
+
+def test_home_offers_proof_scene_as_a_lightweight_front_door():
+    home = HOME_PATH.read_text()
+
+    assert 'class="proof-scene-cta" href="/proof-of-air"' in home
+    assert 'Watch proof happen' in home
+    assert 'cinematic evidence field' in home
+    assert '<iframe src="/proof-of-air"' not in home
+    assert '<iframe src="/scene"' not in home
+    assert 'src="/static/scene.js"' not in home
+    assert 'function proofSceneUrl' in home
+    assert 'Open in Proof of Air' in home
+    assert 'CHECKS_PM10' in home
+    assert 'nrmse_le_30pct' in home
+    assert 'checksForSpecies' in home
+
 
 def test_deep_dashboard_controls_have_accessible_names():
     home = HOME_PATH.read_text()

@@ -32,7 +32,16 @@ When changing product, demo or docs, check the change against the vision:
   Breathe London data licensed under the Open Government License v3.0" linking
   https://www.breathelondon.org/ (OGL v3).
 - Trust statuses compare against US EPA 24-hour targets and are indicative, not
-  certification; the drift flag is an AeroLoop heuristic.
+  certification; the drift flag is an AeroLoop heuristic. PM10 uses the
+  species-specific band (completeness, R², slope, NRMSE); do not apply the
+  PM2.5-style absolute-RMSE/intercept test to PM10. If a public surface
+  transparently recomputes older stored PM10 rows, disclose that recompute and
+  the original persisted status.
+- In Proof of Air, synthetic demo rows must remain visually and verbally
+  separate from reference evidence. Do not merge the 24-hour weather-field
+  scrubber with the correction-memory tune/hidden-future split as though they
+  are the same time axis. The 190 µg/m³ PM10 action layer is context, not a
+  compliance verdict.
 - Market numbers in docs must trace to a source in the research report; label
   hypotheses (e.g. pricing) as hypotheses.
 

@@ -77,7 +77,7 @@ arrives later — and certifies or pays for what holds up. Four layers:
    judges accuracy; a Reppo peer evaluation judges soundness; nothing is deleted.
 2. **Subjects — a live trust map of London's sensors.** Low-cost sensors near a
    reference monitor get a live trust score (fit / drifting / unfit near action
-   levels), shown in the 3D London scene. Scores come in tiers, so a sensor is
+   levels), shown in the Proof of Air scene. Scores come in tiers, so a sensor is
    never rated beyond what the evidence supports:
    - *Verified* — within ~500 m of an LAQN/AURN reference monitor, scored
      directly against it.
@@ -121,8 +121,12 @@ arrives later — and certifies or pays for what holds up. Four layers:
   open-data density. First co-location scan: **11 sensors within 500 m** of a
   qualifying reference (nearest 7 m). First sensor-vs-reference audit
   (1–9 Nov, all 11 pairs scored, ~154–169 paired h each): **PM2.5 4 fit /
-  3 drifting / 4 unfit; PM10 11/11 unfit** (slope over-response up to 2.60,
-  scored indicatively against EPA PM2.5 targets). RIVM also publishes
+  3 drifting / 4 unfit; PM10 initially 11/11 unfit** (slope over-response up to 2.60,
+  initially scored indicatively against EPA PM2.5 targets; public surfaces now
+  rescore those stored daily points against the species-specific PM10 target
+  band; on the current first corpus that changes the public PM10 reading from
+  11/11 unfit under the wrong band to 2 fit / 9 unfit under the PM10 band).
+  RIVM also publishes
   *corrected* citizen-sensor data via Samen Meten — auditing it is the same
   incumbent-calibration pattern as Breathe London, and NL is the EU
   Directive 2024/2881 second market.
@@ -238,9 +242,11 @@ credible rather than a vendor's word:
 - Co-location finder (≤ 500 m), trust tiers, drift detection, PM10 and the
   190 µg/m³ action-level test where PM10 exists.
 - NL done: 11 verified co-locations scored vs RIVM — PM2.5 4 fit / 3 drifting /
-  4 unfit; PM10 11/11 unfit (over-response). Next: explore Samen Meten corrected
-  data as an audit subject; add a dedicated PM10 target band.
-- Trust layer in the 3D scene and dashboard.
+  4 unfit. Under the dedicated PM10 target band the first PM10 corpus is
+  publicly rescored as 2 fit / 9 unfit; the original persisted rows had been
+  scored as 11/11 unfit under the inappropriate PM2.5-style absolute targets.
+  Next: explore Samen Meten corrected data as an audit subject.
+- Trust layer in the Proof of Air scene and dashboard.
 
 **Milestone 3 — Buyers**
 - Public deployment of the backend.

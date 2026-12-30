@@ -1,9 +1,15 @@
 # Pristine Air — dashboard makeover + Daybreak Audit (plan)
 
-Status: PLAN — for review. No code changed yet.
+Status: HISTORICAL — the dashboard redesign was implemented and the shared
+light/dark theme contract now spans the shell pages. The scene is no longer a
+night-only sibling: it evolved into **Proof of Air** at `/proof-of-air`, where
+explicit light/dark themes map to day/night rendering. Keep this document as
+design history; current scene semantics live in
+[`proof-of-air.md`](proof-of-air.md).
+
 Scope: `frontend/index.html` drastic makeover (Pristine Air light) + optional
 light-port of `frontend/scene.html` / `frontend/scene.js` (Daybreak Audit).
-No backend endpoint changes. `/scene` night mode stays pristine.
+No backend endpoint changes.
 
 North star: [`docs/vision.md`](vision.md) — AeroLoop is the independent
 auditor for air-quality data. The dashboard must read as a verdict first,

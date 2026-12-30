@@ -24,16 +24,18 @@ cp ../.env.example .env
 uvicorn main:app --reload --port 8000
 ```
 
-Open `http://localhost:8000` — the Pristine Air dashboard (daylight twin of the
-night Ghost scene at `/scene`): verdict-first sensor↔reference audit cards with
-held-out proof, a pulsing coverage map, per-sensor passports (`#/sensor/{uid}`),
-printable certificates (`?certificate={uid}`), embed badges (`?embed={uid}`),
-the correction tournament with rejected-idea ghosts, and the anchor proof trail.
-A ①②③ guided tour pill walks first-timers from pair → proof → tournament.
-`POST /demo-day` simulates a day of predictions fully offline; `POST
-/tournament` runs the multi-proposer correction tournament. `/east-africa` is
-the evidence-first Uganda public probe: interactive PM2.5 series, provenance
-caveats, and no audit verdict.
+Open `http://localhost:8000` — the audit dashboard: verdict-first
+sensor↔reference audit cards with held-out proof, a coverage map, per-sensor
+passports (`#/sensor/{uid}`), printable certificates (`?certificate={uid}`),
+embed badges (`?embed={uid}`), the correction tournament with rejected ideas
+preserved, and the anchor proof trail. From there, **Watch proof happen** opens
+`/proof-of-air`, the cinematic evidence scene: modelled claims, delayed
+reference truth, trust-atlas audits, and the PM10 action-level context made
+spatial and inspectable. A ①②③ guided tour pill walks first-timers from pair →
+proof → tournament. `POST /demo-day` simulates a day of predictions fully
+offline (kept explicitly synthetic); `POST /tournament` runs the multi-proposer
+correction tournament. `/east-africa` is the evidence-first Uganda public
+probe: interactive PM2.5 series, provenance caveats, and no audit verdict.
 
 ## What it does
 
@@ -144,6 +146,7 @@ vs new-work disclosure are in
 | [`docs/vision.md`](docs/vision.md) | North star: market, evidence, roadmap |
 | [`docs/east-africa-plan.md`](docs/east-africa-plan.md) | East Africa public page and Uganda dataset-first evidence plan |
 | [`docs/architecture.md`](docs/architecture.md) | Modules, data flow, endpoints, integrity rules |
+| [`docs/proof-of-air.md`](docs/proof-of-air.md) | Proof of Air scene semantics, deep links, provenance contract, and capture hooks |
 | [`docs/verification.md`](docs/verification.md) | Commitment/Merkle/anchor scheme — how to verify a prediction |
 | [`docs/bittensor-judge-quickstart.md`](docs/bittensor-judge-quickstart.md) | Shortest judge path: live identities, forward-round hashes, verification commands, proven vs pending claims |
 | [`docs/bittensor-hackathon.md`](docs/bittensor-hackathon.md) | 2026 Bittensor Global Hackathon: Track 1 subnet decision, mechanism design, disclosure boundary, critical path |
@@ -165,10 +168,13 @@ Submissions: [`SUBMISSION-OPENSERV.md`](SUBMISSION-OPENSERV.md) ·
 ## Status
 
 - Public instance live at https://aeroloop.fly.dev/ (Fly.io): dashboard,
-  per-device verification appendices, live tournament (mutations admin-gated).
+  per-device verification appendices, live tournament (mutations admin-gated),
+  and the cinematic Proof of Air evidence scene at `/proof-of-air`.
 - First real sensor-vs-reference audits done (NL, 1–9 Nov 2026): PM2.5
-  4 fit / 3 drifting / 4 unfit; PM10 11/11 unfit — evidence in
-  `submission/evidence/`.
+  4 fit / 3 drifting / 4 unfit. PM10 is now publicly rescored under the
+  species-specific target band as 2 fit / 9 unfit (the persisted rows were
+  originally scored as 11/11 unfit under the inappropriate PM2.5-style
+  absolute targets) — evidence in `submission/evidence/`.
 - 22,309-pair model hindcast audited and anchored on Base Sepolia.
 - 2026-12-13 batch (96 leaves) anchored on **Base Sepolia and Base mainnet**
   (mainnet tx `0xe2d246ed…7ef4cd`); `existed_by` reports the earliest

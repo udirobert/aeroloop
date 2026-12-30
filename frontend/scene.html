@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AeroLoop — The Ghost Over London</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <title>AeroLoop — Proof of Air</title>
   <style>
     * { box-sizing: border-box; margin: 0; }
+    .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+    [hidden] { display: none !important; }
     html, body { height: 100%; overflow: hidden; background: #02030a; }
     body { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: #cfd6ee; }
     #scene { position: fixed; inset: 0; }
@@ -14,7 +17,7 @@
     header { padding: 22px 28px 0; }
     main.scene-shell { display: block; }
     .scene-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
-    .scene-title { min-width: 0; }
+    .scene-title { min-width: 0; max-width: 780px; }
     .scene-exit {
       pointer-events: auto;
       display: inline-flex;
@@ -33,136 +36,237 @@
       text-decoration: none;
     }
     .scene-exit:hover { color: #e7e3ff; border-color: #7c5cf6; }
-    .scene-exit:focus-visible { outline: 3px solid #67e8f9; outline-offset: 3px; }
+    .scene-exit:focus-visible, button:focus-visible, select:focus-visible, #intro a:focus-visible {
+      outline: 3px solid #67e8f9; outline-offset: 3px;
+    }
     .scene-exit-dot { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #99e5f5, #0E7C9E 60%, #075a73); box-shadow: 0 0 0 5px rgba(103,232,249,.12); }
-    h1 { font-size: 15px; font-weight: 600; letter-spacing: .28em;
+    h1 { font-size: 15px; font-weight: 650; letter-spacing: .28em;
          text-transform: uppercase; color: #e7e3ff;
          text-shadow: 0 0 18px rgba(167,139,250,.55); }
-    .sub { margin-top: 5px; font-size: 11.5px; letter-spacing: .06em; color: #7d87ab; }
-    #sources { padding: 0 28px; font-size: 10.5px; color: #5d6684; letter-spacing: .04em; }
+    .sub { margin-top: 5px; font-size: 11.5px; letter-spacing: .06em; color: #7d87ab; line-height: 1.45; }
+    #sources { padding: 0 28px; font-size: 10.5px; color: #5d6684; letter-spacing: .04em; line-height: 1.6; }
     #sources span { margin-right: 18px; }
     #sources b { color: #9aa3c8; font-weight: 500; }
-    .bottom { display: flex; align-items: flex-end; justify-content: space-between;
-              padding: 0 28px 22px; }
-    #caption { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%);
-               max-width: 640px; text-align: center; font-size: 17px; line-height: 1.5;
+    .bottom { display: grid; grid-template-columns: minmax(270px, 350px) minmax(330px, 470px) minmax(0, 1fr);
+              align-items: end; gap: 18px; padding: 0 28px 22px; }
+    .evidence-notes { min-width: 0; }
+    #caption { position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%);
+               max-width: 700px; width: calc(100% - 48px); text-align: center; font-size: 17px; line-height: 1.5;
                color: #ece9ff; letter-spacing: .02em; opacity: 0; transition: opacity .8s;
-               text-shadow: 0 2px 24px #000, 0 0 40px rgba(124,140,255,.25); }
-    #controls { pointer-events: auto; display: flex; gap: 8px; }
-    button { background: rgba(20,24,48,.7); color: #b9c2e8; border: 1px solid #2e3557;
+               text-shadow: 0 2px 24px #000, 0 0 40px rgba(124,140,255,.25); pointer-events: none; }
+    #controls { pointer-events: auto; display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; max-width: 100%; }
+    .mode-switch { display: inline-flex; border: 1px solid #2e3557; border-radius: 8px; overflow: hidden; background: rgba(20,24,48,.7); backdrop-filter: blur(6px); }
+    .mode-switch button { border: 0; border-radius: 0; background: transparent; }
+    .mode-switch button + button { border-left: 1px solid #2e3557; }
+    button, select { background: rgba(20,24,48,.7); color: #b9c2e8; border: 1px solid #2e3557;
              padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: 11.5px;
-             letter-spacing: .06em; backdrop-filter: blur(6px); }
-    button:hover { background: rgba(38,44,84,.8); color: #e7e3ff; }
-    button.active { border-color: #7c5cf6; color: #d9ccff; }
-    #legend { font-size: 10.5px; color: #5d6684; line-height: 1.9; letter-spacing: .04em; }
-    #legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-                margin-right: 7px; }
-    a.back { color: #5d6684; font-size: 10.5px; text-decoration: none; letter-spacing: .04em; }
-    a.back:hover { color: #b9c2e8; }
+             letter-spacing: .06em; backdrop-filter: blur(6px); font-family: inherit; }
+    select { max-width: 190px; }
+    button:hover, select:hover { background: rgba(38,44,84,.8); color: #e7e3ff; }
+    button.active { border-color: #7c5cf6; color: #d9ccff; background: rgba(58,48,112,.72); }
+    button.primary, #introPlay { border-color: #67e8f9; color: #dffbff; background: rgba(14,124,158,.32); }
+    #legend { font-size: 10.5px; color: #5d6684; line-height: 1.9; letter-spacing: .04em; max-width: 440px; }
+    #legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+    #legend .legend-note { color: #7580a2; }
     #verdict { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) rotate(-4deg);
                font-size: 44px; font-weight: 800; letter-spacing: .3em; opacity: 0;
                color: #a5f3c8; text-shadow: 0 0 42px currentColor; pointer-events: none;
                transition: opacity .5s; }
     #verdict.rejected { color: #c4b5fd; }
-    #scrubber { position: absolute; left: 41%; bottom: 24px; transform: translateX(-50%);
-                display: flex; align-items: center; gap: 12px; pointer-events: auto;
+    #scrubber { display: flex; align-items: center; gap: 12px; pointer-events: auto; width: 100%; min-width: 0;
                 background: rgba(10,12,26,.55); border: 1px solid #232a4a; border-radius: 10px;
                 padding: 9px 16px; backdrop-filter: blur(8px); }
-    #scrubber input[type=range] { width: 340px; accent-color: #8b7cff; cursor: pointer; }
+    #scrubber input[type=range] { width: 100%; min-width: 0; flex: 1; accent-color: #8b7cff; cursor: pointer; }
     #timeLabel { font-size: 11px; color: #9aa3c8; letter-spacing: .05em; min-width: 150px;
                  font-variant-numeric: tabular-nums; }
     #btnTime { font-size: 11px; padding: 5px 10px; }
-    #lineage { position: absolute; left: 28px; top: 50%; transform: translateY(-50%);
+    #auditSplit { width: 100%; margin-top: 8px; pointer-events: auto;
+                  background: rgba(10,12,26,.52); border: 1px solid #232a4a; border-radius: 10px; padding: 9px 12px;
+                  backdrop-filter: blur(8px); color: #7d87ab; font-size: 10px; letter-spacing: .04em; }
+    .split-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+    .split-head strong { color: #b9c2e8; font-weight: 600; }
+    .split-bar { display: flex; height: 7px; overflow: hidden; border-radius: 999px; background: #171c35; }
+    .split-tune { background: linear-gradient(90deg,#254f6d,#0E7C9E); }
+    .split-holdout { background: linear-gradient(90deg,#7c5cf6,#f0abfc); }
+    .split-window { border-right: 1px solid rgba(255,255,255,.28); }
+    .split-window:last-child { border-right: 0; }
+    #splitText { margin-top: 6px; line-height: 1.45; }
+    #lineage { position: absolute; left: 28px; top: 112px; transform: none;
                font-size: 10px; color: #7d87ab; }
     #lineage .verdict-kept { color: #a5f3c8; }
     #lineage .verdict-ghost { color: #8d83b8; font-style: italic; }
     #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-               background: #04050d; z-index: 10; transition: opacity 1.2s; }
+               background: #04050d; z-index: 20; transition: opacity 1.2s; }
     #loading div { font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
                    color: #7d87ab; animation: pulse 1.6s infinite; }
     @keyframes pulse { 50% { opacity: .35; } }
-    /* Daybreak Audit — daylight twin, same sim. Toggle via ☀/☾ or ?theme=day */
+
+    #intro { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 12;
+             width: min(590px, calc(100vw - 32px)); pointer-events: auto;
+             background: rgba(9,12,28,.84); border: 1px solid rgba(124,92,246,.42); border-radius: 18px;
+             padding: 24px; box-shadow: 0 28px 100px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06);
+             backdrop-filter: blur(18px); }
+    #intro .eyebrow, #inspector .eyebrow { font-size: 10px; color: #67e8f9; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 8px; }
+    #intro h2 { font-size: clamp(24px, 4vw, 40px); letter-spacing: -.03em; color: #f0edff; margin-bottom: 10px; }
+    #intro p { font-size: 14px; line-height: 1.6; color: #aeb7d8; margin-bottom: 12px; }
+    #intro .integrity-note { font-size: 11px; color: #7d87ab; border-left: 2px solid #67e8f9; padding-left: 10px; }
+    #introActions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+
+    #inspector { position: fixed; right: 22px; top: 92px; z-index: 11; width: min(390px, calc(100vw - 28px));
+                 max-height: calc(100vh - 150px); overflow: auto; pointer-events: auto;
+                 background: rgba(9,12,28,.86); border: 1px solid #303963; border-radius: 16px;
+                 padding: 18px; box-shadow: 0 22px 80px rgba(0,0,0,.44); backdrop-filter: blur(16px); }
+    #inspector h2 { font-size: 20px; letter-spacing: -.02em; color: #f0edff; margin: 0 28px 6px 0; overflow-wrap: anywhere; }
+    #inspectorClose { position: absolute; right: 12px; top: 12px; padding: 4px 8px; }
+    #inspectorState { display: inline-flex; margin: 5px 0 12px; padding: 4px 8px; border-radius: 999px;
+                      border: 1px solid #3b456f; color: #cfe6ff; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+    #inspectorState.synthetic { color: #ffd98a; border-color: #9a6b25; }
+    #inspectorState.evidence { color: #a5f3c8; border-color: #2f7d58; }
+    #inspectorState.unknown { color: #aab1c8; }
+    #inspectorState.fit { color: #a5f3c8; border-color: #2f7d58; }
+    #inspectorState.drifting { color: #ffd98a; border-color: #9a6b25; }
+    #inspectorState.unfit { color: #ffb3c1; border-color: #9f3651; }
+    #inspectorState.insufficient_evidence { color: #d6c8ff; border-color: #6650a8; }
+    #inspectorRows { display: grid; grid-template-columns: minmax(105px,.8fr) minmax(0,1.2fr); gap: 7px 12px; font-size: 11.5px; }
+    #inspectorRows dt { color: #707a9c; }
+    #inspectorRows dd { margin: 0; color: #dce2f6; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    #inspectorLinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    #inspectorLinks a, #inspectorLinks button { color: #bceeff; border-color: #285d75; text-decoration: none; font-size: 10.5px; }
+    #inspectorCaveat { margin-top: 13px; color: #7d87ab; font-size: 10.5px; line-height: 1.45; }
+
+    /* Daybreak twin, same simulation. */
     body[data-theme=day] { background: #EAF2F0; color: #1A2B22; }
     body[data-theme=day] #scene canvas { filter: saturate(.92); }
     body[data-theme=day] #hud h1 { color: #1A2B22; text-shadow: none; }
     body[data-theme=day] #hud .sub, body[data-theme=day] #legend,
-    body[data-theme=day] #sources, body[data-theme=day] #timeLabel { color: #5C6B62; }
+    body[data-theme=day] #sources, body[data-theme=day] #timeLabel,
+    body[data-theme=day] #auditSplit, body[data-theme=day] #splitText { color: #5C6B62; }
     body[data-theme=day] #sources b { color: #1A2B22; }
     body[data-theme=day] #caption { color: #1A2B22; text-shadow: 0 1px 0 #fff, 0 2px 18px rgba(255,255,255,.8); }
-    body[data-theme=day] #controls button, body[data-theme=day] #scrubber {
-      background: rgba(255,255,255,.82); color: #1A2B22; border-color: #D4DCD4; }
-    body[data-theme=day] #controls button:hover { border-color: #0E7C9E; }
-    body[data-theme=day] #controls button.active { border-color: #0E7C9E; color: #0E7C9E; }
-    body[data-theme=day] a.back { color: #5C6B62; }
+    body[data-theme=day] #controls button, body[data-theme=day] #controls select,
+    body[data-theme=day] #scrubber, body[data-theme=day] #auditSplit,
+    body[data-theme=day] #inspector, body[data-theme=day] #intro {
+      background: rgba(255,255,255,.86); color: #1A2B22; border-color: #D4DCD4; }
+    body[data-theme=day] .mode-switch { background: rgba(255,255,255,.86); border-color: #D4DCD4; }
+    body[data-theme=day] .mode-switch button + button { border-left-color: #D4DCD4; }
+    body[data-theme=day] #controls button:hover, body[data-theme=day] #controls select:hover { border-color: #0E7C9E; color: #0E7C9E; }
+    body[data-theme=day] #controls button.active { border-color: #0E7C9E; color: #0E7C9E; background: rgba(14,124,158,.12); }
     body[data-theme=day] .scene-exit { color: #1A2B22; background: rgba(255,255,255,.84); border-color: #D4DCD4; }
     body[data-theme=day] .scene-exit:hover { border-color: #0E7C9E; }
     body[data-theme=day] #verdict { text-shadow: 0 0 24px currentColor; }
+    body[data-theme=day] #lineage { filter: brightness(.58) saturate(.85); }
     body[data-theme=day] #loading { background: #EAF2F0; }
+    body[data-theme=day] #intro h2, body[data-theme=day] #inspector h2 { color: #1A2B22; }
+    body[data-theme=day] #intro p, body[data-theme=day] #inspectorCaveat { color: #536159; }
+    body[data-theme=day] #inspectorRows dt { color: #68766e; }
+    body[data-theme=day] #inspectorRows dd { color: #1A2B22; }
+
+    @media (max-width: 1050px) {
+      .bottom { grid-template-columns: minmax(240px, 320px) minmax(280px, 1fr); }
+      #controls { grid-column: 1 / -1; justify-content: flex-start; }
+      #lineage { display: none; }
+    }
     @media (max-width: 720px) {
-      header { padding: 16px 16px 0; }
+      header { padding: 14px 14px 0; }
       .scene-head { gap: 10px; }
       h1 { font-size: 11px; letter-spacing: .18em; }
       .sub { max-width: 54vw; font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
       .scene-exit { padding: 7px 9px; font-size: 10px; gap: 6px; }
       .scene-exit-dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(103,232,249,.12); }
-      .bottom { flex-direction: column; align-items: flex-start; gap: 10px; padding: 0 16px 78px; }
-      #legend { font-size: 9.5px; line-height: 1.55; }
-      #sources { padding: 0; font-size: 9px; }
+      .bottom { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0 14px 12px; }
+      #legend { font-size: 9.5px; line-height: 1.45; max-width: calc(100vw - 28px); max-height: 58px; overflow: hidden; }
+      #sources { display: none; padding: 0; font-size: 9px; }
       #sources span { display: inline-block; margin: 0 10px 4px 0; }
-      #controls { flex-wrap: wrap; max-width: 100%; gap: 6px; }
-      #controls button { padding: 6px 9px; font-size: 10px; }
-      #scrubber { left: 12px; right: 12px; bottom: 10px; transform: none; width: auto; padding: 7px 9px; gap: 7px; }
+      #controls { flex-wrap: wrap; max-width: 100%; gap: 6px; justify-content: flex-start; order: 3; }
+      #controls button, #controls select { padding: 6px 9px; font-size: 10px; max-width: 46vw; }
+      #scrubber { order: 1; width: 100%; padding: 7px 9px; gap: 7px; }
       #scrubber input[type=range] { width: 100%; min-width: 0; flex: 1; }
       #timeLabel { min-width: 76px; font-size: 9px; }
-      #caption { width: calc(100% - 32px); bottom: 132px; font-size: 14px; }
-      #lineage { display: none; }
+      #auditSplit { width: 100%; padding: 7px 9px; font-size: 9px; }
+      #splitText { display: none; }
+      #caption { width: calc(100% - 32px); bottom: 42%; font-size: 14px; }
       #verdict { width: calc(100% - 32px); text-align: center; font-size: 28px; }
+      #inspector { right: 10px; top: 76px; max-height: calc(100vh - 190px); padding: 14px; }
+      #intro { padding: 18px; }
     }
   </style>
 </head>
 <body>
-  <div id="loading"><div>summoning the ghost…</div></div>
-  <main class="scene-shell" id="main" aria-label="The Ghost Over London immersive scene">
+  <div id="loading"><div>assembling proof of air…</div></div>
+  <main class="scene-shell" id="main" aria-label="Proof of Air immersive evidence scene">
   <div id="scene"></div>
   <div id="hud">
     <header>
       <div class="scene-head">
         <div class="scene-title">
-          <h1>The Ghost Over London</h1>
-          <div class="sub">AeroLoop — the independent auditor for air-quality data. Haze is modelled CAMS PM2.5; beacons are reference monitors.</div>
+          <h1>Proof of Air</h1>
+          <div class="sub">Modelled claims, reference truth, and audit evidence — made visible. Synthetic demo rows are never evidence.</div>
         </div>
-        <a class="scene-exit" href="/" aria-label="Exit the night scene and return to the audit dashboard"><span class="scene-exit-dot" aria-hidden="true"></span><span>AeroLoop</span><span>Exit scene</span></a>
+        <a class="scene-exit" href="/" aria-label="Exit Proof of Air and return to the audit dashboard"><span class="scene-exit-dot" aria-hidden="true"></span><span>AeroLoop</span><span>Exit proof</span></a>
       </div>
     </header>
     <div class="bottom">
-      <div>
-        <div id="legend">
-          <i style="background:#8b7cff"></i> buildings — OSM footprints, spectral trace<br>
-          <i style="background:#b455f0"></i> haze — modelled PM2.5 (CAMS)<br>
-          <i style="background:#67e8f9"></i> beacons — monitoring stations<br>
-          <i style="background:#e9d5ff"></i> wisps — the agent's errors
-        </div>
+      <div class="evidence-notes">
+        <div id="legend" aria-live="polite"></div>
         <div id="sources"></div>
+        <div id="auditSplit" aria-live="polite">
+          <div class="split-head"><strong>correction memory split</strong><span>past → hidden future</span></div>
+          <div class="split-bar" id="splitBar"></div>
+          <div id="splitText">Loading audit split…</div>
+        </div>
       </div>
-      <div id="controls">
-        <button id="btnFilm">▶ play the film</button>
-        <button id="btnLabels" class="active">labels</button>
-        <button id="btnDemo">+ memories</button>
-        <button id="btnTheme" title="toggle day / night">☀ day</button>
+      <div id="scrubber">
+        <button id="btnTime" type="button" title="replay the field day" aria-label="Play the field day">▶</button>
+        <input type="range" id="scrub" min="0" max="23" value="23" aria-label="Hour of day" />
+        <span id="timeLabel"></span>
+      </div>
+      <div id="controls" role="group" aria-label="Scene controls">
+        <div class="mode-switch" role="group" aria-label="Evidence view">
+          <button id="btnLondon" type="button" class="active">London claim</button>
+          <button id="btnAtlas" type="button">Trust atlas</button>
+        </div>
+        <label class="sr-only" for="speciesSelect">Species in trust atlas</label>
+        <select id="speciesSelect" aria-label="Species in trust atlas">
+          <option value="PM10">PM10 · action lens</option>
+          <option value="PM25">PM2.5</option>
+        </select>
+        <label class="sr-only" for="inspectSelect">Inspect evidence subject</label>
+        <select id="inspectSelect" aria-label="Inspect evidence subject"><option value="">inspect…</option></select>
+        <button id="btnFilm" type="button">▶ play the proof</button>
+        <button id="btnLabels" type="button" class="active">labels</button>
+        <button id="btnDemo" type="button">run synthetic demo</button>
+        <button id="btnTheme" type="button">light</button>
       </div>
     </div>
   </div>
+
+  <section id="intro" aria-labelledby="introTitle" hidden>
+    <div class="eyebrow">Independent evidence, made spatial</div>
+    <h2 id="introTitle">Watch a claim meet reality.</h2>
+    <p>The violet field is modelled air quality. Reference monitors answer later. AeroLoop commits corrections before that truth exists, measures the error, and keeps rejected attempts in the record.</p>
+    <p class="integrity-note">Nothing synthetic is silently treated as evidence: demo rows are labelled and visually separated.</p>
+    <div id="introActions">
+      <button id="introPlay" type="button" class="primary">Play the 60-second proof</button>
+      <button id="introExplore" type="button">Explore the evidence field</button>
+    </div>
+  </section>
+
+  <aside id="inspector" aria-labelledby="inspectorTitle" hidden>
+    <button id="inspectorClose" type="button" aria-label="Close evidence inspector">×</button>
+    <div class="eyebrow" id="inspectorKicker">Evidence</div>
+    <h2 id="inspectorTitle">Evidence</h2>
+    <div id="inspectorState" class="unknown">unknown</div>
+    <dl id="inspectorRows"></dl>
+    <div id="inspectorLinks"></div>
+    <p id="inspectorCaveat"></p>
+  </aside>
+
   <div id="caption"></div>
   <div id="verdict"></div>
-  <div id="lineage"></div>
-  <div id="scrubber">
-    <button id="btnTime" title="replay the day">▶</button>
-    <input type="range" id="scrub" min="0" max="23" value="23" aria-label="Hour of day" />
-    <span id="timeLabel"></span>
-  </div>
+  <div id="lineage" role="group" aria-label="Correction strategy lineage"></div>
   </main>
   <script>
-    // early theme so first paint matches ?theme=day and the shared product preference
+    // early theme so first paint matches ?theme=day/light and the shared product preference
     function normalizeSceneTheme(value) {
       if (value === 'day' || value === 'light') return 'day';
       if (value === 'night' || value === 'dark') return 'night';

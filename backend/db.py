@@ -372,6 +372,28 @@ def get_errors() -> List[Dict[str, Any]]:
     return [dict(r) for r in rows]
 
 
+def get_errors_with_provenance() -> List[Dict[str, Any]]:
+    """Errors joined back to their prediction commitment and reading source.
+
+    The errors table intentionally stays compact; provenance is derived here
+    rather than copied into every row. The latest reading for the exact
+    station/timestamp supplies truth provenance, while the prediction id
+    supplies commit-before-truth metadata."""
+    c = _conn()
+    rows = c.execute(
+        """SELECT e.*, p.commit_hash, p.commit_kind, p.committed_at,
+                  p.strategy_version,
+                  (SELECT r.source FROM ground_readings r
+                    WHERE r.station_id=e.station_id AND r.timestamp=e.timestamp
+                    ORDER BY r.id DESC LIMIT 1) AS reading_source
+           FROM errors e
+           LEFT JOIN predictions p ON p.id=e.prediction_id
+           ORDER BY e.timestamp"""
+    ).fetchall()
+    c.close()
+    return [dict(r) for r in rows]
+
+
 def get_strategies() -> List[Dict[str, Any]]:
     c = _conn()
     rows = c.execute("SELECT * FROM strategies ORDER BY created_at").fetchall()

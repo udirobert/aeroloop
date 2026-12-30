@@ -1,11 +1,12 @@
 # The Ghost Over London — visual/storytelling plan
 
-Status: Track B SHIPPED — /scene serves the spectral 3D city (26k real OSM
-buildings, wind-advected CAMS haze, beacons + wisps, bloom, film mode,
-24h time scrubber, strategy lineage). LAQN real ground truth wired for
-north_kensington (KC1). Assets: docs/screenshot-scene.png,
-docs/ghost-film.{mp4,gif}. Remaining: cover regeneration from film stills,
-richer film choreography, Track A (probably redundant).
+Status: HISTORICAL — the original Track B scene shipped, and its visual
+substrate evolved into the current **Proof of Air** evidence layer at
+`/proof-of-air` (legacy `/scene` redirects). The public narrative is now the
+provenance-first proof loop rather than ghost lore. Keep this document as
+implementation history; current semantics, deep links, and guardrails live in
+[`proof-of-air.md`](proof-of-air.md).
+
 Goal: turn AeroLoop's dashboard from an admin panel into a living simulation —
 London seen from above, breathing, while the agent predicts, errs, and learns.
 

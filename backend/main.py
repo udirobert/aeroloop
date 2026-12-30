@@ -9,6 +9,7 @@ import random
 import sys
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -439,7 +440,9 @@ def sensor_trust(species: Optional[str] = None):
     for a in db.get_sensor_audits(species=species):
         s = sensors.get(a["uid"]) or {}
         ref = refs.get(a["reference"]) or {}
-        out.append({**a,
+        normalized = dict(a)
+        normalized["score"] = trust.rescore_stored_score(a.get("score") or {}, a["species"])
+        out.append({**normalized,
                     "sensor_lat": s.get("lat"), "sensor_lon": s.get("lon"),
                     "ref_lat": ref.get("lat"), "ref_lon": ref.get("lon"),
                     "ref_network": ref.get("network"),
@@ -476,7 +479,8 @@ def map_data():
         audits.append({
             "uid": a["uid"], "species": a["species"],
             "reference": a["reference"], "distance_m": a["distance_m"],
-            "status": (a["score"] or {}).get("status") or "unknown",
+            "status": (trust.rescore_stored_score(a.get("score") or {}, a["species"])
+                       .get("status") or "unknown"),
             "sensor_lat": s.get("lat"), "sensor_lon": s.get("lon"),
             "ref_lat": ref.get("lat"), "ref_lon": ref.get("lon")})
     return {
@@ -543,7 +547,7 @@ def _appendix_payload(uid: str, species: str) -> Optional[Dict[str, Any]]:
     sensor = next((s for s in db.get_sensors() if s["uid"] == uid), None) or {}
     ref = next((r for r in db.get_reference_sites(species=species)
                 if r["code"] == audit["reference"]), None) or {}
-    score = audit.get("score") or {}
+    score = trust.rescore_stored_score(audit.get("score") or {}, species)
 
     attribution = None
     if "breathe" in f"{ref.get('network', '')} {ref.get('name', '')}".lower():
@@ -582,6 +586,8 @@ def _appendix_payload(uid: str, species: str) -> Optional[Dict[str, Any]]:
             "quality_filter": score.get("quality_filter"),
             "drift_note": (score.get("drift") or {}).get("note"),
             "attribution": attribution,
+            "scene_url": (f"/proof-of-air?mode=atlas&species={quote(species)}"
+                          f"&subject={quote(uid, safe='')}"),
         },
     }
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
@@ -667,6 +673,13 @@ def _appendix_html(p: Dict[str, Any]) -> str:
 
     qf = p["integrity"].get("quality_filter") or {}
     notes = list(APPENDIX_NOTES)
+    if s.get("rescored_from_stored_daily_points"):
+        original = s.get("original_status") or "unknown"
+        notes.insert(0,
+            "This public appendix transparently recomputes the species-specific "
+            "target checks from the stored daily points; the persisted row was "
+            f"originally scored as {original}."
+        )
     if qf.get("dropped_total"):
         dropped = qf.get("dropped") or {}
         notes.append(
@@ -684,6 +697,7 @@ def _appendix_html(p: Dict[str, Any]) -> str:
         )
 
     status = _STATUS_LABELS.get(s.get("status"), str(s.get("status")))
+    scene_url = html.escape(p["integrity"]["scene_url"])
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>AeroLoop verification appendix &mdash; {html.escape(subj['uid'])}</title>
@@ -720,7 +734,8 @@ Generated {html.escape(p['generated_at'])} by AeroLoop, an independent
 air-quality data auditor. Payload SHA-256 (canonical JSON, hash field
 excluded): <code>{p['payload_sha256']}</code><br>
 Machine-readable version: <code>/appendix/{html.escape(subj['uid'])}
-?species={html.escape(subj['species'])}&amp;format=json</code>
+?species={html.escape(subj['species'])}&amp;format=json</code><br>
+Visual evidence scene: <a href="{scene_url}">{scene_url}</a>
 </footer></body></html>"""
 
 
@@ -793,7 +808,8 @@ def overview():
     audits: Dict[str, Any] = {}
     for a in db.get_sensor_audits():
         sp = audits.setdefault(a["species"], {"scored": 0, "statuses": {}})
-        st = (a["score"] or {}).get("status") or "unknown"
+        st = (trust.rescore_stored_score(a.get("score") or {}, a["species"])
+              .get("status") or "unknown")
         sp["scored"] += 1
         sp["statuses"][st] = sp["statuses"].get(st, 0) + 1
     strats = db.get_strategies()
@@ -812,7 +828,7 @@ def overview():
 
 @app.get("/errors")
 def errors():
-    return db.get_errors()
+    return db.get_errors_with_provenance()
 
 
 @app.get("/wind-field")
@@ -833,16 +849,212 @@ async def fields_timeline(hours: int = 24):
     return await data_sources.get_fields_timeline(min(48, max(1, hours)))
 
 
+def _truth_provenance(e: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Classify one error row without letting demo data masquerade as evidence."""
+    if not e:
+        return {
+            "state": "awaiting_truth",
+            "label": "awaiting truth",
+            "reading_source": None,
+            "commit_kind": None,
+            "commit_hash": None,
+            "committed_at": None,
+            "commitment_url": None,
+        }
+    source = e.get("reading_source")
+    kind = e.get("commit_kind")
+    low = (source or "").lower()
+    synthetic = "synthetic" in low or kind == "simulated"
+    if synthetic:
+        state, label = "synthetic_demo", "synthetic demo — not evidence"
+    elif source and kind == "live":
+        state, label = "reference_live", "reference truth · live commitment"
+    elif source and kind == "hindcast":
+        state, label = "reference_hindcast", "reference truth · hindcast"
+    elif source:
+        state, label = "reference_uncommitted", "reference truth · commitment missing"
+    else:
+        state, label = "unknown", "truth provenance unknown"
+    return {
+        "state": state,
+        "label": label,
+        "reading_source": source,
+        "commit_kind": kind,
+        "commit_hash": e.get("commit_hash"),
+        "committed_at": e.get("committed_at"),
+        "commitment_url": (f"/commitments/prediction/{e['prediction_id']}"
+                           if e.get("commit_hash") and e.get("prediction_id") else None),
+    }
+
+
+def _span(rows: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    if not rows:
+        return None
+    ordered = sorted(rows, key=lambda r: r["timestamp"])
+    return {"start": ordered[0]["timestamp"], "end": ordered[-1]["timestamp"],
+            "pairs": len(ordered)}
+
+
+def _correction_timeline() -> Dict[str, Any]:
+    """Expose the chronological tune/holdout boundary used by the tournament."""
+    matched = _matched_pairs()
+    if len(matched) < 3:
+        return {"available": False, "reason": "not enough matched prediction/truth pairs"}
+    tune, holdout = agent._split(matched)
+    windows = agent.holdout_windows(holdout)
+    sources: Dict[str, int] = {}
+    for row in matched:
+        src = row.get("source") or "unknown"
+        sources[src] = sources.get(src, 0) + 1
+    return {
+        "available": True,
+        "tune": _span(tune),
+        "holdout": _span(holdout),
+        "holdout_windows": [
+            {"index": i + 1, **_span(w)}
+            for i, w in enumerate(windows) if _span(w)
+        ],
+        "source_breakdown": sources,
+        "note": ("Chronological audit split derived from matched prediction/truth pairs. "
+                 "It is intentionally separate from the 24-hour weather-field scrubber."),
+    }
+
+
+def _scene_sensor_evidence() -> Dict[str, Any]:
+    """Sensor-trust atlas payload: direct evidence plus explicitly unrated nodes."""
+    sensors = {s["uid"]: s for s in db.get_sensors()}
+    refs_by_species: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    refs_by_code: Dict[str, Dict[str, Any]] = {}
+    for r in db.get_reference_sites():
+        refs_by_species.setdefault((r["code"], r["species"]), r)
+        refs_by_code.setdefault(r["code"], r)
+
+    latest_audits: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for row in db.get_sensor_audits():
+        key = (row["uid"], row["species"])
+        freshness = (row.get("window_end") or "", row.get("audited_at") or "")
+        current = latest_audits.get(key)
+        current_freshness = ((current or {}).get("window_end") or "",
+                             (current or {}).get("audited_at") or "")
+        if current is None or freshness >= current_freshness:
+            latest_audits[key] = row
+
+    audits = []
+    audited_uids = set()
+    for a in latest_audits.values():
+        sensor = sensors.get(a["uid"]) or {}
+        ref = refs_by_species.get((a["reference"], a["species"])) or refs_by_code.get(a["reference"]) or {}
+        score = trust.rescore_stored_score(a.get("score") or {}, a["species"])
+        points = score.get("daily_points") or []
+        peak_subject = max((p.get("subject") for p in points), default=None)
+        peak_reference = max((p.get("reference") for p in points), default=None)
+        action = None
+        if a["species"] == "PM10":
+            peaks = [v for v in (peak_subject, peak_reference) if v is not None]
+            peak = max(peaks) if peaks else None
+            action = {
+                "threshold_ug_m3": 190.0,
+                "peak_ug_m3": peak,
+                "peak_fraction_of_threshold": (peak / 190.0) if peak is not None else None,
+                "note": ("UK construction/demolition dust action-level context only; "
+                         "this visual comparison is not a compliance determination."),
+            }
+        distance = a.get("distance_m")
+        tier = "verified" if distance is not None and distance <= 500 else "direct_reference"
+        audits.append({
+            "uid": a["uid"],
+            "species": a["species"],
+            "reference": a["reference"],
+            "reference_name": ref.get("name"),
+            "reference_network": ref.get("network"),
+            "distance_m": distance,
+            "sensor_lat": sensor.get("lat"),
+            "sensor_lon": sensor.get("lon"),
+            "sensor_indoor": sensor.get("indoor"),
+            "sensor_source": sensor.get("source"),
+            "ref_lat": ref.get("lat"),
+            "ref_lon": ref.get("lon"),
+            "window_start": a.get("window_start"),
+            "window_end": a.get("window_end"),
+            "paired_hours": a.get("paired_hours"),
+            "audited_at": a.get("audited_at"),
+            "evidence_tier": tier,
+            "tier_note": ("Directly scored against a nearby empirically qualified reference monitor"
+                          if tier == "verified" else
+                          "Directly scored against a reference outside the verified distance band"),
+            "status": score.get("status") or "unknown",
+            "standard": score.get("standard"),
+            "score": {
+                "n_days": score.get("n_days"),
+                "completeness": score.get("completeness"),
+                "daily": score.get("daily"),
+                "epa_checks": score.get("epa_checks"),
+                "meets_epa_targets": score.get("meets_epa_targets"),
+                "drift": score.get("drift"),
+                "rescored_from_stored_daily_points": score.get("rescored_from_stored_daily_points", False),
+                "original_standard": score.get("original_standard"),
+                "original_status": score.get("original_status"),
+            },
+            "daily_points": points,
+            "action_context": action,
+            "appendix_html_url": f"/appendix/{a['uid']}?species={a['species']}&format=html",
+            "appendix_json_url": f"/appendix/{a['uid']}?species={a['species']}&format=json",
+        })
+        audited_uids.add(a["uid"])
+
+    nodes = []
+    excluded_indoor = 0
+    for s in sensors.values():
+        lat, lon = s.get("lat"), s.get("lon")
+        if s.get("indoor"):
+            excluded_indoor += 1
+            continue
+        if lat is None or lon is None or abs(lat) < 0.001 or abs(lon) < 0.001:
+            continue
+        nodes.append({
+            "uid": s["uid"], "lat": lat, "lon": lon,
+            "indoor": bool(s.get("indoor")), "source": s.get("source"),
+            "audited": s["uid"] in audited_uids,
+        })
+    return {
+        "audit_note": ("Trust statuses are indicative comparisons, not certification. "
+                       "Directly audited sensors carry verified direct-reference evidence. "
+                       "Unrated nodes are shown only as listed sensors; no agreement or "
+                       "fitness is implied. No indirect neighbourhood-consistency tier is "
+                       "inferred yet, so consistent sensors remain unrated until evidence "
+                       "exists for them. The PM10 action-level lens is visual context only, "
+                       "not a compliance determination."),
+        "audits": audits,
+        "sensor_nodes": nodes,
+        "counts": {
+            "sensor_nodes": len(nodes),
+            "audited_pairs": len(audits),
+            "directly_audited_sensors": len(audited_uids),
+            "consistent_sensors": 0,
+            "excluded_indoor": excluded_indoor,
+        },
+    }
+
+
 @app.get("/scene-state")
 def scene_state():
-    """One hydration payload for the Ghost Over London scene."""
+    """One provenance-aware hydration payload for the Proof of Air scene."""
     latest_err: Dict[str, Any] = {}
-    for e in db.get_errors():
+    for e in db.get_errors_with_provenance():
         s = e["station_id"]
         if s not in latest_err or e["timestamp"] > latest_err[s]["timestamp"]:
             latest_err[s] = e
+
+    coords: Dict[str, Tuple[float, float]] = dict(data_sources.LONDON_STATIONS)
+    refs = {r["code"]: r for r in db.get_reference_sites()}
+    for sid in latest_err:
+        if sid.startswith("laqn:") and sid not in coords:
+            ref = refs.get(sid.split(":", 1)[1]) or {}
+            if ref.get("lat") is not None and ref.get("lon") is not None:
+                coords[sid] = (ref["lat"], ref["lon"])
+
     stations = []
-    for sid, (lat, lon) in data_sources.LONDON_STATIONS.items():
+    for sid, (lat, lon) in coords.items():
         e = latest_err.get(sid)
         stations.append({
             "id": sid, "lat": lat, "lon": lon,
@@ -850,9 +1062,14 @@ def scene_state():
             "latest_actual": e["actual"] if e else None,
             "error": e["error"] if e else None,
             "ts": e["timestamp"] if e else None,
+            "prediction_id": e["prediction_id"] if e else None,
+            "strategy_version": e.get("strategy_version") if e else None,
+            "provenance": _truth_provenance(e),
         })
     strats = db.get_strategies()
     return {
+        "kind": "aeroloop-proof-scene-state",
+        "version": 2,
         "stations": stations,
         "strategies": [
             {"version": s["version"], "parent": s["parent_version"],
@@ -865,17 +1082,35 @@ def scene_state():
              "t": s["created_at"]}
             for s in strats if not s["version"].startswith("v1") and not s["version"].startswith("v2")
         ],
+        "correction_timeline": _correction_timeline(),
+        "sensor_evidence": _scene_sensor_evidence(),
+        "integrity": {
+            "scene_rule": ("Synthetic demo rows are a separate visual layer and are never "
+                           "presented as reference evidence."),
+            "trust_note": ("Trust statuses are indicative comparisons, not certification; "
+                           "unrated sensors are not implied to be fit or unfit."),
+        },
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
 
 
-@app.get("/scene", response_class=HTMLResponse)
-def scene():
+def _proof_scene_html() -> HTMLResponse:
     html_path = os.path.join(FRONTEND_DIR, "scene.html")
     if os.path.exists(html_path):
         with open(html_path) as f:
-            return f.read()
-    return HTMLResponse("<h1>scene not found</h1>", status_code=404)
+            return HTMLResponse(f.read())
+    return HTMLResponse("<h1>proof scene not found</h1>", status_code=404)
+
+
+@app.get("/proof-of-air", response_class=HTMLResponse)
+def proof_of_air():
+    return _proof_scene_html()
+
+
+@app.get("/scene")
+def scene_legacy(request: Request):
+    suffix = f"?{request.url.query}" if request.url.query else ""
+    return RedirectResponse(f"/proof-of-air{suffix}", status_code=307)
 
 
 @app.get("/subnet-evidence", response_class=HTMLResponse)
