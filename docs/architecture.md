@@ -15,7 +15,8 @@
   primitives: cross-page color/type/spacing tokens, navigation, panels, badges,
   evidence-state treatments, and an early theme bootstrap using the shared
   `aeroloop-theme` preference (with migration from older page-specific keys).
-  The visual language is air-specific rather than generic SaaS chrome: layered
+  The visual language is air-specific rather than generic SaaS chrome: a
+  low-power WebGL aerosol field (with CSS/reduced-motion fallbacks), subtle
   wind-stream linework, particulate texture, and translucent instrument panels.
 - **frontend/index.html** — Pristine Air dashboard: verdict-first hero with a
   proof-field instrument illustration, pair cards → on-demand scatter proof,
@@ -28,6 +29,12 @@
   stay closed until requested; Leaflet itself lazy-loads only when the coverage
   map is opened. Light/dark via `?theme=` + toggle. No backend changes; all
   integrity rules hold.
+- **frontend/east-africa.html + east-africa-evidence.html** — Uganda public
+  evidence and its human-readable evidence pack. `/east-africa` is the narrative
+  evidence page; `/east-africa/evidence` turns the machine JSON into a guided
+  artifact with metrics, provenance boundaries, source-hash receipts, and a lazy
+  structured JSON explorer. Browser address-bar visits to the JSON URL redirect
+  there, while `?raw=1` and non-HTML clients keep exact machine access.
 - **frontend/scene.html + scene.js** — "The Ghost Over London": spectral 3D
   scene (vendored three.js, no build step, no CDN). Real OSM buildings/roads
   as wireframe traces, modelled PM2.5 as wind-advected haze, station beacons,

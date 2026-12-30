@@ -32,7 +32,10 @@ The public page reads a much smaller committed snapshot,
 `frontend/east-africa-evidence.json`, produced by `backend/east_africa_snapshot.py`.
 The snapshot keeps only daily means, one high-overlap 14-day hourly window,
 headline metrics, integrity checks and caveats. It does not commit the large
-source CSVs.
+source CSVs. `/east-africa/evidence` is the human evidence-pack view of that
+machine artifact: metrics, caveats, source-hash receipts and a lazy structured
+JSON explorer. Browser visits to the JSON URL redirect there; `?raw=1` keeps
+the exact machine-readable payload available.
 
 What the probe shows:
 

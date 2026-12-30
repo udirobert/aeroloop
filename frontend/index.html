@@ -15,16 +15,6 @@
       --slate-bg: var(--al-neutral-soft);
     }
     * { box-sizing: border-box; }
-    /* breathing air field */
-    .air { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
-      background:
-        radial-gradient(520px 300px at 12% 8%, rgba(14,124,158,.08), transparent 70%),
-        radial-gradient(640px 360px at 88% 22%, rgba(124,92,246,.07), transparent 70%),
-        radial-gradient(700px 420px at 50% 95%, rgba(27,122,61,.06), transparent 70%);
-      animation: drift 40s ease-in-out infinite alternate; }
-    @keyframes drift { from { transform: translate3d(0,0,0) scale(1); }
-      to { transform: translate3d(24px,-18px,0) scale(1.04); } }
-    body[data-theme=dark] .air { opacity: .35; }
     body[data-theme=dark] .card,
     body[data-theme=dark] #scatterPanel { box-shadow: 0 8px 30px rgba(0,0,0,.35); }
     .card, #scatterPanel, .panel, details.fold { transition: background .5s ease, border-color .4s ease, transform .25s ease, box-shadow .25s ease; }
@@ -822,6 +812,7 @@
 </head>
 <body>
   <script src="/static/aeroloop-theme-boot.js"></script>
+  <script src="/static/aeroloop-atmosphere.js" defer></script>
   <a class="skip" href="#pairGrid">Skip to sensor pairs</a>
   <div class="air" aria-hidden="true"></div>
   <header class="topbar">

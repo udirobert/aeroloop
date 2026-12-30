@@ -16,8 +16,8 @@ from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))  # before modules read env vars
 
-from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -876,6 +876,27 @@ def scene():
         with open(html_path) as f:
             return f.read()
     return HTMLResponse("<h1>scene not found</h1>", status_code=404)
+
+
+@app.get("/east-africa/evidence", response_class=HTMLResponse)
+def east_africa_evidence_pack():
+    html_path = os.path.join(FRONTEND_DIR, "east-africa-evidence.html")
+    if os.path.exists(html_path):
+        with open(html_path) as f:
+            return f.read()
+    return HTMLResponse("<h1>east africa evidence pack not found</h1>", status_code=404)
+
+
+@app.get("/static/east-africa-evidence.json")
+def east_africa_evidence_json(request: Request):
+    accept = request.headers.get("accept", "")
+    wants_html = "text/html" in accept and "application/json" not in accept
+    if wants_html and request.query_params.get("raw") != "1":
+        return RedirectResponse("/east-africa/evidence", status_code=307)
+    json_path = os.path.join(FRONTEND_DIR, "east-africa-evidence.json")
+    if os.path.exists(json_path):
+        return FileResponse(json_path, media_type="application/json")
+    return JSONResponse({"error": "east africa evidence snapshot not found"}, status_code=404)
 
 
 @app.get("/east-africa", response_class=HTMLResponse)

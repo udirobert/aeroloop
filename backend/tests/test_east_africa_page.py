@@ -6,6 +6,7 @@ import east_africa_snapshot as snapshot_builder
 ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT_PATH = ROOT / "frontend" / "east-africa-evidence.json"
 PAGE_PATH = ROOT / "frontend" / "east-africa.html"
+EVIDENCE_PAGE_PATH = ROOT / "frontend" / "east-africa-evidence.html"
 PROBE_PATH = ROOT / "submission" / "evidence" / "uganda-mendeley-airqo-probe-2026-12-29.json"
 
 
@@ -58,7 +59,7 @@ def test_snapshot_series_are_bounded_valid_pm25_values():
 
 def test_page_is_honest_interactive_and_accessible():
     html = PAGE_PATH.read_text()
-    assert 'href="/static/east-africa-evidence.json"' in html
+    assert 'href="/east-africa/evidence"' in html
     assert "Probe — no audit verdict yet" in html
     assert "PM2.5 only" in html
     assert "not yet confirmed as raw" in html
@@ -74,3 +75,65 @@ def test_backend_serves_east_africa_route():
     main_py = (ROOT / "backend" / "main.py").read_text()
     assert '@app.get("/east-africa", response_class=HTMLResponse)' in main_py
     assert '"east-africa.html"' in main_py
+
+
+def test_evidence_pack_is_human_first_and_preserves_machine_access():
+    html = EVIDENCE_PAGE_PATH.read_text()
+    main_py = (ROOT / "backend" / "main.py").read_text()
+
+    assert '@app.get("/east-africa/evidence", response_class=HTMLResponse)' in main_py
+    assert '"east-africa-evidence.html"' in main_py
+    assert '@app.get("/static/east-africa-evidence.json")' in main_py
+    assert 'RedirectResponse("/east-africa/evidence"' in main_py
+    assert 'request.query_params.get("raw") != "1"' in main_py
+
+    assert "The machine file, made legible." in html
+    assert "Probe — no audit verdict yet" in html
+    assert "not construction PM10" in html
+    assert "Provenance unconfirmed — not yet confirmed raw" in html
+    assert "circular/in-sample" in html
+    assert 'href="/static/east-africa-evidence.json?raw=1"' in html
+    assert 'id="jsonExplorer"' in html
+    assert 'id="hashLedger"' in html
+    assert 'id="caveatList"' in html
+    assert 'id="fingerprintGrid"' in html
+    assert 'role="region" aria-label="Structured JSON explorer" tabindex="0"' in html
+    assert '<pre tabindex="0"><code id="fullJsonText"></code></pre>' in html
+    assert 'role="group" aria-label="Mean absolute error comparison"' in html
+    assert "Signed error, hour by hour" in html
+    assert 'id="errorLanes"' in html
+    assert 'function renderErrorLens' in html
+    assert 'function jsonNode' in html
+    assert 'details.dataset.loaded' in html
+
+
+def test_evidence_json_content_negotiation(temp_db):
+    from fastapi.testclient import TestClient
+    import main
+
+    with TestClient(main.app) as client:
+        browser = client.get(
+            "/static/east-africa-evidence.json",
+            headers={"accept": "text/html,application/xhtml+xml"},
+            follow_redirects=False,
+        )
+        assert browser.status_code == 307
+        assert browser.headers["location"] == "/east-africa/evidence"
+
+        machine = client.get(
+            "/static/east-africa-evidence.json",
+            headers={"accept": "application/json"},
+        )
+        assert machine.status_code == 200
+        assert machine.json()["kind"] == "aeroloop-east-africa-public-evidence-v1"
+
+        explicit_raw = client.get(
+            "/static/east-africa-evidence.json?raw=1",
+            headers={"accept": "text/html"},
+        )
+        assert explicit_raw.status_code == 200
+        assert explicit_raw.headers["content-type"].startswith("application/json")
+
+        pack = client.get("/east-africa/evidence")
+        assert pack.status_code == 200
+        assert "The machine file, made legible." in pack.text

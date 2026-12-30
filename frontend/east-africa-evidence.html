@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A human-readable evidence pack for AeroLoop's Uganda public-data probe: metrics, provenance, integrity hashes, caveats, and inspectable JSON." />
+  <title>AeroLoop — Uganda evidence pack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230E7C9E'/></svg>" />
+  <link rel="stylesheet" href="/static/aeroloop-system.css" />
+  <style>
+    body {
+      --v1: #a85508;
+      --v1-soft: rgba(188, 103, 20, .12);
+      --v2: var(--al-teal);
+      --v2-soft: var(--al-teal-soft);
+      --reference: var(--al-violet);
+      --reference-soft: var(--al-violet-soft);
+    }
+    body[data-theme="dark"] { --v1: #e5a250; --v1-soft: rgba(229, 162, 80, .13); }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      z-index: 99;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--al-ink);
+      border-radius: 0 0 12px 0;
+    }
+    .skip:focus { left: 0; }
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--al-ink);
+      font-family: var(--al-serif);
+      font-weight: 640;
+      letter-spacing: -.045em;
+    }
+    h1 {
+      max-width: 760px;
+      margin-top: 22px;
+      font-size: clamp(46px, 6.3vw, 82px);
+      line-height: .93;
+    }
+    h2 { font-size: clamp(31px, 4.4vw, 54px); line-height: .98; }
+    h3 { font-size: 22px; line-height: 1.08; }
+    p { margin: 0; }
+    .lede {
+      max-width: 690px;
+      margin-top: 24px;
+      color: var(--al-muted);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.5;
+    }
+    .lede strong { color: var(--al-ink); }
+    .mono { font-family: var(--al-mono); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .98fr) minmax(390px, .82fr);
+      gap: clamp(24px, 4vw, 58px);
+      align-items: center;
+      min-height: calc(92vh - 64px);
+      padding: clamp(54px, 7vw, 96px) 0 clamp(36px, 5vw, 70px);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 650px;
+      margin-top: 30px;
+    }
+    .state-card {
+      border: 1px solid var(--al-line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: var(--al-surface-soft);
+      backdrop-filter: blur(12px);
+    }
+    .state-card span {
+      display: block;
+      color: var(--al-faint);
+      font-size: 10.5px;
+      font-weight: 760;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .state-card strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--al-ink);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .evidence-capsule {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(18px, 2.4vw, 27px);
+      border-radius: var(--al-radius-xl);
+    }
+    .evidence-capsule::before {
+      content: "";
+      position: absolute;
+      inset: -35% -18% auto auto;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--al-teal-soft), transparent 70%);
+      pointer-events: none;
+    }
+    .capsule-head,
+    .capsule-foot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .capsule-kicker {
+      color: var(--al-faint);
+      font-size: 11px;
+      font-weight: 780;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .capsule-title {
+      margin-top: 5px;
+      color: var(--al-ink);
+      font-family: var(--al-serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 640;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .capsule-date {
+      color: var(--al-muted);
+      font-family: var(--al-mono);
+      font-size: 11px;
+      text-align: right;
+    }
+    .fingerprint-panel {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      margin: 22px 0;
+      border: 1px solid var(--al-line);
+      border-radius: 22px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 80% 20%, var(--al-violet-soft), transparent 48%),
+        linear-gradient(145deg, color-mix(in srgb, var(--al-surface-strong) 88%, transparent), var(--al-surface-soft));
+    }
+    .fingerprint-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--al-faint);
+      font-size: 10.5px;
+      font-weight: 760;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .fingerprint-grid {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      align-items: center;
+      gap: 4px;
+      height: 116px;
+      margin-top: 17px;
+    }
+    .fp-cell {
+      display: block;
+      width: 100%;
+      height: 72px;
+      border-radius: 999px;
+      transform-origin: center;
+      background: var(--al-teal);
+      opacity: .45;
+    }
+    .fp-cell.tone-1 { background: var(--al-violet); }
+    .fp-cell.tone-2 { background: var(--al-good); }
+    .capsule-ledger {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 9px;
+    }
+    .ledger-mini {
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      color: var(--al-muted);
+      font-size: 12.5px;
+    }
+    .ledger-mini::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--al-good);
+      box-shadow: 0 0 0 5px var(--al-good-soft);
+    }
+    .ledger-mini strong { color: var(--al-ink); font-weight: 680; }
+    .ledger-mini .mono { color: var(--al-faint); font-size: 10.5px; }
+    .capsule-foot {
+      align-items: center;
+      margin-top: 18px;
+      color: var(--al-faint);
+      font-size: 11.5px;
+    }
+    .pack-nav {
+      position: sticky;
+      top: 58px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 0 0 26px;
+      padding: 10px 0;
+      background: linear-gradient(color-mix(in srgb, var(--al-bg) 88%, transparent), color-mix(in srgb, var(--al-bg) 72%, transparent));
+      backdrop-filter: blur(16px);
+      scrollbar-width: none;
+    }
+    .pack-nav::-webkit-scrollbar { display: none; }
+    .pack-nav a {
+      flex: 0 0 auto;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--al-muted);
+      background: var(--al-surface-soft);
+      font-size: 12.5px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .pack-nav a:hover { color: var(--al-ink); border-color: var(--al-line-strong); }
+    .section {
+      margin: 0 0 clamp(28px, 5vw, 58px);
+      padding: clamp(22px, 4vw, 42px);
+      scroll-margin-top: 124px;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .proof-card,
+    .metric-card,
+    .boundary-card,
+    .hash-card {
+      border: 1px solid var(--al-line);
+      border-radius: 20px;
+      padding: 17px;
+      background: color-mix(in srgb, var(--al-surface-strong) 78%, transparent);
+    }
+    .proof-card .num {
+      color: var(--al-teal);
+      font-family: var(--al-serif);
+      font-size: 42px;
+      line-height: .95;
+    }
+    .proof-card h3 { margin-top: 12px; }
+    .proof-card p,
+    .metric-card p,
+    .boundary-card p,
+    .hash-card p {
+      margin-top: 8px;
+      color: var(--al-muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr);
+      gap: clamp(18px, 3vw, 34px);
+      align-items: start;
+    }
+    .series-stack { display: grid; gap: 12px; }
+    .series-card {
+      border: 1px solid var(--al-line);
+      border-left: 5px solid var(--series-color);
+      border-radius: 20px;
+      padding: 16px;
+      background: color-mix(in srgb, var(--al-surface-strong) 80%, transparent);
+    }
+    .series-card.reference { --series-color: var(--reference); }
+    .series-card.v1 { --series-color: var(--v1); }
+    .series-card.v2 { --series-color: var(--v2); }
+    .series-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .series-card h3 { font-size: 20px; }
+    .series-card .status {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: var(--al-muted);
+      background: var(--al-neutral-soft);
+      font-size: 10.5px;
+      font-weight: 760;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .series-card p { margin-top: 8px; color: var(--al-muted); font-size: 13px; }
+    .metric-bars { display: grid; gap: 14px; }
+    .metric-bar {
+      display: grid;
+      grid-template-columns: minmax(128px, .62fr) minmax(0, 1fr) 72px;
+      gap: 12px;
+      align-items: center;
+    }
+    .metric-bar .label { color: var(--al-ink); font-size: 13px; font-weight: 680; }
+    .metric-bar .label span { display: block; margin-top: 2px; color: var(--al-faint); font-size: 11px; font-weight: 500; }
+    .bar-track {
+      position: relative;
+      overflow: hidden;
+      height: 14px;
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      background: var(--al-neutral-soft);
+    }
+    .bar-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--bar-color, var(--al-teal));
+      transition: width .8s cubic-bezier(.2, .8, .2, 1);
+    }
+    .metric-bar .value { color: var(--al-ink); font-family: var(--al-mono); font-size: 12px; text-align: right; }
+    .metric-note {
+      margin-top: 15px;
+      color: var(--al-faint);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .error-lens {
+      margin-top: 24px;
+      border: 1px solid var(--al-line);
+      border-radius: 22px;
+      padding: 16px;
+      background: color-mix(in srgb, var(--al-surface-strong) 76%, transparent);
+    }
+    .error-lens-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 13px;
+    }
+    .error-lens-head h3 { font-size: 19px; }
+    .error-lens-head span {
+      color: var(--al-faint);
+      font-family: var(--al-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+    .error-lane {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 11px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .error-lane .lane-label {
+      color: var(--al-muted);
+      font-size: 11.5px;
+      font-weight: 760;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .error-lane svg {
+      display: block;
+      width: 100%;
+      height: 54px;
+      overflow: visible;
+    }
+    .error-lane .zero-line { stroke: var(--al-line-strong); stroke-width: .45; stroke-dasharray: 1.4 1.4; }
+    .error-lane .error-bar { fill: var(--lane-color); opacity: .78; shape-rendering: crispEdges; }
+    .error-lane .missing-bar { fill: var(--al-faint); opacity: .16; }
+    .error-lane.v1 { --lane-color: var(--v1); }
+    .error-lane.v2 { --lane-color: var(--v2); }
+    .error-axis {
+      display: flex;
+      justify-content: space-between;
+      margin: 5px 0 0 85px;
+      color: var(--al-faint);
+      font-family: var(--al-mono);
+      font-size: 10px;
+    }
+    .error-lens-note {
+      margin-top: 12px;
+      color: var(--al-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .diagnostic-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, .92fr) minmax(0, 1.08fr);
+      gap: clamp(18px, 3vw, 34px);
+      align-items: stretch;
+    }
+    .time-diagram {
+      position: relative;
+      display: grid;
+      align-content: center;
+      min-height: 250px;
+      border: 1px solid var(--al-line);
+      border-radius: 24px;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 18% 50%, var(--al-teal-soft), transparent 32%),
+        radial-gradient(circle at 82% 50%, var(--al-violet-soft), transparent 34%),
+        color-mix(in srgb, var(--al-surface-strong) 82%, transparent);
+    }
+    .time-track {
+      position: relative;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--al-teal) 0 20%, var(--al-violet) 20% 100%);
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--al-teal) 18%, transparent);
+    }
+    .time-track::before,
+    .time-track::after {
+      position: absolute;
+      top: 30px;
+      color: var(--al-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .time-track::before { content: "tune · first 20%"; left: 0; }
+    .time-track::after { content: "holdout · later 80%"; right: 0; }
+    .time-copy { margin-top: 54px; color: var(--al-muted); font-size: 13px; line-height: 1.5; }
+    .diagnostic-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .metric-card strong {
+      display: block;
+      color: var(--al-ink);
+      font-family: var(--al-serif);
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 640;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .metric-card span {
+      display: block;
+      margin-top: 7px;
+      color: var(--al-faint);
+      font-size: 10.5px;
+      font-weight: 760;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .boundary-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .boundary-card {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 11px;
+      align-items: start;
+    }
+    .boundary-card::before {
+      content: "!";
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      color: var(--al-warn);
+      background: var(--al-warn-soft);
+      font-size: 12px;
+      font-weight: 850;
+    }
+    .boundary-card p { margin: 0; color: var(--al-ink); font-size: 13px; }
+    .hash-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hash-card { overflow: hidden; }
+    .hash-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .hash-card h3 { font-size: 19px; overflow-wrap: anywhere; }
+    .hash-status {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: var(--al-good);
+      background: var(--al-good-soft);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .hash-line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+      border: 1px solid var(--al-line);
+      border-radius: 13px;
+      padding: 9px 10px;
+      background: var(--al-neutral-soft);
+    }
+    .hash-line code {
+      overflow: hidden;
+      color: var(--al-ink);
+      font-family: var(--al-mono);
+      font-size: 10.5px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-button,
+    .small-button {
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--al-ink);
+      background: var(--al-surface-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-button:hover,
+    .small-button:hover { border-color: var(--al-line-strong); }
+    .dataset-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .dataset-strip div {
+      border: 1px solid var(--al-line);
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--al-surface-soft);
+    }
+    .dataset-strip span {
+      display: block;
+      color: var(--al-faint);
+      font-size: 10px;
+      font-weight: 780;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .dataset-strip strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--al-ink);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+    .raw-shell {
+      overflow: hidden;
+      border: 1px solid var(--al-line);
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--al-surface-strong) 84%, transparent);
+    }
+    .raw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--al-line);
+      padding: 13px;
+      background: var(--al-neutral-soft);
+    }
+    .raw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .raw-meta { color: var(--al-faint); font-family: var(--al-mono); font-size: 11px; }
+    .key-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      border-bottom: 1px solid var(--al-line);
+      padding: 12px 13px;
+    }
+    .key-nav button {
+      border: 1px solid var(--al-line);
+      border-radius: 999px;
+      padding: 6px 9px;
+      color: var(--al-muted);
+      background: transparent;
+      font-family: var(--al-mono);
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .key-nav button:hover { color: var(--al-ink); border-color: var(--al-teal); }
+    .json-explorer {
+      max-height: 620px;
+      overflow: auto;
+      padding: 14px;
+      color: var(--al-ink);
+      font-family: var(--al-mono);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .json-details { margin: 3px 0 3px 14px; }
+    .json-details > summary {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      width: fit-content;
+      min-width: min(100%, 320px);
+      border-radius: 8px;
+      padding: 3px 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .json-details > summary::-webkit-details-marker { display: none; }
+    .json-details > summary::before {
+      content: "▸";
+      color: var(--al-teal);
+      font-size: 11px;
+      transition: transform .16s ease;
+    }
+    .json-details[open] > summary::before { transform: rotate(90deg); }
+    .json-details > summary:hover { background: var(--al-teal-soft); }
+    .json-key { color: var(--al-violet); font-weight: 700; }
+    .json-count { color: var(--al-faint); font-size: 10.5px; }
+    .json-preview {
+      overflow: hidden;
+      max-width: 48ch;
+      color: var(--al-muted);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .json-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      margin: 3px 0 3px 34px;
+      width: fit-content;
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+    .json-string { color: var(--al-good); }
+    .json-number { color: var(--al-teal); }
+    .json-bool { color: var(--al-warn); }
+    .json-null { color: var(--al-faint); font-style: italic; }
+    .json-children { border-left: 1px solid var(--al-line); margin-left: 20px; padding-left: 5px; }
+    .full-json {
+      margin: 0 14px 14px;
+      border: 1px solid var(--al-line);
+      border-radius: 16px;
+      background: var(--al-neutral-soft);
+    }
+    .full-json summary {
+      padding: 12px 14px;
+      color: var(--al-ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .full-json pre {
+      overflow: auto;
+      max-height: 520px;
+      margin: 0;
+      border-top: 1px solid var(--al-line);
+      padding: 14px;
+      color: var(--al-muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .load-error {
+      border: 1px solid color-mix(in srgb, var(--al-bad) 35%, var(--al-line));
+      border-radius: 16px;
+      padding: 13px 15px;
+      color: var(--al-bad);
+      background: var(--al-bad-soft);
+      font-size: 13px;
+    }
+    .closing {
+      margin: 54px 0 70px;
+      padding: clamp(26px, 5vw, 48px);
+      color: #f5fbf7;
+      border-radius: var(--al-radius-xl);
+      background:
+        radial-gradient(circle at 78% 0%, rgba(108, 196, 221, .16), transparent 38%),
+        #132119;
+    }
+    .closing h2, .closing p { color: #f5fbf7; }
+    .closing p { max-width: 760px; margin-top: 13px; color: rgba(245,251,247,.72); }
+    .closing .button.primary { color: #10241d; background: #f5fbf7; box-shadow: none; }
+    .closing .button.secondary { color: #f5fbf7; border-color: rgba(245,251,247,.28); background: rgba(245,251,247,.08); }
+    .closing .hero-actions { margin-top: 24px; }
+    footer {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 0 0 34px;
+      color: var(--al-faint);
+      font-size: 12px;
+    }
+    @media (max-width: 900px) {
+      .hero, .comparison-grid, .diagnostic-grid { grid-template-columns: 1fr; }
+      .metric-bar { grid-template-columns: 1fr; gap: 7px; }
+      .metric-bar .value { text-align: left; }
+      .error-axis { margin-left: 0; }
+      .error-lane { grid-template-columns: 1fr; gap: 4px; }
+      .hero { min-height: 0; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .diagnostic-cards { grid-template-columns: 1fr; }
+      .hash-ledger, .boundary-list, .dataset-strip { grid-template-columns: 1fr; }
+      .pack-nav { top: 52px; }
+    }
+    @media (max-width: 620px) {
+      main, footer { width: min(100% - 22px, 1180px); }
+      .hero { padding-top: 38px; }
+      .state-grid { grid-template-columns: 1fr; }
+      .capsule-head, .capsule-foot { display: block; }
+      .capsule-date { margin-top: 8px; text-align: left; }
+      .fingerprint-grid { grid-template-columns: repeat(16, 1fr); height: 140px; }
+      .fp-cell { height: 52px; }
+      .metric-bar { grid-template-columns: 1fr; gap: 6px; }
+      .metric-bar .value { text-align: left; }
+      .section { padding: 18px; border-radius: 22px; }
+      .raw-toolbar { display: grid; }
+      .json-explorer { font-size: 11px; padding: 10px; }
+      .json-details { margin-left: 6px; }
+      .json-row { margin-left: 22px; }
+    }
+    @media print {
+      .topbar, .pack-nav, .hero-actions, .air, .raw-toolbar, .closing { display: none !important; }
+      body { background: #fff; color: #111; }
+      .hero { min-height: 0; padding: 20px 0; }
+      .panel, .evidence-capsule { box-shadow: none; }
+      .json-explorer { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <script src="/static/aeroloop-theme-boot.js"></script>
+  <script src="/static/aeroloop-atmosphere.js" defer></script>
+  <a class="skip" href="#meaning">Skip to the evidence reading</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="AeroLoop home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>AeroLoop</span>
+        <span class="brand-sub">independent air evidence</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="navlink" href="/">Dashboard</a>
+        <a class="navlink" href="/east-africa">Uganda evidence</a>
+        <a class="navlink" aria-current="page" href="/east-africa/evidence">Evidence pack</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <div class="eyebrow">Evidence pack · Uganda probe · PM2.5</div>
+        <h1 id="pageTitle">The machine file, made legible.</h1>
+        <p class="lede">
+          This is the human reading room for the exact JSON snapshot behind AeroLoop's Uganda evidence page.
+          It keeps the important distinction visible: <strong>the files hash-match and the comparison is real,
+          but this is still a public-data probe — not an audit verdict.</strong>
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#meaning">Read the pack</a>
+          <a class="button secondary" href="/east-africa">Back to the public evidence</a>
+          <a class="button secondary" href="/static/east-africa-evidence.json?raw=1">Open raw JSON</a>
+        </div>
+        <div class="state-grid" role="group" aria-label="Evidence pack state summary">
+          <div class="state-card"><span>Evidence state</span><strong>Probe — no audit verdict yet</strong></div>
+          <div class="state-card"><span>Integrity</span><strong id="integritySummary">Checking source hashes…</strong></div>
+          <div class="state-card"><span>Pollutant</span><strong>PM2.5 only — not construction PM10</strong></div>
+          <div class="state-card"><span>Version 1</span><strong>Provenance unconfirmed — not yet confirmed raw</strong></div>
+        </div>
+      </div>
+
+      <div class="evidence-capsule panel" role="group" aria-label="Evidence artifact fingerprint">
+        <div class="capsule-head">
+          <div>
+            <div class="capsule-kicker">Artifact fingerprint</div>
+            <div class="capsule-title">Evidence, not vibes.</div>
+          </div>
+          <div class="capsule-date" id="generatedAt">loading…</div>
+        </div>
+        <div class="fingerprint-panel">
+          <div class="fingerprint-label">
+            <span>SHA-256 source fingerprint</span>
+            <span id="fingerprintFiles">4 files</span>
+          </div>
+          <div class="fingerprint-grid" id="fingerprintGrid" aria-hidden="true"></div>
+        </div>
+        <div class="capsule-ledger" id="capsuleLedger" role="group" aria-label="Source file verification summary">
+          <div class="ledger-mini"><strong>Loading file checks</strong><span class="mono">sha256</span></div>
+        </div>
+        <div class="capsule-foot">
+          <span id="datasetLicense">CC BY 4.0 source dataset</span>
+          <span class="mono" id="artifactBytes">— bytes</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pack-nav" aria-label="Evidence pack sections">
+      <a href="#meaning">Meaning</a>
+      <a href="#comparison">Version comparison</a>
+      <a href="#diagnostic">Forward diagnostic</a>
+      <a href="#boundaries">Boundaries</a>
+      <a href="#integrity">Integrity ledger</a>
+      <a href="#raw">Inspectable JSON</a>
+    </nav>
+
+    <div class="load-error" id="loadError" hidden>
+      The evidence snapshot could not be loaded. The explanatory copy below remains accurate, but dynamic metrics and the JSON explorer are unavailable.
+    </div>
+
+    <section class="section panel" id="meaning" aria-labelledby="meaningTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 · Meaning</div>
+          <h2 id="meaningTitle">What this file actually establishes.</h2>
+        </div>
+        <p class="section-lede">
+          The JSON is not “the truth” by itself. It is a compact evidence artifact: source metadata, file hashes,
+          overlap statistics, comparison metrics, a forward-in-time diagnostic, and explicit caveats.
+        </p>
+      </div>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <div class="num" id="proofFiles">4</div>
+          <h3>source files hash-match</h3>
+          <p>Each downloaded Mendeley file is checked against the checksum and byte count published in the dataset metadata.</p>
+        </article>
+        <article class="proof-card">
+          <div class="num" id="proofHours">—</div>
+          <h3>overlapping hours compared</h3>
+          <p>The version-1 low-cost series and BAM reference series are compared only where timestamps overlap; missing hours are not filled.</p>
+        </article>
+        <article class="proof-card">
+          <div class="num" id="proofHoldout">—</div>
+          <h3>later rows held out</h3>
+          <p>The simple diagnostic fits scale and bias on the earliest 20% of overlap, then scores only the later 80% it never tuned on.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section panel" id="comparison" aria-labelledby="comparisonTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 · Version comparison</div>
+          <h2 id="comparisonTitle">Two versions. Very different behavior.</h2>
+        </div>
+        <p class="section-lede">
+          Version 2 is explicitly labelled calibrated. Version 1 appears pre-calibration or less processed, but that provenance is still unconfirmed.
+          The comparison is evidence about behavior — not independent validation of AirQo's calibration.
+        </p>
+      </div>
+      <div class="comparison-grid">
+        <div class="series-stack" role="group" aria-label="Series interpretation">
+          <article class="series-card v1">
+            <header><h3>Version 1 · low-cost</h3><span class="status">provenance unconfirmed</span></header>
+            <p id="v1Summary">Loading version-1 comparison…</p>
+          </article>
+          <article class="series-card v2">
+            <header><h3>Version 2 · low-cost</h3><span class="status">calibrated · circular context</span></header>
+            <p id="v2Summary">Loading version-2 comparison…</p>
+          </article>
+          <article class="series-card reference">
+            <header><h3>BAM-1022 · reference</h3><span class="status">PM2.5 only</span></header>
+            <p>The reference file measures PM2.5 with a Met One BAM-1022. It does not close the construction PM10 evidence gap.</p>
+          </article>
+        </div>
+        <div>
+          <div class="metric-bars" id="comparisonBars" role="group" aria-label="Mean absolute error comparison"></div>
+          <p class="metric-note">
+            Lower MAE is better. Version 2's stronger score must be read with its circularity warning: the published calibration work used
+            BAM-collocated data overlapping this period and network.
+          </p>
+          <div class="error-lens" aria-labelledby="errorLensTitle">
+            <div class="error-lens-head">
+              <h3 id="errorLensTitle">Signed error, hour by hour</h3>
+              <span>336 overlapping hours</span>
+            </div>
+            <div id="errorLanes">Loading error lanes…</div>
+            <div class="error-axis" aria-hidden="true"><span>Aug 14</span><span>Aug 21</span><span>Aug 28</span></div>
+            <p class="error-lens-note">
+              Bars above the zero line mean the low-cost series reads higher than the BAM-1022; below means lower. Height is square-root compressed so small errors remain visible.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel" id="diagnostic" aria-labelledby="diagnosticTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 · Forward diagnostic</div>
+          <h2 id="diagnosticTitle">The correction only counts after the cutoff.</h2>
+        </div>
+        <p class="section-lede">
+          This diagnostic is deliberately simple: fit scale and bias on the earliest overlap, freeze those parameters,
+          then score the later rows. It is not a production correction and not certification.
+        </p>
+      </div>
+      <div class="diagnostic-grid">
+        <div class="time-diagram" role="img" aria-label="Timeline showing the first twenty percent used for tuning and the later eighty percent held out">
+          <div class="time-track"></div>
+          <p class="time-copy" id="timeCopy">Loading tune and holdout windows…</p>
+        </div>
+        <div class="diagnostic-cards" role="group" aria-label="Forward diagnostic metrics">
+          <article class="metric-card">
+            <strong id="uncorrectedMae">—</strong>
+            <span>uncorrected holdout MAE</span>
+            <p>Version 1 compared with the BAM reference after the tune cutoff.</p>
+          </article>
+          <article class="metric-card">
+            <strong id="correctedMae">—</strong>
+            <span>scale+bias corrected</span>
+            <p id="correctedCopy">Frozen simple parameters evaluated only on later rows.</p>
+          </article>
+          <article class="metric-card">
+            <strong id="v2ContextMae">—</strong>
+            <span>version 2 context</span>
+            <p>Calibrated version-2 output on the same holdout, shown as context rather than independent proof.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel" id="boundaries" aria-labelledby="boundariesTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">04 · Boundaries</div>
+          <h2 id="boundariesTitle">What this evidence must not claim.</h2>
+        </div>
+        <p class="section-lede">
+          These caveats are part of the evidence. Removing them would make the artifact look stronger while making it less truthful.
+        </p>
+      </div>
+      <div class="boundary-list" id="caveatList">
+        <article class="boundary-card"><p>Loading caveats…</p></article>
+      </div>
+    </section>
+
+    <section class="section panel" id="integrity" aria-labelledby="integrityTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 · Integrity ledger</div>
+          <h2 id="integrityTitle">Every source file carries a receipt.</h2>
+        </div>
+        <p class="section-lede">
+          Hash integrity does not prove the data are raw or accurate. It proves the analyzed bytes match the bytes advertised by the public dataset metadata.
+        </p>
+      </div>
+      <div class="hash-ledger" id="hashLedger"></div>
+      <div class="dataset-strip" id="datasetStrip" role="group" aria-label="Dataset metadata"></div>
+    </section>
+
+    <section class="section panel" id="raw" aria-labelledby="rawTitle">
+      <div class="section-head">
+        <div>
+          <div class="kicker">06 · Inspectable JSON</div>
+          <h2 id="rawTitle">Open the machine artifact without drowning in it.</h2>
+        </div>
+        <p class="section-lede">
+          Expand only the branch you need. The full payload remains available, but the structured explorer keeps the artifact navigable.
+        </p>
+      </div>
+      <div class="raw-shell">
+        <div class="raw-toolbar">
+          <div class="raw-meta" id="rawMeta">loading evidence snapshot…</div>
+          <div class="raw-actions">
+            <button class="small-button" type="button" id="copyJson">Copy JSON</button>
+            <a class="small-button" href="/static/east-africa-evidence.json?raw=1" target="_blank" rel="noopener">Open machine JSON</a>
+            <a class="small-button" href="/static/east-africa-evidence.json?raw=1" download="east-africa-evidence.json">Download</a>
+          </div>
+        </div>
+        <div class="key-nav" id="keyNav" role="group" aria-label="Jump to top-level JSON keys"></div>
+        <div class="json-explorer" id="jsonExplorer" role="region" aria-label="Structured JSON explorer" tabindex="0">
+          <div class="json-row"><span class="json-null">loading…</span></div>
+        </div>
+        <details class="full-json" id="fullJsonDetails">
+          <summary>Show full JSON text</summary>
+          <pre tabindex="0"><code id="fullJsonText"></code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closingTitle">
+      <div class="kicker">Next evidence step</div>
+      <h2 id="closingTitle">The page can be beautiful. The caveats still lead.</h2>
+      <p>
+        The next credibility gain is not more ornamentation: it is confirming version-1 provenance, resolving duplicate series and coordinate shifts,
+        and finding genuinely independent East African sensor/reference pairs — especially for construction-relevant PM10.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="/east-africa">Return to the public evidence</a>
+        <a class="button secondary" href="/">Open the audit dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Uganda dataset evidence is CC BY 4.0. AeroLoop's presentation is an evidence probe, not certification and not an audit verdict.
+  </footer>
+
+  <script>
+    const DATA_URL = '/static/east-africa-evidence.json';
+    let evidence = null;
+    let rawText = '';
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function fmt(value, digits = 3) {
+      return Number.isFinite(value) ? value.toFixed(digits) : '—';
+    }
+    function int(value) {
+      return Number.isFinite(value) ? value.toLocaleString('en-GB') : '—';
+    }
+    function shortHash(hash) {
+      return hash ? `${hash.slice(0, 12)}…${hash.slice(-8)}` : '—';
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+    }
+    function formatDate(iso) {
+      const date = new Date(iso);
+      return Number.isNaN(date.getTime()) ? 'unknown time' : date.toISOString().replace('T', ' ').replace('.000Z', ' UTC');
+    }
+    function bytes(size) {
+      if (!Number.isFinite(size)) return '— bytes';
+      if (size > 1024 * 1024) return `${(size / 1024 / 1024).toFixed(1)} MB`;
+      if (size > 1024) return `${(size / 1024).toFixed(1)} KB`;
+      return `${size} bytes`;
+    }
+
+    function initTheme() {
+      syncThemeButton();
+    }
+    function syncThemeButton() {
+      document.documentElement.style.colorScheme = document.body.dataset.theme;
+      document.getElementById('themeToggle').textContent = document.body.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('aeroloop-theme', document.body.dataset.theme);
+      syncThemeButton();
+    });
+
+    function renderHero() {
+      const checks = evidence.integrity?.checks || {};
+      const entries = Object.entries(checks);
+      const passed = entries.filter(([, check]) => check.sha256_matches && check.size_matches).length;
+      document.getElementById('integritySummary').textContent = evidence.integrity?.all_download_hashes_match
+        ? `${passed}/${entries.length} source hashes verified`
+        : `${passed}/${entries.length} source hashes verified — investigate`;
+      document.getElementById('generatedAt').textContent = formatDate(evidence.generated_at);
+      document.getElementById('datasetLicense').textContent = `${evidence.dataset?.license || 'licensed dataset'} · ${evidence.dataset?.mendeley_id || 'source'}`;
+      document.getElementById('artifactBytes').textContent = bytes(new Blob([rawText]).size);
+      document.getElementById('fingerprintFiles').textContent = `${entries.length} files`;
+
+      const fingerprint = entries.map(([, check]) => check.sha256 || '').join('').slice(0, 96);
+      const grid = document.getElementById('fingerprintGrid');
+      grid.textContent = '';
+      fingerprint.split('').forEach(char => {
+        const nibble = parseInt(char, 16);
+        const cell = el('span', `fp-cell tone-${nibble % 3}`);
+        cell.style.opacity = String(.34 + (nibble / 15) * .62);
+        cell.style.transform = `scaleY(${.34 + (nibble / 15) * .66})`;
+        grid.appendChild(cell);
+      });
+
+      const ledger = document.getElementById('capsuleLedger');
+      ledger.textContent = '';
+      entries.forEach(([key, check]) => {
+        const row = el('div', 'ledger-mini');
+        row.appendChild(el('strong', '', prettyCheckName(key)));
+        row.appendChild(el('span', 'mono', shortHash(check.sha256)));
+        ledger.appendChild(row);
+      });
+    }
+
+    function renderMeaning() {
+      const split = evidence.metrics?.time_split_20pct || {};
+      document.getElementById('proofFiles').textContent = String(Object.keys(evidence.integrity?.checks || {}).length);
+      document.getElementById('proofHours').textContent = int(evidence.metrics?.v1_vs_reference?.paired_hours);
+      document.getElementById('proofHoldout').textContent = int(split.holdout_rows);
+    }
+
+    function bar(label, sublabel, value, max, color) {
+      const row = el('div', 'metric-bar');
+      const labelNode = el('div', 'label', label);
+      labelNode.appendChild(el('span', '', sublabel));
+      const track = el('div', 'bar-track');
+      const fill = el('div', 'bar-fill');
+      fill.style.setProperty('--bar-color', color);
+      fill.style.width = `${Math.max(2, (value / max) * 100)}%`;
+      track.appendChild(fill);
+      row.appendChild(labelNode);
+      row.appendChild(track);
+      row.appendChild(el('div', 'value', `${fmt(value)} µg/m³`));
+      return row;
+    }
+
+    function renderComparison() {
+      const v1 = evidence.metrics?.v1_vs_reference || {};
+      const v2 = evidence.metrics?.v2_vs_reference || {};
+      document.getElementById('v1Summary').textContent =
+        `${int(v1.paired_hours)} paired hours · MAE ${fmt(v1.mae)} µg/m³ · bias ${fmt(v1.bias)} µg/m³ · RMSE ${fmt(v1.rmse)} µg/m³. Provenance remains unconfirmed.`;
+      document.getElementById('v2Summary').textContent =
+        `${int(v2.paired_hours)} paired hours · MAE ${fmt(v2.mae)} µg/m³ · bias ${fmt(v2.bias)} µg/m³ · RMSE ${fmt(v2.rmse)} µg/m³. Calibrated, but circular/in-sample as validation context.`;
+      const bars = document.getElementById('comparisonBars');
+      bars.textContent = '';
+      const max = Math.max(v1.mae || 1, v2.mae || 1);
+      bars.appendChild(bar('Version 1', 'provenance unconfirmed', v1.mae, max, 'var(--v1)'));
+      bars.appendChild(bar('Version 2', 'calibrated context', v2.mae, max, 'var(--v2)'));
+    }
+
+    function svgNode(name, attributes) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+      Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+      return node;
+    }
+
+    function errorLane(points, key, label) {
+      const lane = el('div', `error-lane ${key}`);
+      lane.appendChild(el('div', 'lane-label', label));
+      const errors = points.map(point => {
+        const subject = Number(point[key]);
+        const reference = Number(point.reference);
+        return Number.isFinite(subject) && Number.isFinite(reference) ? subject - reference : null;
+      });
+      const finite = errors.filter(Number.isFinite);
+      const maxAbs = Math.max(1, ...finite.map(value => Math.abs(value)));
+      const width = Math.max(1, points.length);
+      const positiveShare = finite.length ? (finite.filter(value => value > 0).length / finite.length) * 100 : 0;
+      const maxError = finite.length ? Math.max(...finite.map(value => Math.abs(value))) : 0;
+      const svg = svgNode('svg', {
+        viewBox: `0 0 ${width} 54`,
+        preserveAspectRatio: 'none',
+        role: 'img',
+        'aria-label': `${label}: ${positiveShare.toFixed(0)} percent of comparable hours read above reference; largest absolute hourly error ${maxError.toFixed(1)} micrograms per cubic metre`,
+      });
+      svg.appendChild(svgNode('line', { class: 'zero-line', x1: 0, x2: width, y1: 27, y2: 27 }));
+      errors.forEach((error, index) => {
+        if (!Number.isFinite(error)) {
+          svg.appendChild(svgNode('rect', { class: 'missing-bar', x: index + 0.18, y: 25, width: 0.62, height: 8 }));
+          return;
+        }
+        const scaled = Math.sqrt(Math.abs(error) / maxAbs) * 24;
+        const height = Math.max(0.35, scaled);
+        svg.appendChild(svgNode('rect', {
+          class: 'error-bar',
+          x: index + 0.18,
+          y: error >= 0 ? 27 - height : 27,
+          width: 0.62,
+          height,
+        }));
+      });
+      lane.appendChild(svg);
+      return lane;
+    }
+
+    function renderErrorLens() {
+      const host = document.getElementById('errorLanes');
+      const points = evidence.hourly_window?.points || [];
+      host.textContent = '';
+      if (!points.length) {
+        host.textContent = 'No overlapping hourly points are available in this snapshot.';
+        return;
+      }
+      host.appendChild(errorLane(points, 'v1', 'Version 1'));
+      host.appendChild(errorLane(points, 'v2', 'Version 2'));
+    }
+
+    function renderDiagnostic() {
+      const split = evidence.metrics?.time_split_20pct || {};
+      const tune = split.tune_window || {};
+      const holdout = split.holdout_window || {};
+      document.getElementById('timeCopy').textContent =
+        `Tune: ${tune.start || '—'} to ${tune.end || '—'} (${int(split.tune_rows)} rows). Holdout: ${holdout.start || '—'} to ${holdout.end || '—'} (${int(split.holdout_rows)} rows).`;
+      document.getElementById('uncorrectedMae').textContent = fmt(split.v1_uncorrected_holdout?.mae);
+      document.getElementById('correctedMae').textContent = fmt(split.v1_scale_bias_corrected_holdout?.mae);
+      document.getElementById('v2ContextMae').textContent = fmt(split.v2_calibrated_context_same_holdout?.mae);
+      const params = split.params || {};
+      document.getElementById('correctedCopy').textContent =
+        `Frozen parameters: scale ${fmt(params.scale, 4)}, bias ${fmt(params.bias, 4)}. Scored only on later rows.`;
+    }
+
+    function renderCaveats() {
+      const list = document.getElementById('caveatList');
+      list.textContent = '';
+      (evidence.caveats || []).forEach(caveat => {
+        const card = el('article', 'boundary-card');
+        card.appendChild(el('p', '', caveat));
+        list.appendChild(card);
+      });
+    }
+
+    function prettyCheckName(key) {
+      return key.replace(':', ' · ').replace('low_cost', 'low-cost').replace('v1', 'version 1').replace('v2', 'version 2');
+    }
+
+    function renderIntegrity() {
+      const ledger = document.getElementById('hashLedger');
+      ledger.textContent = '';
+      Object.entries(evidence.integrity?.checks || {}).forEach(([key, check]) => {
+        const card = el('article', 'hash-card');
+        const head = el('header');
+        head.appendChild(el('h3', '', prettyCheckName(key)));
+        head.appendChild(el('span', 'hash-status', check.sha256_matches && check.size_matches ? 'verified' : 'check'));
+        card.appendChild(head);
+        card.appendChild(el('p', '', `${check.filename} · ${bytes(check.size)} · Mendeley file ${check.file_id}`));
+        const line = el('div', 'hash-line');
+        line.appendChild(el('code', '', check.sha256));
+        const copy = el('button', 'copy-button', 'copy hash');
+        copy.type = 'button';
+        copy.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(check.sha256);
+          copy.textContent = 'copied';
+          setTimeout(() => { copy.textContent = 'copy hash'; }, 1300);
+        });
+        line.appendChild(copy);
+        card.appendChild(line);
+        ledger.appendChild(card);
+      });
+
+      const strip = document.getElementById('datasetStrip');
+      strip.textContent = '';
+      const entries = [
+        ['Dataset', evidence.dataset?.title],
+        ['Attribution', evidence.dataset?.attribution],
+        ['Licence', evidence.dataset?.license],
+        ['Timestamp timezone', evidence.dataset?.timestamp_timezone],
+        ['Version 1 DOI', evidence.dataset?.version_dois?.['1']],
+        ['Version 2 DOI', evidence.dataset?.version_dois?.['2']],
+        ['Reference', evidence.site?.reference_instrument],
+        ['Low-cost hardware', evidence.site?.low_cost_hardware]
+      ];
+      entries.forEach(([label, value]) => {
+        const item = el('div');
+        item.appendChild(el('span', '', label));
+        item.appendChild(el('strong', '', value || '—'));
+        strip.appendChild(item);
+      });
+    }
+
+    function describeValue(value) {
+      if (Array.isArray(value)) return `array · ${value.length} item${value.length === 1 ? '' : 's'}`;
+      if (value && typeof value === 'object') return `object · ${Object.keys(value).length} key${Object.keys(value).length === 1 ? '' : 's'}`;
+      return typeof value;
+    }
+    function previewValue(value) {
+      if (Array.isArray(value)) return `[${value.slice(0, 3).map(item => typeof item === 'object' && item !== null ? '…' : JSON.stringify(item)).join(', ')}${value.length > 3 ? ', …' : ''}]`;
+      if (value && typeof value === 'object') return `{ ${Object.keys(value).slice(0, 4).join(', ')}${Object.keys(value).length > 4 ? ', …' : ''} }`;
+      return JSON.stringify(value);
+    }
+    function primitiveClass(value) {
+      if (value === null) return 'json-null';
+      if (typeof value === 'string') return 'json-string';
+      if (typeof value === 'number') return 'json-number';
+      return 'json-bool';
+    }
+    function renderChildren(container, value) {
+      const entries = Array.isArray(value) ? value.map((item, index) => [`[${index}]`, item]) : Object.entries(value);
+      const fragment = document.createDocumentFragment();
+      entries.forEach(([key, child]) => fragment.appendChild(jsonNode(key, child)));
+      container.appendChild(fragment);
+    }
+    function jsonNode(key, value) {
+      if (!value || typeof value !== 'object') {
+        const row = el('div', 'json-row');
+        row.appendChild(el('span', 'json-key', key));
+        row.appendChild(el('span', primitiveClass(value), JSON.stringify(value)));
+        return row;
+      }
+      const details = el('details', 'json-details');
+      details.dataset.key = String(key);
+      const summary = el('summary');
+      summary.appendChild(el('span', 'json-key', key));
+      summary.appendChild(el('span', 'json-count', describeValue(value)));
+      summary.appendChild(el('span', 'json-preview', previewValue(value)));
+      details.appendChild(summary);
+      details.addEventListener('toggle', () => {
+        if (!details.open || details.dataset.loaded) return;
+        details.dataset.loaded = 'true';
+        const children = el('div', 'json-children');
+        renderChildren(children, value);
+        details.appendChild(children);
+      });
+      return details;
+    }
+
+    function renderJsonExplorer() {
+      const explorer = document.getElementById('jsonExplorer');
+      const keyNav = document.getElementById('keyNav');
+      explorer.textContent = '';
+      keyNav.textContent = '';
+      document.getElementById('rawMeta').textContent =
+        `${evidence.kind || 'evidence artifact'} · ${bytes(new Blob([rawText]).size)} · generated ${formatDate(evidence.generated_at)}`;
+
+      Object.entries(evidence).forEach(([key, value]) => {
+        const node = jsonNode(key, value);
+        node.id = `json-key-${key}`;
+        explorer.appendChild(node);
+        const jump = el('button', '', key);
+        jump.type = 'button';
+        jump.addEventListener('click', () => {
+          node.open = true;
+          node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        keyNav.appendChild(jump);
+      });
+    }
+
+    async function copyJson() {
+      const button = document.getElementById('copyJson');
+      try {
+        await navigator.clipboard.writeText(rawText);
+        button.textContent = 'Copied';
+      } catch (error) {
+        button.textContent = 'Copy failed';
+      }
+      setTimeout(() => { button.textContent = 'Copy JSON'; }, 1400);
+    }
+
+    async function loadEvidence() {
+      try {
+        const response = await fetch(DATA_URL, { cache: 'no-cache', headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        rawText = await response.text();
+        evidence = JSON.parse(rawText);
+        renderHero();
+        renderMeaning();
+        renderComparison();
+        renderErrorLens();
+        renderDiagnostic();
+        renderCaveats();
+        renderIntegrity();
+        renderJsonExplorer();
+      } catch (error) {
+        document.getElementById('loadError').hidden = false;
+        document.getElementById('integritySummary').textContent = 'Snapshot unavailable';
+        document.getElementById('generatedAt').textContent = 'unavailable';
+        console.error(error);
+      }
+    }
+
+    document.getElementById('copyJson').addEventListener('click', copyJson);
+    document.getElementById('fullJsonDetails').addEventListener('toggle', event => {
+      const details = event.currentTarget;
+      if (!details.open || details.dataset.loaded || !evidence) return;
+      details.dataset.loaded = 'true';
+      document.getElementById('fullJsonText').textContent = JSON.stringify(evidence, null, 2);
+    });
+
+    initTheme();
+    loadEvidence();
+  </script>
+</body>
+</html>

@@ -101,6 +101,31 @@ body::before {
   body::before { animation: none !important; }
 }
 
+.air {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .58;
+  background:
+    radial-gradient(620px 360px at 14% 8%, rgba(14, 124, 158, .08), transparent 70%),
+    radial-gradient(720px 420px at 86% 20%, rgba(89, 81, 232, .07), transparent 72%),
+    radial-gradient(760px 460px at 50% 96%, rgba(25, 114, 65, .06), transparent 72%);
+}
+.air canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.air-fallback {
+  animation: atmosphere-drift 54s ease-in-out infinite alternate;
+}
+body[data-theme="dark"] .air { opacity: .78; }
+@media (prefers-reduced-motion: reduce) {
+  .air-fallback { animation: none !important; }
+}
+
 .topbar {
   position: sticky;
   top: 0;

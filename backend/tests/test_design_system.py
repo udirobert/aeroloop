@@ -4,6 +4,8 @@ ROOT = Path(__file__).resolve().parents[2]
 HOME_PATH = ROOT / "frontend" / "index.html"
 EAST_PATH = ROOT / "frontend" / "east-africa.html"
 SYSTEM_PATH = ROOT / "frontend" / "aeroloop-system.css"
+ATMOSPHERE_PATH = ROOT / "frontend" / "aeroloop-atmosphere.js"
+EVIDENCE_PATH = ROOT / "frontend" / "east-africa-evidence.html"
 
 
 def test_shared_design_system_is_present_and_linked():
@@ -24,6 +26,7 @@ def test_shared_design_system_is_present_and_linked():
     assert '/static/aeroloop-theme-boot.js' in home
     assert '/static/aeroloop-theme-boot.js' in east
     assert (ROOT / "frontend" / "aeroloop-theme-boot.js").exists()
+    assert ATMOSPHERE_PATH.exists()
 
 
 def test_home_uses_progressive_disclosure_by_default():
@@ -87,9 +90,20 @@ def test_correction_engine_uses_narrative_progressive_disclosure():
 
 def test_shared_backdrop_uses_air_specific_visual_language():
     css = SYSTEM_PATH.read_text()
+    atmosphere = ATMOSPHERE_PATH.read_text()
+    home = HOME_PATH.read_text()
+    east = EAST_PATH.read_text()
+    evidence = EVIDENCE_PATH.read_text()
 
     assert 'atmosphere-drift' in css
     assert 'data:image/svg+xml' in css
     assert 'repeating-linear-gradient' not in css
     assert 'backdrop-filter: blur(16px)' in css
+    assert '.air canvas' in css
+    assert 'window.__aeroloopAtmosphere' in atmosphere
+    assert 'getContext(\'webgl\'' in atmosphere or 'getContext("webgl"' in atmosphere
+    assert 'prefers-reduced-motion' in atmosphere
+    assert 'powerPreference: \'low-power\'' in atmosphere or 'powerPreference: "low-power"' in atmosphere
+    for html in (home, east, evidence):
+        assert '/static/aeroloop-atmosphere.js' in html
 
