@@ -240,6 +240,10 @@
         color-mix(in srgb, var(--al-surface-strong) 70%, transparent);
     }
     .proof-field-svg { display: block; width: 100%; height: auto; color: var(--al-ink); }
+    .proof-particles { overflow: hidden; border-radius: 8px; }
+    .proof-particles canvas { cursor: crosshair; }
+    .proof-hint { font-size: 10.5px; color: var(--faint); text-align: center; letter-spacing: .04em; margin-top: 6px; }
+
     .flow-line { fill: none; stroke-width: 1.4; stroke-dasharray: 5 8; animation: windmove 1.9s linear infinite; }
     .flow-one { stroke: var(--al-teal); opacity: .74; }
     .flow-two { stroke: var(--al-violet); opacity: .62; animation-duration: 2.4s; }
@@ -842,6 +846,7 @@
 <body>
   <script src="/static/aeroloop-theme-boot.js"></script>
   <script src="/static/aeroloop-atmosphere.js" defer></script>
+<script src="/static/aeroloop-proof-particles.js" defer></script>
   <a class="skip" href="#main">Skip to main content</a>
   <div class="air" aria-hidden="true"></div>
   <header class="topbar">
@@ -899,34 +904,8 @@
       </div>
       <div class="hero-visual verdict-console" role="group" aria-label="Audit journey and selected verdict">
         <div class="proof-field" aria-hidden="true">
-          <svg class="proof-field-svg" viewBox="0 0 440 170">
-            <defs>
-              <linearGradient id="proofBeam" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#0E7C9E"/>
-                <stop offset=".55" stop-color="#5951e8"/>
-                <stop offset="1" stop-color="#197241"/>
-              </linearGradient>
-            </defs>
-            <path class="flow-line flow-one" d="M-16 34 C70 4 142 62 224 33 S360 8 456 42"/>
-            <path class="flow-line flow-two" d="M-16 82 C78 48 160 112 246 78 S372 48 456 90"/>
-            <path class="flow-line flow-three" d="M-16 132 C82 98 168 154 258 124 S380 100 456 138"/>
-            <circle class="mote mote-one" cx="42" cy="45" r="2.2"/>
-            <circle class="mote mote-two" cx="88" cy="104" r="1.7"/>
-            <circle class="mote mote-three" cx="38" cy="137" r="1.4"/>
-            <circle class="mote mote-four" cx="118" cy="72" r="1.5"/>
-            <ellipse class="uncertainty-plume" cx="151" cy="99" rx="54" ry="30"/>
-            <path class="proof-beam" d="M164 96 H331"/>
-            <g class="sensor-node" transform="translate(134 74)">
-              <rect x="0" y="15" width="22" height="39" rx="5"/>
-              <circle cx="11" cy="9" r="5"/>
-              <path d="M7 30h8M7 37h8M7 44h8"/>
-            </g>
-            <g class="reference-node" transform="translate(326 56)">
-              <rect x="0" y="0" width="48" height="82" rx="7"/>
-              <circle cx="24" cy="28" r="8"/>
-              <path d="M13 50h22M18 60h12"/>
-            </g>
-          </svg>
+          <div class="proof-particles" data-proof-particles style="position:relative;height:176px;touch-action:pan-y"></div>
+          <div class="proof-hint">disturb the air — watch what the reference holds</div>
         </div>
         <div class="visual-kicker">Live verdict console</div>
         <div class="visual-title" id="verdictLine">Choose a pair. The verdict appears here.</div>
