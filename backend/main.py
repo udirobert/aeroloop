@@ -1198,6 +1198,11 @@ def east_africa():
     return HTMLResponse("<h1>east africa evidence page not found</h1>", status_code=404)
 
 
+@app.get("/evidence", response_class=HTMLResponse)
+def evidence_page():
+    return FileResponse(os.path.join(FRONTEND_DIR, "evidence.html"))
+
+
 @app.get("/nearby", response_class=HTMLResponse)
 def nearby_page():
     return FileResponse(os.path.join(FRONTEND_DIR, "nearby.html"))

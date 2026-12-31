@@ -43,15 +43,17 @@
     .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: stretch;
       margin: 26px 0 18px; }
     .hero p.lede { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 56ch; }
-    .hero-doors { display: grid; gap: 10px; margin: 18px 0 4px; }
-    .door { display: block; text-decoration: none; color: inherit; background: var(--al-surface-strong, var(--card));
-      border: 1px solid var(--al-line, var(--line)); border-radius: 14px; padding: 13px 16px;
-      transition: border-color .15s ease, transform .15s ease; }
-    .door:hover { border-color: var(--al-teal, #0E7C9E); transform: translateY(-1px); }
-    .door-q { font-weight: 650; font-size: 15px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .door-q em { font-style: normal; color: var(--al-teal, #0E7C9E); font-size: 15px; }
-    .door-a { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.45; }
-    .hero-expert { margin-top: 14px; font-size: 12px; color: var(--faint); }
+    .hero-doors { margin: 20px 0 6px; border-top: 1px solid var(--al-line, var(--line)); }
+    .door { display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+      text-decoration: none; color: inherit; padding: 13px 2px 12px;
+      border-bottom: 1px solid var(--al-line, var(--line)); }
+    .door-q { font-family: var(--al-serif, Georgia, serif); font-weight: 700; font-size: clamp(17px, 2vw, 20px);
+      letter-spacing: -.015em; line-height: 1.25; transition: color .15s ease; }
+    .door:hover .door-q { color: var(--al-teal, #0E7C9E); }
+    .door-arrow { color: var(--al-teal, #0E7C9E); font-size: 17px; transition: transform .15s ease; flex-shrink: 0; }
+    .door:hover .door-arrow { transform: translateX(3px); }
+    .door-a { display: block; font-family: inherit; font-weight: 400; color: var(--muted);
+      font-size: 12.5px; letter-spacing: 0; margin-top: 3px; line-height: 1.45; }
     .hero-search { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-search input { flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px;
       border: 1px solid var(--line); font-size: 14px; background: var(--paper); color: var(--ink); }
@@ -852,8 +854,8 @@
       <nav aria-label="Primary navigation">
         <a class="navlink" href="/" aria-label="Audit dashboard" aria-current="page"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
         <a class="navlink" href="/nearby" aria-label="What is verified near you"><span class="nav-full" aria-hidden="true">Near you</span><span class="nav-short" aria-hidden="true">Near</span></a>
-        <a class="navlink" href="/east-africa" aria-label="Uganda evidence"><span class="nav-full" aria-hidden="true">Uganda evidence</span><span class="nav-short" aria-hidden="true">Uganda</span></a>
-        <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet evidence</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
+        <a class="navlink" href="/evidence" aria-label="Evidence"><span class="nav-full" aria-hidden="true">Evidence</span><span class="nav-short" aria-hidden="true">Evidence</span></a>
+        <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
         <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
       </nav>
       <button class="theme-toggle" type="button">Light</button>
@@ -869,16 +871,22 @@
           <strong>fit</strong>, <strong>drifting</strong>, or <strong>unfit</strong> — using future data the correction never tuned on.</p>
         <div class="hero-doors" aria-label="Start here">
           <a class="door" href="/nearby">
-            <span class="door-q">Can I trust the air quality near me? <em aria-hidden="true">&rarr;</em></span>
-            <span class="door-a">Type your place. You get an honest answer — verified sensors if they exist, the truth if they don&rsquo;t.</span>
+            <span class="door-q">Can I trust the air quality near me?
+              <span class="door-a">Type your place. You get an honest answer — verified sensors if they exist, the truth if they don&rsquo;t.</span>
+            </span>
+            <span class="door-arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="door" href="/static/pm10-report.html">
-            <span class="door-q">I need air data I can defend. <em aria-hidden="true">&rarr;</em></span>
-            <span class="door-a">Construction sites, compliance reports, disputes — read what verification looks like when it&rsquo;s written down, failures included.</span>
+          <a class="door" href="/evidence">
+            <span class="door-q">I need air data I can defend.
+              <span class="door-a">Construction sites, compliance reports, disputes — the registry of verified places, losses included.</span>
+            </span>
+            <span class="door-arrow" aria-hidden="true">&rarr;</span>
           </a>
           <a class="door" href="#pairs" onclick="document.getElementById('auditsTitle').scrollIntoView({behavior:'smooth'});return false;">
-            <span class="door-q">Show me the technical proof. <em aria-hidden="true">&rarr;</em></span>
-            <span class="door-a">Go straight to the audit console — every verdict is scored on data the correction never tuned on.</span>
+            <span class="door-q">Show me the technical proof.
+              <span class="door-a">Go straight to the audit console — every verdict is scored on data the correction never tuned on.</span>
+            </span>
+            <span class="door-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
         <div class="hero-expert">Or jump straight in:</div>

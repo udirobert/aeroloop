@@ -51,6 +51,8 @@ deployment). It adds nothing the HTTP API does not already publish.
 
 - `/nearby` — locality lookup + demand map (built on `/api/locality` and
   `/api/nudges`).
+- `/evidence` — the registry of verified places: one card per region with its
+  verdict, honest losses included.
 - `/` — live audit dashboard.
 - `/subnet-evidence` — Bittensor subnet competition: standings, verification
   index of committed rounds, scoring rules. Evidence JSONs for every round

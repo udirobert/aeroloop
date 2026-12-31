@@ -65,7 +65,7 @@ def primary_nav(html):
 
 
 def test_global_navigation_is_stable_across_shell_pages():
-    expected_hrefs = ['/', '/nearby', '/east-africa', '/subnet-evidence', '/proof-of-air']
+    expected_hrefs = ['/', '/nearby', '/evidence', '/subnet-evidence', '/proof-of-air']
     pages = {
         'home': HOME_PATH.read_text(),
         'east': EAST_PATH.read_text(),
@@ -84,11 +84,12 @@ def test_global_navigation_is_stable_across_shell_pages():
         assert 'onclick="toggleDashTheme()"' not in html
 
     assert 'href="/" aria-label="Audit dashboard" aria-current="page"' in pages['home']
-    assert 'href="/east-africa" aria-label="Uganda evidence" aria-current="page"' in pages['east']
+    assert 'class="navlink is-section" href="/evidence"' in pages['east']
+    assert 'aria-current="page"' not in primary_nav(pages['east'])
     assert 'href="/subnet-evidence" aria-label="Subnet evidence" aria-current="page"' in pages['subnet']
 
     evidence_nav = primary_nav(pages['evidence'])
-    assert 'class="navlink is-section" href="/east-africa"' in evidence_nav
+    assert 'class="navlink is-section" href="/evidence"' in evidence_nav
     assert 'aria-current="page"' not in evidence_nav
     assert 'Evidence pack' not in evidence_nav
     assert '<span aria-current="page">Evidence pack</span>' in pages['evidence']
