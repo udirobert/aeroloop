@@ -225,6 +225,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--wallet", default="aeroloop-test-owner")
     parser.add_argument("--validator-hotkey", default="owner")
     parser.add_argument("--wallet-path", default="~/.bittensor/wallets")
+    parser.add_argument("--miners-path", default=str(MINERS_SOURCE),
+                        help="miner roster JSON; defaults to the wave-2 roster — "
+                             "pass the cohort roster built from registered intakes")
     args = parser.parse_args(argv)
 
     def emit(document: dict, code: int) -> int:
@@ -238,6 +241,7 @@ def main(argv: list[str] | None = None) -> int:
             wallet=args.wallet,
             validator_hotkey=args.validator_hotkey,
             wallet_path=args.wallet_path,
+            miners_path=Path(args.miners_path),
         )
     except (OSError, ValueError, RuntimeError, TypeError, KeyError) as exc:
         return emit({"status": "error", "error": str(exc)}, 1)
