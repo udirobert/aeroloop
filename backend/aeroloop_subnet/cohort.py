@@ -93,7 +93,7 @@ def preview(now: datetime) -> dict:
     }
 
 
-def _write_plan(completed: dict[str, list[dict]], plan_path: Path) -> dict:
+def _write_plan(completed: dict[str, list[dict]], plan_path: Path, *, resume: bool = False) -> dict:
     """Write the cohort wave plan from completed rounds, keyed by holdout day."""
     waves = []
     for day, rows in sorted(completed.items()):
@@ -111,9 +111,66 @@ def _write_plan(completed: dict[str, list[dict]], plan_path: Path) -> dict:
     if not waves:
         raise ValueError("no completed rounds; refusing to write an empty plan")
     if plan_path.exists():
-        raise ValueError(f"plan already exists: {plan_path}")
+        if not resume:
+            raise ValueError(f"plan already exists: {plan_path}")
+        # Resume may extend the plan, never change it: every pin already written
+        # must reappear with an identical hash, or the evidence root has been
+        # tampered with and the operator must reconcile by hand.
+        new_pins: dict[str, str] = {}
+        for wave in waves:
+            new_pins.update(wave["rounds"])
+        try:
+            existing = json.loads(plan_path.read_text())
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(f"existing plan is unreadable; refusing to overwrite: {exc}") from exc
+        for wave in existing:
+            for round_id, pin in wave.get("rounds", {}).items():
+                if new_pins.get(round_id) != pin:
+                    raise ValueError(
+                        f"existing plan pin for {round_id} is missing or differs in the resumed batch; "
+                        "refusing to rewrite — inspect the evidence root manually"
+                    )
     plan_path.write_text(json.dumps(waves, indent=2) + "\n")
     return {"waves": len(waves), "rounds": sum(len(w["rounds"]) for w in waves), "plan": str(plan_path)}
+
+
+def _round_evidence_state(round_dir: Path) -> str:
+    """Classify a round directory for resume: absent/open/collected/complete/inconsistent.
+
+    Classification trusts file presence plus internal consistency, never just
+    the presence of files: a corrupt or contradicting directory lands in
+    ``inconsistent`` so the batch stops for manual inspection rather than
+    trampling half-written evidence.
+    """
+    round_file = round_dir / "round.json"
+    if not round_file.is_file():
+        return "absent"
+    try:
+        state = json.loads(round_file.read_text())
+    except (OSError, json.JSONDecodeError):
+        return "inconsistent"
+    pretruth = round_dir / "pretruth.json"
+    anchor = round_dir / "chain-anchor.json"
+    if not pretruth.is_file():
+        return "open" if state.get("status") == "open" else "inconsistent"
+    try:
+        json.loads(pretruth.read_text())
+    except (OSError, json.JSONDecodeError):
+        return "inconsistent"
+    recorded = (state.get("pretruth") or {}).get("sha256")
+    if recorded and recorded != sha256_file(pretruth):
+        return "inconsistent"
+    if not (round_dir / "pretruth.json.ots").is_file():
+        return "inconsistent"
+    if not anchor.is_file():
+        return "collected"
+    try:
+        anchor_state = json.loads(anchor.read_text())
+    except (OSError, json.JSONDecodeError):
+        return "inconsistent"
+    if anchor_state.get("status") == "submitted":
+        return "complete"
+    return "collected"
 
 
 def activate(
@@ -127,6 +184,7 @@ def activate(
     validator_hotkey: str = "owner",
     wallet_path: str = "~/.bittensor/wallets",
     timeout: float = 10.0,
+    resume: bool = False,
 ) -> dict:
     """Open, collect and anchor every cohort round in one operator session.
 
@@ -134,14 +192,20 @@ def activate(
     remaining rounds are abandoned and the plan is finalized from whatever is
     complete, so a partial cohort stays consistent. Never overwrites existing
     evidence: refuses to start if the cohort root or plan already exists.
+
+    With ``resume`` a previously interrupted batch may continue: completed
+    rounds are verified and skipped, half-finished rounds pick up at the step
+    they reached, and corrupt or contradicting evidence stops the batch for
+    manual inspection. The pinned roster must match the first run byte-for-byte
+    and the rewritten plan may only grow — existing pins can never change.
     """
     root = Path(root)
     plan_path = Path(plan_path)
-    if root.exists() and any(root.iterdir()):
+    if not resume and root.exists() and any(root.iterdir()):
         raise ValueError(f"cohort root is not empty: {root}; inspect before continuing")
     if root.resolve() != root or plan_path.resolve() != plan_path:
         raise ValueError("refusing symlinked cohort paths")
-    if plan_path.exists():
+    if plan_path.exists() and not resume:
         raise ValueError(f"plan already exists: {plan_path}")
 
     miners = load_miner_config(str(miners_path))
@@ -150,7 +214,15 @@ def activate(
     header_factories = _build_header_factories(wallet, validator_hotkey, wallet_path, miners)
 
     root.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(miners_path, root / MINERS_NAME)
+    pinned_roster = root / MINERS_NAME
+    if pinned_roster.exists():
+        if pinned_roster.read_bytes() != Path(miners_path).read_bytes():
+            raise ValueError(
+                f"pinned roster {pinned_roster} differs from {miners_path}; "
+                "the cohort evidence binds one roster — reconcile manually rather than switching miners mid-cohort"
+            )
+    else:
+        shutil.copyfile(miners_path, pinned_roster)
 
     specs = []
     for wave in calendar():
@@ -161,25 +233,43 @@ def activate(
     completed: dict[str, list[dict]] = {}
     errors = []
     expired = []
+    skipped = []
     for index, (day, spec) in enumerate(specs):
+        round_dir = root / spec["round_id"]
+        evidence_state = _round_evidence_state(round_dir) if resume else "absent"
+        if evidence_state == "complete":
+            # Already anchored in an earlier session: the pin is reproducible
+            # from the frozen evidence, so the rewritten plan covers this round
+            # without re-running any network or chain work.
+            completed.setdefault(day, []).append({
+                "round_id": spec["round_id"],
+                "pretruth_sha256": sha256_file(round_dir / "pretruth.json"),
+            })
+            skipped.append(spec["round_id"])
+            continue
         if utcnow() >= spec["response_deadline"]:
             expired.append(spec["round_id"])
             continue
-        round_dir = root / spec["round_id"]
         try:
-            asyncio.run(open_round(round_dir, **spec))
-            collect_responses(
-                round_dir,
-                miners,
-                header_factories=header_factories,
-                timeout=timeout,
-                use_ots=True,
-                verify_chain_axons=True,
-                netuid=netuid,
-                wallet=wallet,
-                validator_hotkey=validator_hotkey,
-                wallet_path=wallet_path,
-            )
+            if evidence_state == "inconsistent":
+                raise ValueError(
+                    "round evidence is corrupt or contradicts itself; refusing to trample it — inspect manually"
+                )
+            if evidence_state == "absent":
+                asyncio.run(open_round(round_dir, **spec))
+            if evidence_state in {"absent", "open"}:
+                collect_responses(
+                    round_dir,
+                    miners,
+                    header_factories=header_factories,
+                    timeout=timeout,
+                    use_ots=True,
+                    verify_chain_axons=True,
+                    netuid=netuid,
+                    wallet=wallet,
+                    validator_hotkey=validator_hotkey,
+                    wallet_path=wallet_path,
+                )
             artifact = anchor_pretruth_to_channel(
                 round_dir,
                 netuid=netuid,
@@ -209,8 +299,10 @@ def activate(
         "errors": errors,
         "incentive_version": INCENTIVE_V04,
     }
+    if skipped:
+        result["resumed_rounds_skipped"] = len(skipped)
     if completed:
-        result["plan"] = _write_plan(completed, plan_path)
+        result["plan"] = _write_plan(completed, plan_path, resume=resume)
     if errors:
         result["note"] = "batch stopped early; plan covers completed rounds only"
     return result
@@ -228,6 +320,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--miners-path", default=str(MINERS_SOURCE),
                         help="miner roster JSON; defaults to the wave-2 roster — "
                              "pass the cohort roster built from registered intakes")
+    parser.add_argument("--resume", action="store_true",
+                        help="continue an interrupted batch: verified-complete rounds are skipped, "
+                             "half-finished rounds pick up where they stopped, corrupt evidence stops the batch")
     args = parser.parse_args(argv)
 
     def emit(document: dict, code: int) -> int:
@@ -242,6 +337,7 @@ def main(argv: list[str] | None = None) -> int:
             validator_hotkey=args.validator_hotkey,
             wallet_path=args.wallet_path,
             miners_path=Path(args.miners_path),
+            resume=args.resume,
         )
     except (OSError, ValueError, RuntimeError, TypeError, KeyError) as exc:
         return emit({"status": "error", "error": str(exc)}, 1)

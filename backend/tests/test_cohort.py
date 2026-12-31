@@ -161,3 +161,171 @@ def test_activate_stops_on_anchor_failure_and_reports(tmp_path, monkeypatch):
     assert result["errors"] == [{"round_id": failing_round, "error": "chain submission failed"}]
     assert result["completed_rounds"] == 3
     assert "batch stopped early" in result["note"]
+
+
+def test_resume_completes_interrupted_batch_with_unchanged_pins(tmp_path, monkeypatch):
+    day1 = [spec["round_id"] for wave in calendar() for spec in wave["rounds"]
+            if spec["response_deadline"] == FIRST_DEADLINE]
+    failing_round = day1[3]
+    _fakes(monkeypatch, anchor_fail_at=failing_round)
+    monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
+    first = _run(tmp_path, monkeypatch)
+    assert first["status"] == "error"
+    assert first["completed_rounds"] == 3
+    original_plan = json.loads((tmp_path / "plan.json").read_text())
+    original_pins = {rid: pin for wave in original_plan for rid, pin in wave["rounds"].items()}
+
+    # Second operator session: the transient chain failure is gone.
+    _fakes(monkeypatch, anchor_fail_at=None)
+    monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
+    miners = tmp_path / "miners.json"
+    second = cohort.activate(
+        root=tmp_path / "cohort", plan_path=tmp_path / "plan.json",
+        miners_path=miners, resume=True,
+    )
+    assert second["status"] == "activated"
+    assert second["completed_rounds"] == 42
+    assert second["resumed_rounds_skipped"] == 3
+
+    waves = load_plan(tmp_path / "plan.json")
+    assert len(waves) == 7
+    new_pins = {rid: pin for wave in waves for rid, pin in wave["rounds"].items()}
+    for rid, pin in original_pins.items():
+        assert new_pins[rid] == pin  # pins from the first batch are immutable
+
+
+def test_resume_skips_completed_without_network_or_chain_work(tmp_path, monkeypatch):
+    _fakes(monkeypatch)
+    monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
+    first = _run(tmp_path, monkeypatch)
+    assert first["status"] == "activated"
+
+    calls = {"open": 0, "collect": 0, "anchor": 0}
+
+    async def counting_open(round_dir, **spec):
+        calls["open"] += 1
+        raise AssertionError("open_round must not run for completed rounds")
+
+    def counting_collect(*a, **k):
+        calls["collect"] += 1
+        raise AssertionError("collect_responses must not run for completed rounds")
+
+    def counting_anchor(*a, **k):
+        calls["anchor"] += 1
+        raise AssertionError("anchor must not run for completed rounds")
+
+    monkeypatch.setattr(cohort, "open_round", counting_open)
+    monkeypatch.setattr(cohort, "collect_responses", counting_collect)
+    monkeypatch.setattr(cohort, "anchor_pretruth_to_channel", counting_anchor)
+    monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
+    miners = tmp_path / "miners.json"
+    second = cohort.activate(
+        root=tmp_path / "cohort", plan_path=tmp_path / "plan.json",
+        miners_path=miners, resume=True,
+    )
+    assert second["status"] == "activated"
+    assert second["completed_rounds"] == 42
+    assert second["resumed_rounds_skipped"] == 42
+    assert calls == {"open": 0, "collect": 0, "anchor": 0}
+
+
+def test_resume_picks_up_half_finished_rounds_at_the_right_step(tmp_path, monkeypatch):
+    _fakes(monkeypatch)
+    monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
+    miners = tmp_path / "miners.json"
+    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk"}]))
+    root = tmp_path / "cohort"
+    root.mkdir()
+
+    specs = [spec for wave in calendar() for spec in wave["rounds"]]
+    specs.sort(key=lambda s: s["response_deadline"])
+    open_only, collected_only = specs[0], specs[1]
+
+    # Round 1 stopped right after open_round; round 2 after collection.
+    for spec, with_pretruth in ((open_only, False), (collected_only, True)):
+        rd = root / spec["round_id"]
+        rd.mkdir()
+        (rd / "round.json").write_text(json.dumps({"round_id": spec["round_id"], "status": "open"}))
+        if with_pretruth:
+            (rd / "pretruth.json").write_text(json.dumps({"responses": ["frozen"]}))
+            (rd / "pretruth.json.ots").write_text("ots-pending")
+
+    steps = {"open": [], "collect": [], "anchor": []}
+
+    async def tracking_open(round_dir, **spec):
+        steps["open"].append(round_dir.name)
+        round_dir.mkdir(parents=True, exist_ok=True)
+        (round_dir / "round.json").write_text(json.dumps({"round_id": spec["round_id"], "status": "open"}))
+        return {"round_id": spec["round_id"]}
+
+    def tracking_collect(round_dir, miners, **kwargs):
+        steps["collect"].append(round_dir.name)
+        assert not (round_dir / "pretruth.json").exists(), "collect must not re-run on frozen responses"
+        (round_dir / "pretruth.json").write_text(json.dumps({"responses": ["frozen"]}))
+        (round_dir / "pretruth.json.ots").write_text("ots-pending")
+        return {"status": "responses_collected"}
+
+    def tracking_anchor(round_dir, **kwargs):
+        steps["anchor"].append(round_dir.name)
+        (round_dir / "chain-anchor.json").write_text(json.dumps({"status": "submitted"}))
+        return {"status": "submitted"}
+
+    monkeypatch.setattr(cohort, "open_round", tracking_open)
+    monkeypatch.setattr(cohort, "collect_responses", tracking_collect)
+    monkeypatch.setattr(cohort, "anchor_pretruth_to_channel", tracking_anchor)
+
+    result = cohort.activate(
+        root=root, plan_path=tmp_path / "plan.json", miners_path=miners, resume=True,
+    )
+    assert result["status"] == "activated"
+    # open-only round: no re-open, but collect+anchor ran. collected round: anchor only.
+    assert open_only["round_id"] not in steps["open"]
+    assert open_only["round_id"] in steps["collect"]
+    assert collected_only["round_id"] not in steps["open"]
+    assert collected_only["round_id"] not in steps["collect"]
+    assert collected_only["round_id"] in steps["anchor"]
+
+
+def test_resume_refuses_corrupt_evidence_and_roster_swaps(tmp_path, monkeypatch):
+    _fakes(monkeypatch)
+    monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
+    miners = tmp_path / "miners.json"
+    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk"}]))
+    root = tmp_path / "cohort"
+    root.mkdir()
+
+    specs = sorted((spec for wave in calendar() for spec in wave["rounds"]),
+                   key=lambda s: s["response_deadline"])
+    corrupt = root / specs[0]["round_id"]
+    corrupt.mkdir()
+    (corrupt / "round.json").write_text("{not json")
+
+    result = cohort.activate(root=root, plan_path=tmp_path / "plan.json",
+                             miners_path=miners, resume=True)
+    assert result["status"] == "error"
+    assert "corrupt or contradicts" in result["errors"][0]["error"]
+    assert result["completed_rounds"] == 0
+
+    # Roster pinning: a different roster file must never continue a started cohort.
+    (corrupt / "round.json").write_text(json.dumps({"round_id": specs[0]["round_id"], "status": "open"}))
+    (root / "miners-cohort.json").write_text(json.dumps([{"id": "someone-else"}]))
+    with pytest.raises(ValueError, match="pinned roster"):
+        cohort.activate(root=root, plan_path=tmp_path / "plan.json",
+                        miners_path=miners, resume=True)
+
+
+def test_resume_plan_rewrite_never_changes_existing_pins(tmp_path, monkeypatch):
+    _fakes(monkeypatch)
+    monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
+    first = _run(tmp_path, monkeypatch)
+    assert first["status"] == "activated"
+
+    plan_path = tmp_path / "plan.json"
+    plan = json.loads(plan_path.read_text())
+    plan[0]["rounds"] = {rid: "tampered" for rid in plan[0]["rounds"]}
+    plan_path.write_text(json.dumps(plan))
+
+    miners = tmp_path / "miners.json"
+    with pytest.raises(ValueError, match="missing or differs"):
+        cohort.activate(root=tmp_path / "cohort", plan_path=plan_path,
+                        miners_path=miners, resume=True)

@@ -1075,8 +1075,33 @@ Operator steps once all three return 200 (must finish before Jan 4 20:00 UTC):
 ```
 cd backend
 .venv-subnet/bin/python -m aeroloop_subnet.cohort --preview   # no side effects
-.venv-subnet/bin/python -m aeroloop_subnet.cohort --submit    # wallet-required
+# build miners-cohort.json from registered intakes, then validate every entry
+# against chain axons MINUTES before submitting — one stale axon stops round 1:
+python - <<'PYEOF'
+from aeroloop_subnet.forward_round import validate_miners_match_chain_axons
+from aeroloop_subnet.validator_runner import load_miner_config
+validate_miners_match_chain_axons(load_miner_config("miners-cohort.json"), netuid=778)
+print("roster matches chain state")
+PYEOF
+.venv-subnet/bin/python -m aeroloop_subnet.cohort --submit \
+    --miners-path miners-cohort.json                        # wallet-required
 ```
+
+If the batch stops early (chain congestion, a transient archive failure, a
+corrupt write), fix the cause and continue the same batch — never delete
+evidence to start over:
+
+```
+.venv-subnet/bin/python -m aeroloop_subnet.cohort --submit \
+    --miners-path miners-cohort.json --resume
+```
+
+`--resume` verifies completed rounds and skips them without any network or
+chain work, picks half-finished rounds up at the step they reached (open,
+collect or anchor), and refuses to touch anything inconsistent: corrupt
+evidence, a roster file that differs from the pinned one, or a plan pin that
+would change. Those stop the batch for manual inspection — the evidence
+trail is append-only by design.
 
 `--submit` opens, collects (btauth-signed) and anchors all rounds in deadline
 order under `submission/cohort-jan2027/`, writing
