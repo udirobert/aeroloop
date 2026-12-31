@@ -64,6 +64,19 @@
       dataUrl: '/sensor-trust?species=PM25',
     }, opts || {});
 
+    // normalize references: one anchor (legacy hero/strip usage) or many —
+    // a registry of references, each with its own strength, tint and the
+    // moment its formation snaps in. strength 0 = unresolved: haze.
+    var anchors = [];
+    if (options.anchors && options.anchors.length) {
+      anchors = options.anchors.map(function (a) {
+        return { x: a.x, strength: a.strength || 0, tint: a.tint || null, delay: a.delay || 0 };
+      }).sort(function (a, b) { return a.x - b.x; });
+    } else if (options.anchorStrength > 0) {
+      anchors = [{ x: options.anchorX, strength: options.anchorStrength, tint: options.anchorColor, delay: 0 }];
+    }
+    var mountTime = performance.now() / 1000;
+
     var canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.display = 'block';
@@ -116,8 +129,17 @@
         var baseY = H * ((row + 0.5) / rows) + (Math.random() - 0.5) * H * (0.5 / rows);
         var x = Math.random() * W;
         var z = options.depth ? 0.35 + Math.random() * 0.65 : 1.0;
+        var ai = -1;
+        if (anchors.length) {
+          var best = 1e9;
+          for (var a = 0; a < anchors.length; a++) {
+            var adist = Math.abs(x / W - anchors[a].x);
+            if (adist < best) { best = adist; ai = a; }
+          }
+        }
         var p = {
           x: x, y: 0, vx: 0, vy: 0,
+          anchor: ai,
           baseY: baseY,
           amp: rc.amp,
           freq: rc.freq,
@@ -132,18 +154,33 @@
       }
     }
 
-    function springK(p, ax) {
+    // the snap: a reference's formation strength ramps in over ~1.1s after
+    // its delay — truth landing made visible. Reduced-motion skips it via
+    // the static renderer, which draws the resolved state directly.
+    function effStrength(a, now) {
+      if (!a || a.strength <= 0) return 0;
+      var elapsed = now - mountTime - a.delay;
+      if (elapsed <= 0) return 0;
+      var tt = Math.min(1, elapsed / 1.1);
+      return a.strength * (tt * tt * (3 - 2 * tt));
+    }
+
+    function anchorOf(p) {
+      return p.anchor >= 0 ? anchors[p.anchor] : null;
+    }
+
+    function springK(p, ax, strength) {
       // order resolves toward the reference: stiffness rises along x and peaks
       // at the anchor ('ramp'), or falls off symmetrically around it ('peak').
-      // anchorStrength scales the whole effect — zero means unverified haze.
-      if (options.anchorStrength <= 0) return 0.35;
+      // strength scales the whole effect — zero means unverified haze.
+      if (strength <= 0) return 0.35;
       var t = Math.max(0, Math.min(1, p.x / W));
       var d = Math.abs(p.x - ax) / W;
       var peak = 14.0 * Math.exp(-d * d * 22);
       var ramp = options.orderProfile === 'ramp'
         ? Math.pow(Math.max(0, Math.min(1, t / (ax / W))), 2.2) * 3.2
         : 0;
-      return 0.35 + (ramp + peak) * options.anchorStrength;
+      return 0.35 + (ramp + peak) * strength;
     }
 
     var last = 0;
@@ -161,15 +198,18 @@
       ctx.clearRect(0, 0, W, H);
 
       var ax = W * options.anchorX, ay = H * options.anchorY;
-      pointer.vx *= 0.9; pointer.vy *= 0.9;
+      pointer.vx *= 0.9; pointer.vy = pointer.vy * 0.9;
       var now = ts / 1000;
 
       for (var pi = 0; pi < particles.length; pi++) {
         var p = particles[pi];
+        var pa = anchorOf(p);
+        var pax = pa ? pa.x * W : ax;
+        var pstrength = effStrength(pa, now);
         // ambient drift along the flow line — but the reference holds what it
         // has verified: drift slows to near-zero inside the anchor's reach
-        var axReach = options.anchorStrength > 0
-          ? Math.exp(-Math.pow((p.x - ax) / (W * 0.07), 2)) * options.anchorStrength
+        var axReach = pstrength > 0
+          ? Math.exp(-Math.pow((p.x - pax) / (W * 0.07), 2)) * pstrength
           : 0;
         p.x += p.drift * dt * (1 - axReach * 0.85);
         if (p.x > W + 8) { p.x = -8; p.vx = 0; }
@@ -177,7 +217,7 @@
         var hy = homeFor(p, p.x);
 
         // spring toward the filament — weak in the haze, vice-like at the reference
-        var k = springK(p, ax);
+        var k = springK(p, pax, pstrength);
         var freedom = 1 / (1 + k * 0.35);
         p.vy += (hy - p.y) * k * dt * 3.2;
 
@@ -219,14 +259,18 @@
         p.vx *= 0.94; p.vy *= 0.94;
         p.x += p.vx * dt; p.y += p.vy * dt;
 
-        // draw: particles near the anchor take the reference tint — verified
-        var nearness = options.anchorStrength > 0
-          ? Math.exp(-Math.pow((p.x - ax) / (W * 0.09), 2)) *
-            Math.exp(-Math.pow((p.y - ay) / (H * 0.5), 2)) * options.anchorStrength
+        // draw: particles near their reference take its tint — verified.
+        // in a multi-anchor field each reference may carry its own verdict colour
+        var nearness = pstrength > 0
+          ? Math.exp(-Math.pow((p.x - pax) / (W * 0.09), 2)) *
+            Math.exp(-Math.pow((p.y - ay) / (H * 0.5), 2)) * pstrength
           : 0;
         var alpha = (0.28 + nearness * 0.5) * options.alphaScale * (0.55 + p.z * 0.45);
         if (nearness > 0.22) {
-          ctx.fillStyle = tint;
+          var atint = pa && pa.tint
+            ? (typeof pa.tint === 'function' ? pa.tint() : pa.tint)
+            : tint;
+          ctx.fillStyle = atint;
           ctx.globalAlpha = alpha;
         } else {
           ctx.fillStyle = 'rgba(' + theme.mote + ',1)';
@@ -238,16 +282,22 @@
       }
       ctx.globalAlpha = 1;
 
-      // the reference anchor itself: a quiet ring, the fixed point of truth
-      if (options.anchorStrength > 0.3) {
-        ctx.strokeStyle = tint;
-        ctx.globalAlpha = 0.55 * options.alphaScale;
+      // the references themselves: quiet rings, fixed points of truth
+      for (var ri = 0; ri < anchors.length; ri++) {
+        var ra = anchors[ri];
+        var rs = effStrength(ra, now);
+        if (rs <= 0.3) continue;
+        var rtint = ra.tint
+          ? (typeof ra.tint === 'function' ? ra.tint() : ra.tint)
+          : tint;
+        ctx.strokeStyle = rtint;
+        ctx.globalAlpha = 0.55 * options.alphaScale * Math.min(1, rs);
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.arc(ax, ay, 7 + Math.sin(now * 1.8) * 1.2, 0, Math.PI * 2);
+        ctx.arc(ra.x * W, ay, 7 + Math.sin(now * 1.8) * 1.2, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.globalAlpha = 1;
       }
+      ctx.globalAlpha = 1;
 
       rafId = requestAnimationFrame(frame);
     }
@@ -260,11 +310,17 @@
       var ax = W * options.anchorX;
       for (var pi = 0; pi < particles.length; pi++) {
         var p = particles[pi];
+        var pa = anchorOf(p);
+        var pax = pa ? pa.x * W : ax;
+        var pstrength = pa ? pa.strength : 0;
         var hy = homeFor(p, p.x);
-        var nearness = options.anchorStrength > 0
-          ? Math.exp(-Math.pow((p.x - ax) / (W * 0.09), 2)) * options.anchorStrength
+        var nearness = pstrength > 0
+          ? Math.exp(-Math.pow((p.x - pax) / (W * 0.09), 2)) * pstrength
           : 0;
-        ctx.fillStyle = nearness > 0.22 ? staticTint : 'rgba(' + theme.mote + ',1)';
+        var ptint = pa && pa.tint
+          ? (typeof pa.tint === 'function' ? pa.tint() : pa.tint)
+          : staticTint;
+        ctx.fillStyle = nearness > 0.22 ? ptint : 'rgba(' + theme.mote + ',1)';
         ctx.globalAlpha = (0.3 + nearness * 0.4) * options.alphaScale;
         ctx.beginPath();
         ctx.arc(p.x, hy, p.r, 0, Math.PI * 2);

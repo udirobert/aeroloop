@@ -5,7 +5,7 @@ from pathlib import Path
 
 from aeroloop_subnet.forward_proof import CHAIN_ANCHOR_KIND, PRETRUTH_KIND
 from aeroloop_subnet.forward_round import DEFAULT_VALIDATOR_HOTKEY_SS58
-from aeroloop_subnet.subnet_evidence_page import build_page, render_page
+from aeroloop_subnet.subnet_evidence_page import REPO_ROOT as REPO_ROOT_FOR_RENDER, build_page, render_page
 
 TIMING = {
     "response_deadline": "2026-12-25T20:00:00+00:00",
@@ -275,3 +275,44 @@ def test_subnet_evidence_page_writes_output(tmp_path):
     assert 'id="countdown-big"' in html
     assert 'daily-2027-01-05-pm25-sc58553' in html
     assert 'Try the practice rounds' in html
+
+
+def test_cohort_outcome_embedding(tmp_path):
+    """Score artifacts drive the resolution field honestly: scored state only
+    when score.json exists; outcome won only when some weight is positive."""
+    from aeroloop_subnet.daily_challenges import calendar
+    from aeroloop_subnet.subnet_evidence_page import COHORT_ARTIFACTS, cohort_rounds_data
+
+    first = calendar()[0]["rounds"][0]
+    second = calendar()[0]["rounds"][1]
+    root = tmp_path / "submission" / COHORT_ARTIFACTS
+
+    won = root / first["round_id"]
+    won.mkdir(parents=True)
+    (won / "round.json").write_text(json.dumps({"status": "frozen"}))
+    (won / "score.json").write_text(json.dumps({"weights": {"miner-a": 0.8, "miner-b": 0.0}}))
+
+    lost = root / second["round_id"]
+    lost.mkdir(parents=True)
+    (lost / "round.json").write_text(json.dumps({"status": "frozen"}))
+    (lost / "score.json").write_text(json.dumps({"weights": {"miner-a": 0.0, "miner-b": 0.0}}))
+
+    rounds = {r["id"]: r for r in cohort_rounds_data(tmp_path)}
+    assert len(rounds) == 42
+    assert rounds[first["round_id"]]["artifact"] == "scored"
+    assert rounds[first["round_id"]]["outcome"] == "won"
+    assert rounds[second["round_id"]]["artifact"] == "scored"
+    assert rounds[second["round_id"]]["outcome"] == "lost"
+    # untouched rounds stay honestly unresolved — no artifact, no outcome
+    third = calendar()[1]["rounds"][0]
+    assert rounds[third["round_id"]]["artifact"] == ""
+    assert rounds[third["round_id"]]["outcome"] == ""
+
+
+def test_cohort_resolution_field_is_wired():
+    """The week-as-air field: the medium renders resolution, anchored per day."""
+    html = render_page(REPO_ROOT_FOR_RENDER)
+    assert 'id="cohort-field"' in html
+    assert "__mountCohortField" in html
+    assert "anchors" in html
+    assert "outcome" in html

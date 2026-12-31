@@ -371,12 +371,17 @@ def cohort_rounds_data(repo_root: Path) -> List[Dict[str, Any]]:
     for wave in calendar():
         for spec in wave["rounds"]:
             state = ""
+            outcome = ""
             round_dir = artifacts_root / spec["round_id"]
             if round_dir.is_dir():
                 bundle = _read_bundle_file(round_dir / "round.json")
                 state = bundle.get("status") or ""
-                if (round_dir / "score.json").is_file():
+                score_path = round_dir / "score.json"
+                if score_path.is_file():
                     state = "scored"
+                    weights = (_read_bundle_file(score_path).get("weights") or {})
+                    if weights:
+                        outcome = "won" if any((w or 0) > 0 for w in weights.values()) else "lost"
             rounds.append({
                 "id": spec["round_id"],
                 "day": wave["day"],
@@ -387,6 +392,7 @@ def cohort_rounds_data(repo_root: Path) -> List[Dict[str, Any]]:
                 "holdout_start": spec["holdout_start"].isoformat(),
                 "holdout_end": spec["holdout_end"].isoformat(),
                 "artifact": state,
+                "outcome": outcome,
             })
     return rounds
 
@@ -452,6 +458,11 @@ def render_week(rounds: List[Dict[str, Any]]) -> str:
       frozen and scored states appear as evidence lands — this page never pretends otherwise.</p>
     </div>
     <div class="week-wrap">
+      <div id="cohort-field" class="cohort-field" aria-hidden="true"></div>
+      <p class="cohort-field-note">The week as air: each slice is one day. Haze drifts while a day's
+      rounds are unresolved; when reference truth lands, that day's particles snap into formation —
+      teal where corrections earned, amber where every correction lost. Reload as archives publish
+      and watch the week resolve left to right.</p>
       <div id="cohort-calendar" class="weekgrid"></div>
       <div class="wg-legend">
         <span><i style="background:var(--al-neutral-accent);opacity:.45"></i>scheduled</span>
@@ -699,6 +710,51 @@ def client_script(rounds: List[Dict[str, Any]]) -> str:
     });
     grid.innerHTML = html;
   }
+
+  // ——— the week as air: resolution made visible in the particle medium ———
+  // each day is a slice of the field. formation strength is the honest scored
+  // fraction of that day's rounds; tint carries the outcome — the reference
+  // teal where any correction earned weight, amber where every correction lost.
+  function mountCohortField(roundsData) {
+    var host = document.getElementById('cohort-field');
+    if (!host || !window.__aeroloopParticles || !roundsData.length) return;
+    if (host.__cohortField) { host.__cohortField.destroy(); host.__cohortField = null; }
+    host.innerHTML = '';
+    var days = [];
+    roundsData.forEach(function (r) { if (days.indexOf(r.day) < 0) days.push(r.day); });
+    days.sort();
+    var anchors = days.map(function (day, i) {
+      var dayRounds = roundsData.filter(function (r) { return r.day === day; });
+      var scored = dayRounds.filter(function (r) { return r.artifact === 'scored'; });
+      var strength = dayRounds.length ? scored.length / dayRounds.length : 0;
+      var anyWon = scored.some(function (r) { return r.outcome === 'won'; });
+      var allLost = scored.length > 0 && scored.every(function (r) { return r.outcome === 'lost'; });
+      return {
+        x: (i + 0.5) / days.length,
+        strength: strength,
+        tint: allLost && !anyWon
+          ? function () { return document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f'; }
+          : null,
+        delay: strength > 0 ? i * 0.35 : 0,
+      };
+    });
+    host.__cohortField = window.__aeroloopParticles.mount(host, {
+      anchors: anchors,
+      density: 2.4,
+      maxParticles: 700,
+      rows: 4,
+      interactive: false,
+      driftScale: 0.8,
+    });
+  }
+  window.__mountCohortField = mountCohortField;
+  function bootCohortField() { mountCohortField(rounds); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootCohortField);
+  } else {
+    bootCohortField();
+  }
+
   function fmt(delta) {
     var d = Math.floor(delta / 86400000);
     var h = Math.floor((delta % 86400000) / 3600000);
