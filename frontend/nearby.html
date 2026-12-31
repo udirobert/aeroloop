@@ -26,10 +26,9 @@
 
   .verdict-panel{position:relative;overflow:hidden;border-radius:var(--al-radius-xl);background:var(--al-surface-strong);border:1px solid var(--al-line);padding:clamp(20px,3vw,30px);margin:18px 0;box-shadow:var(--al-shadow-soft);display:none}
   .verdict-panel.show{display:block}
-  .verdict-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--al-line)}
-  .verdict-panel[data-status=verified]::before{background:linear-gradient(90deg,var(--al-teal),var(--al-good-accent,var(--al-teal)))}
-  .verdict-panel[data-status=ingredients]::before{background:linear-gradient(90deg,var(--al-warn-accent),var(--al-teal))}
-  .verdict-panel[data-status=none]::before{background:linear-gradient(90deg,var(--al-violet),var(--al-faint))}
+  /* the verdict rendered in the medium itself: particles hold formation where
+     verified, drift as haze where nothing is. Behaviour, not a colour stripe. */
+  .verdict-air{position:relative;height:46px;margin:calc(-1*clamp(20px,3vw,30px)) calc(-1*clamp(20px,3vw,30px)) 16px;border-bottom:1px solid var(--al-line);pointer-events:none}
   .verdict-stamp{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;border-radius:8px;padding:5px 12px;transform:rotate(-1.5deg);margin-bottom:12px;border:1.5px solid var(--al-faint);color:var(--al-faint)}
   .verdict-panel[data-status=verified] .verdict-stamp{color:var(--al-teal);border-color:var(--al-teal)}
   .verdict-panel[data-status=ingredients] .verdict-stamp{color:var(--al-warn-accent);border-color:var(--al-warn-accent)}
@@ -68,7 +67,7 @@
 </head>
 <body>
 <script src="/static/aeroloop-theme-boot.js"></script>
-<script src="/static/aeroloop-atmosphere.js" defer></script>
+<script src="/static/aeroloop-particles.js" defer></script>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="topbar">
   <div class="topbar-inner">
@@ -103,6 +102,7 @@
 </header>
 
 <section class="verdict-panel" id="verdict" aria-live="polite">
+  <div class="verdict-air" id="verdict-air" aria-hidden="true"></div>
   <span class="verdict-stamp" id="verdict-stamp"></span>
   <h2 id="verdict-title"></h2>
   <p id="verdict-summary"></p>
@@ -217,6 +217,28 @@ async function lookup(params){
   $('nudge-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+let verdictAir = null;
+function mountVerdictAir(status){
+  if(!window.__aeroloopParticles) return;
+  if(verdictAir){ verdictAir.destroy(); verdictAir = null; }
+  const stripEl = $('verdict-air');
+  stripEl.innerHTML = '';
+  // the verdict as behaviour: formation around a reference where verified,
+  // partial order where only ingredients exist, free haze where nothing is
+  const conf = {
+    verified: { strength: 1.0, tint: null },
+    ingredients: { strength: 0.45, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f' },
+    none: { strength: 0, tint: null },
+  }[status] || { strength: 0, tint: null };
+  verdictAir = window.__aeroloopParticles.mount(stripEl, {
+    density: 3.2, rows: 2, maxParticles: 160,
+    anchorX: 0.5, anchorY: 0.5,
+    anchorStrength: conf.strength, orderProfile: 'peak',
+    interactive: false, driftScale: 0.8,
+    anchorColor: conf.tint,
+  });
+}
+
 function showVerdict(status, title, summaryHtml, placeLine){
   const v = $('verdict');
   v.dataset.status = status;
@@ -225,6 +247,7 @@ function showVerdict(status, title, summaryHtml, placeLine){
   $('verdict-summary').innerHTML = summaryHtml;
   $('verdict-place').textContent = placeLine;
   v.classList.add('show');
+  mountVerdictAir(status);
 }
 
 $('lookup-form').addEventListener('submit', (e) => {

@@ -4,7 +4,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HOME_PATH = ROOT / "frontend" / "index.html"
 EAST_PATH = ROOT / "frontend" / "east-africa.html"
 SYSTEM_PATH = ROOT / "frontend" / "aeroloop-system.css"
-ATMOSPHERE_PATH = ROOT / "frontend" / "aeroloop-atmosphere.js"
+PARTICLES_PATH = ROOT / "frontend" / "aeroloop-particles.js"
 EVIDENCE_PATH = ROOT / "frontend" / "east-africa-evidence.html"
 SUBNET_PATH = ROOT / "frontend" / "subnet-evidence.html"
 SCENE_PATH = ROOT / "frontend" / "scene.html"
@@ -36,7 +36,7 @@ def test_shared_design_system_is_present_and_linked():
     assert '/static/aeroloop-theme-boot.js' in home
     assert '/static/aeroloop-theme-boot.js' in east
     assert (ROOT / "frontend" / "aeroloop-theme-boot.js").exists()
-    assert ATMOSPHERE_PATH.exists()
+    assert PARTICLES_PATH.exists()
 
 
 def test_home_uses_progressive_disclosure_by_default():
@@ -191,22 +191,40 @@ def test_correction_engine_uses_narrative_progressive_disclosure():
     assert 'id="ghostGrid"' not in home
 
 
-def test_shared_backdrop_uses_air_specific_visual_language():
+def test_shared_backdrop_is_the_particle_medium():
+    """The site's air is live particles — one species in three densities
+    (ambient backdrop, hero field, verdict strips). Painted fake air
+    (drifting noise shaders, SVG wisps, dot grids) is the old regime and
+    must not return."""
     css = SYSTEM_PATH.read_text()
-    atmosphere = ATMOSPHERE_PATH.read_text()
+    particles = PARTICLES_PATH.read_text()
     home = HOME_PATH.read_text()
     east = EAST_PATH.read_text()
     evidence = EVIDENCE_PATH.read_text()
+    nearby = (ROOT / "frontend" / "nearby.html").read_text()
 
-    assert 'atmosphere-drift' in css
-    assert 'data:image/svg+xml' in css
-    assert 'repeating-linear-gradient' not in css
-    assert 'backdrop-filter: blur(16px)' in css
+    # no painted fake air in the system css
+    assert 'atmosphere-drift' not in css
+    assert 'stroke-linecap' not in css  # the SVG wisps
     assert '.air canvas' in css
-    assert 'window.__aeroloopAtmosphere' in atmosphere
-    assert 'getContext(\'webgl\'' in atmosphere or 'getContext("webgl"' in atmosphere
-    assert 'prefers-reduced-motion' in atmosphere
-    assert 'powerPreference: \'low-power\'' in atmosphere or 'powerPreference: "low-power"' in atmosphere
-    for html in (home, east, evidence):
-        assert '/static/aeroloop-atmosphere.js' in html
+    assert 'backdrop-filter: blur(16px)' in css
+
+    # the unified medium: one module, honest physics, accessibility floor
+    assert 'window.__aeroloopParticles' in particles
+    assert 'anchorStrength' in particles
+    assert 'liveTurbulence' in particles
+    assert 'prefers-reduced-motion' in particles
+    assert 'IntersectionObserver' in particles
+
+    # every surface shares the same air
+    for html in (home, east, evidence, nearby):
+        assert '/static/aeroloop-particles.js' in html
+        assert 'aeroloop-atmosphere.js' not in html
+        assert 'aeroloop-proof-particles.js' not in html
+
+    # verdicts are rendered as particle behaviour, not decorative stripes
+    assert 'verdict-air' in nearby
+    assert 'mountVerdictAir' in nearby
+    assert '.verdict-panel[data-status=verified]::before' not in nearby
+    assert 'linear-gradient(90deg,var(--al-teal)' not in nearby
 
