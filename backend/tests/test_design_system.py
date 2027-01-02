@@ -44,10 +44,10 @@ def test_home_uses_progressive_disclosure_by_default():
 
     engine = next(line for line in home.splitlines() if 'id="foldEngine"' in line and '<details' in line)
     proof = next(line for line in home.splitlines() if 'id="foldProof"' in line and '<details' in line)
-    demo = next(line for line in home.splitlines() if 'id="foldDemo"' in line and '<details' in line)
     coverage = next(line for line in home.splitlines() if 'id="foldMap"' in line and '<details' in line)
+    assert 'id="foldDemo"' not in home  # synthetic London sandbox removed from the public face
 
-    for line in (engine, proof, demo, coverage):
+    for line in (engine, proof, coverage):
         assert ' open' not in line
     assert 'id="scatterPanel" style="display:none"' in home
     assert 'role="button" tabindex="0" aria-current="false"' in home

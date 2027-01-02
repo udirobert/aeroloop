@@ -203,6 +203,21 @@
       position: relative;
       padding: clamp(48px, 7vw, 92px) 0 clamp(28px, 4vw, 46px);
     }
+    .story-feature { display: block; position: relative; z-index: 1; max-width: 560px; margin-top: 26px;
+      padding: 18px 22px 16px; border: 1px solid var(--al-line); border-left: 3px solid var(--al-teal);
+      border-radius: 12px; background: color-mix(in srgb, var(--al-surface) 82%, transparent);
+      text-decoration: none; color: inherit; transition: border-color .18s, transform .18s; }
+    .story-feature:hover { border-left-color: var(--al-ink); transform: translateY(-1px); }
+    .story-kicker { display: block; font-family: var(--al-mono); font-size: 10px; letter-spacing: .13em;
+      text-transform: uppercase; color: var(--al-teal); margin-bottom: 7px; }
+    .story-head { display: block; font-family: var(--al-serif); font-size: clamp(19px, 2.2vw, 23px);
+      font-weight: 560; letter-spacing: -.01em; line-height: 1.14; color: var(--al-ink); }
+    .story-sub { display: block; margin-top: 7px; font-size: 12.5px; color: var(--al-muted); }
+    .hero-nearby { margin-top: 14px; font-size: 13.5px; }
+    .hero-nearby a { color: var(--al-teal); font-weight: 600; text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--al-teal) 40%, transparent); }
+    .hero-nearby a:hover { border-bottom-color: var(--al-teal); }
+
     .hero-copy h1 {
       max-width: 760px;
       margin: 22px 0 0;
@@ -924,36 +939,23 @@
       <canvas id="scan-hero" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <div class="eyebrow">Independent audit · proof you can check</div>
-        <h1 id="dashboardTitle">Is this sensor telling the truth?</h1>
-        <p class="lede">Pick a low-cost sensor beside an official reference monitor. AeroLoop shows whether it is
-          <strong>fit</strong>, <strong>drifting</strong>, or <strong>unfit</strong> — every verdict labelled with the
-          evidence behind it: retrospective audits today, pre-truth committed scoring as the network goes live.</p>
-        <div class="hero-doors" aria-label="Start here">
-          <a class="door" href="/nearby">
-            <span class="door-q">Can I trust the air quality near me?
-              <span class="door-a">Type your place. You get an honest answer — verified sensors if they exist, the truth if they don&rsquo;t.</span>
-            </span>
-            <span class="door-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <a class="door" href="/evidence">
-            <span class="door-q">I need air data I can defend.
-              <span class="door-a">Construction sites, compliance reports, disputes — the registry of verified places, losses included.</span>
-            </span>
-            <span class="door-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <a class="door" href="#pairs" onclick="document.getElementById('auditsTitle').scrollIntoView({behavior:'smooth'});return false;">
-            <span class="door-q">Show me the technical proof.
-              <span class="door-a">Go straight to the audit console — every verdict carries its evidence class and its proof.</span>
-            </span>
-            <span class="door-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-        <div class="hero-expert">Or jump straight in:</div>
+        <h1 id="dashboardTitle">Your air app may not know when it's wrong.</h1>
+        <p class="lede">In the first week of November, <strong>eleven cheap air sensors</strong> in the Netherlands all
+          read the air cleaner than it was on Wednesday — and by Saturday nine of them were reading it dirtier.
+          AeroLoop checks cheap sensors against the official monitors beside them and publishes what it finds:
+          <strong>every verdict with its evidence, losses included.</strong></p>
+        <a class="story-feature" href="/stories/the-swing">
+          <span class="story-kicker">The measured finding</span>
+          <span class="story-head">On Wednesday, all eleven read low. By Saturday, nine had flipped.</span>
+          <span class="story-sub">One week, eleven sensors, every dot real — read the story →</span>
+        </a>
+        <div class="hero-expert">Check a place:</div>
         <div class="hero-search" role="search">
           <label class="sr-only" for="heroSearch">Search sensor id</label>
           <input id="heroSearch" placeholder="Filter sensors — e.g. sc:58553…" oninput="filterPairs(this.value)" />
           <button class="button primary" type="button" onclick="tryExample()">Try an example</button>
         </div>
+        <div class="hero-nearby"><a href="/nearby">What can you trust near you? Type your place →</a></div>
         <div class="hero-proof" id="heroProof" aria-live="polite">Loading proof counts…</div>
         <div class="scan-hint" style="font-family:var(--al-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--al-faint);margin-top:10px">disturb the air — the reference stream re-forms; the rest does not</div>
       </div>
@@ -1121,45 +1123,6 @@
               <tbody id="trustTable"><tr><td colspan="9" style="color:var(--faint)">—</td></tr></tbody>
             </table>
             <div class="hint" id="trustNote" style="margin-top:8px"></div>
-          </div>
-        </div>
-      </details>
-      <details class="fold wide" id="foldDemo" data-kind="demo" ontoggle="onFold(this)">
-        <summary><span class="fold-title">Live demo — London</span>
-          <span class="fold-sub">— the predict/evaluate sandbox on synthetic stand-in ground truth</span></summary>
-        <div class="fold-body">
-          <div class="card">
-            <h2>Live demo — London stations</h2>
-            <div class="controls">
-              <label for="station">Station</label>
-              <select id="station">
-                <option value="bloomsbury">Bloomsbury</option>
-                <option value="marylebone">Marylebone</option>
-                <option value="north_kensington">North Kensington</option>
-                <option value="westminster">Westminster</option>
-              </select>
-              <label for="strategy">Strategy</label>
-              <select id="strategy"><option value="latest">latest (incumbent)</option><option value="v1-baseline">v1-baseline</option></select>
-              <button onclick="demoDay()">Simulate 24h (all stations)</button>
-              <button onclick="predict()">Predict PM2.5</button>
-              <button onclick="groundTruth()">Fetch Ground Truth</button>
-              <button class="primary" onclick="selfImprove()">Self-Improve</button>
-            </div>
-            <div id="status">Click “Simulate 24h” to give the agent a day of memories, then “Self-Improve”.</div>
-            <div class="hint" id="truthHint">Ground truth source is labelled per reading in the DB.</div>
-            <div class="hint">This predict/evaluate loop is a London demo — full-network audits run as batch jobs (Sensor audits above).</div>
-          </div>
-          <div class="card">
-            <h2>Evaluation — <span id="evalStrategy">latest</span></h2>
-            <div id="metrics"><span style="color:var(--faint)">No matched pairs yet.</span></div>
-          </div>
-          <div class="card wide">
-            <h2>Predicted vs stand-in truth PM2.5 <span style="font-size:11px;color:var(--faint);font-weight:400">— synthetic demo series, not measurements</span></h2>
-            <canvas id="chart" height="160"></canvas>
-          </div>
-          <div class="card">
-            <h2>Agent's report</h2>
-            <div id="report"><span style="color:var(--faint)">Run “Self-Improve” — the agent will explain what it learned and what it changed.</span></div>
           </div>
         </div>
       </details>
