@@ -178,8 +178,11 @@ void main(){
     gapHere *= (1.0 - uMerge);
     float spread = (h1 - 0.5) * 0.006;
     float targetY = isSensor ? (refY - gapHere + spread) : (refY + spread);
-    // downstream flow: laminar, slow, ordered
-    float flowX = 0.045 + 0.02*h2;
+    // downstream flow: laminar, slow, ordered. deliberately very slow —
+    // the deviation target moves as particles cross day boundaries, and only
+    // a slow flow lets the spring converge fully: the streams are crisp lines
+    // encoding the evidence, not smeared lag behind a moving target
+    float flowX = 0.028 + 0.011*h2;
     // the fade keeps freshly scanned air from racing the sheet while it moves.
     // once the sweep ends — parked or complete — the fade must lift entirely:
     // left on, it traps air just short of the recirculation wrap and the field
