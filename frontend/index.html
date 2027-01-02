@@ -1637,7 +1637,8 @@
       const faint = dark ? 'rgba(180,190,186,.32)' : 'rgba(90,96,88,.30)';
       const textCol = dark ? '#9aa79f' : '#7a7568';
 
-      const padL = 46, padR = 16, padT = 26, padB = 26;
+      const narrow = W < 560;
+      const padL = 40, padR = 14, padT = narrow ? 40 : 26, padB = 26;
       const iw = W - padL - padR, ih = H - padT - padB;
       const maxV = Math.max(...days.map(d => Math.max(d.subject, d.reference))) * 1.12;
       // round the ceiling up to a clean number — the axis must read as an axis
@@ -1660,16 +1661,25 @@
       // units, legend and caveats all live inside the canvas in the empty
       // upper lanes — no DOM overlay may collide with the drawing
       ctx.textAlign = 'left';
-      ctx.fillText('µg/m³ — daily mean', padL, padT - 6);
+      const laneY = narrow ? padT - 6 : padT - 6;
+      ctx.fillText('µg/m³ — daily mean', padL, laneY);
       ctx.fillStyle = ink;
-      ctx.fillText('— sensor ' + r.uid, padL + 130, padT - 6);
+      const legX = narrow ? padL + 108 : padL + 130;
+      ctx.fillText('— sensor ' + r.uid, legX, laneY);
       ctx.fillStyle = teal;
-      ctx.fillText('— reference', padL + 130 + ctx.measureText('— sensor ' + r.uid).width + 14, padT - 6);
+      ctx.fillText('— reference', legX + ctx.measureText('— sensor ' + r.uid).width + 14, laneY);
       const distTxt2 = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
       ctx.fillStyle = textCol;
-      ctx.textAlign = 'right';
-      ctx.fillText((r.species === 'PM25' ? 'PM2.5' : (r.species || '')) + distTxt2 + ' · the shaded gap is the measured disagreement', W - padR, padT - 6);
-      ctx.textAlign = 'left';
+      if (narrow) {
+        // two lanes at phone widths — one line cannot carry units, legend and
+        // caveats without overlapping itself
+        ctx.textAlign = 'left';
+        ctx.fillText((r.species === 'PM25' ? 'PM2.5' : (r.species || '')) + distTxt2 + ' · the shaded gap is the measured disagreement', padL, padT - 20);
+      } else {
+        ctx.textAlign = 'right';
+        ctx.fillText((r.species === 'PM25' ? 'PM2.5' : (r.species || '')) + distTxt2 + ' · the shaded gap is the measured disagreement', W - padR, padT - 6);
+        ctx.textAlign = 'left';
+      }
 
       // day ticks
       ctx.textAlign = 'center';
