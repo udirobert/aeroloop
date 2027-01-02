@@ -60,7 +60,7 @@
     "status": "ok",
     "synthetic": true
   },
-  "reason": "pre-freeze review showed the exact public conservative implementation was a copy-and-split oracle; the team cohort seat now runs a deterministic seeded conservative variant whose secret seed is not published",
+  "reason": "the team chose not to make the exact public conservative implementation its weight-bearing cohort seat; the seat now runs a deterministic seeded conservative variant whose secret seed is not published",
   "secret_handling": "AEROLOOP_MINER_B_SEED was generated locally, stored only as a Fly runtime secret, and is not included in this artifact or the repository; rotate it after the cohort if the strategy details are published",
   "source_commit": "181741e0e15d62fe764cf7ba1cd1903a620cdc61"
 }
