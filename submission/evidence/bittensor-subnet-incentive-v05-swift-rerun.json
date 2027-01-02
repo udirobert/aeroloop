@@ -5,6 +5,8 @@
     "These are Swift Bot Labs measurements at the stated commits; publication does not imply AeroLoop endorsement of any broader Swift Bot Labs claims.",
     "The 0.86-0.89 twenty-hotkey figures are adaptive-spacing measurements, not a contradiction of AeroLoop's narrower local replay using copies just past the old parameter threshold.",
     "For the January reviewed cohort, one weight-bearing seat per declared operator is the primary anti-stacking control; output-threshold grouping is only a duplicate/convergence heuristic.",
+    "The one-seat rule is enforced at reviewed roster admission before collection, not through output-similarity grouping. It binds even when an operator varies outputs; its failure mode is concealed common ownership across nominally distinct operator declarations, which output-distance rules cannot solve.",
+    "For the January cohort, all round responses are collected before any response evidence is published, and the team miner endpoints authenticate only trusted validator hotkeys. Copying a public deterministic reference algorithm remains possible in principle; that is a policy/evidence limitation rather than a cryptographic prevention.",
     "miner-b was redeployed as a seeded conservative variant after Swift's copyability finding; that operational mitigation is separate from the replay results here.",
     "Declared operator identity is not cryptographic identity proof. The open-registration design remains future work."
   ],

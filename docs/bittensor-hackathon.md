@@ -973,7 +973,19 @@ These measurements sharpen the interpretation rather than contradict it:
 non-transitive behavioural grouping stops the tested zeroing bridge, but the
 `0.25 µg/m³` output threshold is not a sybil boundary. The January protection
 is reviewed admission with one weight-bearing seat per declared operator;
-output-distance grouping remains only a duplicate/convergence heuristic.
+output-distance grouping remains only a duplicate/convergence heuristic. This
+seat rule is enforced before collection and does not depend on output
+similarity. Its failure mode is different: concealed common ownership across
+nominally distinct operator declarations. Output-distance tuning cannot solve
+that identity problem; coldkey/ownership linkage, stake or registration cost
+are future open-registration mitigations.
+
+Exact live-output copying of the seeded miner-b seat is additionally limited
+because cohort responses are collected before any response evidence is
+published and the team endpoints authenticate only trusted validator hotkeys.
+A seat holder could still reimplement a public deterministic reference
+algorithm in principle; that remains a policy/evidence limitation, not a
+cryptographic prevention.
 
 In the same local many-hotkeys replay, the v0.5 operator share stays at
 `0.307` with five hotkeys and `0.319` with twenty. Those two numbers are only
