@@ -232,7 +232,8 @@ void main(){
   vec4 P = texelFetch(uPos, ij, 0);
   vP = P;
   // small quad corner from gl_VertexID (two triangles, 6 verts)
-  vec2 corner = vec2(float((gl_VertexID & 1) ^ ((gl_VertexID >> 1) & 1)), float((gl_VertexID >> 1) & 1)) * 2.0 - 1.0;
+  const vec2 corners[6] = vec2[6](vec2(-1.0,-1.0), vec2(1.0,-1.0), vec2(-1.0,1.0), vec2(1.0,1.0), vec2(1.0,-1.0), vec2(-1.0,1.0));
+  vec2 corner = corners[gl_VertexID];
   vUv = corner;
   float sz = uPointScale / uResolution.y;
   vec2 pos01 = vec2(P.x, P.y);
@@ -327,7 +328,11 @@ uniform float uScanX;
 uniform vec2 uResolution;
 out float vX;
 void main(){
-  vec2 corner = vec2(float((gl_VertexID & 1) ^ ((gl_VertexID >> 1) & 1)), float((gl_VertexID >> 1) & 1)) * 2.0 - 1.0;
+  // explicit corner table — two proper axis-aligned triangles. the bit-trick
+  // order this replaces produced a bowtie: invisible at 30px wide, glaring at
+  // the spec'd 10% wash width
+  const vec2 corners[6] = vec2[6](vec2(-1.0,-1.0), vec2(1.0,-1.0), vec2(-1.0,1.0), vec2(1.0,1.0), vec2(1.0,-1.0), vec2(-1.0,1.0));
+  vec2 corner = corners[gl_VertexID];
   vX = corner.x * 0.5 + 0.5; // 0 at trailing edge, 1 at leading edge
   float cx = uScanX * 2.0 - 1.0;
   float wpx = uResolution.x * 0.10;
