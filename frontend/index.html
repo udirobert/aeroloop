@@ -209,6 +209,13 @@
     .scan-label-ref { color: color-mix(in srgb, var(--al-teal) 72%, var(--al-faint)); }
     .scan-label-sensor { color: color-mix(in srgb, var(--al-ink) 55%, var(--al-faint)); }
     .scan-caption { right: 18px; bottom: 12px; text-align: right; max-width: 46%; }
+    @media (max-width: 720px) {
+      /* mobile layout stacks the copy over the field — stream labels would
+         collide with the story card. the caption moves below the scan instead,
+         the stream labels yield to the card evidence */
+      .scan-label-ref, .scan-label-sensor { display: none; }
+      .scan-caption { display: none; }
+    }
 
     .story-feature { display: block; position: relative; z-index: 1; max-width: 560px; margin-top: 26px;
       padding: 18px 22px 16px; border: 1px solid var(--al-line); border-left: 3px solid var(--al-teal);
