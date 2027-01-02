@@ -8,9 +8,36 @@ judged on positive replies and pilot starts per batch, not volume.
 
 ## Before batch 1: deliverability (owner, one-time)
 
-- Confirm SPF/DKIM/DMARC authentication on the sending domain
-  (`hello@persidian.com`) before any batch. An unauthenticated new domain
-  is the fastest way to burn the list into spam.
+Checked 2027-01-02 (DNS): SPF present (`v=spf1 include:_spf.mx.cloudflare.net
+include:amazonses.com ~all`); DMARC present but `p=none` (monitoring only);
+MX via Cloudflare (inbound routing); **no DKIM records found** for common
+selectors (google/default/cf/ses/selector1-2, SES `_amazonses` TXT and
+1–3._domainkey CNAMEs all empty). Before any batch:
+
+- Enable DKIM signing for the actual outbound path (likely SES per SPF),
+  verify alignment, then move DMARC `p=none` → `quarantine`.
+- Confirm which service physically sends `hello@persidian.com` mail —
+  Cloudflare MX alone is inbound; do not assume.
+
+An unauthenticated new domain is the fastest way to burn the list into spam.
+
+## Tooling investigated 2027-01-02
+
+- **Composio** (workspace `ungethe_workspace`, ego-browser session):
+  wallet **$2.00** Instant credit, $0 spent; **no apps actually connected**
+  ("No connected apps yet" — the sidebar Gmail widget is promotional).
+  Sending via Composio therefore needs the owner to connect Gmail
+  (Apps → Gmail → Connect, OAuth) in the dashboard first; agents can then
+  act via MCP (`https://connect.composio.dev/mcp`), CLI, or SDK.
+- **Treg free APIs** (freeapi.now): real free tier, but per-category quotas
+  (~900 calls/mo per people/company endpoint, 6,000 shared for some social
+  endpoints — not a flat 10k). Getting a key requires sign-in
+  (GitHub/Google/email code at treg.to/app); the CLI path is
+  `curl https://treg.to/install.sh | sh` + `treg login` (browser code).
+  People/Company/LinkedIn APIs could enrich Tier B and verify roles later;
+  not run in this pass because no key exists yet and the list above was
+  enriched from public team pages/LinkedIn instead. Treat any
+  install-script execution as a trust decision for the owner.
 - Warm gradually: batch 1 ≤25 sends/day 1, scaling only if bounce/complaint
   rates stay near zero.
 - Send from a named person, not a role inbox, where a named lead exists.
@@ -21,15 +48,20 @@ Named-role targets are public where listed; no personal emails are invented
 here — use the firm's published contact route (email where published,
 otherwise contact form / LinkedIn to the named role).
 
-| Firm | Public route | Target role | Personalisation hook |
+| Firm | Public route | Named lead (verified 2027-01-02) | Personalisation hook |
 |---|---|---|---|
-| Air Dust Odour | info@airdustodour.co.uk (site footer) | Malcolm Pounder, CEnv MIAQM (named sign-off on their monitoring pages) | Their published TAP tiers (190/250/500) and fixed-fee scheme framing; IAQM 2024 V2.2 discharge packages |
-| Sysco Environmental | sales@sysco-env.co.uk (published) | Boundary monitoring lead | Their Section 61 boundary-monitoring offer; "before a complaint becomes a stop notice" |
-| Construction Monitoring London | info@constructionmonitoringlondon.co.uk (published) | S61 monitoring lead | London/SE Section 61 dust+noise+vibration packages; GLA/NRMM schemes |
-| Alkali Consultants | via alkaliconsultants.com contact route | Air quality lead | Their published £500–1,500/pt/mo deployment pricing — verification layer priced against it |
-| ACP Consultants | via acp-consultants.com | Construction monitoring lead | Their IAQM position-statement guidance page ("evidence to request before installation") — direct topical fit |
-| Stansted Environmental | via stansted-environmental.com | Monitoring lead | Their published hire pricing (~£600/monitor/mo) and IAQM-aligned schemes |
-| Campbell Associates | via campbell-associates.co.uk | DustSens / S61 lead | MCERTS DustSens + heated-inlet humidity pitch — our humidity-stratified error analysis is the complementary check |
+| Air Dust Odour | info@airdustodour.co.uk (site footer) | **Malcolm Pounder**, CEnv MIAQM MIEnvSc, Founder — [LinkedIn](https://linkedin.com/in/malcolm-pounder-a1a23842) | Their published TAP tiers (190/250/500) and fixed-fee scheme framing; IAQM 2024 V2.2 discharge packages |
+| Sysco Environmental | sales@sysco-env.co.uk (published) | **Tomas Gabor**, Managing Director — [LinkedIn](https://linkedin.com/in/tomas-gabor-sysco); team page at sysco-env.co.uk/about-us/meet-the-team | Their Section 61 boundary-monitoring offer; "before a complaint becomes a stop notice" |
+| Alkali Consultants | via alkaliconsultants.com contact route | **Matthew O'Neill**, Divisional Director — Consultancy (head of consultancy, 20+ yrs UK air quality/monitoring) — team page Alkali | Their published £500–1,500/pt/mo deployment pricing — verification layer priced against it |
+| ACP Environmental Consultants | via acp-consultants.com/contact-us | **Megan Tudor**, MIEnvSc MIAQM, Senior Environmental Consultant — [LinkedIn](https://linkedin.com/in/meganrtudor) | Their IAQM position-statement guidance page ("evidence to request before installation") — direct topical fit |
+| Campbell Associates | via campbell-associates.co.uk/about-us | Technical Director "Ian" (team page; surname not published there); John Campbell, Director — [LinkedIn](https://linkedin.com/in/john-campbell-89282b36) | MCERTS DustSens + heated-inlet humidity pitch — our humidity-stratified error analysis is the complementary check |
+| Construction Monitoring London | info@constructionmonitoringlondon.co.uk (published); quote form | No named lead found publicly (2027-01-02) — route to S61 monitoring lead via quote form | London/SE Section 61 dust+noise+vibration packages; GLA/NRMM schemes |
+| Stansted Environmental | via stansted-environmental.com/contact-us; [LinkedIn company](https://uk.linkedin.com/company/stansted-environmental-services) | No named lead found publicly (2027-01-02) | Their published hire pricing (~£600/monitor/mo) and IAQM-aligned schemes |
+
+Enrichment method: Parallel Search (advanced) 2027-01-02 against firm
+team pages and LinkedIn public profiles. Only published emails are listed;
+no addresses are guessed. Named-lead verification is the replier's job:
+confirm role still current on the firm's team page before sending.
 
 Expand Tier A to 25–50 by adding IAQM-member specialist firms from the
 IAQM directory and firms named on recent planning-portal consents (below)
