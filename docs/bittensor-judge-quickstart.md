@@ -182,6 +182,14 @@ PY
 
 Every row should print three `True` values.
 
+Cold dry-run, 2027-01-02 (timed, from this document alone): all five miner
+health endpoints returned 200 in <0.5 s each; the offline verifier passed
+10/10 rounds in ~1 s; the consistency snippet printed 30/30 `True`; the
+read-only `--check-chain` recheck of the recovered wave-2 round passed
+against live testnet in ~3 s (no `btcli`, wallet, or keys needed — the
+`btcli` commands above are optional corroboration); a local synthetic round
+replayed in ~0.5 s. Total judge path: minutes, not hours.
+
 ## What is already proven
 
 - The subnet exists on Bittensor testnet as NetUID 778.
@@ -195,17 +203,23 @@ Every row should print three `True` values.
   their response deadlines and holdout windows.
 - The aggregation path refuses rounds without valid before-truth anchors and
   produces one aggregate weight vector rather than letting later rounds erase
-  earlier rounds.
+  earlier rounds. Both waves have been scored from the frozen bundles
+  (see "What is not yet claimed" for the wave-2 on-chain submission).
 - The adversarial replay matrix shows exact/near copycats, incumbent repeats,
   poor holdout responses, malformed commitments, transport failures, and slow
   responses receiving the intended zero or reduced weight.
 
 ## What is not yet claimed
 
-- Neither forward wave is **scored yet**. Scoring deliberately waits until the
-  relevant archives are published. `aggregate-2026-12-26.json` and
-  `aggregate-2026-12-26-post-reveal.json` will be the wave-1 artifacts to
-  inspect after that step; wave 2 will get equivalent 2026-12-27 artifacts.
+- Both forward waves **are scored** (updated after a cold dry-run found this
+  section stale): wave 1 was scored on 2026-12-27
+  (`submission/forward-rounds/aggregate-2026-12-26.json`, weights
+  miner-a 0.3332 / miner-b 0.6668; that aggregate records no chain weight
+  submission). Wave 2 was scored on 2026-12-28
+  (`submission/forward-rounds-wave2/aggregate-2026-12-27.json`): weights
+  were submitted on chain in extrinsic `8767765-0006` (UID 1: 0.2909,
+  UID 2: 0.3902, UID 3: 0.3189), with the post-reveal readback in
+  `aggregate-2026-12-27-post-reveal.json`.
 - Three deterministic miners are enough to test distinct strategies and the
   mechanism, not enough to represent a competitive mining market.
 - Ten rounds across two days are stronger than the original single fixture,
@@ -269,7 +283,7 @@ approaches, and chain timing proofs.
 
 ## Where to go next
 
-- `/static/subnet-evidence.html` on the live dashboard — generated visual
+- `/subnet-evidence` on the live dashboard — generated visual
   evidence page (static snapshot; check its generation time)
 - `docs/bittensor-hackathon.md` — full technical evidence and operational notes
 - `submission/forward-rounds/` — frozen wave-1 artifacts

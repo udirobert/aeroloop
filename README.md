@@ -166,6 +166,7 @@ vs new-work disclosure are in
 | [`docs/kite-entry-prep.md`](docs/kite-entry-prep.md) | Entry prep: SERV provenance, x402 verify design, post drafts (owner sends) |
 | [`docs/deployment.md`](docs/deployment.md) | Fly.io runbook: volume, secrets, admin ops, mainnet switch |
 | [`docs/outreach/consultancy-emails.md`](docs/outreach/consultancy-emails.md) | Outreach drafts (consultancies, councils, Breathe London) — owner sends |
+| [`docs/outreach/first-batch-2027-01.md`](docs/outreach/first-batch-2027-01.md) | First trigger-based outreach batch: named specialist firms, sequence, UTM convention, deliverability pre-checks — owner sends |
 | [`docs/timenet-status.md`](docs/timenet-status.md) | TimeNet/TSLM frozen 2026-12-13; unfreeze criteria |
 | [`AGENTS.md`](AGENTS.md) | Agent guide: commands, integrity rules, env vars |
 
