@@ -565,6 +565,16 @@ def commitments_recent(limit: int = 8):
 
 
 # ---------------------------------------------------------------------------
+# Certificate short route — the link printed on the artifact itself
+@app.get("/c/{uid}", include_in_schema=False)
+def certificate_shortlink(uid: str, species: str = "PM25"):
+    from fastapi.responses import RedirectResponse
+
+    return RedirectResponse(
+        url=f"/appendix/{uid}?species={species}&format=html", status_code=302
+    )
+
+
 # Verification appendix — one sensor, one species, one audited window
 # ---------------------------------------------------------------------------
 

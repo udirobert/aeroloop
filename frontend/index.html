@@ -36,6 +36,11 @@
     #passport .shade { position: absolute; inset: 0; background: rgba(10,14,26,.5); backdrop-filter: blur(4px); }
     #passport .sheet { position: relative; max-width: 640px; width: 100%; max-height: 88vh; overflow: auto;
       background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+    @media (max-width: 480px) {
+      .eyebrow { border: none; background: none; padding: 0; border-radius: 0;
+        font-size: 11px; letter-spacing: .09em; }
+      .topbar nav a, .topbar .nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+    }
     @media print { .topbar, .hero, #statBand, #foldEngine, #foldDemo, footer.site, #passport { display: none !important; } .wrap { max-width: 720px; } #certificate { display: block !important; } }
 /* the certificate is an artifact — a sheet of evidence paper, not a modal panel */
     #certificate { display: none; margin: 18px 0; }
@@ -947,6 +952,7 @@
           <button class="button primary" type="button" onclick="tryExample()">Try an example</button>
         </div>
         <div class="hero-proof" id="heroProof" aria-live="polite">Loading proof counts…</div>
+        <div class="scan-hint" style="font-family:var(--al-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--al-faint);margin-top:10px">disturb the air — the reference stream re-forms; the rest does not</div>
       </div>
       <div class="hero-visual verdict-console" role="group" aria-label="Audit journey and selected verdict">
         <div class="proof-field" aria-hidden="true">
@@ -1572,9 +1578,25 @@
       try {
         const scanCanvas = document.getElementById('scan-hero');
         if (!scanCanvas || !window.mountScanField) return;
-        scanApi = window.mountScanField(scanCanvas, { baseY: 0.84, turbulence: 0.55 });
+        const scanBaseY = window.innerWidth < 720 ? 0.40 : 0.56;
+        scanApi = window.mountScanField(scanCanvas, { baseY: scanBaseY, turbulence: 0.55 });
         if (scanApi) {
           window.__scanApi = scanApi;
+          // one particle system per screen: the console strip's 2D field retires
+          // when the scan carries the air. the hint becomes the scan's caption
+          const stripHost = document.querySelector('[data-proof-particles]');
+          if (stripHost) {
+            const declared = (window.__aeroloopParticles && window.__aeroloopParticles.declared || [])
+              .find(d => d.host === stripHost);
+            if (declared && declared.instance && declared.instance.destroy) {
+              try { declared.instance.destroy(); } catch (e) {}
+              declared.instance = null;
+            }
+            stripHost.removeAttribute('data-proof-particles');
+            stripHost.innerHTML = '';
+            const stripField = stripHost.closest('.proof-field');
+            if (stripField) stripField.style.display = 'none';
+          }
           // the opening story is the product's central finding: a sensor that
           // reads low beside its monitor — two streams that never merge
           scanApi.setVerdict('unfit', { bias: -5.3, nDays: 7 });
@@ -2120,7 +2142,7 @@
       });
       const vcol = s.status === 'fit' ? '#0E7C9E' : s.status === 'unfit' ? '#c0392b' : '#b7791f';
       const auditedAt = (r.audited_at || '').slice(0, 10);
-      const verifyUrl = location.origin + '/appendix/' + encodeURIComponent(r.uid) + '?species=' + encodeURIComponent(r.species || 'PM25');
+      const verifyUrl = location.origin + '/c/' + encodeURIComponent(r.uid) + '?species=' + encodeURIComponent(r.species || 'PM25');
       document.getElementById('certificate').innerHTML = `
         <div class="cert-sheet">
           <div class="eyebrow" style="margin:0">AeroLoop audit certificate — indicative, not certification</div>

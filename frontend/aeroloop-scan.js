@@ -32,7 +32,7 @@
 (function(){
 'use strict';
 
-const TEX_SIZE = 512;                 // 512×512 = 262,144 particles
+const TEX_SIZE = 384;                 // 384×384 = 147,456 particles — dense enough, kinder to GPUs
 const COUNT = TEX_SIZE * TEX_SIZE;
 
 const SIM_VERT = `#version 300 es
@@ -55,6 +55,7 @@ uniform float uDrift;        // downstream divergence factor (drifting)
 uniform float uAspect;
 uniform float uBaseY;
 uniform float uTurb;
+uniform vec3 uPointer;  // xy: field pos, z: strength (0 idle)
 out vec4 outPos;
 
 // fp32-safe hashing: exact uint arithmetic, no fract-of-large-number collapse
@@ -122,6 +123,15 @@ void main(){
     vec2 c = curl(pos * vec2(uAspect, 1.0), uTime);
     vel = c * (0.075 * uTurb);
     pos += vel * dt;
+    // continuous respawn: without it the noise field shears particles into
+    // coherent marble-arc artifacts. unmeasured air is a haze, not a texture —
+    // a fraction re-enter each frame so no structure can persist
+    float rs = uhash1(pid ^ uint(int(uTime*61.0) + 7) ^ 0xc2b2ae3dU);
+    if(rs < dt*0.35 && pos.x > uScanX + 0.02){
+      float rx = uhash1(pid ^ uint(int(uTime*137.0) + 3) ^ 0x27d4eb2fU);
+      float ry = uhash1(pid ^ uint(int(uTime*251.0) + 11) ^ 0x165667b1U);
+      pos = vec2(uScanX + 0.03 + rx * (0.97 - uScanX), ry);
+    }
   } else {
     // ——— measured air: overdamped spring onto its laminar stream ———
     // the reference stream is level midline with a slow laminar gradient;
@@ -144,11 +154,34 @@ void main(){
     float flowX = 0.045 + 0.02*h2;
     flowX *= smoothstep(0.0, 0.09, uScanX - pos.x);
 
-    vec2 target = vec2(pos.x + flowX*dt, targetY);
-    vec2 spring = vec2(0.0, (targetY - pos.y)) * K;
-    // overdamped: velocity proportional to spring force, strong damping
-    vel = spring * dt * 1.6;
-    pos += vec2(flowX*dt, vel.y*dt);
+    // overdamped spring, integrated exactly: the settle constant is frame-rate
+    // independent — (1 - exp(-k dt)) converges identically at 30/60/144 Hz
+    float k_eff = 3.7 * stagger;
+    pos.y += (targetY - pos.y) * (1.0 - exp(-k_eff * dt));
+    pos.x += flowX * dt;
+    // the evidence boundary while the scan is incomplete: measured air never
+    // crosses into the void — it recirculates upstream instead, so density
+    // stays in equilibrium and the aperture edge never explodes into noise.
+    // when the week is fully scanned the boundary ceases to exist and the
+    // normal downstream wrap recycles air as usual
+    if(uScanX < 0.999 && pos.x > uScanX - 0.006){
+      float rx2 = uhash1(pid ^ uint(int(uTime*569.0) + 5) ^ 0x9e3779b9U);
+      float ry2 = uhash1(pid ^ uint(int(uTime*761.0) + 9) ^ 0x85ebca6bU);
+      pos.x = rx2 * uScanX * 0.75;
+      pos.y = ry2;
+    }
+  }
+
+  // the visitor's hand: a radial gust that scatters ALL air. unmeasured air
+  // stays scattered; measured air is pulled back by the spring — the reference
+  // holds, and watching it re-form is the evidence story
+  if(uPointer.z > 0.001){
+    vec2 dp = pos - uPointer.xy;
+    dp.x *= uAspect;
+    float d2 = dot(dp, dp);
+    float gust = uPointer.z * exp(-d2 * 38.0);
+    vec2 dir = normalize(dp + vec2(0.0001));
+    pos += dir * gust * dt * 0.9;
   }
 
   // wrap in x, clamp in y
@@ -211,7 +244,7 @@ void main(){
   float alpha;
   if(!measured){
     col = mix(uPaper, uInk, 0.42);
-    alpha = 0.34;
+    alpha = 0.44;
   } else {
     col = vP.z > 0.5 ? uInk : uTeal;
     alpha = 0.9;
@@ -219,12 +252,49 @@ void main(){
   outColor = vec4(col, a * alpha);
 }`;
 
-// ——— scan sheet overlay drawn in the same canvas pass ———
-// (implemented in the render loop with a fullscreen quad shader)
+
+
+const FADE_VERT = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2));
+  gl_Position = vec4(p*2.0-1.0, 0.0, 1.0);
+}`;
+const FADE_FRAG = `#version 300 es
+precision highp float;
+uniform vec3 uPaper;
+uniform float uFade;
+out vec4 outColor;
+void main(){ outColor = vec4(uPaper, uFade); }`;
+
+const SHEET_VERT = `#version 300 es
+uniform float uScanX;
+uniform vec2 uResolution;
+out float vX;
+void main(){
+  vec2 corner = vec2(float((gl_VertexID & 1) ^ ((gl_VertexID >> 1) & 1)), float((gl_VertexID >> 1) & 1)) * 2.0 - 1.0;
+  vX = corner.x * 0.5 + 0.5; // 0 at trailing edge, 1 at leading edge
+  float cx = uScanX * 2.0 - 1.0;
+  float wpx = 30.0;
+  float ww = wpx / uResolution.x * 2.0;
+  gl_Position = vec4(cx + (vX - 0.82) * ww, corner.y, 0.0, 1.0);
+}`;
+const SHEET_FRAG = `#version 300 es
+precision highp float;
+in float vX;
+uniform vec3 uTeal;
+uniform float uSheetAlpha;
+out vec4 outColor;
+void main(){
+  // soft wash trailing behind the front, a brighter lit edge at the front line
+  float wash = smoothstep(0.0, 0.82, vX) * 0.6;
+  float edge = smoothstep(0.90, 0.985, vX) * (1.0 - smoothstep(0.985, 1.0, vX)) * 1.6;
+  outColor = vec4(uTeal, uSheetAlpha * (wash + edge));
+}`;
+
 
 function mountScanField(canvas, opts){
   opts = opts || {};
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
   if(!gl) return null;
   if(!gl.getExtension('EXT_color_buffer_float')) return null;
 
@@ -253,7 +323,9 @@ function mountScanField(canvas, opts){
 
   const simProg = program(SIM_VERT, SIM_FRAG);
   const drawProg = program(DRAW_VERT, DRAW_FRAG);
-  if(!simProg || !drawProg) return null;
+  const sheetProg = program(SHEET_VERT, SHEET_FRAG);
+  const fadeProg = program(FADE_VERT, FADE_FRAG);
+  if(!simProg || !drawProg || !sheetProg || !fadeProg) return null;
 
   // ping-pong position textures
   function seedData(){
@@ -282,6 +354,14 @@ function mountScanField(canvas, opts){
     return t;
   }
   let texA = makeTex(), texB = makeTex();
+  // start from clean paper — with preserveDrawingBuffer the initial contents are undefined
+  {
+    const dark0 = (document.body.dataset.theme === 'dark');
+    const p0 = dark0 ? [0.075, 0.1, 0.09] : [0.976, 0.965, 0.937];
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.clearColor(p0[0], p0[1], p0[2], 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+  }
   const fb = gl.createFramebuffer();
 
   // state
@@ -300,23 +380,39 @@ function mountScanField(canvas, opts){
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function resize(){
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
     const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
     if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
   }
 
+  const pointer = { x: 0, y: 0, s: 0 };
+  {
+    const hero = canvas.parentElement || canvas;
+    hero.addEventListener('pointermove', (ev) => {
+      const r = canvas.getBoundingClientRect();
+      if(r.width < 2 || r.height < 2) return;
+      const fx = (ev.clientX - r.left) / r.width;
+      const fy = (ev.clientY - r.top) / r.height;
+      if(fx < -0.05 || fx > 1.05 || fy < -0.05 || fy > 1.05) return;
+      pointer.x = fx; pointer.y = fy;
+      pointer.s = Math.min(1.4, pointer.s + 0.45);
+    }, { passive: true });
+  }
   let last = performance.now();
   let raf = 0;
-  let visible = true;
+  let onscreen = true;
+  let tabVisible = !document.hidden;
+  const visible = () => onscreen && tabVisible;
 
   function frame(now){
     raf = requestAnimationFrame(frame);
-    if(!visible) { last = now; return; }
+    if(!visible()) { last = now; return; }
     const dt = Math.min(0.05, (now - last)/1000);
     last = now;
     resize();
     state.time += dt;
+    pointer.s *= Math.pow(0.12, dt); // gust impulse decays in ~1s
 
     // advance the scan sheet toward its aperture target
     if(state.sweeping && state.scanX < state.scanTarget){
@@ -342,6 +438,7 @@ function mountScanField(canvas, opts){
     gl.uniform1f(gl.getUniformLocation(simProg, 'uAspect'), canvas.width/Math.max(1, canvas.height));
     gl.uniform1f(gl.getUniformLocation(simProg, 'uBaseY'), opts.baseY != null ? opts.baseY : 0.5);
     gl.uniform1f(gl.getUniformLocation(simProg, 'uTurb'), opts.turbulence != null ? opts.turbulence : 1.0);
+    gl.uniform3f(gl.getUniformLocation(simProg, 'uPointer'), pointer.x, pointer.y, pointer.s);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     // swap
@@ -352,10 +449,15 @@ function mountScanField(canvas, opts){
     gl.viewport(0, 0, canvas.width, canvas.height);
     const dark = isDark();
     const paper = dark ? [0.075, 0.1, 0.09] : [0.976, 0.965, 0.937];
-    gl.clearColor(paper[0], paper[1], paper[2], 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    // trail fade: draw paper over the previous frame instead of clearing.
+    // unmeasured air streaks like air; the laminar streams hold because they
+    // are redrawn every frame in the same place
+    gl.useProgram(fadeProg);
+    gl.uniform3f(gl.getUniformLocation(fadeProg, 'uPaper'), paper[0], paper[1], paper[2]);
+    gl.uniform1f(gl.getUniformLocation(fadeProg, 'uFade'), reduced ? 1.0 : 0.30);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.useProgram(drawProg);
     gl.activeTexture(gl.TEXTURE0);
@@ -363,7 +465,8 @@ function mountScanField(canvas, opts){
     gl.uniform1i(gl.getUniformLocation(drawProg, 'uPos'), 0);
     gl.uniform1i(gl.getUniformLocation(drawProg, 'uTexSize'), TEX_SIZE);
     gl.uniform2f(gl.getUniformLocation(drawProg, 'uResolution'), canvas.width, canvas.height);
-    gl.uniform1f(gl.getUniformLocation(drawProg, 'uPointScale'), canvas.height < 240 ? 2.2 : 1.6);
+    const scaleBase = canvas.height < 240 ? 1.8 : Math.min(2.6, 1.2 * Math.pow(canvas.height / 560, 0.5) + 0.5);
+    gl.uniform1f(gl.getUniformLocation(drawProg, 'uPointScale'), scaleBase);
     gl.uniform3f(gl.getUniformLocation(drawProg, 'uPaper'), paper[0], paper[1], paper[2]);
     const ink = dark ? [0.93, 0.96, 0.93] : [0.09, 0.13, 0.11];
     const teal = dark ? [0.36, 0.78, 0.76] : [0.055, 0.486, 0.62];
@@ -372,18 +475,69 @@ function mountScanField(canvas, opts){
     gl.uniform1f(gl.getUniformLocation(drawProg, 'uScanX'), state.scanX);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, COUNT);
 
+    // the scan sheet itself: present only while the measurement is in motion
+    const sheetVisible = (state.sweeping && state.scanX < state.scanTarget) || (state.scanTarget < 0.999 && state.scanX >= state.scanTarget - 0.001 && state.scanX > 0.01);
+    if(sheetVisible){
+      gl.useProgram(sheetProg);
+      gl.uniform1f(gl.getUniformLocation(sheetProg, 'uScanX'), state.scanX);
+      gl.uniform2f(gl.getUniformLocation(sheetProg, 'uResolution'), canvas.width, canvas.height);
+      gl.uniform3f(gl.getUniformLocation(sheetProg, 'uTeal'), teal[0], teal[1], teal[2]);
+      gl.uniform1f(gl.getUniformLocation(sheetProg, 'uSheetAlpha'), dark ? 0.10 : 0.14);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
     if(reduced){ /* render one settled frame then stop sweeping */ }
   }
 
   // visibility-aware loop
+  document.addEventListener('visibilitychange', () => {
+    tabVisible = !document.hidden;
+    if(tabVisible) last = performance.now();
+  });
   if('IntersectionObserver' in window){
-    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0.01 }).observe(canvas);
+    new IntersectionObserver((entries) => { onscreen = entries[0].isIntersecting; }, { threshold: 0.01 }).observe(canvas);
   }
   raf = requestAnimationFrame(frame);
+
+  // deterministic fast-forward — steps the sim n seconds in 60fps increments.
+  // used by tests and capture pipelines; the render loop continues normally after
+  function stepSeconds(n){
+    const steps = Math.floor(n * 60);
+    for(let i = 0; i < steps; i++){
+      const dt = 1/60;
+      state.time += dt;
+      if(state.sweeping && state.scanX < state.scanTarget){
+        state.scanX = Math.min(state.scanTarget, state.scanX + state.scanRate*dt);
+        if(state.scanX >= state.scanTarget) state.sweeping = false;
+      }
+      gl.useProgram(simProg);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texB, 0);
+      gl.viewport(0, 0, TEX_SIZE, TEX_SIZE);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texA);
+      gl.uniform1i(gl.getUniformLocation(simProg, 'uPos'), 0);
+      gl.uniform1i(gl.getUniformLocation(simProg, 'uTexSize'), TEX_SIZE);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uDt'), dt);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uTime'), state.time);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uScanX'), state.scanX);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uBias'), state.bias);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uMerge'), state.merge);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uDrift'), state.drift);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uAspect'), canvas.width/Math.max(1, canvas.height));
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uBaseY'), opts.baseY != null ? opts.baseY : 0.5);
+      gl.uniform1f(gl.getUniformLocation(simProg, 'uTurb'), opts.turbulence != null ? opts.turbulence : 1.0);
+      gl.uniform3f(gl.getUniformLocation(simProg, 'uPointer'), pointer.x, pointer.y, pointer.s);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const tmp2 = texA; texA = texB; texB = tmp2;
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
 
   // ——— verdict API ———
   const api = {
     gl,
+    stepSeconds,
     destroy(){ cancelAnimationFrame(raf); },
     // setVerdict(verdict, params): params = { bias (µg/m³), nDays }
     setVerdict(verdict, params){
