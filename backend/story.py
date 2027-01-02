@@ -57,7 +57,7 @@ def swing_stats(sensors):
 def chart_svg(sensors):
     """Inline SVG: x = day, y = signed deviation %, one dot per sensor per day."""
     W, H = 880, 380
-    pad_l, pad_r, pad_t, pad_b = 56, 18, 26, 44
+    pad_l, pad_r, pad_t, pad_b = 56, 18, 54, 44
     y_min, y_max = -60, 60
     iw = W - pad_l - pad_r
     ih = H - pad_t - pad_b
@@ -117,13 +117,44 @@ def chart_svg(sensors):
             jittered.append((k, dev))
         # vertical overlap control: tiny deterministic horizontal spread
         n = len(jittered)
+        offscale_pos, offscale_neg = [], []
         for j, (k, dev) in enumerate(jittered):
             off = (j - (n - 1) / 2) * 4.6
-            y = ypos(dev)
-            parts.append(
-                f'<circle cx="{x + off:.1f}" cy="{y:.1f}" r="3.1" fill="#1c2320" opacity="0.78">'
-                f'<title>{sensors[k]["uid"]}: {dev:+.0f}% vs reference</title></circle>'
-            )
+            cx = x + off
+            if abs(dev) > 60:
+                # off-scale: an arrow at the boundary — never a silently clamped
+                # dot. labels are stacked per column below, since jittered
+                # positions are too close for side-by-side text.
+                y_edge = ypos(60 if dev > 0 else -60)
+                direction = -1 if dev > 0 else 1
+                ay = y_edge + direction * 2
+                parts.append(
+                    f'<path d="M {cx:.1f} {ay + direction * 7:.1f} L {cx - 4:.1f} {ay:.1f} '
+                    f'L {cx + 4:.1f} {ay:.1f} Z" fill="#8a3b12" opacity="0.9">'
+                    f'<title>{sensors[k]["uid"]}: {dev:+.0f}% vs reference — off scale, arrowed</title></path>'
+                )
+                (offscale_pos if dev > 0 else offscale_neg).append(dev)
+            else:
+                y = ypos(dev)
+                parts.append(
+                    f'<circle cx="{cx:.1f}" cy="{y:.1f}" r="3.1" fill="#1c2320" opacity="0.78">'
+                    f'<title>{sensors[k]["uid"]}: {dev:+.0f}% vs reference</title></circle>'
+                )
+        # value labels: a vertical stack at the column centre, largest magnitude
+        # furthest out, so several off-scale readings in one day stay legible
+        for sign, group in ((1, offscale_pos), (-1, offscale_neg)):
+            group.sort(key=abs)
+            for rank, dev in enumerate(group):
+                if sign > 0:
+                    ly = ypos(60) - 12 - rank * 10.5
+                else:
+                    # inside the plot, above the bottom triangles — the axis
+                    # labels below must stay clear
+                    ly = ypos(-60) - 14 - rank * 10.5
+                parts.append(
+                    f'<text x="{x:.1f}" y="{ly:.1f}" text-anchor="middle" '
+                    f'font-family="var(--al-mono)" font-size="8.5" fill="#8a3b12">{dev:+.0f}</text>'
+                )
     parts.append("</svg>")
     return "".join(parts)
 
@@ -149,14 +180,14 @@ def render_page(db_path: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta property="og:title" content="On Wednesday all eleven read low. By Saturday, nine had flipped. — AeroLoop">
-<meta property="og:description" content="Eleven cheap air sensors in the Netherlands, checked against the official monitors beside them. One measured week, every dot real.">
+<meta property="og:description" content="Eleven cheap air sensors in the Netherlands, checked against the official monitors near them. One measured week, every dot real.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png">
+<meta property="og:image" content="https://aeroloop.fly.dev/stories/the-swing/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <title>On Wednesday all eleven read low. By Saturday, nine had flipped. — AeroLoop</title>
-<meta name="description" content="Eleven cheap air sensors in the Netherlands, checked against the official monitors beside them. One measured week, every dot real.">
+<meta name="description" content="Eleven cheap air sensors in the Netherlands, checked against the official monitors near them. One measured week, every dot real.">
 <link rel="preload" href="/static/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/aeroloop-system.css">
@@ -195,26 +226,30 @@ def render_page(db_path: str) -> str:
     <div class="kicker">AeroLoop · a measured finding · retrospective audit</div>
     <h1>On Wednesday, all eleven read the air cleaner than it was. By Saturday, nine had flipped.</h1>
     <p class="lede">In the first week of November 2026 we compared <strong>eleven cheap air sensors</strong> in the
-    Netherlands with the <strong>official reference monitors</strong> beside them, hour by hour. On Wednesday
-    4 November, every one of the eleven read less PM10 dust than the monitor said was there. By Saturday
-    the 7th, nine of the eleven were reading <em>more</em>. The sensors did not move. The reference did not
-    change. The air did — and the cheap sensors could not follow it.</p>
+    Netherlands with the <strong>official reference monitors</strong> near them — between 7 and 434 metres
+    away — hour by hour. On Wednesday 4 November, every one of the eleven read less PM10 dust than the
+    monitor said was there. By Saturday the 7th, nine of the eleven were reading <em>more</em>. The sensors
+    did not move. The references did not change. What changed was the air itself: the reference mean rose
+    from 11&nbsp;µg/m³ on Wednesday to 39 on Saturday — and the sensor mean rose further, to 55.</p>
   </div>
 
   <div class="chart-wrap">
     {svg}
     <div class="chart-cap">Each dot is one sensor on one day: how far its daily mean sat above or below its
-    reference monitor's, in percent. Eleven sensors, seven days, no modelling. The cluster sinks below the
-    zero line midweek and rises above it at the weekend — the migration is the finding.</div>
+    reference monitor's, in percent. Eleven sensors, seven days, no modelling. The axis ends at ±60%;
+    eight readings exceed it and are drawn as brown arrows carrying their true values — nothing is
+    silently clipped. The cluster sinks below the zero line midweek and rises above it at the weekend —
+    the migration is the finding.</div>
   </div>
 
   <div class="prose">
     <h2>What this is consistent with</h2>
-    <p>Most low-cost dust sensors count particles optically, and optical particle counters are known in the
-    literature to respond to humidity: water condenses on particles and they scatter light like larger
-    particles. A dry-to-humid weather swing across the week is the classic trigger for exactly this
-    low-then-high pattern. <strong>We have not tested that explanation against this week's weather.</strong>
-    What we can say is what was measured, which is the chart above.</p>
+    <p>There are at least two candidate explanations, and we have tested neither. Most low-cost dust sensors
+    count particles optically, and optical particle counters are known in the literature to respond to
+    humidity: water condenses on particles and they scatter light like larger particles. But the simpler
+    reading is in the numbers above: the sensors under-read when the air was clean and over-read when it was
+    dirty — a wrong calibration curve would produce exactly this sign flip with no weather involved at all.
+    What we can stand behind is what was measured, which is the chart above.</p>
 
     <h2>What this is not</h2>
     <p>This is not proof that cheap sensors are useless, and it is not a verdict on any one device. These are
@@ -224,10 +259,11 @@ def render_page(db_path: str) -> str:
     country. That is all this page claims.</p>
 
     <h2>Why it matters anyway</h2>
-    <p>Millions of people read numbers from sensors like these on air-quality apps every day, and the apps
-    do not say when the measurement cannot follow the weather. An independent check that does — openly,
-    with the losses included — is the point of AeroLoop. The same audit runs continuously as new windows
-    close, and every verdict carries the evidence behind it.</p>
+    <p>Numbers from sensors like these feed public air-quality apps and maps, and the apps do not say when
+    a measurement disagrees with the official network nearby. An independent check that does — openly,
+    with the losses included — is the point of AeroLoop. This page is a retrospective audit of one week;
+    continuous auditing as new windows close is what we are building, and every verdict we publish carries
+    the evidence behind it.</p>
   </div>
 
   <div class="receipt">

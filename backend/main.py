@@ -18,7 +18,7 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))  # before modules read env vars
 
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -1306,6 +1306,16 @@ def story_swing_page():
     from db import DB_PATH
     from story import render_page
     return HTMLResponse(render_page(DB_PATH))
+
+
+@app.get("/stories/the-swing/og.png", include_in_schema=False)
+def story_swing_og():
+    """The migration chart as the share card — same data as the page."""
+    from db import DB_PATH
+    from og_image import render_story_card
+    from story import load_swing
+    return Response(content=render_story_card(load_swing(DB_PATH)),
+                    media_type="image/png")
 
 
 

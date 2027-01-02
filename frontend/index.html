@@ -208,7 +208,9 @@
       letter-spacing: .1em; text-transform: uppercase; color: var(--al-faint);
       background: color-mix(in srgb, var(--al-bg, #f4f1ea) 78%, transparent);
       padding: 2px 7px; border-radius: 5px; }
-    body[data-theme=dark] .scan-label { background: rgba(14,16,20,.72); }
+    body[data-theme=dark] .scan-label { background: rgba(14,16,20,.78); color: #b9c4c2; }
+    body[data-theme=dark] .scan-label-ref { color: #7fd0e8; }
+    body[data-theme=dark] .scan-label-sensor { color: #d8dcd4; }
     .scan-caption { text-transform: none; letter-spacing: .04em; font-size: 10.5px; }
     .scan-label-ref { color: color-mix(in srgb, var(--al-teal) 72%, var(--al-faint)); }
     .scan-label-sensor { color: color-mix(in srgb, var(--al-ink) 55%, var(--al-faint)); }
@@ -240,7 +242,8 @@
       max-width: 760px;
       margin: 22px 0 0;
       font-family: var(--al-serif);
-      font-size: clamp(46px, 6.2vw, 78px);
+      font-size: clamp(33px, 4.3vw, 54px);
+      line-height: 1.12;
       letter-spacing: -.012em;
       font-weight: 460;
       font-variation-settings: "opsz" 144;
@@ -248,6 +251,13 @@
          descenders of line one reach into the lede below */
       line-height: 1.04;
     }
+    .hero-copy .dateline { font-family: var(--al-mono); font-size: 12px; letter-spacing: .04em;
+      color: var(--al-muted); margin: -6px 0 18px; max-width: 52ch; line-height: 1.55; }
+    .story-cta { display: inline-block; font-family: var(--al-serif); font-size: 17px; font-weight: 560;
+      color: var(--al-paper); background: var(--al-ink); border-radius: 9px; padding: 11px 22px;
+      text-decoration: none; margin: 0 0 18px; transition: transform .15s ease, box-shadow .15s ease; }
+    .story-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,24,22,.18); }
+    body[data-theme=dark] .story-cta { background: var(--al-teal); color: #0b0e10; }
     .hero-copy .lede {
       max-width: 680px;
       margin: 16px 0 0;
@@ -962,16 +972,13 @@
       </div>
       <div class="hero-copy">
         <div class="eyebrow">Independent audit · proof you can check</div>
-        <h1 id="dashboardTitle">Your air app may not know when it's wrong.</h1>
-        <p class="lede">In the first week of November, <strong>eleven cheap air sensors</strong> in the Netherlands all
-          read the air cleaner than it was on Wednesday — and by Saturday nine of them were reading it dirtier.
-          AeroLoop checks cheap sensors against the official monitors beside them and publishes what it finds:
-          <strong>every verdict with its evidence, losses included.</strong></p>
-        <a class="story-feature" href="/stories/the-swing">
-          <span class="story-kicker">The measured finding</span>
-          <span class="story-head">On Wednesday, all eleven read low. By Saturday, nine had flipped.</span>
-          <span class="story-sub">One week, eleven sensors, every dot real — read the story →</span>
-        </a>
+        <h1 id="dashboardTitle">Eleven cheap air sensors all read low on Wednesday. By Saturday, nine read high.</h1>
+        <p class="dateline">Measured in the Netherlands, first week of November 2026 — every sensor checked
+          against the official reference monitor near it, hour by hour.</p>
+        <a class="story-cta" href="/stories/the-swing">Read the measured week →</a>
+        <p class="lede">AeroLoop is the independent auditor for air-quality data: cheap sensors checked against
+          the official monitors near them, and <strong>every verdict published with its evidence, losses
+          included.</strong></p>
         <div class="hero-expert">Check a place:</div>
         <div class="hero-search" role="search">
           <label class="sr-only" for="heroSearch">Search sensor id</label>

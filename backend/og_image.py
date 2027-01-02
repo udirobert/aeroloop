@@ -176,3 +176,82 @@ def render_audit_card_or_none(payload: Optional[Dict[str, Any]]) -> Optional[byt
         return render_audit_card(payload)
     except Exception:
         return None
+
+def render_story_card(sensors) -> bytes:
+    """1200x630 share card for /stories/the-swing: the migration chart IS the
+    preview — every dot real, off-scale values arrowed, no clamping."""
+    W, H = 1200, 630
+    img = Image.new("RGB", (W, H), (13, 18, 22))
+    dr = ImageDraw.Draw(img)
+    pad = 64
+
+    f_eye = _font(False, 21)
+    f_head = _font(True, 44)
+    f_small = _font(False, 20)
+    f_axis = _font(False, 16)
+
+    dr.text((pad, 44), "AEROLOOP — A MEASURED FINDING · NETHERLANDS, 2–8 NOVEMBER 2026",
+            font=f_eye, fill=(110, 128, 128))
+    dr.text((pad, 84), "On Wednesday, all eleven read low.", font=f_head, fill=(232, 238, 234))
+    dr.text((pad, 140), "By Saturday, nine had flipped.", font=f_head, fill=(232, 238, 234))
+
+    # chart: x = day, y = signed deviation %, same semantics as the page
+    days = sorted({d for s in sensors for d in s["daily"]})
+    cx0, cx1 = pad + 46, W - pad - 20
+    cy0, cy1 = 218, H - 96
+    y_min, y_max = -60.0, 60.0
+
+    def xpos(i):
+        return cx0 + (cx1 - cx0) * (i + 0.5) / len(days)
+
+    def ypos(v):
+        v = max(y_min, min(y_max, v))
+        return cy0 + (cy1 - cy0) * (1 - (v - y_min) / (y_max - y_min))
+
+    # gridlines
+    for v in (-60, -40, -20, 0, 20, 40, 60):
+        y = ypos(v)
+        strong = v == 0
+        dr.line([cx0, y, cx1, y], fill=(52, 62, 66) if not strong else (150, 160, 158),
+                width=2 if strong else 1)
+        dr.text((cx0 - 40, y - 8), f"{v:+d}%", font=f_axis, fill=(100, 114, 114))
+    # day labels
+    for i, d in enumerate(days):
+        lbl = d[8:] + " Nov"
+        x = xpos(i)
+        dr.text((x - dr.textlength(lbl, font=f_axis) / 2, cy1 + 14), lbl,
+                font=f_axis, fill=(100, 114, 114))
+    # dots
+    arrow = (196, 110, 60)
+    for i, d in enumerate(days):
+        x = xpos(i)
+        vals = [(s["uid"], s["daily"][d][0]) for s in sensors if d in s["daily"]]
+        n = len(vals)
+        for j, (uid, dev) in enumerate(vals):
+            off = (j - (n - 1) / 2) * 5.2
+            xo = x + off
+            if abs(dev) > 60:
+                y_edge = ypos(60 if dev > 0 else -60)
+                if dev > 0:
+                    dr.polygon([(xo, y_edge - 8), (xo - 4.5, y_edge), (xo + 4.5, y_edge)], fill=arrow)
+                else:
+                    dr.polygon([(xo, y_edge + 8), (xo - 4.5, y_edge), (xo + 4.5, y_edge)], fill=arrow)
+            else:
+                y = ypos(dev)
+                dr.ellipse([xo - 3.4, y - 3.4, xo + 3.4, y + 3.4], fill=(210, 216, 210))
+    # explainer in the empty midweek upper zone — clear of the weekend arrows
+    ex = cx0 + (cx1 - cx0) * 0.18
+    dr.text((ex, ypos(52)), "each dot: one sensor, one day, % vs",
+            font=f_small, fill=(110, 128, 128))
+    dr.text((ex, ypos(52) + 24), "the official monitor nearby",
+            font=f_small, fill=(110, 128, 128))
+    dr.text((ex, ypos(52) + 48), "— arrows carry off-scale truth",
+            font=f_small, fill=arrow)
+
+    dr.text((pad, H - 44), "eleven cheap sensors · PM10 daily means · nothing modelled"
+            " · aeroloop.fly.dev/stories/the-swing",
+            font=f_eye, fill=(96, 110, 110))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
