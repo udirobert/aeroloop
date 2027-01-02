@@ -228,9 +228,8 @@ def render_page(db_path: str) -> str:
     <p class="lede">In the first week of November 2026 we compared <strong>eleven cheap air sensors</strong> in the
     Netherlands with the <strong>official reference monitors</strong> near them — between 7 and 434 metres
     away — hour by hour. On Wednesday 4 November, every one of the eleven read less PM10 dust than the
-    monitor said was there. By Saturday the 7th, nine of the eleven were reading <em>more</em>. The sensors
-    did not move. The references did not change. What changed was the air itself: the reference mean rose
-    from 11&nbsp;µg/m³ on Wednesday to 39 on Saturday — and the sensor mean rose further, to 55.</p>
+    monitor said was there. By Saturday the 7th, nine of the eleven were reading <em>more</em>. In the means: the references rose
+    from 11&nbsp;µg/m³ on Wednesday to 39 on Saturday; the sensors rose from 8 to 55.</p>
   </div>
 
   <div class="chart-wrap">
@@ -270,8 +269,8 @@ def render_page(db_path: str) -> str:
     <h3>The receipt — everything above is checkable</h3>
     <dl class="kv">
       <dt>evidence class</dt><dd><span class="eclass">Retrospective audit</span> — run after the window closed; no correction tuned, no held-out split</dd>
-      <dt>subjects</dt><dd>11 sensor.community sensors, Netherlands</dd>
-      <dt>reference</dt><dd>RIVM Luchtmeetnet official monitors, {dist_min}–{dist_max} m away</dd>
+      <dt>subjects</dt><dd>11 sensor.community sensors, Netherlands — 9× SDS011, 2× SPS30 optical particle counters</dd>
+      <dt>reference</dt><dd>RIVM Luchtmeetnet official monitors, {dist_min}–{dist_max} m away — public near-real-time series; RIVM validates its data retrospectively, and we have not confirmed this week's validation status</dd>
       <dt>measurement</dt><dd>PM10 daily means, 2–8 November 2026, paired hours only</dd>
       <dt>the swing</dt><dd>{low_wed}/{tot_wed} read low on Wed 4 Nov; {high_sat}/{tot_sat} read high on Sat 7 Nov</dd>
     </dl>
@@ -283,8 +282,46 @@ def render_page(db_path: str) -> str:
 
   <nav class="back"><a href="/">← the audit console</a> · <a href="/feed">every verdict, citable</a> · <a href="/claims">the claims register</a></nav>
 
+  <div class="receipt">
+    <h3>Reproduce or correct this page</h3>
+    <dl class="kv">
+      <dt>the data</dt><dd><a href="/stories/the-swing/data.json" style="color:var(--al-teal)">all 77 sensor-day pairs as JSON</a> — sensor and reference daily means, paired hours only</dd>
+      <dt>the formula</dt><dd>deviation % = (sensor daily mean − reference daily mean) ÷ reference daily mean × 100, per sensor per day, no smoothing</dd>
+      <dt>corrections</dt><dd>wrong about something? open an issue at <a href="https://github.com/udirobert/aeroloop/issues" style="color:var(--al-teal)">github.com/udirobert/aeroloop</a> — material corrections are published here with a date</dd>
+      <dt>change log</dt><dd>2 January 2027 — first publication</dd>
+    </dl>
+  </div>
+
   <footer>Every dot on this page is computed from the stored audit rows; nothing is modelled or synthetic.
   AeroLoop is the independent auditor for air-quality data — proof you can check.</footer>
 </main>
 </body>
 </html>"""
+
+def swing_data_json(db_path: str) -> dict:
+    """Every number behind the story page, as portable data — the reproduction
+    download. paired hours only, no smoothing, formula in the page footer."""
+    sensors = load_swing(db_path)
+    rows = []
+    for s in sensors:
+        for day in sorted(s["daily"]):
+            dev, sensor_mean, ref_mean = s["daily"][day]
+            rows.append({
+                "uid": s["uid"],
+                "reference": s["reference"],
+                "distance_m": round(s["distance_m"] or 0, 1),
+                "day": day,
+                "sensor_mean": round(sensor_mean, 2),
+                "reference_mean": round(ref_mean, 2),
+                "deviation_pct": round(dev, 2),
+            })
+    return {
+        "story": "the-swing",
+        "window": "2026-11-02 to 2026-11-08",
+        "species": "PM10",
+        "unit": "µg/m³ daily means, paired hours only",
+        "formula": "deviation_pct = (sensor_mean - reference_mean) / reference_mean * 100",
+        "evidence_class": "retrospective audit — no correction tuned, no held-out split",
+        "rows": rows,
+    }
+

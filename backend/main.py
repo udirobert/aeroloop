@@ -1305,7 +1305,16 @@ def story_swing_page():
     from the stored audit rows — every dot real."""
     from db import DB_PATH
     from story import render_page
-    return HTMLResponse(render_page(DB_PATH))
+    return HTMLResponse(render_page(DB_PATH),
+                        headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/stories/the-swing/data.json", include_in_schema=False)
+def story_swing_data():
+    """The reproduction download: every number behind the story page."""
+    from db import DB_PATH
+    from story import swing_data_json
+    return swing_data_json(DB_PATH)
 
 
 @app.get("/stories/the-swing/og.png", include_in_schema=False)
