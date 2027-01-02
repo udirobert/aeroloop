@@ -208,13 +208,16 @@
       margin: 22px 0 0;
       font-family: var(--al-serif);
       font-size: clamp(46px, 6.2vw, 78px);
-      
       letter-spacing: -.012em;
-      line-height: .94;
-    ; font-weight: 460; font-variation-settings: "opsz" 144; line-height: .95}
+      font-weight: 460;
+      font-variation-settings: "opsz" 144;
+      /* 1.04 not .95: Fraunces descenders at opsz 144 are long — at .95 the
+         descenders of line one reach into the lede below */
+      line-height: 1.04;
+    }
     .hero-copy .lede {
       max-width: 680px;
-      margin: 23px 0 0;
+      margin: 16px 0 0;
       color: var(--al-muted);
       font-size: clamp(17px, 2vw, 21px);
       line-height: 1.48;

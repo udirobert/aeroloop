@@ -304,7 +304,7 @@ void main(){
     // alpha accumulates — at 0.12 a dense stream still reads at ~70% behind
     // the copy. at 0.045 it is a whisper: present, honest, never competing
     // with the words
-    alpha *= mix(0.045, 1.0, smoothstep(0.0, 0.09, dist));
+    alpha *= mix(0.01, 1.0, smoothstep(0.0, 0.09, dist));
   }
   outColor = vec4(col, a * alpha);
 }`;
