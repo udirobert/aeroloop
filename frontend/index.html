@@ -87,6 +87,7 @@
     .scan-strip { position: relative; height: clamp(190px, 26vw, 270px); margin: 6px 0 26px;
       border-top: 1px solid color-mix(in srgb, var(--al-line) 65%, transparent);
       border-bottom: 1px solid color-mix(in srgb, var(--al-line) 65%, transparent); }
+    .strip-curation { margin: 4px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
     .scan-strip-hint { position: absolute; left: 2px; bottom: 7px; z-index: 1;
       font-family: var(--al-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
       color: var(--al-faint); pointer-events: none; }
@@ -1020,6 +1021,7 @@
         <span class="scan-label scan-label-sensor" id="scanLabelSensor"></span>
         <span class="scan-label scan-caption" id="scanCaption"></span>
       </div>
+      <p class="strip-curation" id="stripCuration"></p>
     </section>
 
       <section class="panel audit-panel reveal" id="audits" aria-labelledby="auditsTitle">
@@ -1736,13 +1738,17 @@
 
     }
 
+    function setStripCuration(txt) {
+      const el = document.getElementById('stripCuration');
+      if (el) el.textContent = txt;
+    }
     async function featureEvidenceOnScan() {
       try {
         const rows = await (await fetch(API + '/sensor-trust?species=PM10')).json();
         // the featured pair is the CLOSEST-SITED full week, not the most dramatic:
         // the evidence must survive the siting caveat before it may be dramatic.
-        // sc:13607's swing is bigger — and 267 m from its reference. at 7 m the
-        // weekend doubling needs no caveat at all
+        // sc:13607's swing is bigger — and 267 m from its reference. at 7 m
+        // siting is a much weaker explanation, never a ruled-out one
         let best = null, bestDist = Infinity;
         for (const r of rows) {
           const pts = ((r.score || {}).daily_points) || [];
@@ -1753,6 +1759,8 @@
         if (best) {
           renderEvidenceStrip(best);
           annotateScan(best);
+          const n = rows.filter(r => (((r.score || {}).daily_points) || []).length >= 5).length;
+          setStripCuration(`One of ${n || 11} audited sensors — featured as the closest-sited full week (${Math.round(bestDist)} m), never the widest swing. Pick any pair below and this chart redraws with its real week.`);
         }
       } catch (e) { /* evidence stays absent rather than invented */ }
     }
@@ -1803,6 +1811,7 @@
       // follows the user's question, exactly, with nothing simulated
       renderEvidenceStrip(r);
       annotateScan(r);
+      setStripCuration(`Your selected pair — its real audited week, nothing simulated. Sited ${r.distance_m != null ? Math.round(r.distance_m) + ' m' : 'some distance'} from its reference; part of any difference is location, not the device.`);
       if (!window.__aeroloopParticles) return;
       const host = document.querySelector('[data-proof-particles]');
       if (!host) return;
