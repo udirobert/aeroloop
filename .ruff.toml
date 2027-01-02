@@ -9,3 +9,4 @@ select = ["E", "F", "W"]
 "backend/anchor_daily.py" = ["E402"]
 # HTML page templates are long-lined by nature
 "backend/claims.py" = ["E501"]
+"backend/story.py" = ["E501"]

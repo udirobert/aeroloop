@@ -1249,6 +1249,15 @@ def feed_page():
     return FileResponse(os.path.join(FRONTEND_DIR, "feed.html"))
 
 
+@app.get("/stories/the-swing", response_class=HTMLResponse, include_in_schema=False)
+def story_swing_page():
+    """The first AeroLoop story: the midweek-to-weekend swing, server-rendered
+    from the stored audit rows — every dot real."""
+    from db import DB_PATH
+    from story import render_page
+    return HTMLResponse(render_page(DB_PATH))
+
+
 
 
 @app.get("/api/claims")
