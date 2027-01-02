@@ -2082,20 +2082,29 @@
 
     function certDotChart(points){
       if (!points || points.length < 2) return '';
-      const w = 460, h = 88, padL = 20, padR = 8, padT = 8, padB = 20;
-      const maxV = Math.max(...points.map(p => Math.max(p.subject, p.reference)), 1) * 1.12;
+      // a real axis: fixed 0–20 domain (the EPA 24-h range that matters), labelled
+      // gridlines, dots r5, ink connectors — the gap must be measurable by eye
+      const w = 520, h = 128, padL = 26, padR = 12, padT = 10, padB = 22;
+      const maxV = Math.max(20, Math.max(...points.map(p => Math.max(p.subject, p.reference)), 1) * 1.08);
       const iw = w - padL - padR, ih = h - padT - padB;
       const x = i => padL + iw * (points.length === 1 ? 0.5 : i / (points.length - 1));
       const y = v => padT + ih * (1 - v / maxV);
+      const ink = document.body.dataset.theme === 'dark' ? '#edf4ee' : '#17211c';
+      const faint = document.body.dataset.theme === 'dark' ? 'rgba(237,244,238,.35)' : 'rgba(23,33,28,.35)';
       let out = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" style="max-width:100%;height:auto" role="img" aria-label="Daily means: sensor vs reference">';
+      [0, 10, 20].forEach(g => {
+        if (g > maxV) return;
+        out += '<line x1="' + padL + '" y1="' + y(g) + '" x2="' + (w - padR) + '" y2="' + y(g) + '" stroke="' + faint + '" stroke-width="0.8" opacity="0.5"/>';
+        out += '<text x="' + (padL - 5) + '" y="' + (y(g) + 3) + '" font-size="9" fill="' + faint + '" text-anchor="end">' + g + '</text>';
+      });
       points.forEach((p, i) => {
         const cx = x(i);
-        out += '<line x1="' + cx + '" y1="' + y(p.subject) + '" x2="' + cx + '" y2="' + y(p.reference) + '" stroke="rgba(120,120,120,.35)" stroke-width="1.5"/>';
-        out += '<circle cx="' + cx + '" cy="' + y(p.reference) + '" r="3.5" fill="#0E7C9E"><title>' + p.day + ' monitor ' + p.reference.toFixed(1) + '</title></circle>';
-        out += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="3.5" fill="' + (document.body.dataset.theme === 'dark' ? '#edf4ee' : '#17211c') + '"><title>' + p.day + ' sensor ' + p.subject.toFixed(1) + '</title></circle>';
-        if (points.length <= 10) out += '<text x="' + cx + '" y="' + (h - 4) + '" font-size="8.5" fill="#888" text-anchor="middle">' + String(p.day).slice(5) + '</text>';
+        out += '<line x1="' + cx + '" y1="' + y(p.subject) + '" x2="' + cx + '" y2="' + y(p.reference) + '" stroke="' + faint + '" stroke-width="1.5"/>';
+        out += '<circle cx="' + cx + '" cy="' + y(p.reference) + '" r="4.5" fill="#0E7C9E"><title>' + p.day + ' monitor ' + p.reference.toFixed(1) + '</title></circle>';
+        out += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="4.5" fill="' + ink + '"><title>' + p.day + ' sensor ' + p.subject.toFixed(1) + '</title></circle>';
+        if (points.length <= 10) out += '<text x="' + cx + '" y="' + (h - 5) + '" font-size="9.5" fill="' + faint + '" text-anchor="middle">' + String(p.day).slice(5) + '</text>';
       });
-      return out + '</svg><div style="font-size:10.5px;color:#777;margin-top:2px"><span style="color:#0E7C9E">●</span> official monitor &nbsp; <span style="color:' + (document.body.dataset.theme === 'dark' ? '#edf4ee' : '#17211c') + '">●</span> cheap sensor — the whole audited week, best day included</div>';
+      return out + '</svg><div style="font-size:11px;color:var(--al-faint);margin-top:3px"><span style="color:#0E7C9E">●</span> official monitor &nbsp; <span style="color:' + ink + '">●</span> cheap sensor — the whole audited week, best day included</div>';
     }
 
     function renderCertificate(uid) {
