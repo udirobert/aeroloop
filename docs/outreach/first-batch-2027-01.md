@@ -8,14 +8,18 @@ judged on positive replies and pilot starts per batch, not volume.
 
 ## Before batch 1: deliverability (owner, one-time)
 
-Checked 2027-01-02 (DNS): SPF present (`v=spf1 include:_spf.mx.cloudflare.net
-include:amazonses.com ~all`); DMARC present but `p=none` (monitoring only);
-MX via Cloudflare (inbound routing); **no DKIM records found** for common
-selectors (google/default/cf/ses/selector1-2, SES `_amazonses` TXT and
-1–3._domainkey CNAMEs all empty). Before any batch:
+Checked 2027-01-02 (DNS + Resend/Cloudflare dashboards via ego-browser):
+SPF present and merged (`v=spf1 include:_spf.mx.cloudflare.net
+include:amazonses.com ~all`); DMARC present but `p=none`, no `rua`;
+MX via Cloudflare (inbound routing). DKIM **does exist** for current
+senders — corrected after dashboard review (an early selector sweep missed
+them): Resend `resend._domainkey` (1024-bit, domain Verified in Resend,
+legacy infra) and Routing `cf2024-1._domainkey` (2048-bit). No DKIM exists
+for a *mailbox* path (none exists yet). Before any batch:
 
-- Enable DKIM signing for the actual outbound path (likely SES per SPF),
-  verify alignment, then move DMARC `p=none` → `quarantine`.
+- Enable DKIM signing for the actual outbound path (Zoho, per below),
+  verify alignment with a test send, then move DMARC `p=none` →
+  `quarantine` (add an `rua` reporting address once the mailbox exists).
 - Confirm which service physically sends `hello@persidian.com` mail —
   Cloudflare MX alone is inbound; do not assume.
 
