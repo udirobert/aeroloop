@@ -49,6 +49,8 @@ uniform int uTexSize;
 uniform float uDt;           // seconds since last frame
 uniform float uTime;
 uniform float uScanX;        // scan front position in field x [0,1]
+uniform float uHalt;         // 1 when the sheet is parked at an aperture — containment applies
+uniform float uSweeping;     // 1 while the sheet is moving
 uniform float uBias;         // signed mean gap, in normalized stream units [0..~0.3]
 uniform float uMerge;        // 0 = separated streams, 1 = merged (fit)
 uniform float uDrift;        // downstream divergence factor (drifting)
@@ -84,15 +86,24 @@ float vnoise(vec2 p){
   return mix(mix(a,b,u.x), mix(c,d,u.x), u.y);
 }
 
-// curl of the noise field — divergence-free turbulence, no sinks
-vec2 curl(vec2 p, float t){
+// curl of the noise field — divergence-free turbulence, no sinks.
+// two octaves at incommensurate drift rates, blended by a slow weight: the
+// field continuously morphs instead of translating rigidly, so no circulation
+// cell survives long enough for a particle to close an orbit — unmeasured air
+// never draws persistent shapes, it billows and forgets
+vec2 curlonce(vec2 q){
   float e = 0.02;
-  vec2 q = p*4.0 + vec2(t*0.13, -t*0.07);
   float n1 = vnoise(q + vec2(0.0, e));
   float n2 = vnoise(q - vec2(0.0, e));
   float n3 = vnoise(q + vec2(e, 0.0));
   float n4 = vnoise(q - vec2(e, 0.0));
   return vec2(n1 - n2, n4 - n3) / (2.0*e);
+}
+vec2 curl(vec2 p, float t){
+  vec2 c1 = curlonce(p*4.0 + vec2(t*0.13, -t*0.07));
+  vec2 c2 = curlonce(p*6.1 + vec2(-t*0.09, t*0.11) + 31.7);
+  float w = 0.5 + 0.5*sin(t*0.19);
+  return mix(c1, c2, w);
 }
 
 void main(){
@@ -123,6 +134,13 @@ void main(){
     vec2 c = curl(pos * vec2(uAspect, 1.0), uTime);
     vel = c * (0.075 * uTurb);
     pos += vel * dt;
+    // a parked sheet is a wall: unmeasured air cannot diffuse upstream into
+    // measured space — without this the haze slowly leaks across the boundary
+    // and the void empties itself. while the sheet is moving there is no wall:
+    // the front overtakes particles and converts them, which is the measurement
+    if(uHalt > 0.5 && pos.x < uScanX + 0.006){
+      pos.x = uScanX + 0.006 + (uScanX + 0.006 - pos.x) * 0.4;
+    }
     // continuous respawn: without it the noise field shears particles into
     // coherent marble-arc artifacts. unmeasured air is a haze, not a texture —
     // a fraction re-enter each frame so no structure can persist
@@ -152,7 +170,11 @@ void main(){
     float targetY = isSensor ? (refY - gapHere + spread) : (refY + spread);
     // downstream flow: laminar, slow, ordered
     float flowX = 0.045 + 0.02*h2;
-    flowX *= smoothstep(0.0, 0.09, uScanX - pos.x);
+    // the fade keeps freshly scanned air from racing the sheet while it moves.
+    // once the sweep ends — parked or complete — the fade must lift entirely:
+    // left on, it traps air just short of the recirculation wrap and the field
+    // drains into a dead band at the boundary
+    flowX *= mix(1.0, smoothstep(0.0, 0.09, uScanX - pos.x), uSweeping);
 
     // overdamped spring, integrated exactly: the settle constant is frame-rate
     // independent — (1 - exp(-k dt)) converges identically at 30/60/144 Hz
@@ -164,12 +186,7 @@ void main(){
     // stays in equilibrium and the aperture edge never explodes into noise.
     // when the week is fully scanned the boundary ceases to exist and the
     // normal downstream wrap recycles air as usual
-    if(uScanX < 0.999 && pos.x > uScanX - 0.006){
-      float rx2 = uhash1(pid ^ uint(int(uTime*569.0) + 5) ^ 0x9e3779b9U);
-      float ry2 = uhash1(pid ^ uint(int(uTime*761.0) + 9) ^ 0x85ebca6bU);
-      pos.x = rx2 * uScanX * 0.75;
-      pos.y = ry2;
-    }
+
   }
 
   // the visitor's hand: a radial gust that scatters ALL air. unmeasured air
@@ -184,12 +201,16 @@ void main(){
     pos += dir * gust * dt * 0.9;
   }
 
-  // wrap in x, clamp in y
-  if(pos.x > 1.0){
+  // recirculation: measured air reaching the end of measured space wraps back
+  // to the upstream origin WITH its streamline height preserved — a flume in
+  // closed loop. the streams are therefore continuous forever; density never
+  // drains, never bunches, never randomizes. at a parked aperture the wrap is
+  // the evidence boundary itself; after a full scan it is the field edge
+  if(measured){
+    float xEnd = (uHalt > 0.5) ? uScanX : 1.0;
+    if(pos.x > xEnd) pos.x -= xEnd;
+  } else if(pos.x > 1.0){
     pos.x = fract(pos.x);
-    // recycled particles re-enter unmeasured — they must be re-scanned.
-    // unless the scan has finished; then they re-enter measured order.
-    pos.y = uhash1(pid ^ uint(int(uTime*977.0)) ^ 0x11d4a3bu) * 0.9 + 0.05;
   }
   pos.y = clamp(pos.y, 0.02, 0.98);
 
@@ -228,26 +249,57 @@ uniform vec3 uPaper;
 uniform vec3 uInk;
 uniform vec3 uTeal;
 uniform float uScanX;
-uniform float uSplit;        // particle identity split — passed via alpha trick
 uniform int uTexSize;
+uniform float uTime;
+uniform vec4 uMaskRect;      // copy rect in field space (x0,y0,x1,y1), y up; zero rect = no mask
+uniform float uAspect;
 out vec4 outColor;
+${''}
+uint lowbias32draw(uint x){
+  x ^= x >> 16; x *= 0x7feb352dU; x ^= x >> 15; x *= 0x846ca68bU; x ^= x >> 16;
+  return x;
+}
+float dlhash2(int x, int y){
+  uint n = uint(x) * 0x8da6b343u + uint(y) * 0xd8163841u;
+  return float(lowbias32draw(n)) / 4294967296.0;
+}
+float dvnoise(vec2 p){
+  ivec2 ii = ivec2(floor(p));
+  vec2 f = fract(p);
+  vec2 u = f*f*(3.0-2.0*f);
+  float a = dlhash2(ii.x, ii.y), b = dlhash2(ii.x+1, ii.y);
+  float c = dlhash2(ii.x, ii.y+1), d = dlhash2(ii.x+1, ii.y+1);
+  return mix(mix(a,b,u.x), mix(c,d,u.x), u.y);
+}
 void main(){
   float d = length(vUv);
   float a = smoothstep(1.0, 0.3, d);
   bool measured = vP.w > 0.5;
-  // colour: measured particles near their stream — identity is encoded by
-  // vertical position relative to the midline split; we approximate the
-  // reference/sensor identity in the sim's z channel instead. simple:
-  // behind the scan, particles render teal if above midline, ink if below —
-  // the two streams separate visually. ahead: grey unmeasured haze.
   vec3 col;
   float alpha;
   if(!measured){
     col = mix(uPaper, uInk, 0.42);
     alpha = 0.44;
+    // large-scale density clouds: a low-frequency noise field drifting slowly
+    // across the field modulates the haze alpha — the unmeasured air reads as
+    // billowing cloud masses rather than uniform boiling static
+    vec2 cp = vec2(vP.x * uAspect, vP.y) * 1.3 + vec2(uTime * 0.014, uTime * 0.004);
+    float cloud = dvnoise(cp) * 0.7 + dvnoise(cp * 2.1 + 17.0) * 0.3;
+    alpha *= clamp(0.55 + cloud * 0.65, 0.15, 1.0);
   } else {
     col = vP.z > 0.5 ? uInk : uTeal;
     alpha = 0.9;
+  }
+  // the copy mask: the headline's legibility is not negotiable — haze behind
+  // the copy rectangle fades to near nothing with a soft falloff. measured
+  // streams pass below the copy so they are barely touched
+  if(uMaskRect.z > uMaskRect.x){
+    vec2 pc = vP.xy;
+    float mx0 = uMaskRect.x, my0 = uMaskRect.y, mx1 = uMaskRect.z, my1 = uMaskRect.w;
+    float dx = max(max(mx0 - pc.x, pc.x - mx1), 0.0);
+    float dy = max(max(my0 - pc.y, pc.y - my1), 0.0);
+    float dist = length(vec2(dx * uAspect, dy));
+    alpha *= mix(0.12, 1.0, smoothstep(0.0, 0.09, dist));
   }
   outColor = vec4(col, a * alpha);
 }`;
@@ -438,6 +490,8 @@ function mountScanField(canvas, opts){
     gl.uniform1f(gl.getUniformLocation(simProg, 'uAspect'), canvas.width/Math.max(1, canvas.height));
     gl.uniform1f(gl.getUniformLocation(simProg, 'uBaseY'), opts.baseY != null ? opts.baseY : 0.5);
     gl.uniform1f(gl.getUniformLocation(simProg, 'uTurb'), opts.turbulence != null ? opts.turbulence : 1.0);
+    gl.uniform1f(gl.getUniformLocation(simProg, 'uHalt'), (!state.sweeping && state.scanX < 0.999) ? 1 : 0);
+    gl.uniform1f(gl.getUniformLocation(simProg, 'uSweeping'), state.sweeping ? 1 : 0);
     gl.uniform3f(gl.getUniformLocation(simProg, 'uPointer'), pointer.x, pointer.y, pointer.s);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -473,6 +527,27 @@ function mountScanField(canvas, opts){
     gl.uniform3f(gl.getUniformLocation(drawProg, 'uInk'), ink[0], ink[1], ink[2]);
     gl.uniform3f(gl.getUniformLocation(drawProg, 'uTeal'), teal[0], teal[1], teal[2]);
     gl.uniform1f(gl.getUniformLocation(drawProg, 'uScanX'), state.scanX);
+    gl.uniform1f(gl.getUniformLocation(drawProg, 'uTime'), state.time);
+    gl.uniform1f(gl.getUniformLocation(drawProg, 'uAspect'), canvas.width / Math.max(1, canvas.height));
+    // copy mask: the element whose legibility the haze must respect, in field
+    // space. recomputed lazily — scroll/resize/move all invalidate it
+    let mr = [0, 0, 0, 0];
+    if(opts.maskEl){
+      const el = typeof opts.maskEl === 'string' ? document.querySelector(opts.maskEl) : opts.maskEl;
+      if(el){
+        const cr = canvas.getBoundingClientRect();
+        const er = el.getBoundingClientRect();
+        if(cr.width > 0 && cr.height > 0){
+          const x0 = (er.left - cr.left) / cr.width, x1 = (er.right - cr.left) / cr.width;
+          // field y is up, dom y is down — flip, with a small padding margin
+          const padX = 24 / cr.width, padY = 24 / cr.height;
+          const y1 = 1 - (er.top - cr.top) / cr.height + padY;
+          const y0 = 1 - (er.bottom - cr.top) / cr.height - padY;
+          mr = [x0 - padX, y0, x1 + padX, y1];
+        }
+      }
+    }
+    gl.uniform4f(gl.getUniformLocation(drawProg, 'uMaskRect'), mr[0], mr[1], mr[2], mr[3]);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, COUNT);
 
     // the scan sheet itself: present only while the measurement is in motion
@@ -527,6 +602,8 @@ function mountScanField(canvas, opts){
       gl.uniform1f(gl.getUniformLocation(simProg, 'uAspect'), canvas.width/Math.max(1, canvas.height));
       gl.uniform1f(gl.getUniformLocation(simProg, 'uBaseY'), opts.baseY != null ? opts.baseY : 0.5);
       gl.uniform1f(gl.getUniformLocation(simProg, 'uTurb'), opts.turbulence != null ? opts.turbulence : 1.0);
+    gl.uniform1f(gl.getUniformLocation(simProg, 'uHalt'), (!state.sweeping && state.scanX < 0.999) ? 1 : 0);
+    gl.uniform1f(gl.getUniformLocation(simProg, 'uSweeping'), state.sweeping ? 1 : 0);
       gl.uniform3f(gl.getUniformLocation(simProg, 'uPointer'), pointer.x, pointer.y, pointer.s);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       const tmp2 = texA; texA = texB; texB = tmp2;
