@@ -834,20 +834,24 @@ def appendix(uid: str, species: str = "PM25", format: str = "json",
 
 @app.get("/config")
 def config():
-    """Public client config: basemap tile URL.
+    """Public client config: basemap tile URLs.
 
-    CARTO_API_KEY stays server-side; the browser only ever receives the
-    rendered tile URL (the key is visible in tile requests regardless — the
-    protection is keeping it out of source and restricting it in the CARTO
-    dashboard). Falls back to the free keyless tiles when unset.
+    CARTO ended keyless basemap access and the legacy key watermarked every
+    tile ("API KEY REQUIRED") — so the default is the keyless Wikimedia
+    layer (OSM data), light for both themes; the dark theme applies a
+    filter client-side. A valid CARTO_API_KEY still upgrades to CARTO tiles.
     """
     key = os.environ.get("CARTO_API_KEY")
     if key:
-        url = ("https://basemaps.cartocdn.com/rastertiles/dark_all/"
-               f"{{z}}/{{x}}/{{y}}{{r}}.png?key={key}")
-    else:
-        url = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    return {"basemap_url": url}
+        base = ("https://basemaps.cartocdn.com/rastertiles/{theme}/"
+                f"{{z}}/{{x}}/{{y}}{{r}}.png?key={key}")
+        return {
+            "basemap_url": base.replace("{theme}", "light_all"),
+            "basemap_url_dark": base.replace("{theme}", "dark_all"),
+        }
+    wm = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png"
+    return {"basemap_url": wm, "basemap_url_dark": wm,
+            "basemap_dark_filtered": True}
 
 
 @app.get("/overview")

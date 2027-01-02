@@ -101,6 +101,7 @@
   .api-example{font-family:var(--al-mono);font-size:11.5px;background:var(--al-surface);border:1px solid var(--al-line);border-radius:10px;padding:14px;white-space:pre-wrap;line-height:1.7;color:var(--al-muted)}
   footer{color:var(--al-faint);font-size:11.5px;margin-top:32px;line-height:1.6}
   @media print{.topbar,.lookup,#demand-map,.answer-actions{display:none!important}}
+  .dark-tiles .leaflet-tile-pane { filter: invert(0.88) hue-rotate(175deg) saturate(0.32) brightness(0.92) contrast(0.94); }
 </style>
 </head>
 <body>
@@ -575,8 +576,9 @@ async function loadDemandMap(force){
       demandLayer = L.layerGroup().addTo(demandMap);
     }
     demandMap.eachLayer(l => { if(l instanceof L.TileLayer) demandMap.removeLayer(l); });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (isDark ? 'dark_all' : 'light_all') + '/{z}/{x}/{y}{r}.png',
-      { attribution: '© OpenStreetMap © CARTO', maxZoom: 12 }).addTo(demandMap);
+    if(isDark){ const el = document.querySelector('.leaflet-container'); if(el) el.classList.add('dark-tiles'); }
+    L.tileLayer('https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png',
+      { attribution: '© OpenStreetMap contributors · Wikimedia Maps', maxZoom: 12 }).addTo(demandMap);
     demandLayer.clearLayers();
     for(const cell of data.cells){
       const r = 9000 + Math.min(cell.n, 20) * 2500;

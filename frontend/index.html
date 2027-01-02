@@ -173,8 +173,8 @@
       margin: 22px 0 0;
       font-family: var(--al-serif);
       font-size: clamp(46px, 6.2vw, 78px);
-      font-weight: 640;
-      letter-spacing: -.05em;
+      font-weight: 700;
+      letter-spacing: -.012em;
       line-height: .94;
     }
     .hero-copy .lede {
@@ -246,6 +246,8 @@
         color-mix(in srgb, var(--al-surface-strong) 70%, transparent);
     }
     .proof-field-svg { display: block; width: 100%; height: auto; color: var(--al-ink); }
+    .dark-tiles .leaflet-tile-pane { filter: invert(0.88) hue-rotate(175deg) saturate(0.32) brightness(0.92) contrast(0.94); }
+    .dark-tiles .leaflet-control-attribution { filter: invert(0.88) hue-rotate(175deg); }
     .proof-particles { overflow: hidden; border-radius: 8px; }
     .proof-particles canvas { cursor: crosshair; }
     .proof-hint { font-size: 10.5px; color: var(--faint); text-align: center; letter-spacing: .04em; margin-top: 6px; }
@@ -281,7 +283,7 @@
       margin-top: 8px;
       font-family: var(--al-serif);
       font-size: clamp(24px, 2.6vw, 34px);
-      font-weight: 640;
+      font-weight: 700;
       letter-spacing: -.035em;
       line-height: 1.05;
     }
@@ -361,7 +363,7 @@
       margin: 0;
       font-family: var(--al-serif);
       font-size: 31px;
-      font-weight: 640;
+      font-weight: 700;
       letter-spacing: -.04em;
     }
     .chip span span, .chip > span:not(.sub) {
@@ -477,7 +479,7 @@
     details.fold .fold-title {
       font-family: var(--al-serif);
       font-size: clamp(20px, 2vw, 27px);
-      font-weight: 640;
+      font-weight: 700;
       letter-spacing: -.03em;
     }
     details.fold .fold-sub { font-size: 12.5px; line-height: 1.45; }
@@ -533,7 +535,7 @@
       margin: 16px 0 0;
       font-family: var(--al-serif);
       font-size: clamp(32px, 4vw, 54px);
-      font-weight: 640;
+      font-weight: 700;
       letter-spacing: -.045em;
       line-height: .98;
     }
@@ -618,7 +620,7 @@
       margin: 8px 0 0;
       font-family: var(--al-serif);
       font-size: clamp(25px, 3vw, 38px);
-      font-weight: 640;
+      font-weight: 700;
       letter-spacing: -.04em;
       line-height: 1;
     }
@@ -912,7 +914,7 @@
       </div>
       <div class="hero-visual verdict-console" role="group" aria-label="Audit journey and selected verdict">
         <div class="proof-field" aria-hidden="true">
-          <div class="proof-particles" data-proof-particles style="position:relative;height:176px;touch-action:pan-y"></div>
+          <div class="proof-particles" data-proof-particles='{"density":9,"maxParticles":1400,"depth":true}' style="position:relative;height:176px;touch-action:pan-y"></div>
           <div class="proof-hint">disturb the air — watch what the reference holds</div>
         </div>
         <div class="visual-kicker">Live verdict console</div>
@@ -1134,9 +1136,11 @@
       try {
         if (window._tileLayer) {
           const dark = document.body.dataset.theme === 'dark';
-          window._tileLayer.setUrl(dark
-            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-            : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png');
+          const cfg = window._basemapCfg || {};
+          const url = (dark && cfg.basemap_url_dark) ? cfg.basemap_url_dark : cfg.basemap_url;
+          if (url) window._tileLayer.setUrl(url);
+          const md = document.getElementById('mapDiv');
+          if (md) md.classList.toggle('dark-tiles', dark && !!cfg.basemap_dark_filtered);
           drawMap();
         }
         document.querySelectorAll('.pair-tile').forEach(tile => {
@@ -1170,6 +1174,13 @@
       document.querySelectorAll('.hero-visual, .panel, details.fold').forEach(el => {
         el.classList.add('reveal'); io.observe(el);
       });
+      // failsafe: evidence may never depend on a scroll event — print, capture,
+      // bots and deep links see everything after a breath regardless
+      setTimeout(() => {
+        document.querySelectorAll('.reveal:not(.in)').forEach(el => {
+          el.classList.add('in'); io.unobserve(el);
+        });
+      }, 4000);
     }
     const status = t => document.getElementById('status').textContent = t;
     const STATUS_TOKEN = { fit: '--al-good-accent', drifting: '--al-warn-accent', unfit: '--al-bad-accent',
@@ -1318,15 +1329,20 @@
       if (!mapData) mapData = await (await fetch(API + '/map-data')).json();
       if (!leafletMap) {
         leafletMap = L.map('mapDiv', { scrollWheelZoom: false, preferCanvas: true }).setView([52.1, 2.6], 6);
-        let tileUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-        try { tileUrl = (await (await fetch(API + '/config')).json()).basemap_url || tileUrl; } catch (e) {}
+        let cfg = { basemap_url: 'https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png', basemap_dark_filtered: true };
+        try { cfg = Object.assign(cfg, await (await fetch(API + '/config')).json()); } catch (e) {}
+        window._basemapCfg = cfg;
         const wantDark = document.body.dataset.theme === 'dark';
-        if (wantDark && tileUrl.includes('light_all')) tileUrl = tileUrl.replace('light_all', 'dark_all');
-        if (!wantDark && tileUrl.includes('dark_all')) tileUrl = tileUrl.replace('dark_all', 'light_all');
+        const tileUrl = (wantDark && cfg.basemap_url_dark) ? cfg.basemap_url_dark : cfg.basemap_url;
+        const isWm = tileUrl.includes('wikimedia');
         window._tileLayer = L.tileLayer(tileUrl, {
-          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/">CARTO</a>',
+          attribution: isWm
+            ? '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://maps.wikimedia.org">Wikimedia Maps</a>'
+            : '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/">CARTO</a>',
           maxZoom: 18,
         }).addTo(leafletMap);
+        const md0 = document.getElementById('mapDiv');
+        if (md0) md0.classList.toggle('dark-tiles', wantDark && !!cfg.basemap_dark_filtered);
         leafletMap.on('focus', () => leafletMap.scrollWheelZoom.enable());
         leafletMap.on('blur', () => leafletMap.scrollWheelZoom.disable());
         bgLayers = L.layerGroup().addTo(leafletMap);

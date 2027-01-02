@@ -42,8 +42,8 @@
   function ink() {
     var dark = document.body.dataset.theme === 'dark';
     return dark
-      ? { mote: '226,232,222', anchor: '#4ec8b8' }
-      : { mote: '26,36,32', anchor: '#0E7C9E' };
+      ? { mote: '226,232,222', anchor: '#4ec8b8', paper: '#0d1210' }
+      : { mote: '26,36,32', anchor: '#0E7C9E', paper: '#f6f2e9' };
   }
 
   function mount(host, opts) {
@@ -68,6 +68,7 @@
       gap: 0.18,             // tear: stream separation, fraction of height — encode the bias here
       aperture: 0.62,        // scan: fraction of width the measurement covers — encode n_days/7 here
       material: 'solid',     // solid | wire — wire is the synthetic demo material, never evidence
+      trails: true,          // verdict fields streak like air; ambient haze stays quiet
     }, opts || {});
 
     // normalize references: one anchor (legacy hero/strip usage) or many —
@@ -84,6 +85,20 @@
     var mountTime = performance.now() / 1000;
     var scanStart = mountTime;   // scan mode: the sweep begins at mount/update
     var tearOnset = mountTime;   // tear mode: order almost-forms, THEN rips
+
+    function surfaceColor() {
+      var el = host;
+      while (el && el !== document.documentElement) {
+        var bg = getComputedStyle(el).backgroundColor;
+        var m = bg && bg.match(/rgba?\(([^)]+)\)/);
+        if (m) {
+          var parts = m[1].split(',').map(function (v) { return parseFloat(v); });
+          if (parts.length === 3 || parts[3] > 0.9) return 'rgb(' + parts.slice(0, 3).map(Math.round).join(',') + ')';
+        }
+        el = el.parentElement;
+      }
+      return null;
+    }
 
     var canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
@@ -156,7 +171,7 @@
         // rows spread edge to edge with a small margin; slight per-particle jitter
         var baseY = H * ((row + 0.5) / rows) + (Math.random() - 0.5) * H * (0.5 / rows);
         var x = Math.random() * W;
-        var z = options.depth ? 0.35 + Math.random() * 0.65 : 1.0;
+        var z = options.depth ? 0.45 + Math.random() * 1.25 : 1.0;
         var ai = -1;
         if (anchors.length) {
           var best = 1e9;
@@ -214,6 +229,8 @@
     }
 
     var last = 0;
+    var firstFrame = true;
+    var cachedSurface = null;
     function frame(ts) {
       if (!running || destroyed) return;
       if (options.frameInterval && ts - lastFrame < options.frameInterval) {
@@ -225,7 +242,18 @@
       last = ts;
       var theme = ink();
       var tint = (typeof options.anchorColor === 'function' ? options.anchorColor() : options.anchorColor) || theme.anchor;
-      ctx.clearRect(0, 0, W, H);
+      // trails: fade toward paper instead of clearing — the motion streaks,
+      // reading as air rather than dust. the fade rate is frame-corrected too.
+      ctx.globalAlpha = firstFrame || !options.trails ? 1 : 1 - Math.pow(0.84, dt * 60);
+      if (options.trails) {
+        if (!cachedSurface) cachedSurface = surfaceColor();
+        ctx.fillStyle = cachedSurface || theme.paper;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        ctx.clearRect(0, 0, W, H);
+      }
+      ctx.globalAlpha = 1;
+      firstFrame = false;
 
       var ax = W * options.anchorX, ay = H * options.anchorY;
       pointer.vx *= 0.9; pointer.vy = pointer.vy * 0.9;
@@ -322,7 +350,8 @@
           } else gust = null;
         }
 
-        p.vx *= 0.94; p.vy *= 0.94;
+        var damp = Math.pow(0.94, dt * 60);
+        p.vx *= damp; p.vy *= damp;
         p.x += p.vx * dt; p.y += p.vy * dt;
 
         // draw: particles near their reference take its tint — verified.
@@ -489,7 +518,7 @@
       if (visible) start(); else stop();
     });
     io.observe(host);
-    listen(document, 'aeroloop:themechange', function () { if (conserve) renderStatic(); });
+    listen(document, 'aeroloop:themechange', function () { cachedSurface = null; firstFrame = true; if (conserve) renderStatic(); });
     listen(document, 'visibilitychange', function () {
       if (document.hidden) stop(); else if (visible) start();
     });
@@ -569,6 +598,7 @@
       alphaScale: 0.5,
       depth: true,
       frameInterval: 33,
+      trails: false,
     });
   }
 
