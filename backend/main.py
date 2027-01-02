@@ -22,6 +22,8 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from og_image import render_audit_card_or_none
+
 import agent
 import base_anchor
 import claims as claims_mod
@@ -748,6 +750,13 @@ def _appendix_html(p: Dict[str, Any]) -> str:
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>AeroLoop verification appendix &mdash; {html.escape(subj['uid'])}</title>
+<meta property="og:title" content="AeroLoop audit — {html.escape(subj['uid'])} — {html.escape(status)}">
+<meta property="og:description" content="Independent air-quality audit: "
+"{html.escape(sp)} low-cost sensor vs reference monitor. "
+"Indicative, not certification.">
+<meta property="og:image" content="/api/og/audit/{html.escape(subj['uid'])}.png?species={html.escape(subj['species'])}">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 body{{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 color:#16181d;max-width:840px;margin:40px auto;padding:0 24px}}
@@ -784,6 +793,18 @@ Machine-readable version: <code>/appendix/{html.escape(subj['uid'])}
 ?species={html.escape(subj['species'])}&amp;format=json</code><br>
 Visual evidence scene: <a href="{scene_url}">{scene_url}</a>
 </footer></body></html>"""
+
+
+@app.get("/api/og/audit/{uid}.png")
+def audit_og_image(uid: str, species: str = "PM25"):
+    """The verdict as a share card — og:image for the verification appendix."""
+    from fastapi.responses import Response
+    payload = _appendix_payload(uid, species)
+    png = render_audit_card_or_none(payload)
+    if png is None:
+        raise HTTPException(status_code=404, detail="no scored audit for this sensor")
+    return Response(content=png, media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/appendix/{uid}")
@@ -1207,6 +1228,11 @@ def evidence_page():
 @app.get("/nearby", response_class=HTMLResponse)
 def nearby_page():
     return FileResponse(os.path.join(FRONTEND_DIR, "nearby.html"))
+
+
+@app.get("/feed", response_class=HTMLResponse)
+def feed_page():
+    return FileResponse(os.path.join(FRONTEND_DIR, "feed.html"))
 
 
 

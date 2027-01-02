@@ -866,6 +866,7 @@
         <a class="navlink" href="/" aria-label="Audit dashboard" aria-current="page"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
         <a class="navlink" href="/nearby" aria-label="What is verified near you"><span class="nav-full" aria-hidden="true">Near you</span><span class="nav-short" aria-hidden="true">Near</span></a>
         <a class="navlink" href="/evidence" aria-label="Evidence"><span class="nav-full" aria-hidden="true">Evidence</span><span class="nav-short" aria-hidden="true">Evidence</span></a>
+      <a class="navlink" href="/feed"><span class="nav-full" aria-hidden="true">Feed</span><span class="nav-short" aria-hidden="true">Feed</span></a>
         <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
         <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
       </nav>
@@ -1491,38 +1492,47 @@
     // motion encodes the evidence — formation strength, restlessness, tint —
     // never colour alone: the strip keeps its text verdict as the truth.
     let heroFieldInstance = null;
+    // verdict → grammar mode. motion encodes the evidence; the tear's gap
+    // is the bias itself, scaled to the field. scan's aperture is the
+    // measured fraction of the week.
+    function grammarFor(r) {
+      const s = (r && r.score) || {};
+      const status = s.status;
+      const bias = Math.abs((s.daily && s.daily.bias) || 0);
+      const gap = Math.max(0.10, Math.min(0.42, bias / 14));  // 14 µg/m³ bias ≈ half the field
+      const amber = () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f';
+      const red = () => document.body.dataset.theme === 'dark' ? '#e74c3c' : '#c0392b';
+      const aperture = Math.max(0.2, Math.min(0.95, (s.n_days || 0) / 7));
+      return {
+        fit: { mode: 'ring', anchorStrength: 1.0, driftScale: 0.45, anchorColor: null, gap: gap, hint: 'the reference holds — the sensor tracks it' },
+        drifting: { mode: 'bend', anchorStrength: 0.8, driftScale: 1.1, anchorColor: amber, gap: Math.max(0.14, gap), hint: 'coherent at first, bending away — the error is moving' },
+        insufficient_evidence: { mode: 'scan', anchorStrength: 0.7, driftScale: 0.8, anchorColor: amber, aperture: aperture, hint: 'the scan sweeps once and rests — this is the boundary of what we measured' },
+        unfit: { mode: 'tear', anchorStrength: 0.85, driftScale: 1.2, anchorColor: red, gap: Math.max(0.16, gap), hint: 'the formation tears — the sensor and the monitor disagree, and the gap is the bias' },
+      }[status];
+    }
     function fieldVerdict(r) {
       if (!window.__aeroloopParticles) return;
       const host = document.querySelector('[data-proof-particles]');
       if (!host) return;
-      const s = (r && r.score) || {};
-      const status = s.status;
-      const conf = {
-        fit: { strength: 1.0, drift: 0.45, tint: null },
-        drifting: { strength: 0.8, drift: 1.5, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f' },
-        insufficient_evidence: { strength: 0.35, drift: 1.0, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f' },
-        unfit: { strength: 0.55, drift: 2.2, tint: () => document.body.dataset.theme === 'dark' ? '#e74c3c' : '#c0392b' },
-      }[status];
+      const conf = grammarFor(r);
       if (!conf) return;
       const declared = (window.__aeroloopParticles.declared || []).find(d => d.host === host);
-      if (declared) { declared.instance.destroy(); }
-      else if (heroFieldInstance) { heroFieldInstance.destroy(); }
-      host.innerHTML = '';
-      const inst = window.__aeroloopParticles.mount(host, {
-        anchorStrength: conf.strength,
-        driftScale: conf.drift,
-        anchorColor: conf.tint,
-      });
-      if (declared) declared.instance = inst; else heroFieldInstance = inst;
-      const hint = host.parentElement && host.parentElement.querySelector('.proof-hint');
-      if (hint) {
-        hint.textContent = {
-          fit: 'the reference holds — the sensor tracks it',
-          drifting: 'the formation is restless — the error is moving',
-          insufficient_evidence: 'partial order — the boundary of what we measured',
-          unfit: 'the air never settles — the sensor and the monitor disagree',
-        }[status] || 'disturb the air — watch what the reference holds';
+      const inst = (declared && declared.instance) || heroFieldInstance;
+      const params = {
+        mode: conf.mode, anchorStrength: conf.anchorStrength, driftScale: conf.driftScale,
+        anchorColor: conf.anchorColor, gap: conf.gap || 0.18, aperture: conf.aperture || 0.62,
+      };
+      if (inst && inst.update) {
+        // the morph: same air, new truth — the formation tears or gathers in place
+        inst.update(params);
+      } else {
+        if (inst) inst.destroy();
+        host.innerHTML = '';
+        const fresh = window.__aeroloopParticles.mount(host, params);
+        if (declared) declared.instance = fresh; else heroFieldInstance = fresh;
       }
+      const hint = host.parentElement && host.parentElement.querySelector('.proof-hint');
+      if (hint) hint.textContent = conf.hint;
     }
 
     async function selectPair(uid, scroll) {

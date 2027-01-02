@@ -118,6 +118,7 @@
       <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
       <a class="navlink" href="/nearby" aria-label="What is verified near you" aria-current="page"><span class="nav-full" aria-hidden="true">Near you</span><span class="nav-short" aria-hidden="true">Near</span></a>
       <a class="navlink" href="/evidence" aria-label="Evidence"><span class="nav-full" aria-hidden="true">Evidence</span><span class="nav-short" aria-hidden="true">Evidence</span></a>
+      <a class="navlink" href="/feed"><span class="nav-full" aria-hidden="true">Feed</span><span class="nav-short" aria-hidden="true">Feed</span></a>
       <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
       <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
     </nav>
@@ -254,13 +255,20 @@ function mountAnswerAir(kind){
     none: { strength: 0, tint: null, drift: 1.2 },
     unfit: { strength: 0.72, tint: () => document.body.dataset.theme === 'dark' ? '#e74c3c' : '#c0392b', drift: 2.0 },
   }[kind] || { strength: 0, tint: null, drift: 1.0 };
-  answerAir = window.__aeroloopParticles.mount(stripEl, {
+  const grammar = {
+    fit: { mode: 'ring' },
+    unfit: { mode: 'tear', gap: 0.3 },
+    insufficient_evidence: { mode: 'scan', aperture: 0.6 },
+    ingredients: { mode: 'scan', aperture: 0.45 },
+    none: { mode: 'drift' },
+  }[kind] || { mode: 'drift' };
+  answerAir = window.__aeroloopParticles.mount(stripEl, Object.assign({
     density: 3.2, rows: 2, maxParticles: 160,
     anchorX: 0.5, anchorY: 0.5,
     anchorStrength: conf.strength, orderProfile: 'peak',
     interactive: false, driftScale: conf.drift,
     anchorColor: conf.tint,
-  });
+  }, grammar));
 }
 
 function dotChart(points){

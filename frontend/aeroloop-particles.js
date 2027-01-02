@@ -62,6 +62,12 @@
       anchorColor: null,     // verdict strips tint the reference by status
       frameInterval: 0,      // ms throttle; 0 = every frame
       dataUrl: '/sensor-trust?species=PM25',
+      // ——— verdict grammar (docs/design/review-2027-01.md, D6) ———
+      // motion encodes the verdict; it is never colour alone.
+      mode: 'ring',          // ring=fit | tear=unfit | scan=insufficient | bend=drifting | drift=unaudited
+      gap: 0.18,             // tear: stream separation, fraction of height — encode the bias here
+      aperture: 0.62,        // scan: fraction of width the measurement covers — encode n_days/7 here
+      material: 'solid',     // solid | wire — wire is the synthetic demo material, never evidence
     }, opts || {});
 
     // normalize references: one anchor (legacy hero/strip usage) or many —
@@ -76,6 +82,7 @@
       anchors = [{ x: options.anchorX, strength: options.anchorStrength, tint: options.anchorColor, delay: 0 }];
     }
     var mountTime = performance.now() / 1000;
+    var scanStart = mountTime;   // scan mode: the sweep begins at mount/update
 
     var canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
@@ -110,6 +117,26 @@
       return p.baseY + p.amp * Math.sin(t * p.freq * Math.PI * 2 + p.phase);
     }
 
+    // the torn stream: where the sensor disagrees with the monitor, half the
+    // air belongs to a divergent curve. The separation is the bias made visible.
+    function tornHomeFor(p, x) {
+      // one coherent divergent stream, not a spray: narrow per-particle
+      // variance, and the separation grows downstream of the reference —
+      // the disagreement opens like a tear, widest after the anchor
+      var t = Math.max(0, Math.min(1, x / W));
+      var downstream = 0.55 + 0.45 * t;
+      return homeFor(p, x) + H * options.gap * downstream *
+        (0.85 + 0.15 * Math.sin(p.phase * 3.1));
+    }
+
+    // drifting shear: coherent at the left (earlier days), bending away at
+    // the right — the error moving over time, as a gradient in the flow
+    function bentHomeFor(p, x) {
+      var t = Math.max(0, Math.min(1, x / W));
+      var shear = t > 0.45 ? Math.pow((t - 0.45) / 0.55, 1.6) : 0;
+      return homeFor(p, x) + shear * H * options.gap;
+    }
+
     function seed() {
       particles = [];
       var n = Math.min(options.maxParticles, Math.round(W * H / 1000 * options.density));
@@ -140,6 +167,8 @@
         var p = {
           x: x, y: 0, vx: 0, vy: 0,
           anchor: ai,
+          side: Math.random() < 0.5 ? -1 : 1,   // tear: which stream this mote belongs to
+          scanJit: Math.random(),
           baseY: baseY,
           amp: rc.amp,
           freq: rc.freq,
@@ -214,18 +243,49 @@
         p.x += p.drift * dt * (1 - axReach * 0.85);
         if (p.x > W + 8) { p.x = -8; p.vx = 0; }
 
+        // ——— verdict grammar modes ———
         var hy = homeFor(p, p.x);
+        var modeScale = 1;   // extra per-mode spring scaling
+        if (options.mode === 'tear' && pstrength > 0) {
+          // the tear lives inside the reference's reach: half the air answers
+          // the monitor, half follows the sensor's divergent stream
+          var reach2 = Math.exp(-Math.pow((p.x - pax) / (W * 0.24), 2));
+          // smoothstep: decisive separation inside the domain, no gradient smear
+          reach2 = reach2 * reach2 * (3 - 2 * reach2);
+          if (p.side > 0) {
+            hy = hy + (tornHomeFor(p, p.x) - hy) * reach2;
+          }
+        } else if (options.mode === 'bend') {
+          hy = bentHomeFor(p, p.x);
+        } else if (options.mode === 'scan') {
+          // the scan sweeps once; behind it, partial order inside the aperture,
+          // ahead of it the air stays unmeasured. Then the field rests.
+          var elapsedScan = now - scanStart;
+          var scanX = Math.min(1, elapsedScan / 1.6) * options.aperture * W;
+          var inside = p.x < scanX;
+          var restDamp = elapsedScan > 2.4 ? 0.25 : 1;
+          modeScale = inside ? 0.55 * restDamp : 0.12;
+        }
 
         // spring toward the filament — weak in the haze, vice-like at the reference
-        var k = springK(p, pax, pstrength);
+        var k = springK(p, pax, pstrength) * modeScale;
         var freedom = 1 / (1 + k * 0.35);
         p.vy += (hy - p.y) * k * dt * 3.2;
 
         // restless jitter, scaled by honest turbulence — mostly along the flow,
         // so filaments stay filaments; perpendicular noise only where free
-        p.jit += dt * (1.2 + turbulence);
-        p.vx += Math.sin(p.jit * 1.7) * turbulence * 3.2 * dt * freedom * 1.4;
-        p.vy += Math.cos(p.jit * 2.3) * turbulence * 1.6 * dt * freedom;
+        var turb = turbulence;
+        if (options.mode === 'tear') {
+          // the tear never settles: the streams tremble but hold their shape —
+          // the disagreement is continuous, not chaotic
+          turb = turbulence * (1 + axReach * 0.6);
+        } else if (options.mode === 'scan') {
+          var elapsed2 = now - scanStart;
+          if (elapsed2 > 2.4) turb = turbulence * 0.15;   // measured and resting
+        }
+        p.jit += dt * (1.2 + turb);
+        p.vx += Math.sin(p.jit * 1.7) * turb * 3.2 * dt * freedom * 1.4;
+        p.vy += Math.cos(p.jit * 2.3) * turb * 1.6 * dt * freedom;
 
         // wind from pointer
         if (options.interactive && pointer.active) {
@@ -278,9 +338,50 @@
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        if (options.material === 'wire') {
+          // synthetic demo material: hollow motes, never solid tint —
+          // not evidence, readable at a glance
+          ctx.fill();
+          ctx.globalAlpha = Math.min(1, alpha * 1.4);
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r + 1.1, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
+
+      // scan mode: the aperture — a crisp boundary of what was measured,
+      // drawn once the sweep lands. A microscope's field edge, not an error.
+      if (options.mode === 'scan') {
+        var elapsedA = now - scanStart;
+        var sweepX = Math.min(1, elapsedA / 1.6) * options.aperture * W;
+        if (elapsedA < 1.7) {
+          // the sweep itself: one pass, then gone
+          ctx.strokeStyle = tint;
+          ctx.globalAlpha = 0.5;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(sweepX, 0);
+          ctx.lineTo(sweepX, H);
+          ctx.stroke();
+        } else {
+          // the aperture boundary, settled and labelled by shape not colour
+          ctx.strokeStyle = tint;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 4]);
+          ctx.beginPath();
+          ctx.moveTo(options.aperture * W, H * 0.08);
+          ctx.lineTo(options.aperture * W, H * 0.92);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.globalAlpha = 1;
+      }
 
       // the references themselves: quiet rings, fixed points of truth
       for (var ri = 0; ri < anchors.length; ri++) {
@@ -314,6 +415,13 @@
         var pax = pa ? pa.x * W : ax;
         var pstrength = pa ? pa.strength : 0;
         var hy = homeFor(p, p.x);
+        if (options.mode === 'tear' && pstrength > 0 && p.side > 0) {
+          var reach3 = Math.exp(-Math.pow((p.x - pax) / (W * 0.24), 2));
+          reach3 = reach3 * reach3 * (3 - 2 * reach3);
+          hy = hy + (tornHomeFor(p, p.x) - hy) * reach3;
+        } else if (options.mode === 'bend') {
+          hy = bentHomeFor(p, p.x);
+        }
         var nearness = pstrength > 0
           ? Math.exp(-Math.pow((p.x - pax) / (W * 0.09), 2)) * pstrength
           : 0;
@@ -386,6 +494,38 @@
     return {
       host: host,
       canvas: canvas,
+      update: function (newOpts) {
+        var prevMode = options.mode;
+        options = Object.assign(options, newOpts || {});
+        // re-derive anchors from the merged options
+        anchors = [];
+        if (options.anchors && options.anchors.length) {
+          anchors = options.anchors.map(function (a) {
+            return { x: a.x, strength: a.strength || 0, tint: a.tint || null, delay: a.delay || 0 };
+          }).sort(function (a, b) { return a.x - b.x; });
+        } else if (options.anchorStrength > 0) {
+          anchors = [{ x: options.anchorX, strength: options.anchorStrength, tint: options.anchorColor, delay: 0 }];
+        }
+        // particles keep their positions and velocities — the morph is the
+        // formation tearing or gathering in place, not a new field
+        for (var pi2 = 0; pi2 < particles.length; pi2++) {
+          var pp = particles[pi2];
+          if (anchors.length) {
+            var best2 = 1e9, ai2 = -1;
+            for (var a2 = 0; a2 < anchors.length; a2++) {
+              var ad2 = Math.abs(pp.x / W - anchors[a2].x);
+              if (ad2 < best2) { best2 = ad2; ai2 = a2; }
+            }
+            pp.anchor = ai2;
+          } else {
+            pp.anchor = -1;
+          }
+        }
+        if (options.mode === 'scan' && prevMode !== 'scan') {
+          scanStart = performance.now() / 1000;
+        }
+        if (conserve) renderStatic();
+      },
       destroy: function () {
         destroyed = true;
         stop();

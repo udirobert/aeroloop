@@ -7,3 +7,4 @@ openai==1.50.0
 tabpfn-client==0.7.0
 opentimestamps-client==0.8.0
 eth-account==0.14.0
+pillow==11.0.0
