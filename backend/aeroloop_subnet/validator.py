@@ -259,6 +259,72 @@ INCENTIVE_V04 = "aeroloop-incentive/0.4"
 INCENTIVE_V05 = "aeroloop-incentive/0.5"
 INCENTIVE_VERSIONS = {INCENTIVE_V03, INCENTIVE_V04, INCENTIVE_V05}
 
+ECONOMICS_KIND = "aeroloop-subnet-economics-v1"
+
+
+def _usd_or_none(name: str, value: Optional[float]) -> Optional[float]:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not _finite(value) or value < 0:
+        raise ValueError(f"{name} must be a finite non-negative USD amount or None")
+    return float(value)
+
+
+def economics_block(
+    *,
+    buyer_revenue_usd: float = 0.0,
+    token_emissions_value_usd: Optional[float] = None,
+    registration_fees_usd: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Buyer-revenue vs emissions coverage for one evidence bundle.
+
+    Sequencing rule (docs/research/helium-depin-lessons-2027-01.md): sell the
+    proof first, tokenise the referee second. Buyer revenue is therefore an
+    explicit operator-recorded input — never inferred from weights, token
+    emissions, or registration fees. Testnet/local rounds record 0.0 buyer
+    revenue and no mainnet emission valuation (null), so the ratio is null
+    rather than a flattering invented number.
+    """
+    buyer = _usd_or_none("buyer_revenue_usd", buyer_revenue_usd)
+    assert buyer is not None  # 0.0 default; _usd_or_none only returns None for None input
+    emissions = _usd_or_none("token_emissions_value_usd", token_emissions_value_usd)
+    fees = _usd_or_none("registration_fees_usd", registration_fees_usd)
+    ratio: Optional[float] = None
+    if emissions:  # positive valuation only; 0/None cannot form a ratio
+        ratio = buyer / emissions
+    if ratio is not None:
+        coverage = ("buyer_revenue_covers_emissions" if ratio >= 1.0
+                    else "emissions_exceed_buyer_revenue")
+    elif buyer > 0:
+        coverage = "buyer_revenue_recorded_emissions_unvalued"
+    else:
+        coverage = "no_buyer_revenue_recorded"
+    return {
+        "kind": ECONOMICS_KIND,
+        "buyer_revenue_usd": buyer,
+        "buyer_revenue_basis": (
+            "explicit operator-recorded buyer payments for verification or "
+            "correction outputs in this round; token emissions, weights, and "
+            "registration fees are never counted as buyer revenue"
+        ),
+        "registration_fees_usd": fees,
+        "registration_fees_basis": (
+            "recorded separately when measured; never counted as buyer revenue"
+        ),
+        "token_emissions_value_usd": emissions,
+        "token_emissions_basis": (
+            "explicit USD valuation supplied by the operator; null when no "
+            "mainnet emission valuation exists for this round (e.g. testnet)"
+        ),
+        "revenue_to_emissions_ratio": ratio,
+        "coverage": coverage,
+        "interpretation": (
+            "below 1.0 the honest label is emissions without matching buyer "
+            "revenue (emissions farming), not traction; null means the ratio "
+            "is not measurable from this bundle"
+        ),
+    }
+
 
 def evaluate_round(
     challenge: CorrectionChallenge,
@@ -266,6 +332,9 @@ def evaluate_round(
     holdout: List[Dict[str, Any]],
     *,
     incentive_version: str = INCENTIVE_V03,
+    buyer_revenue_usd: float = 0.0,
+    token_emissions_value_usd: Optional[float] = None,
+    registration_fees_usd: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Score a round and derive inspectable v0.3 incentive weights.
 
@@ -528,6 +597,11 @@ def evaluate_round(
         "incumbent": incumbent,
         "incumbent_windows": incumbent_windows,
         "incentive_rules": incentive_rules,
+        "economics": economics_block(
+            buyer_revenue_usd=buyer_revenue_usd,
+            token_emissions_value_usd=token_emissions_value_usd,
+            registration_fees_usd=registration_fees_usd,
+        ),
         "miners": miners,
         "weights": weights,
         "holdout_sha256": hashlib.sha256(
@@ -540,6 +614,11 @@ def evaluate_round(
             "hashes make the bundle tamper-evident but do not prove timing until anchored or published",
             duplicate_note,
             "zero improvement over the incumbent receives zero weight rather than a participation reward",
+            (
+                "economics block records buyer revenue explicitly (0.0 on testnet/local rounds) "
+                "separately from token emissions and registration fees; the revenue-to-emissions "
+                "ratio is null until both sides are measured"
+            ),
             (
                 "quality credit uses median improvement across chronological holdout windows "
                 "to reduce single-window overfitting"

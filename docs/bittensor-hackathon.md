@@ -203,7 +203,13 @@ writeup must name how v1 treats each one:
 - **oracle substitution** — never treat modelled data as measured reference
   truth; label source and trust boundary in every artifact;
 - **griefing/spam** — bounded payload sizes, request signing, per-hotkey rate
-  limits, and validator-only challenge access.
+  limits, and validator-only challenge access;
+- **emissions farming / supply theatre** — the Helium/DePIN failure mode:
+  rewards followed self-reported coverage, supply exploded, demand did not,
+  and Helium ended Proof-of-Coverage in HIP-149 (Jul 2026) for usage-based
+  rewards. v0.3's zero-improvement-zero-weight rule is the structural
+  defence; the remaining defence is a paying buyer (see DePIN lessons
+  below and `research/helium-depin-lessons-2027-01.md`).
 
 ## Incentive mechanism v0.3
 
@@ -239,6 +245,12 @@ Implemented in `backend/aeroloop_subnet/validator.py` and covered by
    per-miner MAE, overall improvement, per-window improvements, median quality
    credit, duplicate fields, measured latency, completion order, latency
    multiplier, final credit, and normalized weight.
+9. Every bundle also records an `economics` block
+   (`aeroloop-subnet-economics-v1`): explicitly recorded buyer revenue
+   (0.0 on testnet/local rounds), registration fees and token-emissions
+   valuation kept separate and never counted as buyer revenue, plus the
+   resulting revenue-to-emissions ratio (null until both sides are
+   measured). See DePIN lessons below.
 
 Known v0.3 limitations to address before mainnet-style claims: latency depends
 on validator geography as well as miner cost; the median-window rule is robust
@@ -265,6 +277,31 @@ since tune cutoff, and threshold-event counts where applicable. Those
 diagnostics are evidence, not retroactive weight changes. Any reward-rule
 change belongs in a separately versioned incentive mechanism tested on fresh
 commit-before-truth rounds.
+
+## DePIN lessons (Helium) — sequencing rule, 2027-01-02
+
+Full comparison in
+[`research/helium-depin-lessons-2027-01.md`](research/helium-depin-lessons-2027-01.md).
+The binding implications for this subnet:
+
+- **Sell the proof first, tokenise the referee second.** Incentives
+  manufacture supply, not demand. No mainnet-emissions scaling claim until
+  a buyer has paid a stated price for a verification appendix or verify
+  call, and a scored round publishes its revenue-to-emissions coverage
+  ratio (Bittensor-wide Nov 2026: ~32% headline, ~17% hard revenue — most
+  subnets farm emissions; Helium IoT settled only $17.7K of Data Credits in
+  Q3 2026 vs ~$700K carrier mobile offload).
+- **Pay for verified outcome, never availability.** v0.3 already does this;
+  HIP-149/150 is Helium converging to the same rule, plus a buyer-funded
+  dollar floor because token-linked earnings can't be planned against.
+  Any future floor is a separately versioned mechanism (see above).
+- **Validator independence is still the open hole.** The current validator
+  is the project itself: describe the mechanism honestly as open
+  competition with replayable scoring under a single operator, not
+  decentralised trust, until independent validators run it.
+- **No sensor-host incentive in this commodity.** Subjects already exist
+  at sunk cost; keeping sensors alive/sited/co-located is a partnership
+  problem (see Singapore feasibility scan), not a miner problem.
 
 ## Implementation plan
 

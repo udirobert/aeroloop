@@ -56,7 +56,11 @@ verified data is what it is asking authorities to accept.
 **Later — data and agent channels.** A corpus of corrections, each with a
 held-out score, is licensable data. A pay-per-call "verify this series"
 endpoint fits OpenServ's x402 marketplace. AeroLoop's predict-before-truth
-records are natural inputs for a Reppo Datanet.
+records are natural inputs for a Reppo Datanet. Incentive-network layers
+(e.g. the Bittensor subnet) follow the sequencing rule in
+[`research/helium-depin-lessons-2027-01.md`](research/helium-depin-lessons-2027-01.md):
+sell the proof first, tokenise the referee second — emissions amplify
+buyer revenue, they never substitute for it.
 
 **Not first — councils.** They own the duty but England's dedicated
 air-quality grant fell 99.4% to £1.5M in 2024/25. Councils become *users*
@@ -266,6 +270,11 @@ credible rather than a vendor's word:
 - Product: every shipped correction has a held-out score, a peer verdict, and a
   reproducible record.
 - Integrity: zero synthetic or modelled values presented as measurements.
+- Incentives (if/when emissions are claimed): at least one scored round
+  publishes a revenue-to-emissions coverage ratio with buyer revenue
+  separated from fees/unmatched burns, per
+  [`research/helium-depin-lessons-2027-01.md`](research/helium-depin-lessons-2027-01.md).
+  Below 100% coverage the honest label is emissions farming, not traction.
 
 ## Open questions
 

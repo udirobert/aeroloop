@@ -154,6 +154,8 @@ vs new-work disclosure are in
 | [`docs/history.md`](docs/history.md) | Hackathon provenance: Ghost/TrueForge arcs |
 | [`docs/research/positioning-2026-11.md`](docs/research/positioning-2026-11.md) | Evidence base (42 sources) |
 | [`docs/research/calibration-robustness-2026-12.md`](docs/research/calibration-robustness-2026-12.md) | 2025–2026 calibration/photo/wearable research digest and design implications |
+| [`docs/research/singapore-feasibility-2027-01.md`](docs/research/singapore-feasibility-2027-01.md) | Singapore/TLC feasibility probe: NEA regional-only reference + no keyless live SG sensor inventory → partner data is a hard prerequisite |
+| [`docs/research/helium-depin-lessons-2027-01.md`](docs/research/helium-depin-lessons-2027-01.md) | Helium/DePIN comparison: pay for verified outcome, publish revenue-to-emissions coverage, sell the proof before tokenising the referee |
 | [`docs/kaggle-squares-in-squares.md`](docs/kaggle-squares-in-squares.md) | Kaggle plan: Squares in Squares packing optimization (deadline 2027-07-18) — certified-merge + audit-trail pattern applied to geometry |
 | [`docs/kite-serv-builder-rewards.md`](docs/kite-serv-builder-rewards.md) | Kite × SERV Builder Rewards evaluation: fit, gaps, smallest honest qualifying slice |
 | [`docs/kite-entry-prep.md`](docs/kite-entry-prep.md) | Entry prep: SERV provenance, x402 verify design, post drafts (owner sends) |

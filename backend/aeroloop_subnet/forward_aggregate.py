@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional
 from .chain import set_weights_from_evidence, weights_by_uid
 from .chain_round import _exception_fields, _extrinsic_fields, _uid_map
 from .forward_proof import verified_commitment
+from .validator import economics_block
 from .validator_runner import load_miner_config, write_evidence
 
 AGGREGATE_KIND = "aeroloop-subnet-forward-aggregate-v1"
@@ -153,6 +154,32 @@ def aggregate_forward_scores(
     if len(round_versions) != 1:
         raise ValueError("forward rounds in one aggregate must share a single incentive version")
     round_version = next(iter(round_versions))
+
+    # Economics aggregate only when every round recorded it; historical
+    # rounds predating the economics block stay explicitly unrecorded
+    # (buyer revenue shown as 0.0 recorded, never presented as measured).
+    econ_docs = [doc.get("economics") for doc in documents]
+    if all(isinstance(e, dict) for e in econ_docs):
+        def _sum_or_none(key: str) -> Optional[float]:
+            vals = [e.get(key) for e in econ_docs]  # type: ignore[union-attr]
+            return sum(vals) if all(isinstance(v, (int, float)) for v in vals) else None
+
+        emissions_total = _sum_or_none("token_emissions_value_usd")
+        fees_total = _sum_or_none("registration_fees_usd")
+        economics = economics_block(
+            buyer_revenue_usd=_sum_or_none("buyer_revenue_usd") or 0.0,
+            token_emissions_value_usd=emissions_total,
+            registration_fees_usd=fees_total,
+        )
+        economics["input_rounds_with_economics"] = len(documents)
+    else:
+        economics = economics_block()
+        economics["input_rounds_with_economics"] = sum(
+            1 for e in econ_docs if isinstance(e, dict))
+        economics["basis_note"] = (
+            "some input rounds predate economics recording; buyer revenue "
+            "for those rounds is unrecorded (0.0 recorded, not measured)"
+        )
     evidence: Dict[str, Any] = {
         "kind": AGGREGATE_KIND,
         "incentive_version": round_version + "+forward-multi-round/0.1",
@@ -174,6 +201,7 @@ def aggregate_forward_scores(
         "rounds": round_rows,
         "miners": miner_rows,
         "weights": weights,
+        "economics": economics,
         "integrity_notes": [
             "every input round was independently validated as commit-before-truth before aggregation",
             "pretruth hashes were rechecked against the files on disk before aggregation",

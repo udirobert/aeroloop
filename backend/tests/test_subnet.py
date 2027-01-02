@@ -16,7 +16,13 @@ from aeroloop_subnet.local_round import run as run_local_round
 from aeroloop_subnet.miner import create_app, solve_challenge
 from aeroloop_subnet.protocol import CorrectionResponse, commitment_hash, with_commitment
 from aeroloop_subnet.real_fixture import IDENTITY_INCUMBENT_PARAMS, build_real_challenge
-from aeroloop_subnet.validator import _robust_window_credit, evaluate_round, score_response, validate_params
+from aeroloop_subnet.validator import (
+    _robust_window_credit,
+    economics_block,
+    evaluate_round,
+    score_response,
+    validate_params,
+)
 from aeroloop_subnet.validator_runner import load_miner_config, run_validator_round
 
 
@@ -393,3 +399,66 @@ def test_robust_miner_uses_huber_strategy():
     assert response.model == "deterministic-adaptive-robust-weather-v1"
     assert response.challenge_id == challenge.challenge_id
     assert set(response.params) >= {"scale", "bias"}
+
+
+def test_economics_block_defaults_to_honest_testnet_zero():
+    block = economics_block()
+    assert block["kind"] == "aeroloop-subnet-economics-v1"
+    assert block["buyer_revenue_usd"] == 0.0
+    assert block["token_emissions_value_usd"] is None
+    assert block["registration_fees_usd"] is None
+    assert block["revenue_to_emissions_ratio"] is None
+    assert block["coverage"] == "no_buyer_revenue_recorded"
+
+
+def test_economics_block_ratio_and_coverage_labels():
+    covered = economics_block(buyer_revenue_usd=150.0, token_emissions_value_usd=100.0)
+    assert covered["revenue_to_emissions_ratio"] == 1.5
+    assert covered["coverage"] == "buyer_revenue_covers_emissions"
+
+    short = economics_block(buyer_revenue_usd=25.0, token_emissions_value_usd=100.0)
+    assert short["revenue_to_emissions_ratio"] == 0.25
+    assert short["coverage"] == "emissions_exceed_buyer_revenue"
+
+    zero_buyer = economics_block(buyer_revenue_usd=0.0, token_emissions_value_usd=100.0)
+    assert zero_buyer["revenue_to_emissions_ratio"] == 0.0
+    assert zero_buyer["coverage"] == "emissions_exceed_buyer_revenue"
+
+    unvalued = economics_block(buyer_revenue_usd=10.0)
+    assert unvalued["revenue_to_emissions_ratio"] is None
+    assert unvalued["coverage"] == "buyer_revenue_recorded_emissions_unvalued"
+
+    with pytest.raises(ValueError):
+        economics_block(buyer_revenue_usd=-1.0)
+    with pytest.raises(ValueError):
+        economics_block(token_emissions_value_usd=float("nan"))
+
+
+def test_evaluate_round_evidence_carries_economics_block():
+    challenge, holdout = build_challenge()
+    response = solve_challenge(challenge)
+
+    default = evaluate_round(challenge, [("miner-a", response)], holdout)
+    assert default["economics"]["buyer_revenue_usd"] == 0.0
+    assert default["economics"]["revenue_to_emissions_ratio"] is None
+    assert any("buyer revenue" in note for note in default["integrity_notes"])
+
+    paid = evaluate_round(
+        challenge, [("miner-a", response)], holdout,
+        buyer_revenue_usd=200.0, token_emissions_value_usd=100.0,
+        registration_fees_usd=5.0,
+    )
+    assert paid["economics"]["buyer_revenue_usd"] == 200.0
+    assert paid["economics"]["registration_fees_usd"] == 5.0
+    assert paid["economics"]["revenue_to_emissions_ratio"] == 2.0
+    assert paid["economics"]["coverage"] == "buyer_revenue_covers_emissions"
+    # weights/fees never inflate the buyer-revenue figure
+    assert paid["weights"] == default["weights"]
+
+
+def test_local_round_evidence_records_zero_buyer_revenue(tmp_path):
+    out = tmp_path / "evidence.json"
+    run_local_round(str(out))
+    loaded = json.loads(out.read_text())
+    assert loaded["economics"]["buyer_revenue_usd"] == 0.0
+    assert loaded["economics"]["coverage"] == "no_buyer_revenue_recorded"
