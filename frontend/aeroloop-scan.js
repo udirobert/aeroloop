@@ -665,7 +665,7 @@ function mountScanField(canvas, opts){
           // linear in the deviation — the weekend tear must dwarf the weekday
           // drift because it does — but capped so the ink stays in the field:
           // an off-canvas stream reads as nothing, not as evidence
-          arr[i] = d == null ? 0 : Math.sign(d) * Math.min(0.10, Math.abs(d) * 0.0045);
+          arr[i] = d == null ? 0 : Math.sign(d) * Math.min(0.085, Math.abs(d) * 0.0045);
         }
         state.devs = arr;
         state.hasDays = 1;

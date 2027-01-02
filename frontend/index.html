@@ -1571,7 +1571,10 @@
       try {
         const scanCanvas = document.getElementById('scan-hero');
         if (!scanCanvas || !window.mountScanField) return;
-        const scanBaseY = window.innerWidth < 720 ? 0.40 : 0.56;
+        // the streams own the upper band: clear of the console card on the right,
+        // masked behind the headline on the left — an unobstructed lane for evidence
+        const scanBaseY = window.innerWidth < 720 ? 0.32 : 0.25;
+        window.__scanBaseY = scanBaseY;
         scanApi = window.mountScanField(scanCanvas, { baseY: scanBaseY, turbulence: 0.55, maskEl: '.hero-copy', staticScan: window.innerWidth < 720 });
         if (scanApi) {
           window.__scanApi = scanApi;
@@ -1640,7 +1643,7 @@
       // vertical placement follows the streams: reference above, sensor below the gap
       const hero = document.querySelector('.hero');
       if (hero) {
-        const baseY = window.innerWidth < 720 ? 0.40 : 0.56;
+        const baseY = window.__scanBaseY || 0.25;
         const streamScreenY = baseY * hero.offsetHeight;
         refEl.style.left = '18px';
         refEl.style.top = Math.max(8, streamScreenY - 34) + 'px';
