@@ -223,8 +223,10 @@ def test_shared_backdrop_is_the_particle_medium():
         assert 'aeroloop-proof-particles.js' not in html
 
     # verdicts are rendered as particle behaviour, not decorative stripes
-    assert 'verdict-air' in nearby
-    assert 'mountVerdictAir' in nearby
+    assert 'answer-air' in nearby
+    assert 'mountAnswerAir' in nearby
     assert '.verdict-panel[data-status=verified]::before' not in nearby
     assert 'linear-gradient(90deg,var(--al-teal)' not in nearby
+    # the answer card never calls a sensor verified without its verdict
+    assert 'evidence_class' in nearby or 'evidence-class' in nearby or 'eclass' in nearby
 

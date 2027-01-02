@@ -2,16 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta property="og:title" content="Can you trust the number near you? — AeroLoop">
+<meta property="og:description" content="The official monitor’s number, the cheap sensor’s number, and the verdict — with the proof attached.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-<title>What’s verified near you — AeroLoop</title>
+<title>Can you trust the number near you? — AeroLoop</title>
+<meta name="description" content="One answer about the air where you are: the official monitor's number, the cheap sensor's number, and the verdict on whether the sensor can be trusted — with the proof attached.">
+<meta property="og:title" content="Can you trust the number near you? — AeroLoop">
+<meta property="og:description" content="The official monitor's number, the cheap sensor's number, and the verdict — with the proof attached.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="/static/aeroloop-system.css">
 <style>
   *{box-sizing:border-box}
   main{position:relative;max-width:900px;margin:0 auto;padding:0 24px 72px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
   h1,h2,h3{font-family:var(--al-serif)}
   .hero{padding:clamp(40px,6vw,64px) 0 clamp(16px,2.5vw,26px)}
-  .hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:0 0 14px;max-width:18ch}
+  .hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:0 0 14px;max-width:20ch}
   .lede{color:var(--al-muted);max-width:62ch;font-size:clamp(15px,1.8vw,17.5px);line-height:1.55;margin:0}
   a{color:var(--al-teal)}
   code,.mono{font-family:var(--al-mono);font-size:12px;overflow-wrap:anywhere}
@@ -20,49 +30,77 @@
   .note{color:var(--al-muted);font-size:13px;line-height:1.55}
 
   .lookup{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .lookup input[type=text]{flex:1 1 260px;min-width:0;font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;border:1px solid var(--al-line);background:var(--al-surface-strong);color:var(--al-ink)}
-  .lookup input[type=text]:focus{outline:2px solid color-mix(in srgb, var(--al-teal) 55%, transparent);border-color:var(--al-teal)}
-  .lookup .hint{flex-basis:100%;font-size:12px;color:var(--al-faint);margin-top:2px}
+  .lookup input[type=text]{flex:1 1 260px;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--al-line);background:var(--al-surface-strong);color:var(--al-ink)}
+  .lookup input[type=text]:focus{outline:2px solid var(--al-teal);outline-offset:1px}
+  .button{font:inherit;font-weight:600;font-size:15px;padding:12px 20px;border-radius:12px;border:1px solid transparent;background:var(--al-teal);color:#fff;cursor:pointer}
+  .button.secondary{background:transparent;color:var(--al-teal);border-color:var(--al-teal)}
+  .button:disabled{opacity:.5;cursor:default}
+  .hint{flex-basis:100%;color:var(--al-faint);font-size:12.5px;line-height:1.5}
 
-  .verdict-panel{position:relative;overflow:hidden;border-radius:var(--al-radius-xl);background:var(--al-surface-strong);border:1px solid var(--al-line);padding:clamp(20px,3vw,30px);margin:18px 0;box-shadow:var(--al-shadow-soft);display:none}
-  .verdict-panel.show{display:block}
-  /* the verdict rendered in the medium itself: particles hold formation where
-     verified, drift as haze where nothing is. Behaviour, not a colour stripe. */
-  .verdict-air{position:relative;height:46px;margin:calc(-1*clamp(20px,3vw,30px)) calc(-1*clamp(20px,3vw,30px)) 16px;border-bottom:1px solid var(--al-line);pointer-events:none}
-  .verdict-stamp{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;border-radius:8px;padding:5px 12px;transform:rotate(-1.5deg);margin-bottom:12px;border:1.5px solid var(--al-faint);color:var(--al-faint)}
-  .verdict-panel[data-status=verified] .verdict-stamp{color:var(--al-teal);border-color:var(--al-teal)}
-  .verdict-panel[data-status=ingredients] .verdict-stamp{color:var(--al-warn-accent);border-color:var(--al-warn-accent)}
-  .verdict-panel[data-status=none] .verdict-stamp{color:var(--al-violet);border-color:var(--al-violet)}
-  .verdict-panel h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;margin:0 0 10px;max-width:34ch}
-  .verdict-panel p{color:var(--al-muted);font-size:14.5px;line-height:1.6;max-width:64ch;margin:0 0 8px}
-  .verdict-panel p b{color:var(--al-ink)}
+  /* ——— the answer card ——— */
+  .answer{display:none;margin:8px 0 18px}
+  .answer.show{display:block}
+  .answer-card{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);overflow:hidden;box-shadow:var(--al-shadow-soft)}
+  .answer-air{display:block;height:120px;width:100%}
+  .answer-body{padding:clamp(18px,2.6vw,28px)}
+  .stamps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .stamp{font-family:var(--al-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--al-line);color:var(--al-muted)}
+  .stamp.verdict-fit{color:var(--al-teal);border-color:var(--al-teal)}
+  .stamp.verdict-unfit{color:#c0392b;border-color:#c0392b}
+  body[data-theme=dark] .stamp.verdict-unfit{color:#e74c3c;border-color:#e74c3c}
+  .stamp.verdict-insufficient{color:#b7791f;border-color:#b7791f}
+  body[data-theme=dark] .stamp.verdict-insufficient{color:#e2ae59;border-color:#e2ae59}
+  .stamp.verdict-drifting{color:#b7791f;border-color:#b7791f}
+  .stamp.eclass{color:var(--al-faint)}
+  .answer-headline{font-family:var(--al-serif);font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 16px;max-width:26ch}
+  .twonum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+  @media(max-width:560px){.twonum{grid-template-columns:1fr}}
+  .num-block{border:1px solid var(--al-line);border-radius:12px;padding:14px 16px}
+  .num-block .who{font-size:12px;color:var(--al-muted);line-height:1.45;margin-bottom:6px;min-height:2.9em}
+  .num-block .val{font-family:var(--al-serif);font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1}
+  .num-block .unit{font-size:13px;color:var(--al-faint);font-weight:400;margin-left:4px}
+  .num-block.monitor{border-color:var(--al-teal)}
+  .num-block.monitor .who{color:var(--al-teal)}
+  .answer-story{font-size:15.5px;line-height:1.6;margin:0 0 14px;max-width:60ch}
+  .answer-story b{font-weight:650}
+  .dotchart{margin:4px 0 14px;max-width:520px}
+  .dotchart svg{display:block;width:100%;height:auto}
+  .dotchart .dclabel{font-family:var(--al-mono);font-size:10px;fill:var(--al-faint)}
+  .chart-key{display:flex;gap:16px;font-size:11.5px;color:var(--al-muted);margin-bottom:14px}
+  .chart-key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+  .receipt{border-top:1px solid var(--al-line);padding-top:12px;margin-top:4px;font-family:var(--al-mono);font-size:11px;line-height:1.7;color:var(--al-faint)}
+  .answer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .answer-actions .button{font-size:14px;padding:10px 16px}
+  .place-check{font-size:12.5px;color:var(--al-muted);margin-top:14px}
+  .second-sensor{font-size:13.5px;color:var(--al-muted);border-left:3px solid var(--al-teal);padding:6px 0 6px 12px;margin:0 0 14px;line-height:1.55}
 
-  .near-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-  .near-col{min-width:0;border:1px solid var(--al-line);border-radius:var(--al-radius-md);padding:12px 14px;background:var(--al-surface-soft)}
-  .near-col h4{font-family:var(--al-sans);font-size:12.5px;margin:0 0 8px}
-  .near-col ul{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.5}
-  .near-col li{padding:5px 0;border-bottom:1px solid var(--al-line);display:flex;justify-content:space-between;gap:8px}
-  .near-col li:last-child{border-bottom:none}
-  .near-col .dist{color:var(--al-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .near-col .empty{color:var(--al-faint);font-size:12px}
-  @media(max-width:820px){.near-grid{grid-template-columns:minmax(0,1fr)}}
+  details.instruments{margin:14px 0}
+  details.instruments summary{cursor:pointer;font-size:13.5px;color:var(--al-muted);font-weight:600;padding:6px 0}
+  .near-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:10px}
+  .near-col h4{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--al-faint);margin:0 0 8px;font-weight:600}
+  .near-col ul{list-style:none;margin:0;padding:0;font-size:13px}
+  .near-col li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--al-line)}
+  .near-col li .dist{color:var(--al-faint);font-family:var(--al-mono);font-size:11px;white-space:nowrap}
+  .near-col li.empty{color:var(--al-faint);border:none}
+  .near-col .vfit{color:var(--al-teal);font-weight:600}
+  .near-col .vunfit{color:#c0392b;font-weight:600}
+  .near-col .vinsufficient{color:#b7791f;font-weight:600}
 
   .nudge-panel{display:none}
   .nudge-panel.show{display:block}
-  .nudge-form{display:grid;gap:10px;margin-top:12px;max-width:520px}
-  .nudge-form input,.nudge-form textarea{font:inherit;font-size:14px;padding:10px 13px;border-radius:10px;border:1px solid var(--al-line);background:var(--al-surface-strong);color:var(--al-ink)}
-  .nudge-form textarea{resize:vertical;min-height:64px}
-  .nudge-form label{font-size:12px;color:var(--al-faint);margin-bottom:-6px}
-  .nudge-done{display:none;font-size:14.5px;color:var(--al-ink);margin-top:10px}
+  .nudge-form label{display:block;font-size:12.5px;color:var(--al-muted);margin:10px 0 4px}
+  .nudge-form input,.nudge-form textarea{width:100%;max-width:520px;font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--al-line);background:var(--al-surface);color:var(--al-ink)}
+  .nudge-form textarea{min-height:64px;resize:vertical}
+  .nudge-form .button{margin-top:12px}
+  .nudge-done{display:none;color:var(--al-teal);font-weight:600;font-size:14.5px;margin-top:10px}
   .nudge-done.show{display:block}
 
-  #demand-map{height:340px;border-radius:var(--al-radius-md);border:1px solid var(--al-line);margin-top:12px;background:var(--al-surface-soft)}
-  .demand-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--al-muted);margin-top:10px}
-  .demand-meta b{color:var(--al-ink);font-variant-numeric:tabular-nums}
-
-  .api-example{background:var(--al-surface-soft);border:1px solid var(--al-line);border-radius:var(--al-radius-sm);padding:12px 14px;font-family:var(--al-mono);font-size:11.5px;line-height:1.7;overflow-x:auto;white-space:pre;color:var(--al-muted);margin-top:10px}
+  #demand-map{height:300px;border-radius:12px;border:1px solid var(--al-line);background:var(--al-surface)}
+  .demand-meta{display:flex;gap:22px;font-size:13px;color:var(--al-muted);margin-top:10px}
+  .demand-meta b{color:var(--al-ink)}
+  .api-example{font-family:var(--al-mono);font-size:11.5px;background:var(--al-surface);border:1px solid var(--al-line);border-radius:10px;padding:14px;white-space:pre-wrap;line-height:1.7;color:var(--al-muted)}
   footer{color:var(--al-faint);font-size:11.5px;margin-top:32px;line-height:1.6}
-  @media print{.topbar,.lookup,#demand-map{display:none!important}}
+  @media print{.topbar,.lookup,#demand-map,.answer-actions{display:none!important}}
 </style>
 </head>
 <body>
@@ -89,43 +127,69 @@
 <main id="main">
 <header class="hero">
   <div class="eyebrow">Locality · honest coverage</div>
-  <h1>What’s verified near you?</h1>
-  <p class="lede">Type a place or use your location. You get the truthful answer —
-  verified sensors if they exist, the ingredients if they don’t, and a way to
-  tell us your area matters either way.</p>
+  <h1>Can you trust the number near you?</h1>
+  <p class="lede">One answer, not a dashboard: the official monitor's number,
+  the cheap sensor's number, and the verdict on whether the sensor can be
+  trusted — with the proof attached. If we haven't measured your air, we say so.</p>
   <form class="lookup" id="lookup-form">
     <input type="text" id="lookup-input" placeholder="Leeds, Kampala, or 52.07, 4.30" aria-label="Place or coordinates" autocomplete="off">
     <button class="button" type="submit">Look up</button>
     <button class="button secondary" type="button" id="geolocate">Use my location</button>
-    <span class="hint">Answers are honest about the negative case: most places have no verified coverage yet — that is exactly what the nudge is for.</span>
+    <span class="hint">Most places have no audited coverage yet — that is the honest state, and exactly what nomination is for.</span>
   </form>
 </header>
 
-<section class="verdict-panel" id="verdict" aria-live="polite">
-  <div class="verdict-air" id="verdict-air" aria-hidden="true"></div>
-  <span class="verdict-stamp" id="verdict-stamp"></span>
-  <h2 id="verdict-title"></h2>
-  <p id="verdict-summary"></p>
-  <p class="note" id="verdict-place"></p>
-  <div class="near-grid" id="near-grid" style="display:none">
-    <div class="near-col"><h4>Nearest verified sensors</h4><ul id="near-audits"></ul></div>
-    <div class="near-col"><h4>Nearest reference monitors</h4><ul id="near-refs"></ul></div>
-    <div class="near-col"><h4>Nearest low-cost sensors</h4><ul id="near-sensors"></ul></div>
+<section class="answer" id="answer" aria-live="polite">
+  <div class="answer-card">
+    <div class="answer-air" id="answer-air" aria-hidden="true"></div>
+    <div class="answer-body">
+      <div class="stamps" id="stamps"></div>
+      <h2 class="answer-headline" id="answer-headline"></h2>
+      <div class="twonum" id="twonum" style="display:none">
+        <div class="num-block monitor">
+          <div class="who" id="monitor-who"></div>
+          <div><span class="val" id="monitor-val"></span><span class="unit">µg/m³</span></div>
+        </div>
+        <div class="num-block">
+          <div class="who" id="sensor-who"></div>
+          <div><span class="val" id="sensor-val"></span><span class="unit">µg/m³</span></div>
+        </div>
+      </div>
+      <p class="answer-story" id="answer-story"></p>
+      <div class="dotchart" id="dotchart" style="display:none"></div>
+      <div class="chart-key" id="chart-key" style="display:none">
+        <span><i style="background:var(--al-teal)"></i>official monitor</span>
+        <span><i style="background:#c0392b"></i>cheap sensor</span>
+      </div>
+      <div class="second-sensor" id="second-sensor" style="display:none"></div>
+      <div class="receipt" id="receipt"></div>
+      <div class="answer-actions" id="answer-actions"></div>
+      <div class="place-check" id="place-check"></div>
+    </div>
   </div>
 </section>
 
+<details class="instruments" id="instruments" style="display:none">
+  <summary>The instruments behind this answer</summary>
+  <div class="near-grid">
+    <div class="near-col"><h4>Audited sensors in range</h4><ul id="near-audits"></ul></div>
+    <div class="near-col"><h4>Reference monitors in range</h4><ul id="near-refs"></ul></div>
+    <div class="near-col"><h4>Low-cost sensors in range</h4><ul id="near-sensors"></ul></div>
+  </div>
+</details>
+
 <section class="panel nudge-panel" id="nudge-panel">
-  <h2 id="nudge-title">Tell us this place matters</h2>
-  <p class="note">A nudge is one click, counted publicly on the demand map below.
-  Demand is real input to what gets verified next — we don’t promise timelines,
-  and we won’t pretend the map is denser than it is. Leave an email only if you
-  want to hear when your area gets verified; it is never published.</p>
+  <h2 id="nudge-title">Nominate this place</h2>
+  <p class="note">A nomination is one click, counted publicly on the demand map below.
+  Demand is real input to what gets audited next — we don't promise timelines,
+  and we won't pretend the map is denser than it is. Leave an email only if you
+  want the receipt when your area gets audited; it is never published.</p>
   <form class="nudge-form" id="nudge-form">
     <label for="nudge-email">Email (optional, never published)</label>
     <input type="email" id="nudge-email" placeholder="you@example.org">
     <label for="nudge-context">Why here? (optional — a site, a school, a dispute)</label>
     <textarea id="nudge-context" placeholder="Construction starts on our street in March…"></textarea>
-    <div><button class="button" type="submit" id="nudge-submit">Nudge us</button></div>
+    <div><button class="button" type="submit" id="nudge-submit">Nominate</button></div>
   </form>
   <p class="nudge-done" id="nudge-done"></p>
 </section>
@@ -137,7 +201,7 @@
   we just started counting — that is the honest state, not a rendering bug.</p>
   <div id="demand-map" role="img" aria-label="Map of verification demand"></div>
   <div class="demand-meta">
-    <span><b id="demand-total">0</b> <span id="demand-total-word">nudges</span> so far</span>
+    <span><b id="demand-total">0</b> <span id="demand-total-word">nominations</span> so far</span>
     <span><b id="demand-cells">0</b> <span id="demand-cells-word">places</span> asked for</span>
   </div>
 </section>
@@ -146,7 +210,9 @@
   <h2>For agents and developers</h2>
   <p class="note">Everything this page does runs on two public endpoints — use them
   directly, or point an agent at <a href="/llms.txt"><code>/llms.txt</code></a> for the
-  machine-readable manifest of all evidence surfaces.</p>
+  machine-readable manifest of all evidence surfaces. Audits in the locality
+  response carry their verdict, evidence class, daily series and worst day —
+  everything on the answer card is in the API.</p>
   <div class="api-example"># what is verified near a point (honest three-state verdict)
 curl 'https://aeroloop.fly.dev/api/locality?place=Leeds'
 curl 'https://aeroloop.fly.dev/api/locality?lat=52.07&lon=4.30'
@@ -157,25 +223,240 @@ curl 'https://aeroloop.fly.dev/api/nudges'</div>
 
 <footer>
   Coverage data: qualifying reference monitors (LAQN, RIVM), listed low-cost sensors
-  and holdout audits from the AeroLoop corpus. Distances are great-circle.
+  and retrospective sensor audits from the AeroLoop corpus. Distances are great-circle.
   Geocoding by OpenStreetMap Nominatim. Contains Breathe London data licensed under
   the <a href="https://www.breathelondon.org/">Open Government License v3.0</a>.
+  Every claim on this page is in the <a href="/claims">claims register</a>.
 </footer>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
 let currentLookup = null;
 
-function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function esc(s){ const d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
+function fmt1(v){ return (v == null || isNaN(v)) ? '—' : Number(v).toFixed(1); }
+function dayLabel(iso){ const d = new Date(iso + 'T00:00:00Z'); return d.toUTCString().slice(0, 11).replace(/^... /, ''); }
 
-function renderList(el, rows, fmt, emptyText){
-  if(!rows.length){ el.innerHTML = '<li class="empty">' + emptyText + '</li>'; return; }
-  el.innerHTML = rows.map(fmt).join('');
+/* ——— verdict strip: the answer as behaviour, not colour ———
+   fit: full formation. unfit: the formation tears — partial order that never
+   holds. insufficient: a partial scan, the aperture of what we know.
+   none/ingredients: haze, unmeasured air. */
+let answerAir = null;
+function mountAnswerAir(kind){
+  if(!window.__aeroloopParticles) return;
+  if(answerAir){ answerAir.destroy(); answerAir = null; }
+  const stripEl = $('answer-air');
+  stripEl.innerHTML = '';
+  const conf = {
+    fit: { strength: 1.0, tint: null, drift: 0.45 },
+    insufficient_evidence: { strength: 0.45, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f', drift: 0.9 },
+    ingredients: { strength: 0.3, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f', drift: 1.0 },
+    none: { strength: 0, tint: null, drift: 1.2 },
+    unfit: { strength: 0.72, tint: () => document.body.dataset.theme === 'dark' ? '#e74c3c' : '#c0392b', drift: 2.0 },
+  }[kind] || { strength: 0, tint: null, drift: 1.0 };
+  answerAir = window.__aeroloopParticles.mount(stripEl, {
+    density: 3.2, rows: 2, maxParticles: 160,
+    anchorX: 0.5, anchorY: 0.5,
+    anchorStrength: conf.strength, orderProfile: 'peak',
+    interactive: false, driftScale: conf.drift,
+    anchorColor: conf.tint,
+  });
+}
+
+function dotChart(points){
+  // paired dots per day: reference above/below sensor — the week at a glance
+  const w = 520, h = 96, padL = 20, padR = 8, padT = 10, padB = 22;
+  const maxV = Math.max(...points.map(p => Math.max(p.subject, p.reference)), 1) * 1.12;
+  const iw = w - padL - padR, ih = h - padT - padB;
+  const x = (i) => padL + iw * (points.length === 1 ? 0.5 : i / (points.length - 1));
+  const y = (v) => padT + ih * (1 - v / maxV);
+  const dark = document.body.dataset.theme === 'dark';
+  const refC = dark ? '#4ec8b8' : '#0E7C9E';
+  const senC = dark ? '#e74c3c' : '#c0392b';
+  const gridC = dark ? 'rgba(226,232,222,.14)' : 'rgba(26,36,32,.12)';
+  let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Daily means: sensor vs reference">';
+  for(let g = 1; g <= 3; g++){
+    const gy = padT + ih * g / 4;
+    s += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="' + gridC + '" stroke-width="1"/>';
+  }
+  points.forEach((p, i) => {
+    const cx = x(i);
+    s += '<line x1="' + cx + '" y1="' + y(p.subject) + '" x2="' + cx + '" y2="' + y(p.reference) + '" stroke="' + gridC + '" stroke-width="1.5"/>';
+    s += '<circle cx="' + cx + '" cy="' + y(p.reference) + '" r="4" fill="' + refC + '"><title>' + esc(p.day) + ' monitor ' + fmt1(p.reference) + '</title></circle>';
+    s += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="4" fill="' + senC + '"><title>' + esc(p.day) + ' sensor ' + fmt1(p.subject) + '</title></circle>';
+    if(points.length <= 10){
+      s += '<text class="dclabel" x="' + cx + '" y="' + (h - 6) + '" text-anchor="middle">' + esc(p.day.slice(5)) + '</text>';
+    }
+  });
+  return s + '</svg>';
+}
+
+const VERDICT_LABEL = {
+  fit: 'fit', unfit: 'unfit', insufficient_evidence: 'insufficient evidence', drifting: 'drifting', unknown: 'audited',
+};
+const SPECIES_LABEL = { PM25: 'PM2.5', PM10: 'PM10' };
+
+function renderAnswer(data){
+  const st = data.coverage.status;
+  const audits = data.audits_nearby || [];
+  const refs = data.references_nearby || [];
+  const placeLine = data.query.place || (data.query.lat.toFixed(3) + ', ' + data.query.lon.toFixed(3));
+
+  // primary audit: nearest with a verdict, preferring PM2.5 when a sensor has both species
+  let primary = null;
+  if(st === 'audited' && audits.length){
+    const byUid = {};
+    for(const a of audits){ (byUid[a.uid] = byUid[a.uid] || []).push(a); }
+    const firstUid = audits[0].uid;
+    const group = byUid[firstUid];
+    primary = group.find(a => a.species === 'PM25') || group[0];
+    primary._group = group;
+  }
+
+  const stamps = $('stamps'), headline = $('answer-headline'), story = $('answer-story'),
+        receipt = $('receipt'), actions = $('answer-actions'), placeCheck = $('place-check'),
+        twonum = $('twonum'), dotchart = $('dotchart'), chartKey = $('chart-key'),
+        secondSensor = $('second-sensor');
+  twonum.style.display = 'none'; dotchart.style.display = 'none'; chartKey.style.display = 'none';
+  secondSensor.style.display = 'none'; dotchart.innerHTML = '';
+  stamps.innerHTML = ''; actions.innerHTML = ''; placeCheck.innerHTML = '';
+
+  let airKind = st;
+
+  if(primary){
+    const v = primary.verdict;
+    airKind = v === 'drifting' ? 'insufficient_evidence' : v;
+    const sp = SPECIES_LABEL[primary.species] || primary.species;
+    stamps.innerHTML =
+      '<span class="stamp verdict-' + (v === 'insufficient_evidence' ? 'insufficient' : v) + '">' + esc(VERDICT_LABEL[v] || v) + ' · ' + esc(sp) + '</span>' +
+      '<span class="stamp eclass">' + esc(primary.evidence_class || 'retrospective') + ' audit</span>' +
+      (primary._group.length > 1 ? '<span class="stamp eclass">also audited: ' + esc(primary._group.filter(a => a !== primary).map(a => SPECIES_LABEL[a.species] + ' — ' + VERDICT_LABEL[a.verdict]).join(', ')) + '</span>' : '');
+
+    const monitorName = primary.reference_name || primary.reference;
+    const sensorKm = primary.distance_km, sepM = primary.sensor_reference_distance_m;
+    const winStart = (primary.window_start || '').slice(0, 10), winEnd = (primary.window_end || '').slice(0, 10);
+    const auditedAt = (primary.audited_at || '').slice(0, 10);
+
+    $('monitor-who').textContent = 'Official monitor · ' + monitorName +
+      (primary.reference_network ? ' · ' + primary.reference_network : '') +
+      (primary.reference_distance_user_km != null ? ' · ' + primary.reference_distance_user_km + ' km from you' : '');
+    $('sensor-who').textContent = 'Cheap sensor · ' + primary.uid +
+      (sepM != null ? ' · ' + Math.round(sepM) + ' m from the monitor' : '') +
+      ' · ' + sensorKm + ' km from you';
+    $('monitor-val').textContent = fmt1(primary.mean_reference);
+    $('sensor-val').textContent = fmt1(primary.mean_sensor);
+    twonum.style.display = 'grid';
+
+    const wd = primary.worst_day;
+    const worstDir = wd ? (wd.sensor < wd.reference ? 'low' : (wd.sensor > wd.reference ? 'high' : 'even')) : '';
+    const worstLine = wd ? (' Largest single-day gap: ' + dayLabel(wd.day) + ' — sensor ' + fmt1(wd.sensor) + ' vs monitor ' + fmt1(wd.reference) + ' (' + worstDir + ').') : '';
+
+    if(v === 'unfit'){
+      headline.textContent = 'Use the official monitor, not the cheap sensor.';
+      const biasWord = primary.bias != null && primary.bias < -0.5 ? 'low' : (primary.bias != null && primary.bias > 0.5 ? 'high' : 'off');
+      story.innerHTML = 'Over the audited window the sensor read <b>' + esc(Math.abs(primary.bias || 0).toFixed(1)) + ' µg/m³ ' + biasWord + ' on average</b>.' + esc(worstLine) +
+        ' It does not meet the indicative EPA-style targets — treat its numbers as a claim, not a measurement.';
+    }else if(v === 'fit' || v === 'drifting'){
+      headline.textContent = 'The cheap sensor tracks the monitor — with caveats.';
+      story.innerHTML = 'On average it matched the reference over ' + (primary.n_days || '?') + ' audited days.' + esc(worstLine) +
+        (primary.bias != null && primary.bias < -1 ? ' On quiet days it can still read low — use it for trends; use the monitor when you need the number.' : ' Use it for trends; use the monitor when you need the number.') +
+        (v === 'drifting' ? ' Note: its error is moving over time — the drift flag is raised.' : '');
+    }else{ // insufficient_evidence
+      headline.textContent = 'We measured this sensor. There isn’t enough evidence for a verdict.';
+      story.innerHTML = '<b>' + (primary.n_days == null ? 'Fewer' : primary.n_days) + ' of the 7 required days</b> returned paired measurements.' + esc(worstLine) +
+        ' We would rather show the boundary of what we know than invent a verdict.';
+    }
+
+    if(primary.daily_points && primary.daily_points.length >= 2){
+      dotchart.innerHTML = dotChart(primary.daily_points);
+      dotchart.style.display = 'block'; chartKey.style.display = 'flex';
+    }
+
+    // a second audited sensor in range is offered only when it is fit — never as a way to shop for a better answer
+    const otherFit = audits.find(a => a.uid !== primary.uid && a.verdict === 'fit' && a.species === primary.species);
+    if(v !== 'fit' && otherFit){
+      secondSensor.innerHTML = 'There is a second sensor ' + esc(String(otherFit.distance_km)) + ' km away (' + esc(otherFit.uid) + ') that <b>matched the monitor</b> over its audited window — use that one if you need a sensor.';
+      secondSensor.style.display = 'block';
+    }
+
+    receipt.textContent = 'Receipt: retrospective audit · ' + (primary.n_days || '?') + ' days' +
+      (winStart ? ' · window ' + winStart + ' → ' + winEnd : '') +
+      (auditedAt ? ' · run ' + auditedAt + ', after the window closed' : '') +
+      ' · US EPA 24-h sensor targets — indicative comparison, not certification. No correction, no held-out split: this audit scores the raw sensor against the reference after the fact.';
+
+    const proofUrl = '/appendix/' + encodeURIComponent(primary.uid) + '?species=' + encodeURIComponent(primary.species) + '&format=html';
+    actions.innerHTML =
+      '<a class="button" href="' + proofUrl + '">See the proof</a>' +
+      '<button class="button secondary" type="button" id="act-nominate">Nominate a sensor here</button>';
+  }
+  else if(st === 'ingredients'){
+    const ref = refs[0];
+    stamps.innerHTML = '<span class="stamp verdict-insufficient">unaudited</span><span class="stamp eclass">ingredients exist</span>';
+    headline.textContent = ref
+      ? 'There’s an official monitor ' + ref.distance_km + ' km away: ' + (ref.name || ref.code) + '.'
+      : 'Sensors exist near you — none has been checked.';
+    story.innerHTML = 'No sensor near you has been audited against it yet. <b>Use the monitor’s number.</b> The sensors around you are claims until we check them — that checking is exactly what nomination queues up.';
+    receipt.textContent = 'Nothing here carries a verdict yet. When an audit lands it will say what it is: retrospective or held-out, fit or unfit — never just “verified”.';
+    actions.innerHTML = '<button class="button" type="button" id="act-nominate">Nominate the sensor near you</button>';
+  }
+  else{ // none
+    const nearestKm = data.coverage.nearest_audited_sensor_km;
+    stamps.innerHTML = '<span class="stamp">no coverage yet</span>';
+    headline.textContent = 'We can’t verify the air here yet.';
+    story.innerHTML = (nearestKm != null
+      ? 'The closest audited sensor is <b>' + esc(String(Math.round(nearestKm))) + ' km away</b>. That is not your air. '
+      : 'Nothing in the corpus is near this place. ') +
+      'We would rather say nothing than certify someone else’s air as yours.';
+    receipt.textContent = 'The honest negative: most of the world is unmeasured by us so far. Nominations decide what gets measured next.';
+    actions.innerHTML = '<button class="button" type="button" id="act-nominate">Tell us this place matters</button>';
+  }
+
+  if(data.regional_evidence && data.regional_evidence.length){
+    const regHtml = data.regional_evidence.map(r =>
+      'Evidence does exist for this region — not a sensor verdict, but <b>' + esc(r.evidence_class) + '</b> work: <a href="' + esc(r.url) + '">' + esc(r.label) + '</a>').join(' ');
+    secondSensor.innerHTML = secondSensor.style.display === 'block' ? secondSensor.innerHTML + '<br><br>' + regHtml : regHtml;
+    secondSensor.style.display = 'block';
+  }
+
+  if(data.query.place){
+    placeCheck.innerHTML = 'Answer for <b>' + esc(placeLine) + '</b> — is this the right place? If not, try a more specific name or coordinates.';
+  }
+
+  $('answer').classList.add('show');
+  mountAnswerAir(airKind);
+  $('answer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  const nominateBtn = document.getElementById('act-nominate');
+  if(nominateBtn){
+    nominateBtn.addEventListener('click', () => {
+      $('nudge-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('nudge-context').focus();
+    });
+  }
+}
+
+function renderInstruments(data){
+  const box = $('instruments');
+  const has = (data.audits_nearby.length + data.references_nearby.length + data.sensors_nearby.length) > 0;
+  box.style.display = has ? 'block' : 'none';
+  if(!has) return;
+  const renderList = (el, rows, fmt, emptyText) => {
+    el.innerHTML = rows.length ? rows.map(fmt).join('') : '<li class="empty">' + emptyText + '</li>';
+  };
+  renderList($('near-audits'), data.audits_nearby, a =>
+    '<li><span>' + esc(a.uid) + ' · ' + esc(SPECIES_LABEL[a.species] || a.species) + ' · <span class="v' + (a.verdict === 'insufficient_evidence' ? 'insufficient' : a.verdict) + '">' + esc(VERDICT_LABEL[a.verdict] || a.verdict) + '</span></span><span class="dist">' + a.distance_km + ' km</span></li>',
+    'none in range');
+  renderList($('near-refs'), data.references_nearby, r =>
+    '<li><span>' + esc(r.name || r.code) + '</span><span class="dist">' + r.distance_km + ' km</span></li>',
+    'none in range');
+  renderList($('near-sensors'), data.sensors_nearby.filter(s => !s.indoor).slice(0, 5), s =>
+    '<li><span>' + esc(s.uid) + '</span><span class="dist">' + s.distance_km + ' km</span></li>',
+    'none in range');
 }
 
 async function lookup(params){
   const qs = new URLSearchParams(params).toString();
-  $('verdict').classList.remove('show');
+  $('answer').classList.remove('show');
   let data;
   try{
     const r = await fetch('/api/locality?' + qs);
@@ -185,69 +466,15 @@ async function lookup(params){
     }
     data = await r.json();
   }catch(e){
-    showVerdict('none', 'Lookup failed', esc(e.message) + ' — try coordinates like <span class="mono">52.07, 4.30</span>.', '');
+    renderAnswer({ query: { lat: 0, lon: 0, place: '' }, coverage: { status: 'none' }, audits_nearby: [], references_nearby: [], sensors_nearby: [] });
+    $('answer-headline').textContent = 'Lookup failed';
+    $('answer-story').textContent = e.message + ' — try coordinates like 52.07, 4.30.';
     return;
   }
   currentLookup = { lat: data.query.lat, lon: data.query.lon, place: data.query.place || params.place || '' };
-  const st = data.coverage.status;
-  const titles = {
-    verified: 'Verified sensors near you',
-    ingredients: 'The ingredients exist — nothing verified yet',
-    none: 'Nothing here yet — your nudge counts double',
-  };
-  const stamps = { verified: 'verified nearby', ingredients: 'unverified — ingredients exist', none: 'no coverage yet' };
-  showVerdict(st, titles[st], '<b>' + esc(data.coverage.summary) + '</b>',
-    'Answer for ' + esc(data.query.place || (data.query.lat.toFixed(3) + ', ' + data.query.lon.toFixed(3))) +
-    ' · corpus: ' + data.counts.references_total + ' reference monitors, ' +
-    data.counts.sensors_total + ' sensors, ' + data.counts.audited_pairs_total + ' audited pairs');
-
-  const grid = $('near-grid');
-  grid.style.display = 'grid';
-  renderList($('near-audits'), data.audits_nearby, a =>
-    '<li><span>' + esc(a.uid) + ' · ' + esc(a.species) + '</span><span class="dist">' + a.distance_km + ' km</span></li>',
-    'none within the corpus');
-  renderList($('near-refs'), data.references_nearby, r =>
-    '<li><span>' + esc(r.name || r.code) + '</span><span class="dist">' + r.distance_km + ' km</span></li>',
-    'none known nearby');
-  renderList($('near-sensors'), data.sensors_nearby.filter(s => !s.indoor).slice(0, 5), s =>
-    '<li><span>' + esc(s.uid) + '</span><span class="dist">' + s.distance_km + ' km</span></li>',
-    'none listed nearby');
-
+  renderAnswer(data);
+  renderInstruments(data);
   $('nudge-panel').classList.add('show');
-  $('nudge-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-let verdictAir = null;
-function mountVerdictAir(status){
-  if(!window.__aeroloopParticles) return;
-  if(verdictAir){ verdictAir.destroy(); verdictAir = null; }
-  const stripEl = $('verdict-air');
-  stripEl.innerHTML = '';
-  // the verdict as behaviour: formation around a reference where verified,
-  // partial order where only ingredients exist, free haze where nothing is
-  const conf = {
-    verified: { strength: 1.0, tint: null },
-    ingredients: { strength: 0.45, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f' },
-    none: { strength: 0, tint: null },
-  }[status] || { strength: 0, tint: null };
-  verdictAir = window.__aeroloopParticles.mount(stripEl, {
-    density: 3.2, rows: 2, maxParticles: 160,
-    anchorX: 0.5, anchorY: 0.5,
-    anchorStrength: conf.strength, orderProfile: 'peak',
-    interactive: false, driftScale: 0.8,
-    anchorColor: conf.tint,
-  });
-}
-
-function showVerdict(status, title, summaryHtml, placeLine){
-  const v = $('verdict');
-  v.dataset.status = status;
-  $('verdict-stamp').textContent = { verified: 'verified nearby', ingredients: 'unverified — ingredients exist', none: 'no coverage yet' }[status] || status;
-  $('verdict-title').textContent = title;
-  $('verdict-summary').innerHTML = summaryHtml;
-  $('verdict-place').textContent = placeLine;
-  v.classList.add('show');
-  mountVerdictAir(status);
 }
 
 $('lookup-form').addEventListener('submit', (e) => {
@@ -284,7 +511,7 @@ $('nudge-form').addEventListener('submit', async (e) => {
     const out = await r.json();
     $('nudge-form').style.display = 'none';
     const done = $('nudge-done');
-    done.textContent = 'Counted. You are nudge #' + out.total_nudges + ' — the map below updates within a minute.';
+    done.textContent = 'Counted — nomination #' + out.total_nudges + '. The map below updates within a minute; if you left an email, the receipt comes when this area is audited.';
     done.classList.add('show');
     loadDemandMap(true);
   }catch(e){
@@ -323,7 +550,7 @@ async function loadDemandMap(force){
     data = await (await fetch('/api/nudges' + (force ? '?_=' + Date.now() : ''))).json();
   }catch(e){ return; }
   $('demand-total').textContent = data.total;
-  $('demand-total-word').textContent = data.total === 1 ? 'nudge' : 'nudges';
+  $('demand-total-word').textContent = data.total === 1 ? 'nomination' : 'nominations';
   $('demand-cells').textContent = data.cells.length;
   $('demand-cells-word').textContent = data.cells.length === 1 ? 'place' : 'places';
   const isDark = document.body.dataset.theme === 'dark';
@@ -343,7 +570,7 @@ async function loadDemandMap(force){
       L.circle([cell.grid_lat, cell.grid_lon], {
         radius: r, color: 'transparent',
         fillColor: isDark ? '#7c6cf0' : '#5a4fcf', fillOpacity: 0.35,
-      }).bindTooltip(cell.n + ' nudge' + (cell.n === 1 ? '' : 's') + ' in this cell').addTo(demandLayer);
+      }).bindTooltip(cell.n + ' nomination' + (cell.n === 1 ? '' : 's') + ' in this cell').addTo(demandLayer);
     }
     if(data.cells.length && !loadDemandMap._fitted){
       const bounds = L.latLngBounds(data.cells.map(c => [c.grid_lat, c.grid_lon])).pad(0.5);

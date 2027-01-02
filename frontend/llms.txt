@@ -22,9 +22,18 @@ Everything on this site is machine-readable. This file is the manifest.
   (`{lat, lon, place_label?, email?, context?}`). Email optional, never
   published.
 
+## Claims integrity
+
+- `GET /api/claims` — the claims register: every public claim this site makes,
+  its evidence class (retrospective / forward-split / pre-truth / probe /
+  synthetic), its status (proven / partial / pending / planned), and the
+  artifacts that back it. Read this before quoting any claim — some are
+  explicitly not yet true.
+- `GET /claims` — the human-readable twin.
+
 ## Evidence APIs
 
-- `GET /sensor-trust` — latest holdout audit per (sensor, species): raw vs
+- `GET /sensor-trust` — latest retrospective audit per (sensor, species): raw vs
   corrected scores against reference monitors, with coordinates.
 - `GET /map-data` — coverage payload: qualifying reference sites, listed
   low-cost sensors, audit edges with pass/fit/drift status.
@@ -54,6 +63,7 @@ deployment). It adds nothing the HTTP API does not already publish.
 - `/evidence` — the registry of verified places: one card per region with its
   verdict, honest losses included.
 - `/` — live audit dashboard.
+- `/claims` — the claims register: which claims are proven, pending, planned.
 - `/subnet-evidence` — Bittensor subnet competition: standings, verification
   index of committed rounds, scoring rules. Evidence JSONs for every round
   are in the public repo under `submission/evidence/`:

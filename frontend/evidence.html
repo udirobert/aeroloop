@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta property="og:title" content="The evidence registry — AeroLoop">
+<meta property="og:description" content="Every place AeroLoop has audited — what was measured, what the verdict was, losses included.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <title>Evidence — AeroLoop</title>
@@ -126,16 +132,17 @@
   <summary>
     <span class="lentry-id">
       <span class="lentry-place">United Kingdom</span>
-      <div class="lentry-verdict">The deepest coverage — London stations and sensor–reference audits, scored continuously.</div>
-      <div class="lentry-meta">LAQN reference monitors · live audit console · strategy lineage</div>
+      <div class="lentry-verdict">Model corrections scored against LAQN reference monitors — the strategy lineage, losses included.</div>
+      <div class="lentry-meta">LAQN-backed model evaluation · live audit console · sensor audits are Dutch so far</div>
       <span class="lentry-open" aria-hidden="true"></span>
     </span>
     <span class="lentry-stamp live">live corpus</span>
   </summary>
   <div class="lentry-body">
-    <p>The live audit console: low-cost sensors beside LAQN reference monitors, verdicts of
-    fit, drifting or unfit scored on data the corrections never tuned on — plus the strategy
-    lineage where rejected ideas stay visible. The oldest and deepest coverage in the registry.</p>
+    <p>The live audit console: model corrections scored against LAQN reference monitors, and the
+    strategy lineage where rejected ideas stay visible. The low-cost sensor audits in the corpus
+    are Dutch so far — sensor–reference pairs checked against RIVM, verdicts of fit, drifting or
+    unfit, each labelled retrospective. The UK sensor layer is coverage we don't have yet.</p>
     <div class="lentry-links">
       <a href="/">The audit dashboard</a>
     </div>
@@ -152,7 +159,8 @@
 
 <footer>
   Machine-readable access: every surface on this page is indexed in
-  <a href="/llms.txt"><code>/llms.txt</code></a> for agents and developers.
+  <a href="/llms.txt"><code>/llms.txt</code></a> for agents and developers. Every claim on
+  this page is in the <a href="/claims">claims register</a> — proven, pending and planned alike.
 </footer>
 </main>
 </body>

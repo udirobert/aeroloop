@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta property="og:title" content="AeroLoop — is this sensor telling the truth?" />
+  <meta property="og:description" content="Independent audit of low-cost air sensors against reference monitors. The verdict, the evidence class, the proof." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroLoop — the independent auditor for air-quality data</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
@@ -818,7 +824,8 @@
       #scatterPanel { grid-template-columns: 1fr; }
       .panel.audit-panel { padding: 16px; }
       .pair-browser { padding: 10px; }
-      .proof-field, .console-copy { display: none; }
+      .console-copy { display: none; }
+      .proof-field [data-proof-particles], .proof-field > div { height: 96px !important; }
       .hero-visual { padding: 16px; box-shadow: var(--al-shadow-soft); }
       .visual-title { font-size: 22px; }
       .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
@@ -872,7 +879,8 @@
         <div class="eyebrow">Independent audit · proof you can check</div>
         <h1 id="dashboardTitle">Is this sensor telling the truth?</h1>
         <p class="lede">Pick a low-cost sensor beside an official reference monitor. AeroLoop shows whether it is
-          <strong>fit</strong>, <strong>drifting</strong>, or <strong>unfit</strong> — using future data the correction never tuned on.</p>
+          <strong>fit</strong>, <strong>drifting</strong>, or <strong>unfit</strong> — every verdict labelled with the
+          evidence behind it: retrospective audits today, pre-truth committed scoring as the network goes live.</p>
         <div class="hero-doors" aria-label="Start here">
           <a class="door" href="/nearby">
             <span class="door-q">Can I trust the air quality near me?
@@ -888,7 +896,7 @@
           </a>
           <a class="door" href="#pairs" onclick="document.getElementById('auditsTitle').scrollIntoView({behavior:'smooth'});return false;">
             <span class="door-q">Show me the technical proof.
-              <span class="door-a">Go straight to the audit console — every verdict is scored on data the correction never tuned on.</span>
+              <span class="door-a">Go straight to the audit console — every verdict carries its evidence class and its proof.</span>
             </span>
             <span class="door-arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -908,7 +916,7 @@
         </div>
         <div class="visual-kicker">Live verdict console</div>
         <div class="visual-title" id="verdictLine">Choose a pair. The verdict appears here.</div>
-        <p class="console-copy">Colour is the verdict; the proof is the held-out comparison underneath it.</p>
+        <p class="console-copy">Colour is the verdict; the proof is the sensor-vs-reference comparison underneath it.</p>
         <ol class="journey" aria-label="How to read the dashboard">
           <li class="gstep" id="gs1"><span>1</span>Choose a pair</li>
           <li class="gstep" id="gs2"><span>2</span>Read the proof</li>
@@ -1032,7 +1040,7 @@
       </details>
       <details class="fold wide" id="foldProof" data-kind="proof" ontoggle="onFold(this)">
         <summary><span class="fold-title">Verification trail</span>
-          <span class="fold-sub">— every prediction committed at save, batched into daily anchors; model output scored vs references</span></summary>
+          <span class="fold-sub">— every prediction committed at save, Merkle-batched for anchoring as evidence lands; model output scored vs references</span></summary>
         <div class="fold-body">
           <div class="card">
             <h2>Proof <span class="plain">— each prediction's chain of custody</span></h2>
@@ -1098,7 +1106,7 @@
             <div id="metrics"><span style="color:var(--faint)">No matched pairs yet.</span></div>
           </div>
           <div class="card wide">
-            <h2>Predicted vs measured PM2.5</h2>
+            <h2>Predicted vs stand-in truth PM2.5 <span style="font-size:11px;color:var(--faint);font-weight:400">— synthetic demo series, not measurements</span></h2>
             <canvas id="chart" height="160"></canvas>
           </div>
           <div class="card">
@@ -1110,10 +1118,11 @@
     </main>
     <div id="certificate" aria-label="audit certificate"></div>
     <footer class="site">
-      AeroLoop is the independent auditor for air-quality data — scored on future data it never tuned on.
+      AeroLoop is the independent auditor for air-quality data — proof before inference, every claim labelled with the evidence behind it.
       Rejected strategies are kept as ghosts. Statuses are indicative, not certification; EU comparisons are indicative.
       Contains Breathe London data licensed under the <a href="https://www.breathelondon.org/">Open Government Licence v3.0</a>.
       Synthetic readings are labelled <code>synthetic</code> in the DB and API.
+      Every claim on this site is in the <a href="/claims">claims register</a>, including the ones not yet true.
     </footer>
   </div>
   <div id="passport" role="dialog" aria-modal="true"><div class="shade" onclick="closePassport()"></div><div class="sheet" id="passportSheet"></div></div>
@@ -1254,7 +1263,7 @@
         `<span class="chip"><b data-count="${nets.length}">0</b><span>reference networks<small>${nets.map(([n]) => n).join(' · ')}</small></span></span>`,
         `<span class="chip"><b data-count="${q}">0</b><span>qualifying reference sites<small>probed, not metadata</small></span></span>`,
         `<span class="chip"><b data-count="${sensors}">0</b><span>sensors listed<small>public network inventory</small></span></span>`,
-        `<span class="chip"><b data-count="${audits}">0</b><span>audited pairs<small>scored on held-out data</small></span></span>`,
+        `<span class="chip"><b data-count="${audits}">0</b><span>audited pairs<small>retrospective vs reference</small></span></span>`,
       ];
       const auditChips = Object.entries(d.sensor_audits || {}).map(([sp, a]) => {
         const parts = Object.entries(a.statuses).map(([st, n]) =>
@@ -1265,7 +1274,7 @@
       const statusStrip = document.getElementById('auditStatusStrip');
       if (statusStrip) statusStrip.innerHTML = auditChips.join('');
       document.getElementById('heroProof').innerHTML =
-        `<b data-count="${sensors}">0</b> sensors listed · <b data-count="${q}">0</b> qualifying references · <b data-count="${audits}">0</b> audited pairs — every audit scored on future data the correction never tuned on`;
+        `<b data-count="${sensors}">0</b> sensors listed · <b data-count="${q}">0</b> qualifying references · <b data-count="${audits}">0</b> audited pairs — raw sensor vs reference, scored after the window closed`;
       try {
         document.querySelectorAll('#statBand [data-count], #heroProof [data-count]').forEach(el =>
           countUp(el, +el.dataset.count));
@@ -1359,12 +1368,15 @@
           { color: col, weight: 1.5, opacity: .55, dashArray: '4 3' }).addTo(auditLayers);
       });
       const auditBounds = [];
-      audits.forEach(a => {
+      const zPriority = { fit: 0, insufficient_evidence: 1, drifting: 2, unfit: 3, unknown: 1 };
+      const zSorted = [...audits].sort((x, y) =>
+        (zPriority[x.status] ?? 1) - (zPriority[y.status] ?? 1));
+      zSorted.forEach(a => {
         if (a.sensor_lat == null) return;
         const col = statusColor(a.status);
         const icon = L.divIcon({ className: '', iconSize: [16, 16],
           html: `<div class="audit-dot" style="background:${col};color:${col}"></div>` });
-        const m = L.marker([a.sensor_lat, a.sensor_lon], { icon, title: `Sensor ${a.uid} paired with ${a.reference} · ${statusLabel(a.status)}` });
+        const m = L.marker([a.sensor_lat, a.sensor_lon], { icon, zIndexOffset: (zPriority[a.status] ?? 1) * 100, title: `Sensor ${a.uid} paired with ${a.reference} · ${statusLabel(a.status)}` });
         m.bindTooltip(`${a.uid} → ${a.reference} (${Math.round(a.distance_m)} m) · ${statusLabel(a.status)}`);
         m.on('click', () => {
           const sel = document.getElementById('auditSpecies');
@@ -1475,6 +1487,44 @@
         leafletMap.flyTo([a.sensor_lat, a.sensor_lon], Math.max(leafletMap.getZoom(), 10), { duration: 1.1 });
       } catch (e) {}
     }
+    // the particle grammar: the hero field answers the selected verdict.
+    // motion encodes the evidence — formation strength, restlessness, tint —
+    // never colour alone: the strip keeps its text verdict as the truth.
+    let heroFieldInstance = null;
+    function fieldVerdict(r) {
+      if (!window.__aeroloopParticles) return;
+      const host = document.querySelector('[data-proof-particles]');
+      if (!host) return;
+      const s = (r && r.score) || {};
+      const status = s.status;
+      const conf = {
+        fit: { strength: 1.0, drift: 0.45, tint: null },
+        drifting: { strength: 0.8, drift: 1.5, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f' },
+        insufficient_evidence: { strength: 0.35, drift: 1.0, tint: () => document.body.dataset.theme === 'dark' ? '#e2ae59' : '#b7791f' },
+        unfit: { strength: 0.55, drift: 2.2, tint: () => document.body.dataset.theme === 'dark' ? '#e74c3c' : '#c0392b' },
+      }[status];
+      if (!conf) return;
+      const declared = (window.__aeroloopParticles.declared || []).find(d => d.host === host);
+      if (declared) { declared.instance.destroy(); }
+      else if (heroFieldInstance) { heroFieldInstance.destroy(); }
+      host.innerHTML = '';
+      const inst = window.__aeroloopParticles.mount(host, {
+        anchorStrength: conf.strength,
+        driftScale: conf.drift,
+        anchorColor: conf.tint,
+      });
+      if (declared) declared.instance = inst; else heroFieldInstance = inst;
+      const hint = host.parentElement && host.parentElement.querySelector('.proof-hint');
+      if (hint) {
+        hint.textContent = {
+          fit: 'the reference holds — the sensor tracks it',
+          drifting: 'the formation is restless — the error is moving',
+          insufficient_evidence: 'partial order — the boundary of what we measured',
+          unfit: 'the air never settles — the sensor and the monitor disagree',
+        }[status] || 'disturb the air — watch what the reference holds';
+      }
+    }
+
     async function selectPair(uid, scroll) {
       selectedPairUid = uid;
       const r = pairCache[uid] ||
@@ -1485,6 +1535,7 @@
       const tile = document.getElementById('tile-' + uid);
       if (tile) { void tile.offsetWidth; tile.classList.add('selected'); tile.setAttribute('aria-current', 'true'); }
       renderScatter(r);
+      try { fieldVerdict(r); } catch (e) {}
       try { setVerdict(uid, shortVerdict(r)); } catch (e) {}
       try { markGuide(2); } catch (e) {}
       if (scroll) { flyToPair(uid); const sp2 = document.getElementById('scatterPanel'); if (sp2) setTimeout(() => sp2.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }
@@ -1546,7 +1597,8 @@
         <div>
           <div style="font-size:15px;font-weight:700;margin-bottom:4px">${r.uid}
             <span style="color:var(--muted);font-weight:400">vs ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''}</span>
-            <span class="badge ${badgeClass(s.status)}" style="margin-left:8px">${statusLabel(s.status)}</span></div>
+            <span class="badge ${badgeClass(s.status)}" style="margin-left:8px">${statusLabel(s.status)}</span>
+            <span class="badge" style="margin-left:6px;background:none;border:1px solid var(--line);color:var(--faint);font-weight:400">retrospective audit</span></div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${r.sensor_type || ''} · ${Math.round(r.distance_m)} m ·
             ${r.paired_hours} paired h · ${s.n_days}/${s.total_days} days · window ${r.window_start} → ${r.window_end}</div>
           <div style="font-size:14px;margin-bottom:12px;background:var(--al-surface-soft);color:var(--al-ink);border:1px solid var(--line);border-left:5px solid ${statusColor(s.status)};padding:10px 12px;border-radius:0 10px 10px 0">${why}</div>
@@ -1904,26 +1956,91 @@
         <div style="font-size:11.5px;color:var(--faint);margin-top:10px;word-break:break-all">${sensorUrl(r.uid)}</div>
         <div style="font-size:11px;color:var(--faint);margin-top:6px">Statuses vs US EPA 24-h targets, indicative not certification. Contains Breathe London data under <a href="https://www.breathelondon.org/">OGL v3.0</a>.</div>`;
       document.getElementById('passport').classList.add('open');
+      const sheet = document.getElementById('passportSheet');
+      sheet.setAttribute('tabindex', '-1');
+      sheet.focus();
       try { history.replaceState(null, '', '#/sensor/' + encodeURIComponent(uid)); } catch (e) {}
     }
     function closePassport() {
       document.getElementById('passport').classList.remove('open');
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
     }
+    function certHeadline(s, points) {
+      // the headline is the falsifiable fact, never the method (D5)
+      const n = (points || []).length;
+      const status = s.status || 'unscored';
+      if (status === 'insufficient_evidence') return { head: (s.n_days != null ? s.n_days : '?') + ' DAYS MEASURED. NOT ENOUGH FOR A VERDICT.', sub: 'the rule needs 7 qualifying days' };
+      if (status === 'fit') return { head: (n || '?') + ' DAYS. THE SENSOR TRACKED THE MONITOR.', sub: 'with the caveats below — fit is not truth' };
+      if (status === 'drifting') return { head: (n || '?') + ' DAYS. THE SENSOR IS DRIFTING.', sub: 'it passed the checks, but its error is moving' };
+      if (n) {
+        const low = points.filter(p => p.subject < p.reference).length;
+        const high = points.filter(p => p.subject > p.reference).length;
+        if (low === n) return { head: n + ' DAYS. EVERY DAY READ LOW.', sub: 'every single day, including the quiet ones' };
+        if (high === n) return { head: n + ' DAYS. EVERY DAY READ HIGH.', sub: 'every single day, including the quiet ones' };
+        return { head: n + ' DAYS. THE SENSOR AND THE MONITOR DISAGREE.', sub: low > high ? 'it reads low more often than not' : 'it reads high more often than not' };
+      }
+      return { head: 'THIS SENSOR IS OUTSIDE THE INDICATIVE TARGETS.', sub: '' };
+    }
+
+    function certDotChart(points){
+      if (!points || points.length < 2) return '';
+      const w = 460, h = 88, padL = 20, padR = 8, padT = 8, padB = 20;
+      const maxV = Math.max(...points.map(p => Math.max(p.subject, p.reference)), 1) * 1.12;
+      const iw = w - padL - padR, ih = h - padT - padB;
+      const x = i => padL + iw * (points.length === 1 ? 0.5 : i / (points.length - 1));
+      const y = v => padT + ih * (1 - v / maxV);
+      let out = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" style="max-width:100%;height:auto" role="img" aria-label="Daily means: sensor vs reference">';
+      points.forEach((p, i) => {
+        const cx = x(i);
+        out += '<line x1="' + cx + '" y1="' + y(p.subject) + '" x2="' + cx + '" y2="' + y(p.reference) + '" stroke="rgba(120,120,120,.35)" stroke-width="1.5"/>';
+        out += '<circle cx="' + cx + '" cy="' + y(p.reference) + '" r="3.5" fill="#0E7C9E"><title>' + p.day + ' monitor ' + p.reference.toFixed(1) + '</title></circle>';
+        out += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="3.5" fill="#c0392b"><title>' + p.day + ' sensor ' + p.subject.toFixed(1) + '</title></circle>';
+        if (points.length <= 10) out += '<text x="' + cx + '" y="' + (h - 4) + '" font-size="8.5" fill="#888" text-anchor="middle">' + String(p.day).slice(5) + '</text>';
+      });
+      return out + '</svg><div style="font-size:10.5px;color:#777;margin-top:2px"><span style="color:#0E7C9E">●</span> official monitor &nbsp; <span style="color:#c0392b">●</span> cheap sensor — the whole audited week, best day included</div>';
+    }
+
     function renderCertificate(uid) {
       const r = pairCache[uid]; if (!r) return;
+      closePassport();
       const s = r.score || {}, dl = s.daily || {};
+      const points = (s.daily_points || []).filter(p => p.subject != null && p.reference != null);
+      const hl = certHeadline(s, points);
+      let worst = null;
+      points.forEach(p => {
+        const err = Math.abs(p.subject - p.reference);
+        if (!worst || err > worst.err) worst = { day: p.day, sensor: p.subject, reference: p.reference, err };
+      });
+      const vcol = s.status === 'fit' ? '#0E7C9E' : s.status === 'unfit' ? '#c0392b' : '#b7791f';
+      const auditedAt = (r.audited_at || '').slice(0, 10);
       document.getElementById('certificate').innerHTML = `
         <div class="eyebrow">AeroLoop audit certificate — indicative, not certification</div>
-        <h2 style="margin:4px 0">${r.uid} → ${statusLabel(s.status || 'unscored')}</h2>
-        <div style="font-size:13px">${shortVerdict(r)}</div>
-        <div style="font-size:12.5px;margin-top:8px">vs ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''} · ${r.paired_hours} paired h · window ${r.window_start} → ${r.window_end}<br>
-        slope ${fmt(dl.slope, 2)} · R² ${fmt(dl.r2, 2)} · RMSE ${fmt(dl.rmse, 2)} · bias ${dl.bias != null ? fmt(dl.bias, 1) : '—'} µg/m³ · scored on held-out data it never tuned on</div>
-        <div style="font-size:11px;color:#555;margin-top:10px">Prediction commitments are self-reported; only the anchor time is publicly proven. EU/EPA comparisons indicative. Contains Breathe London data under OGL v3.0 (https://www.breathelondon.org/). Synthetic rows labelled synthetic.</div>
-        <div class="controls" style="margin-top:10px"><button onclick="window.print()">Print / save PDF</button></div>`;
+        <h2 style="margin:10px 0 2px;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;line-height:1.1">${hl.head}</h2>
+        <div style="font-size:13px;color:#666;margin-bottom:14px">${hl.sub}</div>
+        ${worst ? `<div style="display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 4px">
+          <div><div style="font-size:11px;color:#777">cheap sensor · ${worst.day}</div><div style="font-size:30px;font-weight:700;font-family:var(--al-serif,serif)">${worst.sensor.toFixed(1)} <span style="font-size:13px;font-weight:400;color:#777">µg/m³</span></div></div>
+          <div><div style="font-size:11px;color:#0E7C9E">official monitor · ${worst.day}</div><div style="font-size:30px;font-weight:700;font-family:var(--al-serif,serif);color:#0E7C9E">${worst.reference.toFixed(1)} <span style="font-size:13px;font-weight:400;color:#777">µg/m³</span></div></div>
+          <div style="align-self:end;padding-bottom:4px"><span style="display:inline-block;font-family:var(--al-mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border:1.5px solid ${vcol};color:${vcol};border-radius:999px">${statusLabel(s.status || 'unscored')}</span></div>
+        </div>
+        <div style="font-size:11.5px;color:#777;margin-bottom:8px">worst day of the audited window — the whole week is below, best day included</div>` : ''}
+        ${certDotChart(points)}
+        <div style="font-size:12.5px;margin-top:12px;color:#444">${shortVerdict(r)}</div>
+        <div style="font-family:var(--al-mono,monospace);font-size:10.5px;line-height:1.8;color:#888;border-top:1px solid #ddd;margin-top:12px;padding-top:10px">
+        Receipt: retrospective audit · ${r.uid} vs ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''} · ${Math.round(r.distance_m)} m apart ·
+        ${r.paired_hours} paired hours · window ${r.window_start} → ${r.window_end}${auditedAt ? ' · run ' + auditedAt + ', after the window closed' : ''} ·
+        no correction, no held-out split · US EPA 24-h sensor targets — indicative, not certification<br>
+        Verify the machine-readable original (hash-pinned): ${location.origin}/appendix/${encodeURIComponent(r.uid)}?species=${encodeURIComponent(r.species || 'PM25')}</div>
+        <div style="font-size:11px;color:#555;margin-top:10px">Contains Breathe London data under OGL v3.0 (https://www.breathelondon.org/). Synthetic rows labelled synthetic.</div>
+        <div class="controls" style="margin-top:10px"><button onclick="window.print()">Print / save PDF</button>
+        <button onclick="location.href='/appendix/' + encodeURIComponent('${r.uid}') + '?species=${r.species || 'PM25'}&format=html'">Open the proof dossier</button></div>`;
       document.getElementById('certificate').style.display = 'block';
       document.getElementById('certificate').scrollIntoView({ behavior: 'smooth' });
     }
+
+    // Escape closes the passport; focus moves into the sheet when it opens
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') closePassport();
+    });
     function copyEmbed(uid) {
       const code = `<iframe src="${location.origin}${location.pathname}?embed=${encodeURIComponent(uid)}" width="280" height="120" style="border:1px solid var(--al-line);border-radius:12px"></iframe>`;
       try { navigator.clipboard.writeText(code); status('Embed badge copied — paste into any dashboard.'); } catch (e) { prompt('Copy embed code:', code); }
@@ -2000,7 +2117,7 @@
           document.getElementById('embedBadge').innerHTML =
             `<div style="border:1px solid var(--al-line);border-radius:12px;padding:10px 12px;background:var(--al-surface-strong);color:var(--al-ink);font-size:12px">
               <b>AeroLoop</b> · ${r.uid} → <b>${statusLabel(s.status)}</b><br>
-              <span style="color:var(--al-muted)">scored on held-out data · <a href="${sensorUrl(r.uid)}">verify →</a></span></div>`;
+              <span style="color:var(--al-muted)">retrospective — scored after the window closed · <a href="${sensorUrl(r.uid)}">verify →</a></span></div>`;
         });
         window.__embedMode = true;
       } else {

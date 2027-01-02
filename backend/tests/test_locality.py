@@ -29,7 +29,15 @@ def _seed_corpus(db):
         "distance_m": 1500.0, "sensor_type": "SDS011",
         "window_start": "2026-12-20", "window_end": "2026-12-21",
         "sensor_hours": 24, "reference_hours": 24, "paired_hours": 24,
-        "score": {"mae_raw": 6.0, "mae_corrected": 3.0},
+        "score": {"status": "fit", "daily_points": [
+            {"day": "2026-12-20", "subject": 7.0, "reference": 7.4, "n_hours": 24},
+            {"day": "2026-12-21", "subject": 8.1, "reference": 8.0, "n_hours": 24},
+            {"day": "2026-12-22", "subject": 6.5, "reference": 6.9, "n_hours": 24},
+            {"day": "2026-12-23", "subject": 9.0, "reference": 8.6, "n_hours": 24},
+            {"day": "2026-12-24", "subject": 5.9, "reference": 6.2, "n_hours": 24},
+            {"day": "2026-12-25", "subject": 7.7, "reference": 7.5, "n_hours": 24},
+            {"day": "2026-12-26", "subject": 8.3, "reference": 8.1, "n_hours": 24},
+        ]},
         "audited_at": "2026-12-29T00:00:00Z",
     })
 
@@ -43,9 +51,16 @@ def test_locality_verified_near_audited_sensor(temp_db):
         r = client.get("/api/locality", params={"lat": 52.10, "lon": 5.10})
         assert r.status_code == 200
         data = r.json()
-        assert data["coverage"]["status"] == "verified"
-        assert data["audits_nearby"][0]["uid"] == "sc:58553"
-        assert data["audits_nearby"][0]["distance_km"] < 2
+        assert data["coverage"]["status"] == "audited"
+        audit = data["audits_nearby"][0]
+        assert audit["uid"] == "sc:58553"
+        assert audit["distance_km"] < 2
+        # the verdict travels with the audit — never "verified" without it
+        assert audit["verdict"] in ("fit", "drifting", "unfit", "insufficient_evidence")
+        assert audit["evidence_class"] == "retrospective"
+        assert audit["worst_day"]["day"]
+        assert len(audit["daily_points"]) == 7
+        assert "verified" not in data["coverage"]["summary"]
         assert data["references_nearby"][0]["code"] == "NL10636"
 
 
@@ -59,7 +74,9 @@ def test_locality_ingredients_when_unverified_sensors_exist(temp_db):
         r = client.get("/api/locality", params={"lat": 51.52, "lon": -0.12})
         data = r.json()
         assert data["coverage"]["status"] == "ingredients"
-        assert "verified" not in data["coverage"]["summary"].lower().split("exist")[0]
+        assert "audited" not in data["coverage"]["summary"].lower().split("exist")[0]
+        # the un-audited London sensor is listed (within range) but carries no verdict
+        assert all("verdict" not in s for s in data["sensors_nearby"])
 
 
 def test_locality_none_in_empty_region(temp_db):

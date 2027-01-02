@@ -24,6 +24,7 @@ from pydantic import BaseModel
 
 import agent
 import base_anchor
+import claims as claims_mod
 import colocation
 import commitments
 import data_sources
@@ -1206,6 +1207,20 @@ def evidence_page():
 @app.get("/nearby", response_class=HTMLResponse)
 def nearby_page():
     return FileResponse(os.path.join(FRONTEND_DIR, "nearby.html"))
+
+
+
+
+@app.get("/api/claims")
+def claims_register():
+    """Machine-readable claims register: every public claim, its evidence
+    class, its status, and the artifacts that back it."""
+    return claims_mod.register()
+
+
+@app.get("/claims", response_class=HTMLResponse)
+def claims_page():
+    return HTMLResponse(claims_mod.render_page())
 
 
 @app.get("/llms.txt")

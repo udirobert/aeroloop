@@ -1,9 +1,12 @@
 """Locality lookup: what does AeroLoop know near a given point?
 
-Answers the question a visitor actually asks — "is there verified air-quality
-evidence near me?" — with an honest three-state verdict: verified (audited
-sensors nearby), ingredients (reference monitors and/or low-cost sensors exist
-but nothing is verified yet), or none. Never overstates coverage.
+Answers the question a visitor actually asks — "can I trust the air number
+near me?" — with an honest three-state verdict: audited (sensors checked
+against reference monitors nearby, each with its fit/unfit verdict),
+ingredients (monitors and/or low-cost sensors exist but nothing is audited
+yet), or none. Never overstates coverage, never hides an unfit verdict
+behind the word "verified", and never lists distant instruments as if they
+were local answers.
 """
 from __future__ import annotations
 
@@ -15,14 +18,30 @@ import urllib.request
 from typing import Any, Dict, Optional
 
 import db
+import trust
 
 # distances in km
-VERIFIED_KM = 25.0
+AUDITED_KM = 25.0
 INGREDIENTS_KM = 40.0
 NEAREST_N = 5
 
 _geocode_cache: Dict[str, Dict[str, Any]] = {}
 _geocode_last = 0.0
+
+# sensor verdicts get the retrospective evidence class: the audit is scored
+# after the measurement window closed, with no train/holdout split and no
+# pre-truth commitment. Never upgrade this label without the mechanism to
+# back it (see docs/design/review-2027-01.md, decision D1).
+EVIDENCE_CLASS = "retrospective"
+
+# evidence that is not a sensor audit, indexed by rough bounding box:
+# (lat_min, lat_max, lon_min, lon_max, label, url, evidence_class)
+REGIONAL_EVIDENCE = [
+    (-1.5, 1.5, 29.5, 35.5,
+     "The East Africa pilot: correction helps low-cost sensors here — independence is the hard part. "
+     "Forward-split evidence and the Uganda probe, including what it does not prove.",
+     "/east-africa", "forward-split"),
+]
 
 
 def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -69,6 +88,71 @@ def geocode_place(place: str) -> Optional[Dict[str, Any]]:
     return hit
 
 
+def _worst_day(daily_points: list) -> Optional[Dict[str, Any]]:
+    """The day with the largest absolute sensor-reference divergence."""
+    best = None
+    for d in daily_points or []:
+        if d.get("subject") is None or d.get("reference") is None:
+            continue
+        err = abs(float(d["subject"]) - float(d["reference"]))
+        if best is None or err > best["abs_error"]:
+            best = {"day": str(d["day"]),
+                    "sensor": round(float(d["subject"]), 1),
+                    "reference": round(float(d["reference"]), 1),
+                    "abs_error": round(err, 1)}
+    return best
+
+
+def _audit_row(a: Dict[str, Any], sensor: Dict[str, Any],
+               lat: float, lon: float,
+               ref: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    score = trust.rescore_stored_score(a.get("score") or {}, a["species"])
+    daily_stats = score.get("daily") or {}
+    daily_points = score.get("daily_points") or []
+    # daily_points survive rescore only when present in the stored payload;
+    # rescore recomputes stats from them but does not pass them through.
+    if not daily_points:
+        daily_points = (a.get("score") or {}).get("daily_points") or []
+    status = score.get("status") or "unknown"
+    mean_sensor = None
+    mean_ref = daily_stats.get("mean_reference")
+    if mean_ref is not None and daily_stats.get("bias") is not None:
+        mean_sensor = round(mean_ref + daily_stats["bias"], 2)
+    ref = ref or {}
+    ref_distance_user = None
+    if ref.get("lat") is not None:
+        ref_distance_user = round(_haversine_km(lat, lon, ref["lat"], ref["lon"]), 1)
+    return {
+        "uid": a["uid"], "species": a["species"],
+        "reference": a["reference"],
+        "reference_name": ref.get("name"),
+        "reference_network": ref.get("network"),
+        "reference_distance_user_km": ref_distance_user,
+        "sensor_reference_distance_m": a.get("distance_m"),
+        "sensor_lat": sensor["lat"], "sensor_lon": sensor["lon"],
+        "distance_km": round(_haversine_km(lat, lon, sensor["lat"], sensor["lon"]), 1),
+        "audited_at": a.get("audited_at"),
+        "window_start": a.get("window_start"),
+        "window_end": a.get("window_end"),
+        "verdict": status,
+        "evidence_class": EVIDENCE_CLASS,
+        "n_days": score.get("n_days"),
+        "mean_reference": mean_ref,
+        "mean_sensor": mean_sensor,
+        "bias": daily_stats.get("bias"),
+        "r2": daily_stats.get("r2"),
+        "drift_flag": bool((score.get("drift") or {}).get("drift_flag")),
+        "worst_day": _worst_day(daily_points),
+        "daily_points": [
+            {"day": str(d["day"]),
+             "subject": d.get("subject"),
+             "reference": d.get("reference")}
+            for d in daily_points
+            if d.get("subject") is not None and d.get("reference") is not None
+        ],
+    }
+
+
 def locality_report(lat: float, lon: float, place: Optional[str] = None) -> Dict[str, Any]:
     sensors = {s["uid"]: s for s in db.get_sensors()}
     refs: Dict[str, Dict[str, Any]] = {}
@@ -102,33 +186,39 @@ def locality_report(lat: float, lon: float, place: Optional[str] = None) -> Dict
         if key in seen:
             continue
         seen.add(key)
-        d = _haversine_km(lat, lon, s["lat"], s["lon"])
-        status = (a.get("score") or {})
-        if isinstance(status, str):
-            try:
-                status = json.loads(status)
-            except Exception:
-                status = {}
-        audit_rows.append({"uid": a["uid"], "species": a["species"],
-                           "reference": a["reference"],
-                           "sensor_lat": s["lat"], "sensor_lon": s["lon"],
-                           "distance_km": round(d, 1),
-                           "audited_at": a.get("audited_at")})
+        audit_rows.append(_audit_row(a, s, lat, lon, ref=refs.get(a["reference"])))
     audit_rows.sort(key=lambda x: x["distance_km"])
 
     nearest_ref = ref_rows[0]["distance_km"] if ref_rows else None
     nearest_sensor = sensor_rows[0]["distance_km"] if sensor_rows else None
+    nearest_audit_anywhere = audit_rows[0]["distance_km"] if audit_rows else None
 
-    verified_near = [a for a in audit_rows if a["distance_km"] <= VERIFIED_KM]
+    audited_near = [a for a in audit_rows if a["distance_km"] <= AUDITED_KM]
     ingredients = (
         (nearest_ref is not None and nearest_ref <= INGREDIENTS_KM)
         or (nearest_sensor is not None and nearest_sensor <= INGREDIENTS_KM)
     )
-    if verified_near:
-        status = "verified"
-        uids = sorted({a["uid"] for a in verified_near})
-        summary = (f"{len(uids)} sensor{'s' if len(uids) != 1 else ''} within "
-                   f"{VERIFIED_KM:.0f} km holdout-verified against reference monitors.")
+
+    def verdict_counts(rows):
+        counts: Dict[str, int] = {}
+        for a in rows:
+            counts[a["verdict"]] = counts.get(a["verdict"], 0) + 1
+        return counts
+
+    if audited_near:
+        status = "audited"
+        uids = sorted({a["uid"] for a in audited_near})
+        counts = verdict_counts(audited_near)
+        parts = []
+        for verdict in ("fit", "drifting", "unfit", "insufficient_evidence"):
+            if verdict in counts:
+                n = counts[verdict]
+                label = {"fit": "fit", "drifting": "drifting",
+                         "unfit": "unfit", "insufficient_evidence": "insufficient evidence"}[verdict]
+                parts.append(f"{n} {label}")
+        summary = (f"{len(uids)} audited sensor{'s' if len(uids) != 1 else ''} within "
+                   f"{AUDITED_KM:.0f} km — verdicts: " + ", ".join(parts) +
+                   ". Audited means checked against a reference monitor; it does not mean fit.")
     elif ingredients:
         status = "ingredients"
         parts = []
@@ -137,18 +227,32 @@ def locality_report(lat: float, lon: float, place: Optional[str] = None) -> Dict
         if nearest_sensor is not None and nearest_sensor <= INGREDIENTS_KM:
             parts.append("low-cost sensors")
         summary = ("The ingredients exist near you — " + " and ".join(parts) +
-                   " — but nothing here is verified yet.")
+                   " — but no sensor here has been audited yet. Until one is, "
+                   "the sensors around you are claims, not evidence.")
     else:
         status = "none"
-        summary = "No verified coverage or monitoring ingredients near this location yet."
+        summary = "No audited coverage or monitoring ingredients near this location yet."
+
+    # never list instruments beyond the ingredients radius as if they were
+    # local — a sensor 250 km away is not an answer about this air
+    audits_listed = [a for a in audit_rows if a["distance_km"] <= INGREDIENTS_KM][:NEAREST_N]
+    refs_listed = [r for r in ref_rows if r["distance_km"] <= INGREDIENTS_KM][:NEAREST_N]
+    sensors_listed = [s for s in sensor_rows if s["distance_km"] <= INGREDIENTS_KM][:NEAREST_N]
+
+    regional = [{"label": lbl, "url": url, "evidence_class": ec}
+                for la0, la1, lo0, lo1, lbl, url, ec in REGIONAL_EVIDENCE
+                if la0 <= lat <= la1 and lo0 <= lon <= lo1]
 
     return {
         "query": {"lat": lat, "lon": lon, "place": place},
+        "regional_evidence": regional,
         "coverage": {"status": status, "summary": summary,
-                     "verified_radius_km": VERIFIED_KM},
-        "audits_nearby": audit_rows[:NEAREST_N],
-        "references_nearby": ref_rows[:NEAREST_N],
-        "sensors_nearby": sensor_rows[:NEAREST_N],
+                     "audited_radius_km": AUDITED_KM,
+                     "nearest_audited_sensor_km": (round(nearest_audit_anywhere, 1)
+                                                   if nearest_audit_anywhere is not None else None)},
+        "audits_nearby": audits_listed,
+        "references_nearby": refs_listed,
+        "sensors_nearby": sensors_listed,
         "counts": {"references_total": len(refs), "sensors_total": len(sensor_rows),
                    "audited_pairs_total": len(audit_rows)},
     }

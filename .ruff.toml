@@ -7,3 +7,5 @@ select = ["E", "F", "W"]
 # dotenv must load before backend modules read env vars at import time
 "backend/main.py" = ["E402"]
 "backend/anchor_daily.py" = ["E402"]
+# HTML page templates are long-lined by nature
+"backend/claims.py" = ["E501"]

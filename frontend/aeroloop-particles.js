@@ -424,9 +424,13 @@
   }
 
   // ——— auto-mount: declared fields (the homepage hero) ———
+  // mounts are exposed so a page can destroy and re-mount them with new
+  // parameters — the verdict grammar drives the field from the evidence
   function mountDeclared() {
+    window.__aeroloopParticles.declared = [];
     document.querySelectorAll('[data-proof-particles]').forEach(function (el) {
-      mount(el, el.dataset.proofParticles ? JSON.parse(el.dataset.proofParticles) : {});
+      var inst = mount(el, el.dataset.proofParticles ? JSON.parse(el.dataset.proofParticles) : {});
+      window.__aeroloopParticles.declared.push({ host: el, instance: inst });
     });
   }
 
