@@ -30,7 +30,7 @@ broad accuracy benchmarks.
 |---|---:|---|
 | subnet owner / validator | 0 | `5FemRHv79EJd2LbmEA7ctNuumyqrvejdKhR9E8UmxrNDy4NT` |
 | miner-a, heuristic OLS | 1 | `5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G` |
-| miner-b, conservative interpolation | 2 | `5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ` |
+| miner-b, seeded conservative variant | 2 | `5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ` |
 | miner-c, adaptive weather-aware robust | 3 | `5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL` |
 | temp3st, independent robust affine | 4 | `5DCy69Zo6FCrE5UdnFchBzNFozYJthd4gLTk5T8U9pmrRqYL` |
 | aulia, independent validated LAD weather | 5 | `5GTq491Bm4rAzZDsshfdebM1jmvzj4CrdD9gvtWAz7MmHjFa` |
@@ -46,10 +46,12 @@ curl http://191.222.39.225:8917/health
 ```
 
 At the last check all five returned `200` with authentication enabled. The
-team endpoints report distinct `heuristic` / `conservative` / `robust`
+team endpoints report distinct `heuristic` / `seeded-conservative` / `robust`
 strategies; temp3st reports `temp3st-robust-affine-v1` and aulia reports
-`validated-lad-weather-v1`. For the January cohort only miner-b occupies the
-team's single weight-bearing seat. Miner-c's robust
+`validated-lad-weather-v1`. miner-b's seeded variant is deterministic but its
+seed is not public; frozen wave-1/2 responses remain the historical public
+`conservative` implementation. For the January cohort only miner-b occupies
+the team's single weight-bearing seat. Miner-c's robust
 strategy uses deterministic adaptive weather-aware Huber fitting in the deployed
 image; wave-2 response bundles show the resulting model string
 `deterministic-adaptive-robust-weather-v1`.

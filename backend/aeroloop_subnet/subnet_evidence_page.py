@@ -506,8 +506,10 @@ def render_cohort_roster(repo_root: Path) -> str:
     return f"""
     <h3 style="font-family:var(--al-serif);font-size:clamp(19px,2.2vw,26px);
     letter-spacing:-.01em;margin:30px 0 8px">January cohort roster</h3>
-    <p class="section-lede">One weight-bearing seat per declared operator. miner-a and miner-c
-    remain disclosed team reference endpoints but are not weight-bearing cohort seats.</p>
+    <p class="section-lede">One weight-bearing seat per declared operator. miner-b now runs a
+    seeded conservative variant rather than the exact public reference implementation;
+    miner-a and miner-c remain disclosed team reference endpoints but are not weight-bearing
+    cohort seats.</p>
     <table><thead><tr><th>miner</th><th>operator</th><th>uid</th><th>endpoint</th><th>admission</th></tr></thead>
     <tbody>{''.join(rows)}</tbody></table>
     """

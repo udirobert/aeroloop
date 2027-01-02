@@ -19,7 +19,9 @@ on a day nobody has seen yet?**
   benchmark.
 - miner-a, miner-b and miner-c are **owner-operated** reference strategies.
   For the January cohort only miner-b occupies the AeroLoop team's single
-  weight-bearing seat; the others remain disclosed references/shadow baselines.
+  weight-bearing seat, running a seeded conservative variant rather than the
+  exact public reference implementation; the others remain disclosed
+  references/shadow baselines.
   The point of the pilot is independent operators with their own strategies.
 - The starter miner is a small, CPU-only reference implementation — no GPUs
   needed. Miners customise `fit()` and `MODEL`, nothing else.

@@ -455,12 +455,25 @@ Those endpoints were intentionally ephemeral and have now been replaced.
 Current stable miner endpoints:
 
 - miner-a: `http://137.66.7.96:8918` — `/health` reports `auth: true`, strategy `heuristic`
-- miner-b: `http://137.66.7.96:8919` — `/health` reports `auth: true`, strategy `conservative`
+- miner-b: `http://137.66.7.96:8919` — `/health` now reports `auth: true`, strategy `seeded-conservative` for the January cohort; frozen wave-1/2 responses remain historical `conservative` evidence
 - miner-c: `http://137.66.7.96:8920` — `/health` reports `auth: true`, strategy `robust`
 
 Miner-c is UID 3 and is ready for later waves. It is deliberately **not** part
 of the frozen 2026-12-26 wave because that wave's two-miner responses were
 already committed before miner-c existed.
+
+2027-01-02 miner-b deployment update: the January cohort seat was redeployed
+as `deterministic-seeded-conservative-interpolation-v1` in Fly image
+`deployment-01MBB1GFVTD9E4YZ792SP73FF6` so the weight-bearing team seat is not
+the exact public conservative implementation. The seed is stored only as a Fly
+runtime secret and is not in the repository. This is an operational
+anti-copying mitigation, not cryptographic proof of model authorship; future
+round responses remain replayable because scoring uses the committed parameter
+vectors. Cohort roster validation was hardened at the same time: operator
+labels are normalised before comparison, and duplicate UIDs, hotkeys or URLs
+are rejected even when labels differ. Deployment and signed synthetic preflight
+evidence:
+`submission/evidence/bittensor-subnet-testnet-seeded-miner-b-deployment.json`.
 
 ### Stable miner infrastructure
 
@@ -914,8 +927,9 @@ v0.5 keeps the v0.4 overall-accuracy guard and changes only duplicate handling:
    their own quality credit. Exact copies split credit rather than zeroing the
    slower response;
 5. cohort admission allows **one weight-bearing seat per declared operator**.
-   miner-b is the AeroLoop team's reference seat; miner-a and miner-c remain
-   disclosed team endpoints but are not weight-bearing cohort seats.
+   miner-b is the AeroLoop team's reference seat and runs a seeded conservative
+   variant rather than the exact public implementation; miner-a and miner-c
+   remain disclosed team endpoints but are not weight-bearing cohort seats.
 
 In the same local many-hotkeys replay, the v0.5 operator share stays at
 `0.307` with five hotkeys and `0.319` with twenty. This is not proof of sybil

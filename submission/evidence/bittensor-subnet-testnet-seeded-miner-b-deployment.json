@@ -1,0 +1,66 @@
+{
+  "deployment": {
+    "app": "aeroloop-subnet-miners",
+    "deployed_at": "2027-01-02T11:11:57Z",
+    "image": "registry.fly.io/aeroloop-subnet-miners:deployment-01MBB1GFVTD9E4YZ792SP73FF6",
+    "image_digest": "sha256:4f0413129b7b99658b98152bb483e9c37fa1a33abc19988ba02f2a81e3407e07",
+    "machine_id": "811655da5546d8",
+    "region": "iad",
+    "version": 6
+  },
+  "endpoint": {
+    "health": {
+      "auth": true,
+      "protocol_version": "aeroloop-correction/0.1",
+      "status": "ok",
+      "strategy": "seeded-conservative"
+    },
+    "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
+    "uid": 2,
+    "url": "http://137.66.7.96:8919"
+  },
+  "generated_at": "2027-01-02T11:12:47.420267+00:00",
+  "integrity_notes": [
+    "synthetic preflight evidence only; not competition performance evidence",
+    "the seed is an operational anti-copying mitigation, not cryptographic proof of independent model authorship",
+    "response params and scoring remain fully replayable from future round evidence"
+  ],
+  "kind": "aeroloop-subnet-testnet-seeded-miner-b-deployment",
+  "preflight": {
+    "checks": [
+      {
+        "auth": true,
+        "check": "health",
+        "status": "ok"
+      },
+      {
+        "check": "unsigned_rejected",
+        "http_status": 401,
+        "status": "ok"
+      },
+      {
+        "challenge_id": "preflight-pm25-95e0da3f683648d49da375cd667a5b0c",
+        "check": "synthetic_pm25",
+        "commitment_sha256": "35ac0b22805282a7a38378b79fed0f75a7f29e02e09d61269c5c536147df16e4",
+        "latency_ms": 323,
+        "model": "deterministic-seeded-conservative-interpolation-v1",
+        "status": "ok"
+      },
+      {
+        "challenge_id": "preflight-pm10-5eb2197c9cb24f0f9f2d8149ed727991",
+        "check": "synthetic_pm10",
+        "commitment_sha256": "9ba634e990d625ab9e2c4f1cf19bc41f2895a60ea7f395aa02b99e007025f25d",
+        "latency_ms": 246,
+        "model": "deterministic-seeded-conservative-interpolation-v1",
+        "status": "ok"
+      }
+    ],
+    "competition_evidence": false,
+    "signed_requests": true,
+    "status": "ok",
+    "synthetic": true
+  },
+  "reason": "pre-freeze review showed the exact public conservative implementation was a copy-and-split oracle; the team cohort seat now runs a deterministic seeded conservative variant whose secret seed is not published",
+  "secret_handling": "AEROLOOP_MINER_B_SEED was generated locally, stored only as a Fly runtime secret, and is not included in this artifact or the repository; rotate it after the cohort if the strategy details are published",
+  "source_commit": "181741e0e15d62fe764cf7ba1cd1903a620cdc61"
+}
