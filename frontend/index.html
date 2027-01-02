@@ -49,6 +49,9 @@
     .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: stretch;
       margin: 26px 0 18px; }
     .hero p.lede { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 56ch; }
+    #scan-hero { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+      pointer-events: none; opacity: .9; }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; }
     .hero-doors { margin: 20px 0 6px; border-top: 1px solid var(--al-line, var(--line)); }
     .door { display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
       text-decoration: none; color: inherit; padding: 13px 2px 12px;
@@ -166,6 +169,7 @@
       gap: clamp(24px, 4vw, 52px);
       align-items: center;
       margin: 0;
+      position: relative;
       padding: clamp(48px, 7vw, 92px) 0 clamp(28px, 4vw, 46px);
     }
     .hero-copy h1 {
@@ -855,6 +859,7 @@
 <body>
   <script src="/static/aeroloop-theme-boot.js"></script>
 <script src="/static/aeroloop-particles.js" defer></script>
+<script src="/static/aeroloop-scan.js" defer></script>
   <a class="skip" href="#main">Skip to main content</a>
   <div class="air" aria-hidden="true"></div>
   <header class="topbar">
@@ -878,6 +883,7 @@
   <div class="wrap">
     <main id="main">
     <section class="hero" aria-labelledby="dashboardTitle">
+      <canvas id="scan-hero" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <div class="eyebrow">Independent audit · proof you can check</div>
         <h1 id="dashboardTitle">Is this sensor telling the truth?</h1>
@@ -1527,7 +1533,42 @@
         unfit: { mode: 'tear', anchorStrength: 0.85, driftScale: 1.2, anchorColor: red, gap: Math.max(0.16, gap), hint: 'the formation tears — the sensor and the monitor disagree, and the gap is the bias' },
       }[status];
     }
+    // ——— The Scan: the hero's signature evidence-motion moment ———
+    // turbulence ahead of the scan sheet is unmeasured air; behind it, air
+    // settles into the reference stream (teal) and the sensor stream (ink).
+    // the gap between them IS the bias. verdicts are formations.
+    let scanApi = null;
+    function initScan() {
+      try {
+        const scanCanvas = document.getElementById('scan-hero');
+        if (!scanCanvas || !window.mountScanField) return;
+        scanApi = window.mountScanField(scanCanvas, { baseY: 0.84, turbulence: 0.55 });
+        if (scanApi) {
+          window.__scanApi = scanApi;
+          // the opening story is the product's central finding: a sensor that
+          // reads low beside its monitor — two streams that never merge
+          scanApi.setVerdict('unfit', { bias: -5.3, nDays: 7 });
+        } else {
+          scanCanvas.remove();
+        }
+      } catch (e) { scanApi = null; }
+    }
+    // the scan module loads deferred — mount once everything is in
+    if (document.readyState === 'complete') initScan();
+    else window.addEventListener('load', initScan);
+
+    function scanVerdict(r) {
+      if (!scanApi) return;
+      const status = r && r.status ? r.status : null;
+      if (!status) return;
+      scanApi.setVerdict(status, {
+        bias: r.bias != null ? r.bias : (r.mean_sensor != null && r.mean_reference != null ? r.mean_sensor - r.mean_reference : -4),
+        nDays: r.n_days || r.days || 7,
+      });
+    }
+
     function fieldVerdict(r) {
+      scanVerdict(r);
       if (!window.__aeroloopParticles) return;
       const host = document.querySelector('[data-proof-particles]');
       if (!host) return;
