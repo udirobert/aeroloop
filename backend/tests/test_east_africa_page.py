@@ -71,10 +71,20 @@ def test_page_is_honest_interactive_and_accessible():
     assert "ArrowLeft" in html and "ArrowRight" in html
 
 
-def test_backend_serves_east_africa_route():
+def test_backend_serves_east_africa_route(temp_db):
+    # Retired 2027-01-02: HTML pages redirect to the Evidence hub Uganda
+    # card; files stay on disk unrouted for rollback.
+    from fastapi.testclient import TestClient
+    import main
+
     main_py = (ROOT / "backend" / "main.py").read_text()
     assert '@app.get("/east-africa", response_class=HTMLResponse)' in main_py
-    assert '"east-africa.html"' in main_py
+    assert 'RedirectResponse("/evidence#uganda"' in main_py
+    assert '"east-africa.html"' not in main_py
+    with TestClient(main.app) as client:
+        page = client.get("/east-africa", follow_redirects=False)
+        assert page.status_code == 307
+        assert page.headers["location"] == "/evidence#uganda"
 
 
 def test_evidence_pack_is_human_first_and_preserves_machine_access():
@@ -82,9 +92,10 @@ def test_evidence_pack_is_human_first_and_preserves_machine_access():
     main_py = (ROOT / "backend" / "main.py").read_text()
 
     assert '@app.get("/east-africa/evidence", response_class=HTMLResponse)' in main_py
-    assert '"east-africa-evidence.html"' in main_py
+    # retired: route redirects instead of serving the retained HTML file
+    assert '"east-africa-evidence.html"' not in main_py
     assert '@app.get("/static/east-africa-evidence.json")' in main_py
-    assert 'RedirectResponse("/east-africa/evidence"' in main_py
+    assert 'RedirectResponse("/evidence#uganda"' in main_py
     assert 'request.query_params.get("raw") != "1"' in main_py
 
     assert "The machine file, made legible." in html
@@ -118,7 +129,10 @@ def test_backend_serves_subnet_evidence_product_route(temp_db):
         assert response.status_code == 200
         assert 'class="topbar"' in response.text
         assert '/static/aeroloop-system.css' in response.text
-        assert 'aria-label="Subnet evidence" aria-current="page"' in response.text
+        # consolidated 2027-01-02: subnet page stays live but out of primary nav
+        nav = response.text.split("<nav")[1].split("</nav>")[0]
+        assert 'href="/subnet-evidence"' not in nav
+        assert 'aria-label="Subnet evidence" aria-current="page"' not in response.text
 
 
 def test_evidence_json_content_negotiation(temp_db):
@@ -132,7 +146,7 @@ def test_evidence_json_content_negotiation(temp_db):
             follow_redirects=False,
         )
         assert browser.status_code == 307
-        assert browser.headers["location"] == "/east-africa/evidence"
+        assert browser.headers["location"] == "/evidence#uganda"
 
         machine = client.get(
             "/static/east-africa-evidence.json",
@@ -148,6 +162,11 @@ def test_evidence_json_content_negotiation(temp_db):
         assert explicit_raw.status_code == 200
         assert explicit_raw.headers["content-type"].startswith("application/json")
 
-        pack = client.get("/east-africa/evidence")
-        assert pack.status_code == 200
-        assert "The machine file, made legible." in pack.text
+        pack = client.get("/east-africa/evidence", follow_redirects=False)
+        assert pack.status_code == 307
+        assert pack.headers["location"] == "/evidence#uganda"
+
+        hub = client.get("/evidence")
+        assert hub.status_code == 200
+        assert 'id="uganda"' in hub.text
+        assert "/east-africa/evidence" not in hub.text.split("</nav>")[0]

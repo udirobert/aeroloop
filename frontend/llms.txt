@@ -60,8 +60,14 @@ deployment). It adds nothing the HTTP API does not already publish.
 
 - `/nearby` — locality lookup + demand map (built on `/api/locality` and
   `/api/nudges`).
-- `/evidence` — the registry of verified places: one card per region with its
-  verdict, honest losses included.
+- `/evidence` — the evidence hub: registry of verified places (one card per
+  region, honest losses included) plus the citation-ready audit feed
+  (`#audit-feed`, formerly `/feed`, which redirects here) — every audited
+  sensor verdict with its dossier link.
+- `/consultancies` — pilot arrangement for construction dust-monitoring
+  consultancies: free retrospective pilot, per-device verification appendix,
+  pilot pricing terms. Not in primary nav; reached from outreach and the
+  Evidence hub footer.
 - `/` — live audit dashboard.
 - `/claims` — the claims register: which claims are proven, pending, planned.
 - `/subnet-evidence` — Bittensor subnet competition: standings, verification
@@ -71,7 +77,9 @@ deployment). It adds nothing the HTTP API does not already publish.
 - `/static/pm10-report.html` — PM10 verification report: raw vs corrected
   error at three Dutch sensors, error-by-concentration analysis, hourly
   tables with reference values embedded.
-- `/east-africa` and `/east-africa/evidence` — Uganda pilot evidence.
+- `/east-africa` and `/east-africa/evidence` — retired 2027-01-02; both redirect
+  to the Uganda card on `/evidence#uganda`. The machine-readable bundle stays
+  at `/static/east-africa-evidence.json`.
 - `/proof-of-air` — immersive evidence scene.
 
 ## Reading the evidence correctly

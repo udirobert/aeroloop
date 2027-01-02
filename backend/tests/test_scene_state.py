@@ -143,3 +143,21 @@ def test_proof_route_is_canonical_and_scene_redirects(temp_db):
         legacy = client.get("/scene?mode=atlas&species=PM10", follow_redirects=False)
         assert legacy.status_code == 307
         assert legacy.headers["location"] == "/proof-of-air?mode=atlas&species=PM10"
+
+
+def test_feed_route_redirects_to_evidence_hub_feed_section(temp_db):
+    from fastapi.testclient import TestClient
+    import main
+
+    with TestClient(main.app) as client:
+        legacy = client.get("/feed", follow_redirects=False)
+        assert legacy.status_code == 307
+        assert legacy.headers["location"] == "/evidence#audit-feed"
+        hub = client.get("/evidence")
+        assert hub.status_code == 200
+        assert 'id="audit-feed"' in hub.text
+        assert 'id="feed"' in hub.text
+        assert "/sensor-trust?species=PM25" in hub.text
+        nav = hub.text.split("<nav")[1].split("</nav>")[0]
+        assert 'href="/feed"' not in nav
+        assert 'href="/subnet-evidence"' not in nav

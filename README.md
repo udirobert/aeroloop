@@ -34,8 +34,11 @@ reference truth, trust-atlas audits, and the PM10 action-level context made
 spatial and inspectable. A ①②③ guided tour pill walks first-timers from pair →
 proof → tournament. `POST /demo-day` simulates a day of predictions fully
 offline (kept explicitly synthetic); `POST /tournament` runs the multi-proposer
-correction tournament. `/east-africa` is the evidence-first Uganda public
-probe: interactive PM2.5 series, provenance caveats, and no audit verdict.
+correction tournament. The Uganda evidence probe's HTML pages retired
+2027-01-02 (URLs redirect to the Uganda card on `/evidence`); its
+machine-readable bundle stays at `/static/east-africa-evidence.json`.
+`/consultancies` is the pilot-arrangement page for dust-monitoring
+consultancies (not in primary nav).
 
 ## What it does
 
@@ -156,6 +159,8 @@ vs new-work disclosure are in
 | [`docs/research/calibration-robustness-2026-12.md`](docs/research/calibration-robustness-2026-12.md) | 2025–2026 calibration/photo/wearable research digest and design implications |
 | [`docs/research/singapore-feasibility-2027-01.md`](docs/research/singapore-feasibility-2027-01.md) | Singapore/TLC feasibility probe: NEA regional-only reference + no keyless live SG sensor inventory → partner data is a hard prerequisite |
 | [`docs/research/helium-depin-lessons-2027-01.md`](docs/research/helium-depin-lessons-2027-01.md) | Helium/DePIN comparison: pay for verified outcome, publish revenue-to-emissions coverage, sell the proof before tokenising the referee |
+| [`docs/research/sales-cycle-consultancy-2027-01.md`](docs/research/sales-cycle-consultancy-2027-01.md) | Sales-cycle evidence for consultancy buyers (Parallel-assisted): trigger-based small-batch outbound, structured pilots, price-anchor-not-rate-card page design |
+| [`docs/research/consultancies-naming-2027-01.md`](docs/research/consultancies-naming-2027-01.md) | Why the page is `/consultancies`: audience-named slug, buyer vocabulary ("construction dust monitoring"), and why verification/audit were rejected as slug names |
 | [`docs/kaggle-squares-in-squares.md`](docs/kaggle-squares-in-squares.md) | Kaggle plan: Squares in Squares packing optimization (deadline 2027-07-18) — certified-merge + audit-trail pattern applied to geometry |
 | [`docs/kite-serv-builder-rewards.md`](docs/kite-serv-builder-rewards.md) | Kite × SERV Builder Rewards evaluation: fit, gaps, smallest honest qualifying slice |
 | [`docs/kite-entry-prep.md`](docs/kite-entry-prep.md) | Entry prep: SERV provenance, x402 verify design, post drafts (owner sends) |
@@ -172,6 +177,11 @@ Submissions: [`SUBMISSION-OPENSERV.md`](SUBMISSION-OPENSERV.md) ·
 - Public instance live at https://aeroloop.fly.dev/ (Fly.io): dashboard,
   per-device verification appendices, live tournament (mutations admin-gated),
   and the cinematic Proof of Air evidence scene at `/proof-of-air`.
+  Primary nav is Dashboard · Near you · Evidence · Proof of Air; the audit
+  feed lives inside `/evidence#audit-feed` (`/feed` redirects), and subnet
+  evidence stays live at `/subnet-evidence` outside the nav until after the
+  January 2027 hackathon. Funnel counts (consultancy page view / pilot email
+  click by UTM source) are at `GET /api/funnel` — counts only.
 - First real sensor-vs-reference audits done (NL, 1–9 Nov 2026): PM2.5
   4 fit / 3 drifting / 4 unfit. PM10 is now publicly rescored under the
   species-specific target band as 2 fit / 9 unfit (the persisted rows were

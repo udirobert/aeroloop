@@ -543,6 +543,41 @@ def nudge_grid():
     return db.get_nudge_grid()
 
 
+FUNNEL_EVENTS = {"consultancies_view", "pilot_email_click"}
+
+
+class FunnelRequest(BaseModel):
+    event: str
+    utm_source: Optional[str] = None
+    utm_campaign: Optional[str] = None
+
+
+def _clean_utm(value: Optional[str], default: str) -> str:
+    cleaned = "".join(ch for ch in (value or "").strip().lower()
+                      if ch.isalnum() or ch in " ._-:")
+    return cleaned[:80] or default
+
+
+@app.post("/api/funnel", status_code=201)
+def create_funnel_event(f: FunnelRequest):
+    """Record a funnel count (consultancy page view / pilot email click).
+    Counts only — no IP, user-agent or email is stored or returned."""
+    if f.event not in FUNNEL_EVENTS:
+        raise HTTPException(400, f"unknown funnel event: {f.event}")
+    rowid = db.save_funnel_event(
+        f.event,
+        _clean_utm(f.utm_source, "direct"),
+        _clean_utm(f.utm_campaign, ""),
+    )
+    return {"recorded": True, "id": rowid}
+
+
+@app.get("/api/funnel")
+def funnel_counts():
+    """Public funnel aggregates by event/source/campaign/day. Counts only."""
+    return db.get_funnel_counts()
+
+
 @app.get("/commitments/recent")
 def commitments_recent(limit: int = 8):
     """Recent committed predictions, each with its verification view."""
@@ -1259,11 +1294,10 @@ def subnet_evidence():
 
 @app.get("/east-africa/evidence", response_class=HTMLResponse)
 def east_africa_evidence_pack():
-    html_path = os.path.join(FRONTEND_DIR, "east-africa-evidence.html")
-    if os.path.exists(html_path):
-        with open(html_path) as f:
-            return f.read()
-    return HTMLResponse("<h1>east africa evidence pack not found</h1>", status_code=404)
+    # Retired 2027-01-02 (page-count consolidation): the Uganda evidence now
+    # lives as the Uganda card on the Evidence hub. The HTML file is kept
+    # unrouted in frontend/ for rollback; the JSON endpoint below stays live.
+    return RedirectResponse("/evidence#uganda", status_code=307)
 
 
 @app.get("/static/east-africa-evidence.json")
@@ -1271,7 +1305,7 @@ def east_africa_evidence_json(request: Request):
     accept = request.headers.get("accept", "")
     wants_html = "text/html" in accept and "application/json" not in accept
     if wants_html and request.query_params.get("raw") != "1":
-        return RedirectResponse("/east-africa/evidence", status_code=307)
+        return RedirectResponse("/evidence#uganda", status_code=307)
     json_path = os.path.join(FRONTEND_DIR, "east-africa-evidence.json")
     if os.path.exists(json_path):
         return FileResponse(json_path, media_type="application/json")
@@ -1280,16 +1314,18 @@ def east_africa_evidence_json(request: Request):
 
 @app.get("/east-africa", response_class=HTMLResponse)
 def east_africa():
-    html_path = os.path.join(FRONTEND_DIR, "east-africa.html")
-    if os.path.exists(html_path):
-        with open(html_path) as f:
-            return f.read()
-    return HTMLResponse("<h1>east africa evidence page not found</h1>", status_code=404)
+    # Retired 2027-01-02, see east_africa_evidence_pack above.
+    return RedirectResponse("/evidence#uganda", status_code=307)
 
 
 @app.get("/evidence", response_class=HTMLResponse)
 def evidence_page():
     return FileResponse(os.path.join(FRONTEND_DIR, "evidence.html"))
+
+
+@app.get("/consultancies", response_class=HTMLResponse)
+def consultancies_page():
+    return FileResponse(os.path.join(FRONTEND_DIR, "consultancies.html"))
 
 
 @app.get("/nearby", response_class=HTMLResponse)
@@ -1299,7 +1335,9 @@ def nearby_page():
 
 @app.get("/feed", response_class=HTMLResponse)
 def feed_page():
-    return FileResponse(os.path.join(FRONTEND_DIR, "feed.html"))
+    # Consolidated 2027-01-02: the citation feed now lives as a section of
+    # the Evidence hub; old links (and citations) redirect there.
+    return RedirectResponse("/evidence#audit-feed", status_code=307)
 
 
 @app.get("/stories/the-swing", response_class=HTMLResponse, include_in_schema=False)

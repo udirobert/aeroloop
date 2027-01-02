@@ -65,7 +65,7 @@ def primary_nav(html):
 
 
 def test_global_navigation_is_stable_across_shell_pages():
-    expected_hrefs = ['/', '/nearby', '/evidence', '/feed', '/subnet-evidence', '/proof-of-air']
+    expected_hrefs = ['/', '/nearby', '/evidence', '/proof-of-air']
     pages = {
         'home': HOME_PATH.read_text(),
         'east': EAST_PATH.read_text(),
@@ -76,8 +76,8 @@ def test_global_navigation_is_stable_across_shell_pages():
     for name, html in pages.items():
         nav = primary_nav(html)
         assert [part.split('"', 1)[0] for part in nav.split('href="')[1:]] == expected_hrefs, name
-        assert nav.count('class="nav-full"') == 6
-        assert nav.count('class="nav-short"') == 6
+        assert nav.count('class="nav-full"') == 4
+        assert nav.count('class="nav-short"') == 4
         assert '<main id="main">' in html
         assert 'href="#main">Skip to main content</a>' in html
         assert '<button class="theme-toggle" type="button">' in html
@@ -86,7 +86,11 @@ def test_global_navigation_is_stable_across_shell_pages():
     assert 'href="/" aria-label="Audit dashboard" aria-current="page"' in pages['home']
     assert 'class="navlink is-section" href="/evidence"' in pages['east']
     assert 'aria-current="page"' not in primary_nav(pages['east'])
-    assert 'href="/subnet-evidence" aria-label="Subnet evidence" aria-current="page"' in pages['subnet']
+    # subnet page is deliberately out of primary nav (hackathon audience);
+    # it must not claim a current nav item
+    assert '/subnet-evidence' not in primary_nav(pages['subnet'])
+    assert '/feed' not in primary_nav(pages['subnet'])
+    assert 'aria-current="page"' not in primary_nav(pages['subnet'])
 
     evidence_nav = primary_nav(pages['evidence'])
     assert 'class="navlink is-section" href="/evidence"' in evidence_nav

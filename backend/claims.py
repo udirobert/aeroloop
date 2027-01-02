@@ -136,6 +136,25 @@ CLAIMS: List[Dict[str, Any]] = [
         "artifacts": [],
     },
     {
+        "id": "consultancy-pilot-appendix",
+        "claim": "Dust-monitoring consultancies can obtain per-device verification "
+                 "appendices for their monitored sites, beginning with a free "
+                 "retrospective pilot on published terms.",
+        "evidence_class": "retrospective",
+        "status": "planned",
+        "detail": "The appendix method is the proven retrospective audit "
+                  "(sensor-audits-retrospective). No consultancy pilot has run yet: "
+                  "the /consultancies page publishes the offer terms (free pilot; "
+                  "conversion price agreed before data flows), so this claim is "
+                  "planned until a first pilot appendix is delivered to a named "
+                  "consultancy. Paid-period corrections, when offered, are labelled "
+                  "by their own evidence class on each appendix.",
+        "artifacts": [
+            {"label": "Consultancies pilot page", "url": "/consultancies"},
+            {"label": "Example PM10 appendix", "url": "/appendix/sc:89661?species=PM10&format=html"},
+        ],
+    },
+    {
         "id": "locality-verdicts",
         "claim": "The locality lookup never calls a sensor verified without attaching its "
                  "verdict, never lists distant instruments as local answers, and says "

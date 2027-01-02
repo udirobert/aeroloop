@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="Construction dust monitoring, independently checked — for consultancies AeroLoop">
+<meta property="og:description" content="Per-device verification appendices for construction dust monitors: audited against reference instruments, losses included. Free pilot for dust-monitoring consultancies.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<title>For dust-monitoring consultancies — AeroLoop</title>
+<meta name="description" content="Independent checks on low-cost construction dust monitors: a per-device verification appendix for your monthly report. Free retrospective pilot for dust-monitoring consultancies. Indicative, not certification.">
+<link rel="preload" href="/static/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/aeroloop-system.css">
+<style>
+  *{box-sizing:border-box}
+  main{position:relative;max-width:900px;margin:0 auto;padding:0 24px 72px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  h1,h2,h3{font-family:var(--al-serif)}
+  .hero{padding:clamp(40px,6vw,64px) 0 clamp(14px,2vw,22px)}
+  .hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:0 0 14px}
+  .lede{color:var(--al-muted);max-width:62ch;font-size:clamp(15px,1.8vw,17.5px);line-height:1.55;margin:0}
+  a{color:var(--al-teal)}
+  code,.mono{font-family:var(--al-mono);font-size:12px}
+  h2.section{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em;margin:44px 0 10px;line-height:1.12}
+  .section-lede{color:var(--al-muted);max-width:68ch;font-size:14.5px;line-height:1.65;margin:0 0 6px}
+
+  /* verdict strip — the example dossier, stamp and all (design D5) */
+  .verdict-strip{border-top:2px solid var(--al-ink);border-bottom:1px solid var(--al-line);padding:16px 4px 14px;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+  .verdict-strip .v-head{font-family:var(--al-serif);font-weight:700;font-size:clamp(19px,2.6vw,25px);line-height:1.15;margin:0}
+  .verdict-strip .v-meta{font-size:12.5px;color:var(--al-faint);margin-top:6px;line-height:1.6}
+  .verdict-strip .v-days{font-size:13.5px;color:var(--al-muted);margin-top:8px;line-height:1.6}
+  .verdict-strip .v-days b{color:var(--al-ink)}
+  .stamp{font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;border-radius:6px;padding:4px 9px;white-space:nowrap;border:1.5px solid;transform:rotate(-2deg)}
+  .stamp.unfit{color:#c0392b;border-color:#c0392b}
+  .stamp.retro{color:var(--al-violet);border-color:var(--al-violet);margin-left:8px}
+  .v-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:10px}
+  .v-links a{font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--al-teal) 40%, transparent)}
+
+  /* ————— the ledger: ruled register, marginal stamps, no boxes ————— */
+  .ledger{margin-top:14px;border-top:2px solid var(--al-ink)}
+  details.lentry{border-bottom:1px solid var(--al-line)}
+  details.lentry>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:18px 4px 16px;cursor:pointer;list-style:none}
+  details.lentry>summary::-webkit-details-marker{display:none}
+  details.lentry>summary:hover .lentry-place,
+  details.lentry[open]>summary .lentry-place{color:var(--al-teal)}
+  .lentry-id{min-width:0}
+  .lentry-place{font-family:var(--al-serif);font-size:clamp(21px,2.6vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.1;transition:color .15s ease}
+  .lentry-verdict{font-size:14.5px;font-weight:600;letter-spacing:-.01em;margin-top:5px;color:var(--al-ink)}
+  .lentry-meta{font-size:12px;color:var(--al-faint);margin-top:3px}
+  .lentry-stamp{justify-self:end;font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;border-radius:6px;padding:4px 9px;white-space:nowrap;transform:rotate(-2deg);border:1.5px solid}
+  .lentry-stamp.positive{color:var(--al-teal);border-color:var(--al-teal)}
+  .lentry-stamp.negative{color:var(--al-warn-accent);border-color:var(--al-warn-accent)}
+  .lentry-stamp.live{color:var(--al-violet);border-color:var(--al-violet)}
+  .lentry-open{font-size:11px;color:var(--al-faint);letter-spacing:.06em;text-transform:uppercase;margin-top:6px;display:inline-block}
+  details.lentry[open]>summary .lentry-open::before{content:"close ↑"}
+  details.lentry:not([open])>summary .lentry-open::before{content:"inspect ↓"}
+  .lentry-body{padding:2px 4px 20px;max-width:68ch}
+  .lentry-body p,.lentry-body li{color:var(--al-muted);font-size:13.5px;line-height:1.65}
+  .lentry-body p{margin:0 0 10px}
+  .lentry-body ul{margin:0 0 10px;padding-left:18px}
+  .lentry-body li{margin-bottom:4px}
+  .lentry-body li b,.lentry-body p b{color:var(--al-ink)}
+  .lentry-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+  .lentry-links a{font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--al-teal) 40%, transparent)}
+  .lentry-links a:hover{border-bottom-color:var(--al-teal)}
+
+  .ruled{border-top:1px solid var(--al-line);border-bottom:1px solid var(--al-line);padding:14px 4px;margin-top:18px}
+  .ruled p{color:var(--al-muted);font-size:14px;line-height:1.65;margin:0 0 8px;max-width:68ch}
+  .ruled p:last-child{margin-bottom:0}
+  .ruled b{color:var(--al-ink)}
+  .price-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px 4px;border-bottom:1px solid var(--al-line);font-size:14px;color:var(--al-muted)}
+  .price-row:last-of-type{border-bottom:none}
+  .price-row .amt{font-family:var(--al-serif);font-weight:700;color:var(--al-ink);font-size:17px;white-space:nowrap}
+  .cta-block{border-top:2px solid var(--al-ink);margin-top:40px;padding-top:16px}
+  .cta-block p{color:var(--al-muted);font-size:15px;line-height:1.65;max-width:68ch}
+  .cta-block p b{color:var(--al-ink)}
+  footer{color:var(--al-faint);font-size:11.5px;margin-top:32px;line-height:1.6}
+</style>
+</head>
+<body>
+<script src="/static/aeroloop-theme-boot.js"></script>
+<script src="/static/aeroloop-particles.js" defer></script>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="AeroLoop home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>AeroLoop</span>
+      <span class="brand-sub">independent air evidence</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
+      <a class="navlink" href="/nearby" aria-label="What is verified near you"><span class="nav-full" aria-hidden="true">Near you</span><span class="nav-short" aria-hidden="true">Near</span></a>
+      <a class="navlink is-section" href="/evidence" aria-label="Evidence"><span class="nav-full" aria-hidden="true">Evidence</span><span class="nav-short" aria-hidden="true">Evidence</span></a>
+      <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
+    </nav>
+    <button class="theme-toggle" type="button">Light</button>
+  </div>
+</header>
+<main id="main">
+<header class="hero">
+  <div class="eyebrow">For construction &amp; demolition dust consultancies</div>
+  <h1>Your boundary monitors, checked against the reference.</h1>
+  <p class="lede">AeroLoop independently audits low-cost PM10 monitors against reference
+  instruments and returns a <b>per-device verification appendix</b> for your monthly
+  report — every verdict published with its evidence, losses included. Indicative
+  comparison against sensor performance targets. <b>Not certification.</b></p>
+</header>
+
+<div class="verdict-strip" role="group" aria-label="Example verification appendix summary">
+  <div>
+    <p class="v-head">Example dossier: one week, one sensor, one reference — 7.3&nbsp;m apart<span class="stamp unfit">Unfit</span><span class="stamp retro">Retrospective</span></p>
+    <p class="v-meta">PM10 sensor <code>sc:89661</code> vs RIVM reference NL49680, Almere ·
+    169 paired hours, 1–9 Nov 2026 · slope 1.94 · R² 0.95 · NRMSE 68% · drift flag set ·
+    indicative vs US EPA-style PM10 targets, not certification</p>
+    <p class="v-days">Closest day, 3 Nov: sensor <b>7.6</b> vs monitor <b>8.2</b> µg/m³.
+    Worst day, 8 Nov: sensor <b>67.7</b> vs monitor <b>37.1</b> µg/m³. Both days stay in the
+    record — that is what makes the verdict checkable.</p>
+    <div class="v-links">
+      <a href="/appendix/sc:89661?species=PM10&amp;format=html">Open the appendix</a>
+      <a href="/appendix/sc:89661?species=PM10&amp;format=json">Machine-readable JSON</a>
+    </div>
+  </div>
+</div>
+
+<h2 class="section">Why certificates are not enough</h2>
+<p class="section-lede">The IAQM's September 2025 position statement on low-cost PM10
+sensors near construction sites says many devices under-report near the 190&nbsp;µg/m³
+action level — exactly where they matter — and that certificates such as MCERTS or
+PAS&nbsp;4023 alone do not prove a device is fit at <i>your</i> site, this month. Type
+certification validates the design once. A verification appendix validates the
+deployment, continuously, with the failures left in.</p>
+
+<h2 class="section">What you get</h2>
+<p class="section-lede">One appendix per device per period, written to sit inside the
+monthly dust report your clients already receive:</p>
+<div class="ledger">
+  <div class="lentry-body" style="padding-top:16px">
+    <ul style="margin:0;padding-left:18px">
+      <li><b>Plain verdict</b> — fit / drifting / unfit / insufficient evidence, against
+      indicative EPA-style 24-hour targets (completeness, slope, R², NRMSE; drift shown
+      separately as an AeroLoop heuristic)</li>
+      <li><b>Daily sensor-vs-reference</b> — best and worst days both shown, never cherry-picked</li>
+      <li><b>Evidence class printed on it</b> — retrospective audits say so; paid periods commit
+      any correction before that period's reference readings arrive, then score it on those
+      later readings</li>
+      <li><b>Hash-pinned payload</b> — <code>payload_sha256</code> you can re-derive; rejected
+      strategies stay in the record, so the appendix is a defence-grade trail, not a tuned result</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">The pilot</h2>
+<p class="section-lede">Free, retrospective, and bounded — one device, one period of up
+to 31 days. It is structured so a successful pilot converts by default, not by a second
+sales process:</p>
+<div class="ledger">
+  <details class="lentry" open>
+    <summary>
+      <span class="lentry-id">
+        <span class="lentry-place">1 · You send the data</span>
+        <div class="lentry-verdict">Hourly PM10 (PM2.5 if you have it), nearest reference instrument, siting notes.</div>
+        <span class="lentry-open" aria-hidden="true"></span>
+      </span>
+      <span class="lentry-stamp live">Step 1</span>
+    </summary>
+    <div class="lentry-body">
+      <ul>
+        <li><b>Your monitors:</b> hourly or sub-hourly CSV/API extract for one device, ≥30 days if you have them (shorter works — completeness is reported either way)</li>
+        <li><b>Reference:</b> the nearest AURN/LAQN reference monitor's series, or your own reference-grade instrument if co-located</li>
+        <li><b>Context if available:</b> temperature/RH, maintenance and outage notes, firmware/calibration state</li>
+      </ul>
+      <p>Reference sites are qualified by probing their data (≥75% of hours returned),
+      never by network metadata — published metadata is wrong in both directions.</p>
+    </div>
+  </details>
+
+  <details class="lentry">
+    <summary>
+      <span class="lentry-id">
+        <span class="lentry-place">2 · Sponsor and success criteria, agreed up front</span>
+        <div class="lentry-verdict">A named technical sponsor and a named budget holder — 15 minutes, before any data moves.</div>
+        <span class="lentry-open" aria-hidden="true"></span>
+      </span>
+      <span class="lentry-stamp live">Step 2</span>
+    </summary>
+    <div class="lentry-body">
+      <p>On the kickoff call we agree, in writing: who sponsors the pilot technically,
+      who can approve the paid rate, and what success looks like:</p>
+      <ul>
+        <li>Appendix delivered within <b>5 working days</b> of complete data</li>
+        <li>Verdict <b>reproducible</b> from the raw data — the bundle carries everything needed to re-derive it</li>
+        <li>Either a verdict on ≥75% paired hours, or an honest <b>no-verdict</b> saying why</li>
+      </ul>
+      <p>Procurement runs in parallel, not after success: insurance, data-processing and
+      terms pack available the same week. The paid conversion price is agreed before your
+      data is touched.</p>
+    </div>
+  </details>
+
+  <details class="lentry">
+    <summary>
+      <span class="lentry-id">
+        <span class="lentry-place">3 · Appendix back. Private first.</span>
+        <div class="lentry-verdict">Your call at the end: convert at the pre-agreed rate, or walk away with the appendix.</div>
+        <span class="lentry-open" aria-hidden="true"></span>
+      </span>
+      <span class="lentry-stamp live">Step 3</span>
+    </summary>
+    <div class="lentry-body">
+      <p>The appendix is yours. Nothing about your site, devices or verdicts is published
+      without your permission — pilots are private. The decision call is booked at kickoff,
+      so the pilot ends with a decision, not a dangling report.</p>
+    </div>
+  </details>
+</div>
+
+<h2 class="section">Pilot terms</h2>
+<div class="ruled" style="border-top:2px solid var(--al-ink)">
+  <div class="price-row"><span>Retrospective pilot — 1 device, up to 31 days, private appendix</span><span class="amt">Free</span></div>
+  <div class="price-row"><span>Paid, project term (6–12 months, matching site programme)</span><span class="amt">£95 / point / month</span></div>
+  <div class="price-row"><span>Paid, rolling monthly</span><span class="amt">£140 / point / month</span></div>
+  <div class="price-row"><span>Setup per consultancy (reference qualification + data intake)</span><span class="amt">£500, waived on pilot conversion within 30 days</span></div>
+</div>
+<div class="ruled">
+  <p><b>What this sits alongside.</b> A single-point monitoring scheme typically costs your
+  client £500–1,500/month all-in. This is an additional verification layer — roughly a tenth
+  of that — not a replacement for monitors, telemetry or alerts, which stay exactly as they are.</p>
+  <p><b>Portfolio pricing</b> at 10+ points is agreed on the kickoff call.</p>
+</div>
+
+<h2 class="section">What this is not</h2>
+<div class="ledger">
+  <div class="lentry-body" style="padding-top:16px">
+    <ul style="margin:0;padding-left:18px">
+      <li><b>Not certification.</b> We do not issue MCERTS or CEN classifications. Comparisons are
+      indicative and labelled as such on every appendix.</li>
+      <li><b>Not a monitoring service.</b> No hardware, telemetry or alert handling — your existing
+      stack produces the data; we audit it independently.</li>
+      <li><b>Not a verdict without evidence.</b> No qualifying reference nearby means the appendix
+      says <i>insufficient evidence</i>. We would rather say nothing than certify someone else's sensor.</li>
+      <li><b>Not published without you.</b> Pilot appendices are private; publication is opt-in.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">Questions consultancies ask</h2>
+<div class="ledger">
+  <details class="lentry">
+    <summary>
+      <span class="lentry-id">
+        <span class="lentry-place">No reference monitor is near my site. Can you still audit?</span>
+        <span class="lentry-open" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="lentry-body">
+      <p>Only against reference-grade data. If you run a reference-grade instrument beside
+      your low-cost monitors — or a qualifying AURN/LAQN site sits within verified range —
+      the audit runs. If not, the honest output is <i>insufficient evidence</i>, and the pilot
+      tells you that within days, not after a contract. Many sites pass this test; the ones
+      that don't are exactly why the pilot is free.</p>
+    </div>
+  </details>
+  <details class="lentry">
+    <summary>
+      <span class="lentry-id">
+        <span class="lentry-place">What if the appendix says a sensor is unfit?</span>
+        <span class="lentry-open" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="lentry-body">
+      <p>Then you found out from us, privately, with the paired data to act on — recalibrate,
+      reposition, or replace — before a planning officer or a complainant finds it from the
+      raw numbers. An unfit verdict with evidence is a finding you control; an unfit sensor
+      behind a certificate is a dispute you don't. Nothing is published without your permission.</p>
+    </div>
+  </details>
+  <details class="lentry">
+    <summary>
+      <span class="lentry-id">
+        <span class="lentry-place">Our monitors already come calibrated. What is different?</span>
+        <span class="lentry-open" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="lentry-body">
+      <p>Independence and evidence class. Vendor calibration is bundled and proprietary, and
+      the party selling the sensor grades its own homework. AeroLoop is not the vendor: the
+      correction or verdict is scored against a reference the sensor owner does not control,
+      the bundle is hash-pinned, and losing results stay in the record. Certification validates
+      the type once; this validates the deployment, every period.</p>
+    </div>
+  </details>
+  <details class="lentry">
+    <summary>
+      <span class="lentry-id">
+        <span class="lentry-place">Who owns the data?</span>
+        <span class="lentry-open" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="lentry-body">
+      <p>You do. We process your extracts solely to produce your appendices; a data-processing
+      agreement is part of the week-one pack. Publication of any pilot result is opt-in,
+      per appendix.</p>
+    </div>
+  </details>
+</div>
+
+<div class="cta-block" id="start">
+  <h2 class="section" style="margin-top:0">Start with a reply</h2>
+  <p><b>Email <a id="pilot-email" href="mailto:hello@persidian.com?subject=Dust%20monitoring%20pilot%20%E2%80%94%20verification%20appendix&amp;body=Hello%20AeroLoop%2C%0D%0A%0D%0AWe%20run%20construction%20dust%20monitoring%20and%20would%20like%20the%20free%20retrospective%20pilot.%0D%0AAttached%3A%20hourly%20PM%20data%20for%20one%20device%20(species%20%2F%20period)%2C%20nearest%20reference%20series.%0D%0ATechnical%20sponsor%3A%20">hello@persidian.com</a></b>
+  and attach whatever you have from the Step 1 list — a CSV extract is enough. You'll get
+  the kickoff call (15 minutes: sponsor, success criteria, procurement pack) and a date
+  for the appendix.</p>
+  <p>Already in an email thread with us? Replying there works just as well. Forwarded this
+  page by a colleague? Email directly, or reply-all to them with the checklist attached.</p>
+</div>
+
+<footer>
+  Machine-readable access: every surface on this site is indexed in
+  <a href="/llms.txt"><code>/llms.txt</code></a> for agents and developers. Every claim on
+  this page is in the <a href="/claims">claims register</a> — proven, pending and planned alike.
+  Verdicts compare against indicative targets, not certification; AeroLoop does not issue
+  MCERTS/CEN classifications.
+</footer>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  function clean(v) {
+    return (v || "").toLowerCase().replace(/[^a-z0-9 ._-:]/g, "").slice(0, 80);
+  }
+  var source = clean(params.get("utm_source")) || "direct";
+  var campaign = clean(params.get("utm_campaign"));
+  function beacon(event) {
+    try {
+      var payload = JSON.stringify({ event: event, utm_source: source, utm_campaign: campaign });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/funnel", new Blob([payload], { type: "application/json" }));
+      } else {
+        fetch("/api/funnel", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(function () {});
+      }
+    } catch (e) { /* counting must never break the page */ }
+  }
+  try {
+    if (!sessionStorage.getItem("aeroloop:consultancies_view")) {
+      sessionStorage.setItem("aeroloop:consultancies_view", "1");
+      beacon("consultancies_view");
+    }
+  } catch (e) { beacon("consultancies_view"); }
+  var cta = document.getElementById("pilot-email");
+  if (cta) {
+    if (source !== "direct" || campaign) {
+      cta.href += "%0D%0AVisiting%20from%3A%20" + encodeURIComponent(source)
+        + (campaign ? " / " + encodeURIComponent(campaign) : "");
+    }
+    cta.addEventListener("click", function () { beacon("pilot_email_click"); });
+  }
+})();
+</script>
+</body>
+</html>

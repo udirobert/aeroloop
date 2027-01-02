@@ -261,7 +261,10 @@ def test_subnet_evidence_page_writes_output(tmp_path):
     assert "Bittensor testnet · NetUID 778" in html
     assert '/static/aeroloop-system.css' in html
     assert 'class="topbar"' in html
-    assert 'href="/subnet-evidence"' in html
+    # consolidated 2027-01-02: subnet page is out of primary nav, so the
+    # generated page carries no navlink to itself
+    nav = html.split("<nav")[1].split("</nav>")[0]
+    assert 'href="/subnet-evidence"' not in nav
     assert 'href="/static/pm10-report.html"' in html
     assert '<h1>Correct the sensor. Prove it before truth exists.' in html
     assert 'Skip to main content' in html

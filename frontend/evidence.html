@@ -51,7 +51,44 @@
 
   .honest-count{margin:26px 0 0;color:var(--al-muted);font-size:14px;line-height:1.65;border-top:1px solid var(--al-line);border-bottom:1px solid var(--al-line);padding:14px 4px}
   .honest-count b{color:var(--al-ink)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px;align-items:center}
+  .chip-btn{font:600 11.5px/1 var(--al-sans);letter-spacing:.07em;text-transform:uppercase;
+    padding:7px 12px;border-radius:999px;border:1.5px solid var(--al-line);background:none;
+    color:var(--al-muted);cursor:pointer;transition:border-color .15s,color .15s}
+  .chip-btn[aria-pressed="true"]{border-color:var(--al-teal);color:var(--al-teal)}
+  .sort-note{font-size:11.5px;color:var(--al-faint);margin-left:auto}
+
+  .feed{margin-top:16px;border-top:2px solid var(--al-ink)}
+  .frow{border-bottom:1px solid var(--al-line);padding:20px 4px 18px;display:grid;
+    grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:start}
+  .fhead{font-family:var(--al-serif);font-size:clamp(19px,2.4vw,25px);font-weight:700;
+    letter-spacing:-.02em;line-height:1.12;margin:0}
+  .fworst{font-size:13.5px;color:var(--al-muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  .fworst b{color:var(--al-ink)}
+  .freceipt{font-size:11.5px;color:var(--al-faint);margin-top:6px;line-height:1.55}
+  .fstamps{display:flex;flex-direction:column;gap:6px;align-items:flex-end;padding-top:3px}
+  .stamp{font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;
+    border-radius:6px;padding:4px 9px;white-space:nowrap;border:1.5px solid;transform:rotate(-2deg)}
+  .stamp.unfit{color:#c0392b;border-color:#c0392b}
+  .stamp.fit{color:var(--al-teal);border-color:var(--al-teal)}
+  .stamp.drifting,.stamp.insufficient_evidence{color:var(--al-warn-accent);border-color:var(--al-warn-accent)}
+  .eclass{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--al-faint)}
+  .factions{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:4px}
+  .factions a{font-weight:600;text-decoration:none;color:var(--al-teal);
+    border-bottom:1px solid color-mix(in srgb, var(--al-teal) 40%, transparent)}
+  .factions a:hover{border-bottom-color:var(--al-teal)}
+  .copy-btn{font:600 12px/1 var(--al-sans);color:var(--al-muted);background:none;
+    border:none;border-bottom:1px dashed var(--al-faint);padding:0 0 1px;cursor:pointer}
+  .copy-btn:hover{color:var(--al-ink)}
+  .copy-btn.done{color:var(--al-teal);border-bottom-color:var(--al-teal)}
+  .empty{padding:34px 4px;color:var(--al-muted);font-size:14px}
   footer{color:var(--al-faint);font-size:11.5px;margin-top:32px;line-height:1.6}
+  @media (max-width: 720px){
+    .chip-btn{min-height:44px;display:inline-flex;align-items:center;flex:0 0 auto}
+    .controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+    .controls::-webkit-scrollbar{display:none}
+    .sort-note{flex:0 0 auto}
+  }
 </style>
 </head>
 <body>
@@ -69,8 +106,6 @@
       <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
       <a class="navlink" href="/nearby" aria-label="What is verified near you"><span class="nav-full" aria-hidden="true">Near you</span><span class="nav-short" aria-hidden="true">Near</span></a>
       <a class="navlink" href="/evidence" aria-label="Evidence" aria-current="page"><span class="nav-full" aria-hidden="true">Evidence</span><span class="nav-short" aria-hidden="true">Evidence</span></a>
-      <a class="navlink" href="/feed"><span class="nav-full" aria-hidden="true">Feed</span><span class="nav-short" aria-hidden="true">Feed</span></a>
-      <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence"><span class="nav-full" aria-hidden="true">Subnet</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
       <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
     </nav>
     <button class="theme-toggle" type="button">Light</button>
@@ -87,7 +122,7 @@
 
 <div class="ledger">
 
-<details class="lentry">
+<details class="lentry" id="uganda">
   <summary>
     <span class="lentry-id">
       <span class="lentry-place">Uganda</span>
@@ -103,10 +138,11 @@
     evidence says so openly, with a ladder of what is confirmed and what is not, because
     a good score that cannot be independently checked is not evidence.</p>
     <div class="lentry-links">
-      <a href="/east-africa">The evidence story</a>
-      <a href="/east-africa/evidence">The evidence pack</a>
       <a href="/static/east-africa-evidence.json">Machine-readable JSON</a>
     </div>
+    <p style="font-size:12px;color:var(--al-faint)">The former story and evidence-pack pages
+    retired on 2027-01-02; their URLs redirect to this card. The summary above remains the
+    public verdict — probe, no audit verdict yet.</p>
   </div>
 </details>
 
@@ -127,6 +163,7 @@
     verification layer that hides losing results cannot be trusted when it claims winning ones.</p>
     <div class="lentry-links">
       <a href="/static/pm10-report.html">The verification report</a>
+      <a href="/stories/the-swing">The measured week (story)</a>
     </div>
   </div>
 </details>
@@ -154,6 +191,27 @@
 
 </div>
 
+<section id="audit-feed" aria-labelledby="feed-heading" style="margin-top:44px">
+  <div class="eyebrow">Citation-ready feed · every audited pair</div>
+  <h2 id="feed-heading" style="font-size:clamp(26px,3.4vw,36px);margin:0 0 10px">The audit feed</h2>
+  <p class="lede">Every audited sensor verdict as a citable fact — what was measured,
+  what the verdict was, the worst day, and a dossier you can check line by line.
+  Every row is a <b>retrospective audit</b> — run after the window closed, no correction,
+  no held-out split. Citations copy with the evidence class attached — please keep it in.
+  (This section absorbs the former <code>/feed</code> page; old links redirect here.)</p>
+<div class="controls" role="group" aria-label="Filter by verdict">
+  <button class="chip-btn" data-f="all" aria-pressed="true">All verdicts</button>
+  <button class="chip-btn" data-f="unfit" aria-pressed="false">Unfit</button>
+  <button class="chip-btn" data-f="fit" aria-pressed="false">Fit</button>
+  <button class="chip-btn" data-f="drifting" aria-pressed="false">Drifting</button>
+  <button class="chip-btn" data-f="insufficient_evidence" aria-pressed="false">Insufficient</button>
+  <span class="sort-note" id="countNote"></span>
+</div>
+  <div class="feed" id="feed"><div class="empty">Loading the corpus…</div></div>
+  <p style="color:var(--al-faint);font-size:11.5px;margin-top:10px">Machine-readable corpus:
+  <code>/sensor-trust?species=PM25</code> — PM10 rows are in the same API.</p>
+</section>
+
 <div class="honest-count">
   <b>Three regions so far.</b> Where the fourth comes from is partly up to you — the
   <a href="/nearby">demand map</a> shows where people are asking for verification,
@@ -164,7 +222,110 @@
   Machine-readable access: every surface on this page is indexed in
   <a href="/llms.txt"><code>/llms.txt</code></a> for agents and developers. Every claim on
   this page is in the <a href="/claims">claims register</a> — proven, pending and planned alike.
+  Competition evidence lives at <a href="/subnet-evidence">/subnet-evidence</a> (Bittensor subnet, not in primary nav).
+  Dust-monitoring consultancy? The pilot arrangement is at <a href="/consultancies">/consultancies</a>.
 </footer>
 </main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => { const d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; };
+
+function factHeadline(s, points){
+  const n = (points || []).length;
+  const status = s.status || 'unscored';
+  if (status === 'insufficient_evidence') return (s.n_days != null ? s.n_days : '?') + ' days measured — not enough for a verdict';
+  if (status === 'fit') return (n || '?') + ' days — the sensor tracked the monitor';
+  if (status === 'drifting') return (n || '?') + ' days — the sensor is drifting';
+  if (n){
+    const low = points.filter(p => p.subject < p.reference).length;
+    const high = points.filter(p => p.subject > p.reference).length;
+    if (low === n) return n + ' days — every day read low';
+    if (high === n) return n + ' days — every day read high';
+    return n + ' days — the sensor and the monitor disagree';
+  }
+  return 'Outside the indicative targets';
+}
+
+function citationFor(r, head){
+  const s = r.score || {};
+  const win = String(r.window_start).slice(0,10) + ' to ' + String(r.window_end).slice(0,10);
+  const status = (s.status || 'unscored').replace(/_/g, ' ');
+  return 'AeroLoop audit ' + r.uid + ' (' + r.species + ', ' + win + '): ' + status +
+    ', indicative — ' + head + '. Retrospective audit, run after the window closed. ' +
+    'https://aeroloop.fly.dev/appendix/' + encodeURIComponent(r.uid) + '?species=' + r.species;
+}
+
+let rows = [];
+let filter = 'all';
+
+function worstDay(points){
+  let worst = null;
+  (points || []).forEach(p => {
+    const err = Math.abs(p.subject - p.reference);
+    if (!worst || err > worst.err) worst = { day: p.day, sensor: p.subject, reference: p.reference, err };
+  });
+  return worst;
+}
+
+function render(){
+  const feed = $('feed');
+  const shown = rows.filter(r => filter === 'all' || (r.score || {}).status === filter);
+  $('countNote').textContent = shown.length + ' of ' + rows.length + ' audited pairs';
+  if (!shown.length){ feed.innerHTML = '<div class="empty">Nothing in this verdict class yet — the register does not pad itself.</div>'; return; }
+  feed.innerHTML = shown.map(r => {
+    const s = r.score || {};
+    const points = (s.daily_points || []).filter(p => p.subject != null && p.reference != null);
+    const head = factHeadline(s, points);
+    const worst = worstDay(points);
+    const status = s.status || 'unscored';
+    const win = String(r.window_start).slice(0,10) + ' → ' + String(r.window_end).slice(0,10);
+    const appendix = '/appendix/' + encodeURIComponent(r.uid) + '?species=' + r.species;
+    return '<div class="frow">' +
+      '<div>' +
+        '<h2 class="fhead">' + esc(head) + '</h2>' +
+        (worst ? '<div class="fworst">worst day ' + esc(String(worst.day).slice(0,10)) + ' — sensor <b>' + worst.sensor.toFixed(1) + '</b> vs monitor <b>' + worst.reference.toFixed(1) + '</b> µg/m³</div>' : '') +
+        '<div class="freceipt">' + esc(r.uid) + ' · ' + esc(r.species) + ' · ' + esc(win) +
+        ' · ref ' + esc(r.ref_name || r.reference || '') + ' (' + esc(r.ref_network || '') + '), ' + Math.round(r.distance_m || 0) + ' m away' +
+        ' · retrospective audit, run ' + esc(String(r.audited_at || '').slice(0,10)) + ', after the window closed</div>' +
+      '</div>' +
+      '<div class="fstamps">' +
+        '<span class="stamp ' + esc(status) + '">' + esc(status.replace(/_/g, ' ')) + '</span>' +
+        '<span class="eclass">retrospective</span>' +
+      '</div>' +
+      '<div class="factions">' +
+        '<a href="' + appendix + '&format=html">The dossier</a>' +
+        '<a href="/api/og/audit/' + encodeURIComponent(r.uid) + '.png?species=' + r.species + '">Share card</a>' +
+        '<button class="copy-btn" data-cite="' + esc(citationFor(r, head).replace(/"/g, '&quot;')) + '">Copy citation</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  feed.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.dataset.cite).then(() => {
+        btn.textContent = 'Citation copied ✓';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = 'Copy citation'; btn.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+}
+
+document.querySelectorAll('.chip-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    filter = btn.dataset.f;
+    document.querySelectorAll('.chip-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  });
+});
+
+fetch('/sensor-trust?species=PM25').then(r => r.json()).then(data => {
+  // the dramatic first, but honestly labelled: sorted by mean absolute daily error
+  rows = (data || []).filter(r => r.score && r.score.status).sort((a, b) => {
+    const err = (r) => Math.abs(((r.score.daily || {}).bias) || 0);
+    return err(b) - err(a);
+  });
+  render();
+}).catch(() => { $('feed').innerHTML = '<div class="empty">The corpus could not be loaded — the API may be restarting.</div>'; });
+</script>
 </body>
 </html>

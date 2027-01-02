@@ -210,6 +210,13 @@ def init_db() -> None:
             email TEXT,
             context TEXT
         );
+        CREATE TABLE IF NOT EXISTS funnel_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            event TEXT NOT NULL,
+            utm_source TEXT NOT NULL DEFAULT 'direct',
+            utm_campaign TEXT NOT NULL DEFAULT ''
+        );
         """
     )
     cols = {r["name"] for r in c.execute("PRAGMA table_info(proposals)")}
@@ -940,6 +947,35 @@ def save_nudge(lat: float, lon: float, place_label: Optional[str] = None,
     rowid = cur.lastrowid
     c.close()
     return rowid
+
+
+def save_funnel_event(event: str, utm_source: str = "direct",
+                        utm_campaign: str = "") -> int:
+    """Record one funnel event (page view / CTA click). Counts only: no IP,
+    user-agent, email or exact timestamp beyond the day joins the public API."""
+    c = _conn()
+    cur = c.execute(
+        "INSERT INTO funnel_events (created_at, event, utm_source, utm_campaign)"
+        " VALUES (?,?,?,?)",
+        (_utcnow(), event[:80], (utm_source or "direct")[:80], (utm_campaign or "")[:80]),
+    )
+    c.commit()
+    rowid = cur.lastrowid
+    c.close()
+    return rowid
+
+
+def get_funnel_counts() -> Dict[str, Any]:
+    """Public aggregate: event counts by source/campaign/day. No raw rows."""
+    c = _conn()
+    rows = c.execute(
+        "SELECT event, utm_source, utm_campaign, substr(created_at, 1, 10) AS day,"
+        " COUNT(*) AS n FROM funnel_events"
+        " GROUP BY event, utm_source, utm_campaign, day ORDER BY day DESC, n DESC"
+    ).fetchall()
+    total = c.execute("SELECT COUNT(*) AS n FROM funnel_events").fetchone()["n"]
+    c.close()
+    return {"events": [dict(r) for r in rows], "total": total}
 
 
 def get_nudge_grid() -> Dict[str, Any]:
