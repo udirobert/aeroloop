@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta property="og:title" content="Subnet evidence — AeroLoop">
+  <meta property="og:description" content="The open correction competition: frozen commitments, scored rounds, verification trail.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <title>AeroLoop subnet — Bittensor testnet 778</title>
+  <link rel="preload" href="/static/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/aeroloop-system.css">
   <style>
     *{box-sizing:border-box}
@@ -190,6 +198,7 @@
       <a class="navlink" href="/" aria-label="Audit dashboard"><span class="nav-full" aria-hidden="true">Dashboard</span><span class="nav-short" aria-hidden="true">Audit</span></a>
       <a class="navlink" href="/nearby" aria-label="What is verified near you"><span class="nav-full" aria-hidden="true">Near you</span><span class="nav-short" aria-hidden="true">Near</span></a>
       <a class="navlink" href="/evidence" aria-label="Evidence"><span class="nav-full" aria-hidden="true">Evidence</span><span class="nav-short" aria-hidden="true">Evidence</span></a>
+      <a class="navlink" href="/feed"><span class="nav-full" aria-hidden="true">Feed</span><span class="nav-short" aria-hidden="true">Feed</span></a>
       <a class="navlink" href="/subnet-evidence" aria-label="Subnet evidence" aria-current="page"><span class="nav-full" aria-hidden="true">Subnet</span><span class="nav-short" aria-hidden="true">Subnet</span></a>
       <a class="navlink" href="/proof-of-air" aria-label="Proof of Air"><span class="nav-full" aria-hidden="true">Proof of Air</span><span class="nav-short" aria-hidden="true">Proof</span></a>
     </nav>
@@ -242,8 +251,10 @@
         <tr><td>miner-a heuristic</td><td>1</td><td><code>5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G</code></td></tr>
         <tr><td>miner-b conservative</td><td>2</td><td><code>5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ</code></td></tr>
         <tr><td>miner-c adaptive weather-aware robust</td><td>3</td><td><code>5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL</code></td></tr>
+        <tr><td>temp3st independent</td><td>4</td><td><code>5DCy69Zo6FCrE5UdnFchBzNFozYJthd4gLTk5T8U9pmrRqYL</code></td></tr>
+        <tr><td>aulia independent</td><td>5</td><td><code>5GTq491Bm4rAzZDsshfdebM1jmvzj4CrdD9gvtWAz7MmHjFa</code></td></tr>
       </tbody></table>
-      <p class="muted" style="font-size:12.5px">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison: <a href="$github/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence: <a href="$github/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="$github/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
+      <p class="muted" style="font-size:12.5px">Team endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>; independent endpoints: <code>http://66.33.22.224:17635</code> and <code>http://191.222.39.225:8917</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three team miners. Frozen-wave chain-axon comparison: <a href="$github/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence: <a href="$github/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="$github/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
     </div>
   </section>
 

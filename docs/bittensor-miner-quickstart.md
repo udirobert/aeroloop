@@ -126,9 +126,11 @@ response payload.
   (sensor.community) challenges. `challenge.species` is `"PM25"` or `"PM10"`;
   `challenge.synthetic` tells you which key family is present.
 - Scoring is median per-window improvement in holdout MAE over the committed
-  incumbent; zero improvement earns zero weight; exact/near-duplicate
-  parameter vectors are grouped and only the fastest valid responder keeps
-  credit; measured latency applies a small multiplier.
+  incumbent, capped by whole-period improvement: corrections that make the day
+  worse overall earn zero. Exact, near-duplicate, or behaviourally duplicate
+  corrections share one credit budget instead of winner-take-all; measured
+  latency applies only a small multiplier. Cohort admission allows one
+  weight-bearing seat per declared operator.
 
 ## 5. Going public — signed requests only
 
@@ -254,7 +256,8 @@ explicitly approved handoff file:
 ```
 
 `approved.json` is a JSON array of operator-reviewed handoff objects like
-the example in step 9. Only neurons whose UID, hotkey and canonical
+the example in step 9, including the public `operator` label used for the
+one-seat-per-operator cohort rule. Only neurons whose UID, hotkey and canonical
 `http://<global IPv4>:<port>` axon match an approved row exactly become
 `eligible`; everything else lands in `review` with a reason, and any drift,
 duplicate or missing approved row fails the run without writing a partial
@@ -268,7 +271,7 @@ to request preflight before registration with `"uid": "pending"`. Update the
 same issue once registered. Example public fields:
 
 ```json
-{"id": "miner-d", "uid": 4, "url": "http://203.0.113.10:8917", "hotkey": "<your hotkey SS58>"}
+{"id": "miner-d", "operator": "your-public-operator-handle", "uid": 4, "url": "http://203.0.113.10:8917", "hotkey": "<your hotkey SS58>"}
 ```
 
 The validator operator whitelists trusted miner hotkeys and adds the endpoint

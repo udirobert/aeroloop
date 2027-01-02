@@ -1,26 +1,23 @@
 [
   {
-    "id": "miner-a",
-    "uid": 1,
-    "hotkey": "5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G",
-    "url": "http://137.66.7.96:8918"
-  },
-  {
     "id": "miner-b",
     "uid": 2,
     "hotkey": "5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ",
-    "url": "http://137.66.7.96:8919"
-  },
-  {
-    "id": "miner-c",
-    "uid": 3,
-    "hotkey": "5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL",
-    "url": "http://137.66.7.96:8920"
+    "url": "http://137.66.7.96:8919",
+    "operator": "aeroloop-team"
   },
   {
     "id": "temp3st",
     "uid": 4,
     "hotkey": "5DCy69Zo6FCrE5UdnFchBzNFozYJthd4gLTk5T8U9pmrRqYL",
-    "url": "http://66.33.22.224:17635"
+    "url": "http://66.33.22.224:17635",
+    "operator": "temp3st"
+  },
+  {
+    "id": "aulia",
+    "uid": 5,
+    "hotkey": "5GTq491Bm4rAzZDsshfdebM1jmvzj4CrdD9gvtWAz7MmHjFa",
+    "url": "http://191.222.39.225:8917",
+    "operator": "aulia"
   }
 ]

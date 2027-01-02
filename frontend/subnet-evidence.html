@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-<meta property="og:title" content="Subnet evidence — AeroLoop">
-<meta property="og:description" content="The open correction competition: frozen commitments, scored rounds, verification trail.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Subnet evidence — AeroLoop">
+  <meta property="og:description" content="The open correction competition: frozen commitments, scored rounds, verification trail.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://aeroloop.fly.dev/static/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <title>AeroLoop subnet — Bittensor testnet 778</title>
   <link rel="preload" href="/static/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/aeroloop-system.css">
+  <link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/aeroloop-system.css">
   <style>
     *{box-sizing:border-box}
     main{position:relative;max-width:1060px;margin:0 auto;padding:0 24px 64px;overflow-wrap:anywhere}
@@ -258,7 +258,7 @@
       improve some hours but make the day worse overall and you earn nothing — it happened to every
       miner in wave 2's PM10 round at sc:58553.</div>
       <div class="rule"><b>Copying splits credit</b>
-      identical or near-identical parameters are grouped; only one response in each group earns.</div>
+      identical, near-identical or behaviourally matching corrections share one credit budget.</div>
       <div class="rule"><b>Missing a round scores zero</b>
       every round influences your weight equally — consistency beats occasional brilliance.</div>
     </div>
@@ -299,6 +299,14 @@
       new miner has to clear.</p>
     </div>
 
+    <h3 style="font-family:var(--al-serif);font-size:clamp(19px,2.2vw,26px);
+    letter-spacing:-.01em;margin:30px 0 8px">January cohort roster</h3>
+    <p class="section-lede">One weight-bearing seat per declared operator. miner-a and miner-c
+    remain disclosed team reference endpoints but are not weight-bearing cohort seats.</p>
+    <table><thead><tr><th>miner</th><th>operator</th><th>uid</th><th>endpoint</th><th>admission</th></tr></thead>
+    <tbody><tr><td>miner-b</td><td>aeroloop-team</td><td>2</td><td><code>http://137.66.7.96:8919</code></td><td>preflight passed · chain-verified</td></tr><tr><td>temp3st</td><td>temp3st</td><td>4</td><td><code>http://66.33.22.224:17635</code></td><td>preflight passed · chain-verified</td></tr><tr><td>aulia</td><td>aulia</td><td>5</td><td><code>http://191.222.39.225:8917</code></td><td>preflight passed · chain-verified</td></tr></tbody></table>
+
+
     <div class="board">
       <div class="board-card leader">
         <div class="board-rank">leader · Wave 2</div>
@@ -327,7 +335,7 @@
     <p class="board-disclosure">Weights from the most recent full-roster wave (Wave 2,
     holdout 2026-12-27), committed on-chain — extrinsic <code>8767765-0006</code>. All three are team-operated reference
     strategies, disclosed so independent operators know exactly what they are up against;
-    independent miners join the board as they register.</p>
+    independent operators appear here after chain-verified admission and scored participation.</p>
 
 
     <h3 style="font-family:var(--al-serif);font-size:clamp(19px,2.2vw,26px);
@@ -737,8 +745,10 @@
         <tr><td>miner-a heuristic</td><td>1</td><td><code>5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G</code></td></tr>
         <tr><td>miner-b conservative</td><td>2</td><td><code>5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ</code></td></tr>
         <tr><td>miner-c adaptive weather-aware robust</td><td>3</td><td><code>5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL</code></td></tr>
+        <tr><td>temp3st independent</td><td>4</td><td><code>5DCy69Zo6FCrE5UdnFchBzNFozYJthd4gLTk5T8U9pmrRqYL</code></td></tr>
+        <tr><td>aulia independent</td><td>5</td><td><code>5GTq491Bm4rAzZDsshfdebM1jmvzj4CrdD9gvtWAz7MmHjFa</code></td></tr>
       </tbody></table>
-      <p class="muted" style="font-size:12.5px">Registered endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three miners. Frozen-wave chain-axon comparison: <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence: <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
+      <p class="muted" style="font-size:12.5px">Team endpoints: <code>http://137.66.7.96:8918</code>, <code>http://137.66.7.96:8919</code> and <code>http://137.66.7.96:8920</code>; independent endpoints: <code>http://66.33.22.224:17635</code> and <code>http://191.222.39.225:8917</code>. Miner-c was added after wave 1 was frozen, so wave 1 remains a two-miner evidence wave; wave 2 includes all three team miners. Frozen-wave chain-axon comparison: <a href="https://github.com/udirobert/aeroloop/blob/main/submission/forward-rounds/chain-axon-validation-2026-12-25.json">chain-axon-validation-2026-12-25.json</a>; miner-c deployment evidence: <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-miner-c-deployment.json">miner-c deployment JSON</a> and <a href="https://github.com/udirobert/aeroloop/blob/main/submission/evidence/bittensor-subnet-testnet-adaptive-miner-c-deployment.json">adaptive miner-c deployment JSON</a>.</p>
     </div>
   </section>
 
@@ -747,8 +757,11 @@
     <p class="section-lede">The scoring code replayed against scripted cheats — copiers, repeat offenders, padding, silence. Each earns what it should: nothing.</p></div>
     <div class="panel-body">
 
-      <p class="muted">Synthetic replay evidence under <code>aeroloop-incentive/0.3</code>;
-      values are not measurements.</p>
+      <p class="muted">Synthetic replay evidence under frozen pilot rule
+      <code>aeroloop-incentive/0.3</code>; values are not measurements.
+      The January cohort uses <code>aeroloop-incentive/0.5</code>:
+      duplicate groups split one credit budget rather than winner-take-all; regression coverage is in
+      <code>backend/tests/test_incentive_v05.py</code>.</p>
       <table><thead><tr><th>case</th><th>status</th><th>weight</th><th>expected behavior</th></tr></thead>
       <tbody><tr><td><code>exact_copycat</code></td><td>scored</td><td><code>0.0</code></td><td>byte-identical parameters/commitment; baseline is faster, so the copycat receives zero</td></tr>
 <tr><td><code>near_copycat</code></td><td>scored</td><td><code>0.0</code></td><td>epsilon-changed parameter vector inside the normalized duplicate threshold</td></tr>
@@ -795,7 +808,7 @@ btcli --network test --json query channel-commitment \
     <p class="muted" style="font-size:13px">Full details and operational caveats: <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-judge-quickstart.md">judge quickstart</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-hackathon.md">complete hackathon evidence</a> · <a href="https://github.com/udirobert/aeroloop/blob/main/docs/bittensor-miner-quickstart.md">miner quickstart</a> · <a href="/static/pm10-report.html">PM10 report</a></p>
   </section>
 
-  <footer>Generated at 2026-12-31T05:42:15.975543+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
+  <footer>Generated at 2027-01-02T05:32:08.268692+00:00 from repository evidence artifacts. AeroLoop does not present modelled or synthetic rows as measurements; synthetic replay evidence is labelled synthetic.</footer>
 </main>
 
 <script>

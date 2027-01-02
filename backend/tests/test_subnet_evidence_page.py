@@ -316,3 +316,20 @@ def test_cohort_resolution_field_is_wired():
     assert "__mountCohortField" in html
     assert "anchors" in html
     assert "outcome" in html
+
+
+def test_cohort_roster_renders_one_operator_one_seat_copy(tmp_path):
+    backend = tmp_path / "backend"
+    backend.mkdir()
+    (backend / "miners-cohort.json").write_text(json.dumps([
+        {"id": "miner-b", "operator": "aeroloop-team", "uid": 2, "url": "http://137.66.7.96:8919"},
+        {"id": "aulia", "operator": "aulia", "uid": 5, "url": "http://191.222.39.225:8917"},
+    ]))
+
+    html = render_page(tmp_path)
+
+    assert "January cohort roster" in html
+    assert "One weight-bearing seat per declared operator" in html
+    assert "aeroloop-team" in html
+    assert "aulia" in html
+    assert "miner-a and miner-c" in html

@@ -139,8 +139,8 @@ def test_collect_responses_freezes_pretruth_file_before_future_window(tmp_path, 
     asyncio.run(open_fixture_round(tmp_path, monkeypatch))
     transport = httpx.ASGITransport(app=create_app())
     miners = [
-        {"id": "first", "url": "http://miner", "uid": 1},
-        {"id": "copycat", "url": "http://miner", "uid": 2},
+        {"id": "first", "url": "http://miner", "uid": 1, "operator": "op-one"},
+        {"id": "copycat", "url": "http://miner", "uid": 2, "operator": "op-two"},
     ]
 
     state = fr.collect_responses(
@@ -161,6 +161,7 @@ def test_collect_responses_freezes_pretruth_file_before_future_window(tmp_path, 
     assert all(row["admissible_before_deadline"] for row in doc["responses"])
     assert all(len(row["response_sha256"]) == 64 for row in doc["responses"])
     assert doc["timing"]["holdout_start"] == "2099-01-02T00:00:00+00:00"
+    assert [row["operator"] for row in doc["miners"]] == ["op-one", "op-two"]
 
 
 def test_collect_refuses_late_response_collection(tmp_path, monkeypatch):

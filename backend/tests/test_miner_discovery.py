@@ -204,3 +204,35 @@ def test_cli_no_out_without_approved_and_drift_blocks_write(tmp_path, capsys):
                  "--out", str(out_path)]) == 1
     assert not out_path.exists()
     assert "error" in json.loads(capsys.readouterr().out)["status"]
+
+
+def test_discovery_preserves_approved_operator_label():
+    neurons = [neuron(5, "hk5", int(ipaddress.IPv4Address(PUBLIC_IP)), 8917)]
+    approved = [{
+        **approved_entry(5, "hk5", f"http://{PUBLIC_IP}:8917"),
+        "operator": "independent-op",
+    }]
+
+    result = discover(neurons, approved)
+
+    assert result["errors"] == []
+    assert result["eligible"][0]["operator"] == "independent-op"
+
+
+def test_approved_operator_labels_must_be_unique_and_non_empty():
+    neurons = [
+        neuron(5, "hk5", int(ipaddress.IPv4Address(PUBLIC_IP)), 8917),
+        neuron(6, "hk6", int(ipaddress.IPv4Address("8.8.8.8")), 8080),
+    ]
+    approved = [
+        {**approved_entry(5, "hk5", f"http://{PUBLIC_IP}:8917"), "operator": "same"},
+        {**approved_entry(6, "hk6", "http://8.8.8.8:8080"), "operator": "same"},
+    ]
+    result = discover(neurons, approved)
+    assert result["eligible"] == []
+    assert any("duplicate approved operator" in error for error in result["errors"])
+
+    approved[1]["operator"] = " "
+    result = discover(neurons, approved)
+    assert result["eligible"] == []
+    assert any("operator must be a non-empty string" in error for error in result["errors"])

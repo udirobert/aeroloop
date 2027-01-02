@@ -91,6 +91,7 @@ def load_miner_config_list(miners: Any) -> List[Dict[str, Any]]:
         raise ValueError("approved list must be a JSON list")
     seen_ids = set()
     seen_hotkeys = set()
+    seen_operators = set()
     for entry in miners:
         if not isinstance(entry, dict):
             raise ValueError("each approved entry must be an object")
@@ -107,6 +108,15 @@ def load_miner_config_list(miners: Any) -> List[Dict[str, Any]]:
             raise ValueError(f"duplicate approved id {entry['id']}")
         if entry["hotkey"] in seen_hotkeys:
             raise ValueError(f"duplicate approved hotkey {entry['hotkey']}")
+        operator = entry.get("operator")
+        if operator is not None:
+            if not isinstance(operator, str) or not operator.strip():
+                raise ValueError("approved operator must be a non-empty string when present")
+            operator = operator.strip()
+            if operator in seen_operators:
+                raise ValueError(f"duplicate approved operator {operator}")
+            seen_operators.add(operator)
+            entry["operator"] = operator
         seen_ids.add(entry["id"])
         seen_hotkeys.add(entry["hotkey"])
     return miners

@@ -299,8 +299,11 @@ def render_adversarial(matrix_doc: Optional[Dict[str, Any]]) -> str:
         for row in matrix_doc.get("matrix", [])
     )
     return f"""
-      <p class="muted">Synthetic replay evidence under <code>{esc(matrix_doc.get('incentive_version'))}</code>;
-      values are not measurements.</p>
+      <p class="muted">Synthetic replay evidence under frozen pilot rule
+      <code>{esc(matrix_doc.get('incentive_version'))}</code>; values are not measurements.
+      The January cohort uses <code>aeroloop-incentive/0.5</code>:
+      duplicate groups split one credit budget rather than winner-take-all; regression coverage is in
+      <code>backend/tests/test_incentive_v05.py</code>.</p>
       <table><thead><tr><th>case</th><th>status</th><th>weight</th><th>expected behavior</th></tr></thead>
       <tbody>{rows}</tbody></table>
       <p><a href="{matrix_url}">matrix evidence JSON</a></p>
@@ -401,6 +404,8 @@ STRATEGIES = {
     "miner-a": "heuristic reference strategy",
     "miner-b": "conservative reference strategy",
     "miner-c": "adaptive weather-aware robust strategy",
+    "temp3st": "independent robust affine strategy",
+    "aulia": "independent validated LAD weather strategy",
 }
 
 
@@ -433,7 +438,7 @@ def render_mechanism() -> str:
       improve some hours but make the day worse overall and you earn nothing — it happened to every
       miner in wave 2's PM10 round at sc:58553.</div>
       <div class="rule"><b>Copying splits credit</b>
-      identical or near-identical parameters are grouped; only one response in each group earns.</div>
+      identical, near-identical or behaviourally matching corrections share one credit budget.</div>
       <div class="rule"><b>Missing a round scores zero</b>
       every round influences your weight equally — consistency beats occasional brilliance.</div>
     </div>
@@ -474,6 +479,37 @@ def render_week(rounds: List[Dict[str, Any]]) -> str:
     </div>
     <p class="week-note">{esc(note)}Hover any dot for the round id and its freeze deadline.</p>
   </section>
+    """
+
+
+def render_cohort_roster(repo_root: Path) -> str:
+    path = repo_root / "backend" / "miners-cohort.json"
+    if not path.exists():
+        return ""
+    try:
+        roster = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return ""
+    if not isinstance(roster, list) or not roster:
+        return ""
+    rows = []
+    for miner in roster:
+        rows.append(
+            "<tr>"
+            f"<td>{esc(miner.get('id'))}</td>"
+            f"<td>{esc(miner.get('operator'))}</td>"
+            f"<td>{esc(miner.get('uid'))}</td>"
+            f"<td><code>{esc(miner.get('url'))}</code></td>"
+            "<td>preflight passed · chain-verified</td>"
+            "</tr>"
+        )
+    return f"""
+    <h3 style="font-family:var(--al-serif);font-size:clamp(19px,2.2vw,26px);
+    letter-spacing:-.01em;margin:30px 0 8px">January cohort roster</h3>
+    <p class="section-lede">One weight-bearing seat per declared operator. miner-a and miner-c
+    remain disclosed team reference endpoints but are not weight-bearing cohort seats.</p>
+    <table><thead><tr><th>miner</th><th>operator</th><th>uid</th><th>endpoint</th><th>admission</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody></table>
     """
 
 
@@ -530,7 +566,7 @@ def render_scoreboard(repo_root: Path) -> str:
     <p class="board-disclosure">Weights from the most recent full-roster wave ({esc(latest['title'])},
     holdout {esc(latest['day'])}), {provenance}. All three are team-operated reference
     strategies, disclosed so independent operators know exactly what they are up against;
-    independent miners join the board as they register.</p>
+    independent operators appear here after chain-verified admission and scored participation.</p>
         """
     return f"""
   <section id="scoreboard">
@@ -539,6 +575,7 @@ def render_scoreboard(repo_root: Path) -> str:
       <p class="section-lede">Current subnet weights from the frozen pilot waves — the bar any
       new miner has to clear.</p>
     </div>
+    {render_cohort_roster(repo_root)}
     {board}
     {render_practice(repo_root)}
   </section>

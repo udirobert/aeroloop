@@ -17,9 +17,10 @@ on a day nobody has seen yet?**
 - The public evidence is **ten commit-before-truth channel commitments** — a
   mechanism proof that responses existed before future data, not an accuracy
   benchmark.
-- Three current miners (miner-a, miner-b, miner-c) are **owner-operated** with
-  three distinct strategies; the point of the pilot is independent operators
-  with their own strategies.
+- miner-a, miner-b and miner-c are **owner-operated** reference strategies.
+  For the January cohort only miner-b occupies the AeroLoop team's single
+  weight-bearing seat; the others remain disclosed references/shadow baselines.
+  The point of the pilot is independent operators with their own strategies.
 - The starter miner is a small, CPU-only reference implementation — no GPUs
   needed. Miners customise `fit()` and `MODEL`, nothing else.
 - The signed preflight runs **before** an applicant spends anything on
@@ -77,4 +78,5 @@ HackQuest progress outline (not a final submission):
    synthetic [preflight](bittensor-miner-quickstart.md#6-preflight-operator-run-synthetic-only)
    before the applicant spends any test TAO on registration.
 4. After registration and axon publication, check the updated handoff against
-   chain discovery. Add approved miners to future waves only.
+   chain discovery. Enforce one weight-bearing seat per declared operator and
+   add approved miners to future waves only.

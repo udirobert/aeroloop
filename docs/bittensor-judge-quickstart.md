@@ -1,8 +1,9 @@
 # AeroLoop Bittensor judge quickstart
 
-Status: **2026-12-26, forward scoring pending**. AeroLoop is live on Bittensor
-testnet as subnet **NetUID 778**. This page is the shortest path to verifying
-what is real, what is proven, and what remains in progress.
+Status: **2027-01-02, pilot waves scored; January cohort activation pending
+archive availability**. AeroLoop is live on Bittensor testnet as subnet
+**NetUID 778**. This page is the shortest path to verifying what is real, what
+is proven, and what remains in progress.
 
 ## The claim being tested
 
@@ -31,6 +32,8 @@ broad accuracy benchmarks.
 | miner-a, heuristic OLS | 1 | `5DtepbkKQHJYeYaLC4T9CRZdFcZn8EP85oT4HshGzR2xgy1G` |
 | miner-b, conservative interpolation | 2 | `5CJKxZcBG1zjxbPx43bJEBEsHDvumCA89fqm3y9Ls5QvfhkJ` |
 | miner-c, adaptive weather-aware robust | 3 | `5H9d6mpfbRdtHcjLpdG7T3rcPEbd4ZX9mxrHco51KMm6rHXL` |
+| temp3st, independent robust affine | 4 | `5DCy69Zo6FCrE5UdnFchBzNFozYJthd4gLTk5T8U9pmrRqYL` |
+| aulia, independent validated LAD weather | 5 | `5GTq491Bm4rAzZDsshfdebM1jmvzj4CrdD9gvtWAz7MmHjFa` |
 
 Registered chain endpoints are plain-HTTP testnet services:
 
@@ -38,10 +41,15 @@ Registered chain endpoints are plain-HTTP testnet services:
 curl http://137.66.7.96:8918/health
 curl http://137.66.7.96:8919/health
 curl http://137.66.7.96:8920/health
+curl http://66.33.22.224:17635/health
+curl http://191.222.39.225:8917/health
 ```
 
-At the last check all three returned `200` with authentication enabled and
-distinct `heuristic` / `conservative` / `robust` strategies. Miner-c's robust
+At the last check all five returned `200` with authentication enabled. The
+team endpoints report distinct `heuristic` / `conservative` / `robust`
+strategies; temp3st reports `temp3st-robust-affine-v1` and aulia reports
+`validated-lad-weather-v1`. For the January cohort only miner-b occupies the
+team's single weight-bearing seat. Miner-c's robust
 strategy uses deterministic adaptive weather-aware Huber fitting in the deployed
 image; wave-2 response bundles show the resulting model string
 `deterministic-adaptive-robust-weather-v1`.

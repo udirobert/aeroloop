@@ -244,7 +244,9 @@ Known v0.3 limitations to address before mainnet-style claims: latency depends
 on validator geography as well as miner cost; the median-window rule is robust
 but still not a long-horizon EMA or reputation system; and the mechanism does
 not yet model explicitly metered inference cost. These limitations should stay
-in the submission rather than being smoothed over.
+in the submission rather than being smoothed over. v0.3 remains the frozen
+pilot rule; the January cohort's v0.5 duplicate-market update is documented
+below.
 
 ### Calibration-robustness research input — 2026-12-29
 
@@ -847,6 +849,40 @@ concealed ownership defeats the cap. A future one-entry policy would need
 an agreed roster before collection. No test here establishes resistance to
 collusion or validator weight copying. Both frozen waves remain on v0.3.
 
+### Cohort incentive update v0.5 — 2027-01-02
+
+A pre-freeze adversarial review found that parameter-only duplicate grouping
+could be evaded with many hotkeys whose parameters were jittered just past the
+normalized RMS threshold. A local reproduction on the six frozen wave-2 rounds
+moved one operator's share from `0.304` with one hotkey to `0.662` with five
+and `0.877` with twenty under the v0.4 rule. The January cohort therefore uses
+incentive v0.5; frozen pilot waves remain byte-for-byte v0.3 evidence.
+
+v0.5 keeps the v0.4 overall-accuracy guard and changes only duplicate handling:
+
+1. duplicate grouping is **non-transitive**: a later response is compared only
+   with the first member of each existing group, so a bridge response cannot
+   chain distinct endpoints into one group;
+2. grouping is behavioural as well as parametric: exact/near parameter vectors
+   still group, and responses also group when the RMS difference between their
+   corrected holdout predictions is at most `0.25 µg/m³` — small enough to be
+   practically indistinguishable for this correction task;
+3. zero-quality responses do not suppress nearby positive corrections;
+4. each duplicate group receives one fixed pre-latency credit budget equal to
+   its best member's quality credit, allocated across members in proportion to
+   their own quality credit. Exact copies split credit rather than zeroing the
+   slower response;
+5. cohort admission allows **one weight-bearing seat per declared operator**.
+   miner-b is the AeroLoop team's reference seat; miner-a and miner-c remain
+   disclosed team endpoints but are not weight-bearing cohort seats.
+
+In the same local many-hotkeys replay, the v0.5 operator share stays at
+`0.307` with five hotkeys and `0.319` with twenty. This is not proof of sybil
+resistance: declared operator identity can be false, and behaviourally distinct
+copies can still evade grouping. Those remain explicit limitations for the
+cohort evidence pack. The operational mitigation is roster review before
+collection; the cryptographic/economic mitigation is future work.
+
 ### Frozen waves scored and first operator-approved weight submission — 2026-12-29
 
 Both frozen waves completed the full loop: commit-before-truth, response
@@ -1055,8 +1091,8 @@ The 42-round daily-challenge cohort (Jan 5-11, 3 pairs x PM25/PM10) activates
 in one batch operator session. Because the tune window is fixed across the
 cohort and ends Jan 2 23:00 UTC — before any holdout begins — freezing all
 rounds in a single session preserves commit-before-truth. Rounds are scored
-with incentive v0.4 (the overall-accuracy guard); frozen pilot waves remain
-v0.3.
+with incentive v0.5 (overall-accuracy guard plus split, behaviour-aware
+duplicate groups); frozen pilot waves remain v0.3.
 
 Timing constraint: tune data is read from the sensor.community daily archive,
 which lags publication by one to three days. The batch therefore cannot run
@@ -1077,11 +1113,14 @@ cd backend
 .venv-subnet/bin/python -m aeroloop_subnet.cohort --preview   # no side effects
 # build miners-cohort.json from registered intakes, then validate every entry
 # against chain axons MINUTES before submitting — one stale axon stops round 1:
-python - <<'PYEOF'
+.venv-subnet/bin/python - <<'PYEOF'
+from aeroloop_subnet.cohort import validate_cohort_roster
 from aeroloop_subnet.forward_round import validate_miners_match_chain_axons
 from aeroloop_subnet.validator_runner import load_miner_config
-validate_miners_match_chain_axons(load_miner_config("miners-cohort.json"), netuid=778)
-print("roster matches chain state")
+miners = load_miner_config("miners-cohort.json")
+validate_cohort_roster(miners)
+validate_miners_match_chain_axons(miners, netuid=778)
+print("roster matches chain state and one-operator-one-seat policy")
 PYEOF
 .venv-subnet/bin/python -m aeroloop_subnet.cohort --submit \
     --miners-path miners-cohort.json                        # wallet-required

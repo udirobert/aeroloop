@@ -13,6 +13,16 @@ from aeroloop_subnet.validator import INCENTIVE_V05
 FIRST_DEADLINE = min(spec["response_deadline"] for wave in calendar() for spec in wave["rounds"])
 
 
+def _write_anchor(round_dir, status="submitted"):
+    digest = hashlib.sha256((round_dir / "pretruth.json").read_bytes()).hexdigest()
+    (round_dir / "chain-anchor.json").write_text(json.dumps({
+        "status": status,
+        "pretruth_sha256": digest,
+        "readback_matches_pretruth_sha256": True,
+    }))
+    return {"status": status}
+
+
 def _fakes(monkeypatch, anchor_fail_at=None):
     def fake_open(round_dir, **spec):
         round_dir.mkdir(parents=True)
@@ -32,8 +42,7 @@ def _fakes(monkeypatch, anchor_fail_at=None):
         if anchor_fail_at is not None and round_dir.name == anchor_fail_at:
             raise RuntimeError("chain submission failed")
         assert kwargs["submit"] is True
-        (round_dir / "chain-anchor.json").write_text(json.dumps({"status": "submitted"}))
-        return {"status": "submitted"}
+        return _write_anchor(round_dir)
 
     monkeypatch.setattr(cohort, "open_round", _asyncwrap(fake_open))
     monkeypatch.setattr(cohort, "collect_responses", fake_collect)
@@ -267,8 +276,7 @@ def test_resume_picks_up_half_finished_rounds_at_the_right_step(tmp_path, monkey
 
     def tracking_anchor(round_dir, **kwargs):
         steps["anchor"].append(round_dir.name)
-        (round_dir / "chain-anchor.json").write_text(json.dumps({"status": "submitted"}))
-        return {"status": "submitted"}
+        return _write_anchor(round_dir)
 
     monkeypatch.setattr(cohort, "open_round", tracking_open)
     monkeypatch.setattr(cohort, "collect_responses", tracking_collect)
@@ -329,3 +337,36 @@ def test_resume_plan_rewrite_never_changes_existing_pins(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="missing or differs"):
         cohort.activate(root=tmp_path / "cohort", plan_path=plan_path,
                         miners_path=miners, resume=True)
+
+
+def test_anchor_verified_already_present_counts_as_complete(tmp_path):
+    round_dir = tmp_path / "round"
+    round_dir.mkdir()
+    digest_content = json.dumps({"responses": ["frozen"]})
+    (round_dir / "round.json").write_text(json.dumps({"round_id": "round", "status": "responses_collected"}))
+    (round_dir / "pretruth.json").write_text(digest_content)
+    (round_dir / "pretruth.json.ots").write_text("ots-pending")
+    _write_anchor(round_dir, status="already_present")
+
+    assert cohort._round_evidence_state(round_dir) == "complete"
+
+    anchor = json.loads((round_dir / "chain-anchor.json").read_text())
+    anchor["pretruth_sha256"] = "0" * 64
+    (round_dir / "chain-anchor.json").write_text(json.dumps(anchor))
+    assert cohort._round_evidence_state(round_dir) == "inconsistent"
+
+
+def test_cohort_roster_requires_unique_explicit_operator_seats():
+    with pytest.raises(ValueError, match="explicit operator"):
+        cohort.validate_cohort_roster([{"id": "m1", "url": "http://x"}])
+
+    with pytest.raises(ValueError, match="multiple weight-bearing seats"):
+        cohort.validate_cohort_roster([
+            {"id": "m1", "url": "http://x", "operator": "same"},
+            {"id": "m2", "url": "http://y", "operator": "same"},
+        ])
+
+    cohort.validate_cohort_roster([
+        {"id": "m1", "url": "http://x", "operator": "op1"},
+        {"id": "m2", "url": "http://y", "operator": "op2"},
+    ])

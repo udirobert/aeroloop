@@ -35,7 +35,7 @@ from .validator_runner import load_miner_config
 ROOT = Path(__file__).resolve().parents[2]
 COHORT_ROOT = ROOT / "submission/cohort-jan2027"
 PLAN_PATH = Path(__file__).with_name("cohort-waves.json")
-MINERS_SOURCE = ROOT / "submission/forward-rounds-wave2/miners-wave2.json"
+MINERS_SOURCE = ROOT / "backend" / "miners-cohort.json"
 MINERS_NAME = "miners-cohort.json"
 NETUID = 778
 CHANNEL_BASE = 20  # wave-2 used channels 10-15; cohort rounds allocate 20 upward
@@ -195,7 +195,11 @@ def _round_evidence_state(round_dir: Path) -> str:
     except (OSError, json.JSONDecodeError):
         return "inconsistent"
     if anchor_state.get("status") in {"submitted", "already_present"}:
-        return "complete"
+        artifact_matches = (
+            anchor_state.get("pretruth_sha256") == sha256_file(pretruth)
+            and anchor_state.get("readback_matches_pretruth_sha256") is True
+        )
+        return "complete" if artifact_matches else "inconsistent"
     return "collected"
 
 
@@ -345,8 +349,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--validator-hotkey", default="owner")
     parser.add_argument("--wallet-path", default="~/.bittensor/wallets")
     parser.add_argument("--miners-path", default=str(MINERS_SOURCE),
-                        help="miner roster JSON; defaults to the wave-2 roster — "
-                             "pass the cohort roster built from registered intakes")
+                        help="miner roster JSON; defaults to backend/miners-cohort.json")
     parser.add_argument("--resume", action="store_true",
                         help="continue an interrupted batch: verified-complete rounds are skipped, "
                              "half-finished rounds pick up where they stopped, corrupt evidence stops the batch")
