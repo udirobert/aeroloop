@@ -37,13 +37,24 @@ An unauthenticated new domain is the fastest way to burn the list into spam.
   transactional sending (pilot appendix delivery to people who requested
   it). Resend free plan (3,000/mo, 100/day, 3 domains) stays for
   *solicited/transactional* mail only. Recommended architecture:
-  1. **Dedicated Workspace mailbox** for `hello@persidian.com` (Google
-     Workspace seat; MX moves from Cloudflare routing to Google, Google
-     DKIM 2048-bit enabled → fixes the missing-DKIM gap above; DMARC
-     `p=none` → `quarantine` after alignment passes). This is the
-     sacrificial mailbox: Composio Gmail connection scoped to it only
-     (email + Gmail read/compose/send; profile/contact scopes unchecked),
-     replies read there, personal inboxes never exposed.
+  1. **Zoho Mail "Forever Free" mailbox** for `hello@persidian.com`
+     (owner constraint 2027-01-02: $0/month — Workspace seat rejected on
+     cost). Verified Dec 2026: up to 5 users, 1 custom domain, 5 GB/user,
+     $0; DKIM/SPF/DMARC supported with proper alignment, fixing the
+     missing-DKIM gap above; DMARC `p=none` → `quarantine` after passes.
+     MX moves from Cloudflare routing to Zoho (DNS stays on Cloudflare;
+     Routing and a hosted mailbox cannot share MX). Free-plan catch: no
+     IMAP/POP/SMTP for new signups — read/send in Zoho webmail/mobile app,
+     which fits a 25/day personally-sent batch; Zoho Mail Lite
+     (~$1/user/mo billed yearly) is the later unlock if programmatic
+     sending is wanted. Cloudflare itself is **not** a free mailbox:
+     Email Routing is inbound forwarding only (unlimited, free, no
+     storage/webmail/replies from the domain address), and Email Sending
+     on Workers Free may send only to *verified destination addresses you
+     own* — arbitrary recipients need Workers Paid ($5/mo) and are
+     transactional-only per Cloudflare's FAQ, so neither Cloudflare path
+     carries cold outreach for free. Replies are read in Zoho; personal
+     inboxes are never exposed.
   2. **Remove personal forwards/connections:** change the Cloudflare
      Email Routing destination for `hello@persidian.com` (currently the
      owner's personal Gmail) when MX moves; revoke/disconnect the
