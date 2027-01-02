@@ -29,6 +29,31 @@ An unauthenticated new domain is the fastest way to burn the list into spam.
   Sending via Composio therefore needs the owner to connect Gmail
   (Apps → Gmail → Connect, OAuth) in the dashboard first; agents can then
   act via MCP (`https://connect.composio.dev/mcp`), CLI, or SDK.
+- **Sending path decision (verified 2027-01-02): do NOT cold-send via
+  Resend.** Resend's Acceptable Use Policy states: "You are prohibited from
+  sending unsolicited messages of any kind, including cold outreach,
+  purchased lists, or scraped contact data," and Resend does not pre-approve
+  use cases or grant exceptions. Suspension would also kill legitimate
+  transactional sending (pilot appendix delivery to people who requested
+  it). Resend free plan (3,000/mo, 100/day, 3 domains) stays for
+  *solicited/transactional* mail only. Recommended architecture:
+  1. **Dedicated Workspace mailbox** for `hello@persidian.com` (Google
+     Workspace seat; MX moves from Cloudflare routing to Google, Google
+     DKIM 2048-bit enabled → fixes the missing-DKIM gap above; DMARC
+     `p=none` → `quarantine` after alignment passes). This is the
+     sacrificial mailbox: Composio Gmail connection scoped to it only
+     (email + Gmail read/compose/send; profile/contact scopes unchecked),
+     replies read there, personal inboxes never exposed.
+  2. **Remove personal forwards/connections:** change the Cloudflare
+     Email Routing destination for `hello@persidian.com` (currently the
+     owner's personal Gmail) when MX moves; revoke/disconnect the
+     previously connected personal Gmail (`ungethe@gmail.com`) in
+     Composio and in Google Account → third-party access.
+  3. **Resend domain records coexist** (its DKIM CNAME + bounce subdomain
+     are separate selectors/hosts from Google's), so transactional pilot
+     delivery can keep using Resend on the same domain. Note the shared
+     domain-reputation trade-off; at 25/day with opt-out language this is
+     acceptable, and an outreach subdomain is the later lever if volume grows.
 - **Treg free APIs** (freeapi.now): real free tier, but per-category quotas
   (~900 calls/mo per people/company endpoint, 6,000 shared for some social
   endpoints — not a flat 10k). Getting a key requires sign-in
