@@ -203,6 +203,13 @@
       position: relative;
       padding: clamp(48px, 7vw, 92px) 0 clamp(28px, 4vw, 46px);
     }
+    .scan-labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .scan-label { position: absolute; font-family: var(--al-mono); font-size: 10px;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--al-faint); }
+    .scan-label-ref { color: color-mix(in srgb, var(--al-teal) 72%, var(--al-faint)); }
+    .scan-label-sensor { color: color-mix(in srgb, var(--al-ink) 55%, var(--al-faint)); }
+    .scan-caption { right: 18px; bottom: 12px; text-align: right; max-width: 46%; }
+
     .story-feature { display: block; position: relative; z-index: 1; max-width: 560px; margin-top: 26px;
       padding: 18px 22px 16px; border: 1px solid var(--al-line); border-left: 3px solid var(--al-teal);
       border-radius: 12px; background: color-mix(in srgb, var(--al-surface) 82%, transparent);
@@ -937,6 +944,11 @@
     <main id="main">
     <section class="hero" aria-labelledby="dashboardTitle">
       <canvas id="scan-hero" aria-hidden="true"></canvas>
+      <div class="scan-labels" aria-hidden="true">
+        <span class="scan-label scan-label-ref" id="scanLabelRef"></span>
+        <span class="scan-label scan-label-sensor" id="scanLabelSensor"></span>
+        <span class="scan-label scan-caption" id="scanCaption"></span>
+      </div>
       <div class="hero-copy">
         <div class="eyebrow">Independent audit · proof you can check</div>
         <h1 id="dashboardTitle">Your air app may not know when it's wrong.</h1>
@@ -1596,8 +1608,38 @@
           const spread = Math.max(...devs) - Math.min(...devs);
           if (spread > bestSpread) { bestSpread = spread; best = r; }
         }
-        if (best) scanVerdict(best);
+        if (best) {
+          scanVerdict(best);
+          annotateScan(best);
+        }
       } catch (e) { /* evidence stays absent rather than invented */ }
+    }
+
+    // the negative space is data or it is decoration: label the streams with the
+    // station pair, the pollutant, the period and the units the gap is measured in
+    function annotateScan(r) {
+      const refEl = document.getElementById('scanLabelRef');
+      const sensEl = document.getElementById('scanLabelSensor');
+      const capEl = document.getElementById('scanCaption');
+      if (!refEl || !sensEl || !capEl) return;
+      const sp = r.species === 'PM25' ? 'PM2.5' : (r.species || '');
+      refEl.textContent = 'reference — ' + (r.ref_name || r.reference || 'official monitor');
+      sensEl.textContent = 'sensor — ' + r.uid;
+      const devTxt = r.median_dev_pct != null
+        ? ' · median gap ' + (r.median_dev_pct < 0 ? '−' : '+') + Math.abs(Math.round(r.median_dev_pct)) + '%'
+        : '';
+      capEl.textContent = sp + ' · ' + (r.window_start || '') + ' → ' + (r.window_end || '') +
+        ' · µg/m³' + devTxt + ' · the gap is each day’s measured deviation';
+      // vertical placement follows the streams: reference above, sensor below the gap
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        const baseY = window.innerWidth < 720 ? 0.40 : 0.56;
+        const streamScreenY = baseY * hero.offsetHeight;
+        refEl.style.left = '18px';
+        refEl.style.top = Math.max(8, streamScreenY - 34) + 'px';
+        sensEl.style.left = '18px';
+        sensEl.style.top = Math.min(hero.offsetHeight - 40, streamScreenY + 22) + 'px';
+      }
     }
 
     function scanVerdict(r) {

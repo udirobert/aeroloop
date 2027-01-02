@@ -170,9 +170,9 @@ def test_deep_dashboard_controls_have_accessible_names():
     assert '<div class="hero-visual verdict-console" role="group"' in home
     assert '<aside class="hero-visual' not in home
     assert '<label for="trustSubject">Subject</label>' in home
-    assert '<label for="station">Station</label>' in home
-    assert '<label for="strategy">Strategy</label>' in home
-    assert '<label for="commitId">Prediction id</label>' in home
+    # the synthetic London demo fold was removed from the public face;
+    # its station/strategy/prediction controls with it
+    assert '<label for="station">Station</label>' not in home
     assert '<th><span class="sr-only">details</span></th>' in home
     assert 'title: `Reference monitor' in home
     assert 'title: `Sensor ${a.uid}' in home
