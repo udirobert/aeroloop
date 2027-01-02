@@ -645,6 +645,8 @@ function mountScanField(canvas, opts){
   const api = {
     gl,
     stepSeconds,
+    debug(){ return { scanX: state.scanX, scanTarget: state.scanTarget, sweeping: state.sweeping,
+      time: state.time, hasDays: state.hasDays, frozen: !!state.frozen, devs: Array.from(state.devs) }; },
     destroy(){ cancelAnimationFrame(raf); },
     // setVerdict(verdict, params): params = { bias (µg/m³), nDays }
     setVerdict(verdict, params){
