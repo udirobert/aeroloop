@@ -1,3 +1,35 @@
+/* ————— self-hosted typefaces: the instrument's voice, chosen not shipped —————
+   Fraunces (display, variable opsz+wght), Inter (UI, variable), IBM Plex Mono.
+   OFL-licensed, latin subset, preloaded by the pages. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/static/fonts/fraunces-var.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/static/fonts/inter-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/static/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/static/fonts/plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --al-bg: #f6f2e9;
@@ -31,10 +63,12 @@
   --al-radius-lg: 22px;
   --al-radius-md: 15px;
   --al-radius-sm: 10px;
-  --al-sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --al-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  --al-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --al-sans: "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --al-serif: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --al-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
+
+code, .mono, [class*="mono"] { font-variant-numeric: tabular-nums lining-nums; }
 body[data-theme="dark"] {
   color-scheme: dark;
   --al-bg: #0d1210;
