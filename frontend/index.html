@@ -1020,7 +1020,6 @@
         <span class="scan-label scan-label-sensor" id="scanLabelSensor"></span>
         <span class="scan-label scan-caption" id="scanCaption"></span>
       </div>
-      <div class="scan-strip-hint" aria-hidden="true">one audited week, drawn to scale — pick any pair below and the strip redraws with its evidence</div>
     </section>
 
       <section class="panel audit-panel reveal" id="audits" aria-labelledby="auditsTitle">
@@ -1638,7 +1637,7 @@
       const faint = dark ? 'rgba(180,190,186,.32)' : 'rgba(90,96,88,.30)';
       const textCol = dark ? '#9aa79f' : '#7a7568';
 
-      const padL = 46, padR = 16, padT = 18, padB = 30;
+      const padL = 46, padR = 16, padT = 26, padB = 26;
       const iw = W - padL - padR, ih = H - padT - padB;
       const maxV = Math.max(...days.map(d => Math.max(d.subject, d.reference))) * 1.12;
       // round the ceiling up to a clean number — the axis must read as an axis
@@ -1658,9 +1657,19 @@
         ctx.fillStyle = textCol;
         ctx.fillText(v + '', padL - 7, y + 3);
       }
-      // units atop the axis
+      // units, legend and caveats all live inside the canvas in the empty
+      // upper lanes — no DOM overlay may collide with the drawing
       ctx.textAlign = 'left';
       ctx.fillText('µg/m³ — daily mean', padL, padT - 6);
+      ctx.fillStyle = ink;
+      ctx.fillText('— sensor ' + r.uid, padL + 130, padT - 6);
+      ctx.fillStyle = teal;
+      ctx.fillText('— reference', padL + 130 + ctx.measureText('— sensor ' + r.uid).width + 14, padT - 6);
+      const distTxt2 = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
+      ctx.fillStyle = textCol;
+      ctx.textAlign = 'right';
+      ctx.fillText((r.species === 'PM25' ? 'PM2.5' : (r.species || '')) + distTxt2 + ' · the shaded gap is the measured disagreement', W - padR, padT - 6);
+      ctx.textAlign = 'left';
 
       // day ticks
       ctx.textAlign = 'center';
@@ -1698,20 +1707,21 @@
       let worst = days[0], worstAbs = -1;
       days.forEach(d => { const a = Math.abs(d.subject - d.reference); if (a > worstAbs) { worstAbs = a; worst = d; } });
       const wi = days.indexOf(worst);
-      const wx = xpos(wi), wy = Math.min(ypos(worst.subject), ypos(worst.reference)) - 10;
+      const wx = xpos(wi);
+      const topY = Math.min(ypos(worst.subject), ypos(worst.reference));
       ctx.textAlign = 'center';
       ctx.font = '600 10.5px "Berkeley Mono", "SF Mono", monospace';
       ctx.fillStyle = dark ? '#d8a06a' : '#8a3b12';
       const diff = worst.subject - worst.reference;
-      ctx.fillText((diff > 0 ? '+' : '−') + Math.abs(diff).toFixed(1) + ' on ' + worst.day.slice(8) + ' Nov', wx, Math.max(12, wy));
+      const label = (diff > 0 ? '+' : '−') + Math.abs(diff).toFixed(1) + ' on ' + worst.day.slice(8) + ' Nov';
+      // the upper-right lane carries the legend — a label there would collide,
+      // so high points are annotated beneath instead of above
+      const wy = topY - 10 < padT + 22 ? Math.max(ypos(worst.subject), ypos(worst.reference)) + 16 : topY - 10;
+      // and never past the right edge
+      const lx = Math.min(wx, W - padR - ctx.measureText(label).width / 2 - 4);
+      ctx.fillText(label, lx, wy);
 
-      // static legend, bottom right inside the axis area
-      ctx.textAlign = 'right';
-      ctx.font = '10px "Berkeley Mono", "SF Mono", monospace';
-      ctx.fillStyle = ink;
-      ctx.fillText('— sensor ' + r.uid, W - padR, padT + 12);
-      ctx.fillStyle = teal;
-      ctx.fillText('— reference', W - padR, padT + 26);
+
     }
 
     async function featureEvidenceOnScan() {
@@ -1751,11 +1761,11 @@
       // contradiction, and it lives on the verdict itself
       const distTxt = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
       capEl.textContent = sp + distTxt + ' · µg/m³ · the shaded gap is the measured disagreement';
-      // the deterministic chart carries its own legend — the floating stream
-      // labels retire. the caption keeps the honest caveats: distance, units,
-      // and what the shaded gap physically is
+      // the deterministic chart carries everything inside the canvas — every
+      // DOM overlay retires: no floating labels, no caption collisions
       refEl.style.display = 'none';
       sensEl.style.display = 'none';
+      capEl.style.display = 'none';
     }
 
     function scanVerdict(r) {
