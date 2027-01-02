@@ -1703,7 +1703,9 @@
       const tile = document.getElementById('tile-' + uid);
       if (tile) { void tile.offsetWidth; tile.classList.add('selected'); tile.setAttribute('aria-current', 'true'); }
       renderScatter(r);
-      try { fieldVerdict(r); } catch (e) {}
+      // the scan plays the featured swing evidence until the visitor themselves
+      // picks a pair — an automatic tile pre-selection is not a choice
+      if (scroll) { try { fieldVerdict(r); } catch (e) {} }
       try { setVerdict(uid, shortVerdict(r)); } catch (e) {}
       try { markGuide(2); } catch (e) {}
       if (scroll) { flyToPair(uid); const sp2 = document.getElementById('scatterPanel'); if (sp2) setTimeout(() => sp2.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }
