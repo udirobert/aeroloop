@@ -1020,7 +1020,7 @@
         <span class="scan-label scan-label-sensor" id="scanLabelSensor"></span>
         <span class="scan-label scan-caption" id="scanCaption"></span>
       </div>
-      <div class="scan-strip-hint" aria-hidden="true">one audited week as air — disturb it: the reference stream re-forms, the rest does not</div>
+      <div class="scan-strip-hint" aria-hidden="true">one audited week, drawn to scale — pick any pair below and the strip redraws with its evidence</div>
     </section>
 
       <section class="panel audit-panel reveal" id="audits" aria-labelledby="auditsTitle">
@@ -1592,60 +1592,144 @@
     // the gap between them IS the bias. verdicts are formations.
     let scanApi = null;
     function initScan() {
-      try {
-        const scanCanvas = document.getElementById('scan-hero');
-        if (!scanCanvas || !window.mountScanField) return;
-        // the streams own the upper band: clear of the console card on the right,
-        // masked behind the headline on the left — an unobstructed lane for evidence
-        // the strip is short and unobstructed: the stream band sits at its
-        // vertical centre, and nothing masks it — there is no copy above it
-        const scanBaseY = 0.5;
-        window.__scanBaseY = scanBaseY;
-        scanApi = window.mountScanField(scanCanvas, { baseY: scanBaseY, turbulence: 0.55, staticScan: window.innerWidth < 720 });
-        if (scanApi) {
-          window.__scanApi = scanApi;
-          // one particle system per screen: the console strip's 2D field retires
-          // when the scan carries the air. the hint becomes the scan's caption
-          const stripHost = document.querySelector('[data-proof-particles]');
-          if (stripHost) {
-            const declared = (window.__aeroloopParticles && window.__aeroloopParticles.declared || [])
-              .find(d => d.host === stripHost);
-            if (declared && declared.instance && declared.instance.destroy) {
-              try { declared.instance.destroy(); } catch (e) {}
-              declared.instance = null;
-            }
-            stripHost.removeAttribute('data-proof-particles');
-            stripHost.innerHTML = '';
-            const stripField = stripHost.closest('.proof-field');
-            if (stripField) stripField.style.display = 'none';
-          }
-          // the opening story is the product's central finding: a sensor that
-          // reads low beside its monitor — two streams that never merge
-          featureEvidenceOnScan();
-        } else {
-          scanCanvas.remove();
-        }
-      } catch (e) { scanApi = null; }
+      // the particle scan is retired from evidence duty: three hostile reviews
+      // measured holes where data vanished and an injection transient that read
+      // as a false spike. the strip is drawn deterministically now — both lines
+      // are the real audited week. the engine survives in Proof of Air, where
+      // nothing it does is a measurement
+      featureEvidenceOnScan();
     }
     // the scan module loads deferred — mount once everything is in
     if (document.readyState === 'complete') initScan();
     else window.addEventListener('load', initScan);
+    // the chart is pixels, not CSS — redraw when the canvas size or theme changes
+    window.addEventListener('resize', () => { if (window.__stripRow) renderEvidenceStrip(window.__stripRow); });
+    document.querySelector('.theme-toggle')?.addEventListener('click', () =>
+      setTimeout(() => { if (window.__stripRow) renderEvidenceStrip(window.__stripRow); }, 60));
 
     // The hero scan is evidence, not decoration: it plays the actual audited week
     // of whichever sensor's daily deviations swing widest — the flip made visible.
+
+    // ── the deterministic evidence strip ─────────────────────────────────
+    // the particle scan failed three hostile reviews as evidence: holes where
+    // data vanished, an injection transient reading as a false spike, no scale.
+    // the strip now draws the audited week exactly — both lines are the real
+    // daily means, the gap between them is the evidence, nothing is simulated
+    function renderEvidenceStrip(r) {
+      const canvas = document.getElementById('scan-hero');
+      if (!canvas || !r) return;
+      window.__stripRow = r;
+      const pts = ((r.score || {}).daily_points) || [];
+      const days = pts.slice().sort((a, b) => a.day < b.day ? -1 : 1)
+        .filter(d => d.subject != null && d.reference != null);
+      if (days.length < 4) return;
+      const strip = canvas.parentElement;
+      const W = strip.clientWidth, H = strip.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
+
+      const dark = document.body.dataset.theme === 'dark';
+      const ink = dark ? '#d8dcd4' : '#1c2320';
+      const teal = dark ? '#4ec8b8' : '#0E7C9E';
+      const faint = dark ? 'rgba(180,190,186,.32)' : 'rgba(90,96,88,.30)';
+      const textCol = dark ? '#9aa79f' : '#7a7568';
+
+      const padL = 46, padR = 16, padT = 18, padB = 30;
+      const iw = W - padL - padR, ih = H - padT - padB;
+      const maxV = Math.max(...days.map(d => Math.max(d.subject, d.reference))) * 1.12;
+      // round the ceiling up to a clean number — the axis must read as an axis
+      const step = maxV > 50 ? 20 : maxV > 25 ? 10 : 5;
+      const ceil = Math.ceil(maxV / step) * step;
+      const xpos = i => padL + iw * (i + 0.5) / days.length;
+      const ypos = v => padT + ih * (1 - v / ceil);
+
+      // gridlines + y labels
+      ctx.font = '10px "Berkeley Mono", "SF Mono", monospace';
+      ctx.textAlign = 'right';
+      for (let v = 0; v <= ceil; v += step) {
+        const y = ypos(v);
+        ctx.strokeStyle = v === 0 ? faint : (dark ? 'rgba(160,170,165,.12)' : 'rgba(120,124,112,.14)');
+        ctx.lineWidth = v === 0 ? 1.2 : 0.7;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillStyle = textCol;
+        ctx.fillText(v + '', padL - 7, y + 3);
+      }
+      // units atop the axis
+      ctx.textAlign = 'left';
+      ctx.fillText('µg/m³ — daily mean', padL, padT - 6);
+
+      // day ticks
+      ctx.textAlign = 'center';
+      const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      days.forEach((d, i) => {
+        const dt = new Date(d.day + 'T12:00:00Z');
+        const lab = dayNames[dt.getUTCDay()] + ' ' + +d.day.slice(8);
+        ctx.fillStyle = textCol;
+        ctx.fillText(lab, xpos(i), H - 10);
+      });
+
+      // the gap shaded — the evidence is the space between the lines
+      ctx.beginPath();
+      days.forEach((d, i) => { const x = xpos(i), y = ypos(d.reference); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      for (let i = days.length - 1; i >= 0; i--) ctx.lineTo(xpos(i), ypos(days[i].subject));
+      ctx.closePath();
+      ctx.fillStyle = dark ? 'rgba(212,118,60,.13)' : 'rgba(170,90,30,.10)';
+      ctx.fill();
+
+      const drawLine = (key, color, width) => {
+        ctx.beginPath();
+        days.forEach((d, i) => { const x = xpos(i), y = ypos(d[key]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.stroke();
+        days.forEach((d, i) => {
+          ctx.beginPath();
+          ctx.arc(xpos(i), ypos(d[key]), 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = color; ctx.fill();
+        });
+      };
+      drawLine('reference', teal, 1.8);
+      drawLine('subject', ink, 2.2);
+
+      // day values on hover would need interactivity — instead label the worst
+      // day inline: the single most shareable fact, exactly as the audit measured
+      let worst = days[0], worstAbs = -1;
+      days.forEach(d => { const a = Math.abs(d.subject - d.reference); if (a > worstAbs) { worstAbs = a; worst = d; } });
+      const wi = days.indexOf(worst);
+      const wx = xpos(wi), wy = Math.min(ypos(worst.subject), ypos(worst.reference)) - 10;
+      ctx.textAlign = 'center';
+      ctx.font = '600 10.5px "Berkeley Mono", "SF Mono", monospace';
+      ctx.fillStyle = dark ? '#d8a06a' : '#8a3b12';
+      const diff = worst.subject - worst.reference;
+      ctx.fillText((diff > 0 ? '+' : '−') + Math.abs(diff).toFixed(1) + ' on ' + worst.day.slice(8) + ' Nov', wx, Math.max(12, wy));
+
+      // static legend, bottom right inside the axis area
+      ctx.textAlign = 'right';
+      ctx.font = '10px "Berkeley Mono", "SF Mono", monospace';
+      ctx.fillStyle = ink;
+      ctx.fillText('— sensor ' + r.uid, W - padR, padT + 12);
+      ctx.fillStyle = teal;
+      ctx.fillText('— reference', W - padR, padT + 26);
+    }
+
     async function featureEvidenceOnScan() {
       try {
         const rows = await (await fetch(API + '/sensor-trust?species=PM10')).json();
-        let best = null, bestSpread = -1;
+        // the featured pair is the CLOSEST-SITED full week, not the most dramatic:
+        // the evidence must survive the siting caveat before it may be dramatic.
+        // sc:13607's swing is bigger — and 267 m from its reference. at 7 m the
+        // weekend doubling needs no caveat at all
+        let best = null, bestDist = Infinity;
         for (const r of rows) {
           const pts = ((r.score || {}).daily_points) || [];
           if (pts.length < 5) continue;
-          const devs = pts.map(d => d.reference ? (d.subject - d.reference) : 0);
-          const spread = Math.max(...devs) - Math.min(...devs);
-          if (spread > bestSpread) { bestSpread = spread; best = r; }
+          const dist = r.distance_m != null ? r.distance_m : Infinity;
+          if (dist < bestDist) { bestDist = dist; best = r; }
         }
         if (best) {
-          scanVerdict(best);
+          renderEvidenceStrip(best);
           annotateScan(best);
         }
       } catch (e) { /* evidence stays absent rather than invented */ }
@@ -1666,20 +1750,12 @@
       // is deliberately absent — beside a weekend tear it reads as a
       // contradiction, and it lives on the verdict itself
       const distTxt = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
-      capEl.textContent = sp + distTxt + ' · µg/m³ · the gap is each measured day’s deviation';
-      // the strip is unobstructed end to end — labels track the evidence:
-      // the reference beneath its line where the week is calm, the sensor up
-      // in the weekend tear zone where the deviation separates, the caption
-      // resting bottom-right by default
-      const strip = document.querySelector('.scan-strip');
-      if (strip) {
-        const baseY = window.__scanBaseY || 0.5;
-        const streamScreenY = baseY * strip.offsetHeight;
-        refEl.style.left = Math.round(strip.offsetWidth * 0.30) + 'px';
-        refEl.style.top = Math.max(8, streamScreenY + 16) + 'px';
-        sensEl.style.left = Math.round(strip.offsetWidth * 0.66) + 'px';
-        sensEl.style.top = Math.max(8, streamScreenY - 88) + 'px';
-      }
+      capEl.textContent = sp + distTxt + ' · µg/m³ · the shaded gap is the measured disagreement';
+      // the deterministic chart carries its own legend — the floating stream
+      // labels retire. the caption keeps the honest caveats: distance, units,
+      // and what the shaded gap physically is
+      refEl.style.display = 'none';
+      sensEl.style.display = 'none';
     }
 
     function scanVerdict(r) {
@@ -1701,7 +1777,10 @@
     }
 
     function fieldVerdict(r) {
-      scanVerdict(r);
+      // a chosen pair redraws the strip with ITS real week — the evidence
+      // follows the user's question, exactly, with nothing simulated
+      renderEvidenceStrip(r);
+      annotateScan(r);
       if (!window.__aeroloopParticles) return;
       const host = document.querySelector('[data-proof-particles]');
       if (!host) return;
