@@ -888,12 +888,16 @@ collusion or validator weight copying. Both frozen waves remain on v0.3.
 
 ### Cohort incentive update v0.5 — 2027-01-02
 
-A pre-freeze adversarial review found that parameter-only duplicate grouping
-could be evaded with many hotkeys whose parameters were jittered just past the
-normalized RMS threshold. A local reproduction on the six frozen wave-2 rounds
-moved one operator's share from `0.304` with one hotkey to `0.662` with five
-and `0.877` with twenty under the v0.4 rule. The January cohort therefore uses
-incentive v0.5; frozen pilot waves remain byte-for-byte v0.3 evidence.
+A pre-freeze adversarial review by **Swift Bot Labs** found that
+parameter-only duplicate grouping could be evaded with many hotkeys whose
+parameters were jittered just past the normalized RMS threshold. Their
+many-hotkeys test moved one operator's share from about `0.30` with one hotkey
+to `0.73` with five and `0.90` with twenty under the v0.4 rule; our local
+reproduction on the six frozen wave-2 rounds measured `0.304`, `0.662` and
+`0.877` respectively. The January cohort therefore uses incentive v0.5;
+frozen pilot waves remain byte-for-byte v0.3 evidence. Swift Bot Labs approved
+public attribution after DM-first disclosure; their independent v0.5 rerun is
+separate from this local reproduction.
 
 v0.5 keeps the v0.4 overall-accuracy guard and changes only duplicate handling:
 
