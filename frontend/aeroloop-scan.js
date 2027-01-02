@@ -299,7 +299,11 @@ void main(){
     float dx = max(max(mx0 - pc.x, pc.x - mx1), 0.0);
     float dy = max(max(my0 - pc.y, pc.y - my1), 0.0);
     float dist = length(vec2(dx * uAspect, dy));
-    alpha *= mix(0.12, 1.0, smoothstep(0.0, 0.09, dist));
+    // 0.045 not 0.12: stream lines are many particles deep, and overlapping
+    // alpha accumulates — at 0.12 a dense stream still reads at ~70% behind
+    // the copy. at 0.045 it is a whisper: present, honest, never competing
+    // with the words
+    alpha *= mix(0.045, 1.0, smoothstep(0.0, 0.09, dist));
   }
   outColor = vec4(col, a * alpha);
 }`;
@@ -447,7 +451,7 @@ function mountScanField(canvas, opts){
       const fx = (ev.clientX - r.left) / r.width;
       const fy = (ev.clientY - r.top) / r.height;
       if(fx < -0.05 || fx > 1.05 || fy < -0.05 || fy > 1.05) return;
-      pointer.x = fx; pointer.y = fy;
+      pointer.x = fx; pointer.y = 1 - fy; // dom y is down, field y is up
       pointer.s = Math.min(1.4, pointer.s + 0.45);
     }, { passive: true });
   }
