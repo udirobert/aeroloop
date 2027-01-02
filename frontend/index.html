@@ -1645,10 +1645,13 @@
       if (hero) {
         const baseY = window.__scanBaseY || 0.25;
         const streamScreenY = baseY * hero.offsetHeight;
-        refEl.style.left = '18px';
-        refEl.style.top = Math.max(8, streamScreenY - 34) + 'px';
-        sensEl.style.left = '18px';
-        sensEl.style.top = Math.min(hero.offsetHeight - 40, streamScreenY + 22) + 'px';
+        // direct labels in the unobstructed band: right of the copy column,
+        // above the console card — never floating over text
+        const clearX = Math.round(hero.offsetWidth * 0.47);
+        refEl.style.left = clearX + 'px';
+        refEl.style.top = Math.max(8, streamScreenY + 8) + 'px';
+        sensEl.style.left = clearX + 'px';
+        sensEl.style.top = Math.max(8, streamScreenY - 22) + 'px';
       }
     }
 
