@@ -29,7 +29,7 @@ from .forward_round import (
     open_round,
     utcnow,
 )
-from .validator import INCENTIVE_V04
+from .validator import INCENTIVE_V05
 from .validator_runner import load_miner_config
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,6 +63,32 @@ def _build_header_factories(wallet: str, validator_hotkey: str, wallet_path: str
     return header_factories_from_wallet(wallet_obj, miners)
 
 
+def validate_cohort_roster(miners: list) -> None:
+    """Require explicit, unique operator labels for weight-bearing cohort seats.
+
+    This is an admission-control mitigation, not cryptographic proof of identity.
+    It prevents one declared operator from occupying multiple weight-bearing
+    seats in the reviewed cohort roster; undeclared sybil identities remain a
+    documented limitation of open registration.
+    """
+    missing = [str(miner.get("id")) for miner in miners if not miner.get("operator")]
+    if missing:
+        raise ValueError(
+            "cohort roster requires an explicit operator for every weight-bearing seat; "
+            f"missing: {', '.join(missing)}"
+        )
+    seen: dict[str, str] = {}
+    for miner in miners:
+        operator = str(miner["operator"])
+        miner_id = str(miner["id"])
+        if operator in seen:
+            raise ValueError(
+                f"operator {operator!r} has multiple weight-bearing seats "
+                f"({seen[operator]!r}, {miner_id!r}); admit only one"
+            )
+        seen[operator] = miner_id
+
+
 def preview(now: datetime) -> dict:
     """Side-effect-free activation plan: what would be opened and when it must finish."""
     waves = []
@@ -85,7 +111,7 @@ def preview(now: datetime) -> dict:
         "status": "preview",
         "round_count": total,
         "expired_rounds": expired,
-        "incentive_version": INCENTIVE_V04,
+        "incentive_version": INCENTIVE_V05,
         "estimated_anchor_fees_tao": round((total - expired) * ESTIMATED_ANCHOR_FEE_TAO, 4),
         "channels": f"{CHANNEL_BASE}..{CHANNEL_BASE + total - expired - 1}",
         "miners": str(MINERS_SOURCE),
@@ -105,7 +131,7 @@ def _write_plan(completed: dict[str, list[dict]], plan_path: Path, *, resume: bo
             "miners": MINERS_NAME,
             "holdout_day": day,
             "weather": "open-meteo-reference-coordinates",
-            "incentive_version": INCENTIVE_V04,
+            "incentive_version": INCENTIVE_V05,
             "rounds": {row["round_id"]: row["pretruth_sha256"] for row in sorted(rows, key=lambda r: r["round_id"])},
         })
     if not waves:
@@ -168,7 +194,7 @@ def _round_evidence_state(round_dir: Path) -> str:
         anchor_state = json.loads(anchor.read_text())
     except (OSError, json.JSONDecodeError):
         return "inconsistent"
-    if anchor_state.get("status") == "submitted":
+    if anchor_state.get("status") in {"submitted", "already_present"}:
         return "complete"
     return "collected"
 
@@ -211,6 +237,7 @@ def activate(
     miners = load_miner_config(str(miners_path))
     if not miners:
         raise ValueError("empty miner roster")
+    validate_cohort_roster(miners)
     header_factories = _build_header_factories(wallet, validator_hotkey, wallet_path, miners)
 
     root.mkdir(parents=True, exist_ok=True)
@@ -279,8 +306,8 @@ def activate(
                 wallet_path=wallet_path,
                 submit=True,
             )
-            if artifact.get("status") != "submitted":
-                raise ValueError(f"anchor not submitted: {artifact.get('status')}")
+            if artifact.get("status") not in {"submitted", "already_present"}:
+                raise ValueError(f"anchor not submitted or verified present: {artifact.get('status')}")
             missing = [name for name in REQUIRED_FILES if not (round_dir / name).is_file()]
             if missing:
                 raise ValueError(f"missing evidence files after anchoring: {missing}")
@@ -297,7 +324,7 @@ def activate(
         "completed_rounds": sum(len(rows) for rows in completed.values()),
         "expired_rounds": expired,
         "errors": errors,
-        "incentive_version": INCENTIVE_V04,
+        "incentive_version": INCENTIVE_V05,
     }
     if skipped:
         result["resumed_rounds_skipped"] = len(skipped)

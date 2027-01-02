@@ -86,7 +86,7 @@ def _neuron_row(neuron: Any) -> Dict[str, Any]:
 
 
 def load_miner_config_list(miners: Any) -> List[Dict[str, Any]]:
-    """Validate an approved handoff list: {id, uid, hotkey, url} exact fields."""
+    """Validate an approved handoff list: {id, uid, hotkey, url, operator?}."""
     if not isinstance(miners, list):
         raise ValueError("approved list must be a JSON list")
     seen_ids = set()
@@ -188,7 +188,10 @@ def discover(neurons: List[Dict[str, Any]], approved: List[Dict[str, Any]]) -> D
         if canonical_url != neuron["endpoint"]:
             errors.append(f"{miner_id}: approved url does not match chain axon {neuron['endpoint']}")
             continue
-        eligible.append({"id": miner_id, "uid": uid, "hotkey": hotkey, "url": canonical_url})
+        row = {"id": miner_id, "uid": uid, "hotkey": hotkey, "url": canonical_url}
+        if entry.get("operator"):
+            row["operator"] = entry["operator"]
+        eligible.append(row)
         del valid[uid]
 
     for row in valid.values():

@@ -8,7 +8,7 @@ import pytest
 import aeroloop_subnet.cohort as cohort
 from aeroloop_subnet.daily_challenges import calendar
 from aeroloop_subnet.scheduled_wave import load_plan
-from aeroloop_subnet.validator import INCENTIVE_V04
+from aeroloop_subnet.validator import INCENTIVE_V05
 
 FIRST_DEADLINE = min(spec["response_deadline"] for wave in calendar() for spec in wave["rounds"])
 
@@ -49,7 +49,7 @@ def _asyncwrap(fn):
 
 def _run(tmp_path, monkeypatch, **kwargs):
     miners = tmp_path / "miners.json"
-    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk"}]))
+    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk", "operator": "op1"}]))
     return cohort.activate(
         root=tmp_path / "cohort",
         plan_path=tmp_path / "plan.json",
@@ -62,7 +62,7 @@ def test_preview_is_side_effect_free_and_complete():
     result = cohort.preview(datetime(2027, 1, 3, tzinfo=timezone.utc))
     assert result["round_count"] == 42
     assert result["expired_rounds"] == 0
-    assert result["incentive_version"] == INCENTIVE_V04
+    assert result["incentive_version"] == INCENTIVE_V05
     assert result["channels"] == "20..61"
     assert len(result["waves"]) == 7
     assert all(len(wave["rounds"]) == 6 for wave in result["waves"])
@@ -82,7 +82,7 @@ def test_activate_batches_all_rounds_and_writes_valid_plan(tmp_path, monkeypatch
     assert len(waves) == 7
     assert sum(len(wave["rounds"]) for wave in waves) == 42
     for wave in waves:
-        assert wave["incentive_version"] == INCENTIVE_V04
+        assert wave["incentive_version"] == INCENTIVE_V05
         assert wave["miners"] == "miners-cohort.json"
         for name, pin in wave["rounds"].items():
             round_dir = tmp_path / "cohort" / name
@@ -233,7 +233,7 @@ def test_resume_picks_up_half_finished_rounds_at_the_right_step(tmp_path, monkey
     _fakes(monkeypatch)
     monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
     miners = tmp_path / "miners.json"
-    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk"}]))
+    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk", "operator": "op1"}]))
     root = tmp_path / "cohort"
     root.mkdir()
 
@@ -290,7 +290,7 @@ def test_resume_refuses_corrupt_evidence_and_roster_swaps(tmp_path, monkeypatch)
     _fakes(monkeypatch)
     monkeypatch.setattr(cohort, "utcnow", lambda: FIRST_DEADLINE - timedelta(hours=2))
     miners = tmp_path / "miners.json"
-    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk"}]))
+    miners.write_text(json.dumps([{"id": "m1", "url": "http://x", "uid": 1, "hotkey": "hk", "operator": "op1"}]))
     root = tmp_path / "cohort"
     root.mkdir()
 

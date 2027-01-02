@@ -79,6 +79,37 @@ def test_v05_group_budget_is_allocated_proportionally_to_member_quality():
     assert rows["better"]["credit_before_latency"] > rows["weaker"]["credit_before_latency"]
 
 
+def test_v05_groups_behavioral_duplicates_even_when_parameters_escape_the_threshold():
+    challenge, holdout, offset = _fixture()
+    base = offset(1.5)
+    escaped = with_commitment(base.model_copy(update={
+        # Far outside the normalized parameter threshold, but precipitation is
+        # zero throughout this fixture so the correction behaviour is identical.
+        "params": {**base.params, "precip_coef": 4.0},
+        "commitment_sha256": "",
+    }))
+
+    v04 = evaluate_round(
+        challenge,
+        [("base", base, 200), ("escaped-copy", escaped, 210)],
+        holdout,
+        incentive_version=INCENTIVE_V04,
+    )
+    v05 = evaluate_round(
+        challenge,
+        [("base", base, 200), ("escaped-copy", escaped, 210)],
+        holdout,
+        incentive_version=INCENTIVE_V05,
+    )
+
+    assert _rows(v04)["escaped-copy"]["duplicate_of"] is None
+    rows = _rows(v05)
+    assert rows["escaped-copy"]["duplicate_of"] == "base"
+    assert rows["escaped-copy"]["duplicate_output_rms"] == 0.0
+    total = rows["base"]["credit_before_latency"] + rows["escaped-copy"]["credit_before_latency"]
+    assert total == pytest.approx(rows["base"]["duplicate_group_budget"])
+
+
 def test_v05_grouping_is_not_transitive_across_a_bridge():
     challenge, holdout, offset = _fixture()
     # In normalized RMS space a bias step of 0.2 is inside the 0.005 threshold,

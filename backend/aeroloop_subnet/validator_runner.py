@@ -62,6 +62,8 @@ async def run_validator_round_async(
         row["endpoint_url"] = cfg["url"]
         if cfg.get("hotkey"):
             row["receiver_hotkey"] = cfg["hotkey"]
+        if cfg.get("operator"):
+            row["operator"] = cfg["operator"]
     evidence["runner"] = {
         "kind": "live_http_fanout",
         "endpoint_count": len(miners),

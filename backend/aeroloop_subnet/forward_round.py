@@ -780,7 +780,7 @@ def collect_responses(
         response_rows.append(row)
 
     miner_meta = [
-        {key: miner.get(key) for key in ("id", "url", "hotkey", "uid") if miner.get(key) is not None}
+        {key: miner.get(key) for key in ("id", "url", "hotkey", "uid", "operator") if miner.get(key) is not None}
         for miner in miners
     ]
     document = {
