@@ -576,6 +576,17 @@ def certificate_shortlink(uid: str, species: str = "PM25"):
     )
 
 
+@app.get("/c/{uid}/{species}/{window}", include_in_schema=False)
+def certificate_versioned_shortlink(uid: str, species: str, window: str):
+    """The versioned permanent link — one sensor, one species, one audited week."""
+    from fastapi.responses import RedirectResponse
+
+    return RedirectResponse(
+        url=f"/appendix/{uid}?species={species}&window={window}&format=html",
+        status_code=302,
+    )
+
+
 # Verification appendix — one sensor, one species, one audited window
 # ---------------------------------------------------------------------------
 
@@ -599,11 +610,21 @@ def _species_label(species: str) -> str:
     return "PM2.5" if species == "PM25" else species
 
 
-def _appendix_payload(uid: str, species: str) -> Optional[Dict[str, Any]]:
-    audit = next((a for a in db.get_sensor_audits(species=species)
-                  if a["uid"] == uid), None)
+def _appendix_payload(uid: str, species: str,
+                      window: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    if window:
+        audit = db.get_sensor_audit_window(uid, species, window)
+    else:
+        audit = next((a for a in db.get_sensor_audits(species=species)
+                      if a["uid"] == uid), None)
     if audit is None:
         return None
+    # honesty about versions: if this pinned window is not the latest evidence,
+    # the card says so — a versioned link never pretends to be current
+    latest = next((a for a in db.get_sensor_audits(species=species)
+                   if a["uid"] == uid), None)
+    superseded = bool(latest and window
+                      and latest.get("window_start") != audit.get("window_start"))
     sensor = next((s for s in db.get_sensors() if s["uid"] == uid), None) or {}
     ref = next((r for r in db.get_reference_sites(species=species)
                 if r["code"] == audit["reference"]), None) or {}
@@ -632,6 +653,8 @@ def _appendix_payload(uid: str, species: str) -> Optional[Dict[str, Any]]:
             "lat": ref.get("lat"), "lon": ref.get("lon"),
             "distance_m": audit.get("distance_m"),
         },
+        "pinned_window": window or None,
+        "superseded_by_newer_audit": superseded,
         "audit": {
             "window_start": audit.get("window_start"),
             "window_end": audit.get("window_end"),
@@ -724,6 +747,24 @@ def _appendix_html(p: Dict[str, Any]) -> str:
         for k, v in (s.get("epa_checks") or {}).items()
     )
 
+    ws = str(audit.get("window_start") or "")[:10]
+    permalink = (f"/c/{subj['uid']}/{p['subject']['species']}/{ws}"
+                 if ws else f"/c/{subj['uid']}")
+    permalink_html = (
+        f'<p class="permalink">Versioned permanent link — this exact audited week: '
+        f'<a href="{html.escape(permalink)}">{html.escape(permalink)}</a></p>')
+    if p.get("superseded_by_newer_audit"):
+        permalink_html += (
+            '<p class="superseded">Newer evidence exists for this sensor — '
+            'this card is a pinned historical version and does not claim '
+            'to be current. '
+            f'<a href="/c/{html.escape(subj["uid"])}'
+            f'?species={html.escape(p["subject"]["species"])}">'
+            'See the latest audit</a>.</p>')
+    elif p.get("pinned_window"):
+        permalink_html += (
+            '<p class="permalink muted">This is the latest audit of this sensor — the pinned version is current.</p>')
+
     points = "".join(
         f"<tr><td>{html.escape(str(d['day']))}</td>"
         f"<td>{_num(d['subject'])}</td><td>{_num(d['reference'])}</td>"
@@ -758,6 +799,8 @@ def _appendix_html(p: Dict[str, Any]) -> str:
 
     status = _STATUS_LABELS.get(s.get("status"), str(s.get("status")))
     scene_url = html.escape(p["integrity"]["scene_url"])
+    og_window = ("&amp;window=" + html.escape(str(audit.get("window_start"))[:10])
+                 if p.get("pinned_window") else "")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>AeroLoop verification appendix &mdash; {html.escape(subj['uid'])}</title>
@@ -765,7 +808,7 @@ def _appendix_html(p: Dict[str, Any]) -> str:
 <meta property="og:description" content="Independent air-quality audit: "
 "{html.escape(sp)} low-cost sensor vs reference monitor. "
 "Indicative, not certification.">
-<meta property="og:image" content="https://aeroloop.fly.dev/api/og/audit/{html.escape(subj['uid'])}.png?species={html.escape(subj['species'])}">
+<meta property="og:image" content="https://aeroloop.fly.dev/api/og/audit/{html.escape(subj['uid'])}.png?species={html.escape(subj['species'])}{og_window}">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -779,6 +822,10 @@ vertical-align:top}}
 th{{font-weight:500;color:#444;text-align:left;width:46%}}
 .pass{{color:#0a7a4a;font-weight:600}} .fail{{color:#c0392b;font-weight:600}}
 .muted{{color:#666;font-size:12.5px}}
+.permalink{{font-size:13px;margin:6px 0}} .permalink a{{color:#0E7C9E}}
+.superseded{{font-size:13px;background:#fdf3e7;border:1px solid #e2ae59;
+border-radius:8px;padding:8px 12px;margin:8px 0}}
+.superseded a{{color:#8a5a00}}
 .verdict{{font-size:16px;font-weight:600;margin:6px 0 0}}
 footer{{margin-top:36px;border-top:1px solid #ddd;padding-top:12px}}
 @media print{{body{{margin:0;max-width:none}}}}
@@ -786,6 +833,7 @@ footer{{margin-top:36px;border-top:1px solid #ddd;padding-top:12px}}
 <h1>AeroLoop &mdash; Verification appendix</h1>
 <p class="muted">Subject: {html.escape(sp)} low-cost sensor vs reference monitor</p>
 <p class="verdict">{html.escape(status)}</p>
+{permalink_html}
 
 <h2>Identity</h2><table>{identity}</table>
 <h2>Indicative performance</h2><table>{metrics}</table>
@@ -807,10 +855,10 @@ Visual evidence scene: <a href="{scene_url}">{scene_url}</a>
 
 
 @app.get("/api/og/audit/{uid}.png")
-def audit_og_image(uid: str, species: str = "PM25"):
+def audit_og_image(uid: str, species: str = "PM25", window: Optional[str] = None):
     """The verdict as a share card — og:image for the verification appendix."""
     from fastapi.responses import Response
-    payload = _appendix_payload(uid, species)
+    payload = _appendix_payload(uid, species, window=window)
     png = render_audit_card_or_none(payload)
     if png is None:
         raise HTTPException(status_code=404, detail="no scored audit for this sensor")
@@ -820,13 +868,14 @@ def audit_og_image(uid: str, species: str = "PM25"):
 
 @app.get("/appendix/{uid}")
 def appendix(uid: str, species: str = "PM25", format: str = "json",
-             download: bool = False):
+             download: bool = False, window: Optional[str] = None):
     """Printed evidence sheet for one audited sensor (JSON or standalone HTML)."""
     if species not in trust.SPECIES:
         raise HTTPException(400, f"unknown species {species}")
-    payload = _appendix_payload(uid, species)
+    payload = _appendix_payload(uid, species, window=window)
     if payload is None:
-        raise HTTPException(404, f"no {species} audit for {uid}")
+        raise HTTPException(404, f"no {species} audit for {uid}"
+                            + (f" in window {window}" if window else ""))
     safe = uid.replace(":", "-").replace("/", "-")
     if format == "html":
         resp = HTMLResponse(_appendix_html(payload))

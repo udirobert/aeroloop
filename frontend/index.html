@@ -1722,6 +1722,7 @@
             <button onclick="openPassport('${r.uid}')">Passport</button>
             <button onclick="renderCertificate('${r.uid}')">Certificate</button>
             <button onclick="copyEmbed('${r.uid}')">Embed</button>
+            <button onclick="copyShareLink('${r.uid}', '${r.species}', '${(r.window_start || '').slice(0, 10)}', this)">Copy share link</button>
             <button onclick="location.href=proofSceneUrl(pairCache['${r.uid}'])">Proof scene</button>
           </div>
           <details><summary style="font-size:12px;color:var(--muted);cursor:pointer">Show EPA detail</summary>
@@ -2053,6 +2054,17 @@
       const species = r.species || document.getElementById('auditSpecies').value || 'PM10';
       return '/proof-of-air?mode=atlas&species=' + encodeURIComponent(species) + '&subject=' + encodeURIComponent(r.uid);
     }
+    function copyShareLink(uid, species, windowStart, btn) {
+      const path = windowStart ? `/c/${uid}/${species}/${windowStart}` : `/c/${uid}?species=${species}`;
+      const url = 'https://aeroloop.fly.dev' + path;
+      const done = () => { if (btn) { btn.textContent = 'Link copied'; setTimeout(() => btn.textContent = 'Copy share link', 1600); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => prompt('Copy this link:', url));
+      } else {
+        prompt('Copy this link:', url);
+      }
+    }
+
     function openPassport(uid) {
       const r = pairCache[uid];
       if (!r) { location.hash = '#/sensor/' + encodeURIComponent(uid); return; }

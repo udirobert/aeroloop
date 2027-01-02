@@ -794,6 +794,26 @@ def get_sensor_audits(species: Optional[str] = None) -> List[Dict[str, Any]]:
     return out
 
 
+def get_sensor_audit_window(uid: str, species: str,
+                            window_start: str) -> Optional[Dict[str, Any]]:
+    """One audit pinned to its window — the versioned, shareable identity.
+
+    Audits of a past week are immutable evidence; a link that names the
+    window can never silently change meaning when newer audits arrive."""
+    c = _conn()
+    rows = c.execute(
+        """SELECT * FROM sensor_audits
+           WHERE uid=? AND species=? AND window_start=?
+           ORDER BY audited_at DESC LIMIT 1""",
+        (uid, species, window_start)).fetchall()
+    c.close()
+    if not rows:
+        return None
+    d = dict(rows[0])
+    d["score"] = json.loads(d["score"]) if d.get("score") else {}
+    return d
+
+
 # ---------------------------------------------------------------------------
 # Live tournament commitments
 # ---------------------------------------------------------------------------
