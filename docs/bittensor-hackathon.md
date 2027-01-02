@@ -932,11 +932,14 @@ v0.5 keeps the v0.4 overall-accuracy guard and changes only duplicate handling:
    remain disclosed team endpoints but are not weight-bearing cohort seats.
 
 In the same local many-hotkeys replay, the v0.5 operator share stays at
-`0.307` with five hotkeys and `0.319` with twenty. This is not proof of sybil
-resistance: declared operator identity can be false, and behaviourally distinct
-copies can still evade grouping. Those remain explicit limitations for the
-cohort evidence pack. The operational mitigation is roster review before
-collection; the cryptographic/economic mitigation is future work.
+`0.307` with five hotkeys and `0.319` with twenty. Those two numbers are only
+for the original just-past-the-old-parameter-threshold jitter; they are not an
+upper bound against an attacker that adapts its spacing to the published v0.5
+output threshold. This is not proof of sybil resistance: declared operator
+identity can be false, and behaviourally distinct copies can still evade
+grouping. Those remain explicit limitations for the cohort evidence pack. The
+operational mitigation is roster review before collection; the
+cryptographic/economic mitigation is future work.
 
 ### Frozen waves scored and first operator-approved weight submission — 2026-12-29
 
