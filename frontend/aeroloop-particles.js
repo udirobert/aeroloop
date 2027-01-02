@@ -83,6 +83,7 @@
     }
     var mountTime = performance.now() / 1000;
     var scanStart = mountTime;   // scan mode: the sweep begins at mount/update
+    var tearOnset = mountTime;   // tear mode: order almost-forms, THEN rips
 
     var canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
@@ -252,8 +253,13 @@
           var reach2 = Math.exp(-Math.pow((p.x - pax) / (W * 0.24), 2));
           // smoothstep: decisive separation inside the domain, no gradient smear
           reach2 = reach2 * reach2 * (3 - 2 * reach2);
+          // the drama: the formation holds unified for a breath, then rips —
+          // a tear that was never whole is just noise; the loss of order is
+          // the information
+          var tearT = Math.max(0, Math.min(1, (now - tearOnset - 0.9) / 0.9));
+          tearT = tearT * tearT * (3 - 2 * tearT);
           if (p.side > 0) {
-            hy = hy + (tornHomeFor(p, p.x) - hy) * reach2;
+            hy = hy + (tornHomeFor(p, p.x) - hy) * reach2 * tearT;
           }
         } else if (options.mode === 'bend') {
           hy = bentHomeFor(p, p.x);
@@ -523,6 +529,9 @@
         }
         if (options.mode === 'scan' && prevMode !== 'scan') {
           scanStart = performance.now() / 1000;
+        }
+        if (options.mode === 'tear' && prevMode !== 'tear') {
+          tearOnset = performance.now() / 1000;
         }
         if (conserve) renderStatic();
       },
