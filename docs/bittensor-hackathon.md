@@ -931,6 +931,43 @@ v0.5 keeps the v0.4 overall-accuracy guard and changes only duplicate handling:
    variant rather than the exact public implementation; miner-a and miner-c
    remain disclosed team endpoints but are not weight-bearing cohort seats.
 
+Swift Bot Labs then independently reran the many-hotkeys test against core-rule
+commit `be57b8b` and main commit `3392108`; they approved publication of these
+tables with credit. Full verbatim outputs, source-archive hashes and scope notes
+are in
+`submission/evidence/bittensor-subnet-incentive-v05-swift-rerun.json`.
+
+Adaptive many-hotkeys replay, best of five output spacings, six wave-2 rounds,
+mean owner share over paying rounds:
+
+| operator replaced | 1 hotkey | 2 | 5 | 10 | 20, v0.5 | 20, v0.4 |
+|---|---:|---:|---:|---:|---:|---:|
+| miner-a | 0.29 | 0.40 | 0.62 | 0.75 | 0.86 | 0.87 |
+| miner-b | 0.41 | 0.51 | 0.68 | 0.79 | 0.89 | 0.89 |
+| miner-c | 0.30 | 0.38 | 0.58 | 0.76 | 0.87 | 0.87 |
+
+One exact copy of miner-b's answer, mean share over rounds that pay miner-b:
+
+| case | miner-b | copy |
+|---|---:|---:|
+| no copy | 0.41 | — |
+| slower copy, v0.4 | 0.41 | 0.00 |
+| faster copy, v0.4 | 0.00 | 0.41 |
+| either speed, v0.5 | 0.20–0.21 | 0.19–0.20 |
+
+Bridge protection summary:
+
+| rule | tested honest-miner pairs driven to zero |
+|---|---:|
+| v0.4 | 14 of 14 |
+| v0.5 | 0 of 14 |
+
+These measurements sharpen the interpretation rather than contradict it:
+non-transitive behavioural grouping stops the tested zeroing bridge, but the
+`0.25 µg/m³` output threshold is not a sybil boundary. The January protection
+is reviewed admission with one weight-bearing seat per declared operator;
+output-distance grouping remains only a duplicate/convergence heuristic.
+
 In the same local many-hotkeys replay, the v0.5 operator share stays at
 `0.307` with five hotkeys and `0.319` with twenty. Those two numbers are only
 for the original just-past-the-old-parameter-threshold jitter; they are not an
@@ -1068,6 +1105,7 @@ Replayable artifacts:
 | `submission/evidence/bittensor-subnet-testnet-real-round1.json` | signed stable-endpoint incentive v0.3 real-measurement round, UID mapping, and weight commit receipt |
 | `submission/evidence/bittensor-subnet-testnet-real-post-reveal-weights.json` | post-reveal real-fixture validator weight row, quantization delta, and commit metadata |
 | `submission/evidence/bittensor-subnet-incentive-v03-adversarial-matrix.json` | adversarial matrix showing v0.3 outcomes for copycat, zero-improvement, invalid, failure, and latency cases |
+| `submission/evidence/bittensor-subnet-incentive-v05-swift-rerun.json` | Swift Bot Labs' independently supplied v0.5 many-hotkeys, bridge and exact-copy rerun tables, with verbatim outputs and publication scope |
 | `submission/forward-rounds/` | four wave-1 forward rounds: metadata, frozen pretruth responses, pending OTS receipts, and distinct Bittensor channel-commitment anchors |
 | `submission/forward-rounds-wave2/` | six mixed-species wave-2 rounds with three miners, real weather covariates, embedded chain-axon validation, frozen pretruth responses, and channel anchors |
 
