@@ -1017,9 +1017,9 @@
             <div id="mapDiv" style="height:380px;border-radius:12px;border:1px solid var(--line)"></div>
             <div class="legend" id="mapLegend">
               <span><i class="swatch" style="background:var(--al-teal)"></i> qualifying reference site</span>
-              <span><i class="swatch" style="background:var(--al-good-accent)"></i> audited sensor — fit</span>
+              <span><i class="swatch" style="background:var(--al-good-accent)"></i> audited sensor — tracks the monitor</span>
               <span><i class="swatch" style="background:var(--al-warn-accent)"></i> audited — drifting</span>
-              <span><i class="swatch" style="background:var(--al-bad-accent)"></i> audited — unfit</span>
+              <span><i class="swatch" style="background:var(--al-bad-accent)"></i> audited — does not track</span>
               <span><i class="swatch" style="background:#B9C6BD"></i> listed sensor (unaudited)</span>
             </div>
           </div>
@@ -1198,7 +1198,15 @@
       return getComputedStyle(document.body).getPropertyValue(token).trim() || '#8A978E';
     };
     const badgeClass = s => s === 'fit' ? 'kept' : s === 'drifting' ? 'drifting' : s === 'insufficient_evidence' ? 'insufficient' : 'rejected';
-    const statusLabel = s => s === 'insufficient_evidence' ? 'insufficient evidence' : (s || '—');
+    const STATUS_WORDS = { fit: 'tracked', unfit: 'not tracking', drifting: 'drifting', insufficient_evidence: 'insufficient evidence' };
+    const statusLabel = s => STATUS_WORDS[s] || (s || '—');
+    // Signed deviation in plain words — the number the verdict word can't carry.
+    const devLabel = pct => {
+      if (pct == null) return '';
+      const mag = Math.abs(Math.round(pct));
+      if (mag < 3) return 'reads level with the monitor';
+      return pct < 0 ? `reads ${mag}% low` : `reads ${mag}% high`;
+    };
     const fmt = (v, d=3) => (v === null || v === undefined || Number.isNaN(v)) ? '—' : (+v).toFixed(d).replace(/\.?0+$/, '');
     const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -1481,7 +1489,7 @@
         style="border-left:5px solid ${rail};animation-delay:${Math.min(i * 25, 250)}ms">
         <div class="head">
           <span class="uid">${r.uid}</span>
-          <span class="badge ${badgeClass(s.status)}">${statusLabel(s.status)}</span>
+          <span class="badge ${badgeClass(s.status)}">${statusLabel(s.status)}</span>${r.median_dev_pct != null ? `<span class="dev-note" style="font-family:var(--al-mono);font-size:10.5px;color:var(--al-muted);margin-left:7px">${devLabel(r.median_dev_pct)}</span>` : ''}
         </div>
         ${spark}
         <div class="verdict">${shortVerdict(r)}</div>
@@ -1686,7 +1694,7 @@
             <span class="badge ${badgeClass(s.status)}" style="margin-left:8px">${statusLabel(s.status)}</span>
             <span class="badge" style="margin-left:6px;background:none;border:1px solid var(--line);color:var(--faint);font-weight:400">retrospective audit</span></div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${r.sensor_type || ''} · ${Math.round(r.distance_m)} m ·
-            ${r.paired_hours} paired h · ${s.n_days}/${s.total_days} days · window ${r.window_start} → ${r.window_end}</div>
+            ${r.paired_hours} paired h · ${s.n_days}/${s.total_days} days · window ${r.window_start} → ${r.window_end}${r.median_dev_pct != null ? ` · <strong style="color:var(--al-ink)">${devLabel(r.median_dev_pct)}</strong> over the week` : ''}</div>
           <div style="font-size:14px;margin-bottom:12px;background:var(--al-surface-soft);color:var(--al-ink);border:1px solid var(--line);border-left:5px solid ${statusColor(s.status)};padding:10px 12px;border-radius:0 10px 10px 0">${why}</div>
           <div class="controls" style="margin-bottom:10px">
             <button onclick="openPassport('${r.uid}')">Passport</button>

@@ -228,6 +228,24 @@ def score_triples(triples: List[Triple],
     return _score_daily(daily, species, min_days, hourly, quality_filter)
 
 
+def median_signed_deviation_pct(score: Dict[str, Any]) -> Optional[float]:
+    """Median signed daily deviation of sensor vs reference, in percent.
+
+    Negative means the sensor read low (cleaner than it was). Computed from
+    the stored daily evidence — no reweighting, no smoothing."""
+    devs = []
+    for d in (score.get("daily_points") or []):
+        subj, ref = d.get("subject"), d.get("reference")
+        if subj is not None and ref not in (None, 0):
+            devs.append((float(subj) - float(ref)) / float(ref) * 100.0)
+    if not devs:
+        return None
+    devs.sort()
+    n = len(devs)
+    mid = n // 2
+    return round((devs[mid] if n % 2 else (devs[mid - 1] + devs[mid]) / 2.0), 1)
+
+
 def rescore_stored_score(score: Dict[str, Any],
                          species: str,
                          min_days: Optional[int] = None) -> Dict[str, Any]:

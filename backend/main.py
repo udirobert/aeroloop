@@ -446,6 +446,7 @@ def sensor_trust(species: Optional[str] = None):
         ref = refs.get(a["reference"]) or {}
         normalized = dict(a)
         normalized["score"] = trust.rescore_stored_score(a.get("score") or {}, a["species"])
+        normalized["median_dev_pct"] = trust.median_signed_deviation_pct(normalized["score"])
         out.append({**normalized,
                     "sensor_lat": s.get("lat"), "sensor_lon": s.get("lon"),
                     "ref_lat": ref.get("lat"), "ref_lon": ref.get("lon"),
