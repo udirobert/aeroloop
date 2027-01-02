@@ -1605,8 +1605,11 @@
     else window.addEventListener('load', initScan);
     // the chart is pixels, not CSS — redraw when the canvas size or theme changes
     window.addEventListener('resize', () => { if (window.__stripRow) renderEvidenceStrip(window.__stripRow); });
-    document.querySelector('.theme-toggle')?.addEventListener('click', () =>
-      setTimeout(() => { if (window.__stripRow) renderEvidenceStrip(window.__stripRow); }, 60));
+    // redraw on ANY theme change — a click listener misses system preference,
+    // init-time and direct attribute paths (an invisible ink line was exactly
+    // that failure). the observer covers every one of them.
+    new MutationObserver(() => { if (window.__stripRow) renderEvidenceStrip(window.__stripRow); })
+      .observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 
     // The hero scan is evidence, not decoration: it plays the actual audited week
     // of whichever sensor's daily deviations swing widest — the flip made visible.
