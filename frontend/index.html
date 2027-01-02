@@ -1646,11 +1646,12 @@
       const sp = r.species === 'PM25' ? 'PM2.5' : (r.species || '');
       refEl.textContent = 'reference — ' + (r.ref_name || r.reference || 'official monitor');
       sensEl.textContent = 'sensor — ' + r.uid;
-      const devTxt = r.median_dev_pct != null
-        ? ' · median gap ' + (r.median_dev_pct < 0 ? '−' : '+') + Math.abs(Math.round(r.median_dev_pct)) + '%'
-        : '';
-      capEl.textContent = sp + ' · ' + (r.window_start || '') + ' → ' + (r.window_end || '') +
-        ' · µg/m³' + devTxt + ' · the gap is each day’s measured deviation';
+      // the caption carries the honest caveats inline: the distance (siting is
+      // part of any difference) and what the gap physically is. the week median
+      // is deliberately absent — beside a weekend tear it reads as a
+      // contradiction, and it lives on the verdict itself
+      const distTxt = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
+      capEl.textContent = sp + distTxt + ' · µg/m³ · the gap is each measured day’s deviation';
       // vertical placement follows the streams: reference above, sensor below the gap
       const hero = document.querySelector('.hero');
       if (hero) {

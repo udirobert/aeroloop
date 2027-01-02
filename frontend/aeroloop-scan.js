@@ -167,7 +167,12 @@ void main(){
       // the gap at this x IS the measured deviation of that day: seven days
       // of audit evidence laid along the field, interpolated smoothly so a
       // sign flip reads as the streams crossing — the swing made visible
-      float fx = clamp(pos.x, 0.0, 0.999) * 6.0;
+      // day centres sit at x = (i + 0.5) / 7 — the deviation of each measured
+      // day holds exactly at its centre and interpolates between them. the old
+      // mapping (fx = x*6) shifted every day half a segment left and let
+      // Sunday's value only asymptotically approach at the right edge — the
+      // weekend tear exaggerated Saturday and swallowed Sunday entirely
+      float fx = clamp(pos.x * 7.0 - 0.5, 0.0, 6.0);
       int i0 = int(floor(fx));
       int i1 = min(i0 + 1, 6);
       gapHere = mix(uDevs[i0], uDevs[i1], fract(fx));
