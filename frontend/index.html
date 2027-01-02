@@ -205,7 +205,11 @@
     }
     .scan-labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
     .scan-label { position: absolute; font-family: var(--al-mono); font-size: 10px;
-      letter-spacing: .1em; text-transform: uppercase; color: var(--al-faint); }
+      letter-spacing: .1em; text-transform: uppercase; color: var(--al-faint);
+      background: color-mix(in srgb, var(--al-bg, #f4f1ea) 78%, transparent);
+      padding: 2px 7px; border-radius: 5px; }
+    body[data-theme=dark] .scan-label { background: rgba(14,16,20,.72); }
+    .scan-caption { text-transform: none; letter-spacing: .04em; font-size: 10.5px; }
     .scan-label-ref { color: color-mix(in srgb, var(--al-teal) 72%, var(--al-faint)); }
     .scan-label-sensor { color: color-mix(in srgb, var(--al-ink) 55%, var(--al-faint)); }
     .scan-caption { right: 18px; bottom: 12px; text-align: right; max-width: 34%; line-height: 1.5; }
