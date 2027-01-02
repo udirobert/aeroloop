@@ -754,7 +754,7 @@ def _appendix_html(p: Dict[str, Any]) -> str:
 <meta property="og:description" content="Independent air-quality audit: "
 "{html.escape(sp)} low-cost sensor vs reference monitor. "
 "Indicative, not certification.">
-<meta property="og:image" content="/api/og/audit/{html.escape(subj['uid'])}.png?species={html.escape(subj['species'])}">
+<meta property="og:image" content="https://aeroloop.fly.dev/api/og/audit/{html.escape(subj['uid'])}.png?species={html.escape(subj['species'])}">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <style>

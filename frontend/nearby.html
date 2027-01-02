@@ -243,7 +243,7 @@ function dayLabel(iso){ const d = new Date(iso + 'T00:00:00Z'); return d.toUTCSt
    holds. insufficient: a partial scan, the aperture of what we know.
    none/ingredients: haze, unmeasured air. */
 let answerAir = null;
-function mountAnswerAir(kind){
+function mountAnswerAir(kind, audit){
   if(!window.__aeroloopParticles) return;
   if(answerAir){ answerAir.destroy(); answerAir = null; }
   const stripEl = $('answer-air');
@@ -255,10 +255,15 @@ function mountAnswerAir(kind){
     none: { strength: 0, tint: null, drift: 1.2 },
     unfit: { strength: 0.72, tint: () => document.body.dataset.theme === 'dark' ? '#e74c3c' : '#c0392b', drift: 2.0 },
   }[kind] || { strength: 0, tint: null, drift: 1.0 };
+  // the grammar encodes the evidence itself: aperture is the measured
+  // fraction of the week, the tear's gap is the bias made visible
+  const nDays = audit && audit.n_days;
+  const bias = audit && audit.bias != null ? Math.abs(audit.bias) : 0;
   const grammar = {
     fit: { mode: 'ring' },
-    unfit: { mode: 'tear', gap: 0.3 },
-    insufficient_evidence: { mode: 'scan', aperture: 0.6 },
+    unfit: { mode: 'tear', gap: Math.max(0.18, Math.min(0.42, bias / 14)) },
+    drifting: { mode: 'bend', gap: Math.max(0.16, Math.min(0.36, bias / 14)) },
+    insufficient_evidence: { mode: 'scan', aperture: Math.max(0.2, Math.min(0.9, (nDays || 3) / 7)) },
     ingredients: { mode: 'scan', aperture: 0.45 },
     none: { mode: 'drift' },
   }[kind] || { mode: 'drift' };
@@ -333,7 +338,7 @@ function renderAnswer(data){
 
   if(primary){
     const v = primary.verdict;
-    airKind = v === 'drifting' ? 'insufficient_evidence' : v;
+    airKind = v;
     const sp = SPECIES_LABEL[primary.species] || primary.species;
     stamps.innerHTML =
       '<span class="stamp verdict-' + (v === 'insufficient_evidence' ? 'insufficient' : v) + '">' + esc(VERDICT_LABEL[v] || v) + ' · ' + esc(sp) + '</span>' +
@@ -431,7 +436,7 @@ function renderAnswer(data){
   }
 
   $('answer').classList.add('show');
-  mountAnswerAir(airKind);
+  mountAnswerAir(airKind, primary);
   $('answer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
   const nominateBtn = document.getElementById('act-nominate');
