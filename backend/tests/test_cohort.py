@@ -362,11 +362,33 @@ def test_cohort_roster_requires_unique_explicit_operator_seats():
 
     with pytest.raises(ValueError, match="multiple weight-bearing seats"):
         cohort.validate_cohort_roster([
-            {"id": "m1", "url": "http://x", "operator": "same"},
-            {"id": "m2", "url": "http://y", "operator": "same"},
+            {"id": "m1", "uid": 1, "hotkey": "hk1", "url": "http://x", "operator": "same"},
+            {"id": "m2", "uid": 2, "hotkey": "hk2", "url": "http://y", "operator": "same"},
         ])
 
     cohort.validate_cohort_roster([
-        {"id": "m1", "url": "http://x", "operator": "op1"},
-        {"id": "m2", "url": "http://y", "operator": "op2"},
+        {"id": "m1", "uid": 1, "hotkey": "hk1", "url": "http://x", "operator": "op1"},
+        {"id": "m2", "uid": 2, "hotkey": "hk2", "url": "http://y", "operator": "op2"},
     ])
+
+
+def test_cohort_roster_normalizes_operator_and_rejects_duplicate_chain_fields():
+    base = {"id": "m1", "uid": 1, "hotkey": "HK1", "url": "http://1.2.3.4:8917", "operator": "OpOne"}
+    duplicate_operator = [base, {**base, "id": "m2", "uid": 2, "hotkey": "HK2",
+                                 "url": "http://5.6.7.8:8917", "operator": " opone "}]
+    with pytest.raises(ValueError, match="multiple weight-bearing seats"):
+        cohort.validate_cohort_roster(duplicate_operator)
+
+    for field, value in [
+        ("uid", 1),
+        ("hotkey", "hk1"),
+        ("url", "http://1.2.3.4:8917"),
+    ]:
+        rows = [base, {**base, "id": "m2", "uid": 2, "hotkey": "HK2",
+                       "url": "http://5.6.7.8:8917", "operator": "op2", field: value}]
+        with pytest.raises(ValueError, match=f"duplicate {field}"):
+            cohort.validate_cohort_roster(rows)
+
+    missing = [{**base, "id": "m2", "uid": "", "operator": "op2"}]
+    with pytest.raises(ValueError, match="missing required uid"):
+        cohort.validate_cohort_roster(missing)

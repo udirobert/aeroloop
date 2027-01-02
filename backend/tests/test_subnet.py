@@ -462,3 +462,27 @@ def test_local_round_evidence_records_zero_buyer_revenue(tmp_path):
     loaded = json.loads(out.read_text())
     assert loaded["economics"]["buyer_revenue_usd"] == 0.0
     assert loaded["economics"]["coverage"] == "no_buyer_revenue_recorded"
+
+
+def test_seeded_conservative_requires_seed(monkeypatch):
+    monkeypatch.delenv("AEROLOOP_MINER_SEED", raising=False)
+    challenge, _holdout = build_challenge()
+    with pytest.raises(ValueError, match="AEROLOOP_MINER_SEED"):
+        solve_challenge(challenge, strategy="seeded-conservative")
+
+
+def test_seeded_conservative_is_deterministic_distinct_and_scores(monkeypatch):
+    monkeypatch.setenv("AEROLOOP_MINER_SEED", "test-secret-seed")
+    challenge, holdout = build_challenge()
+    first = solve_challenge(challenge, strategy="seeded-conservative")
+    second = solve_challenge(challenge, strategy="seeded-conservative")
+    public = solve_challenge(challenge, strategy="conservative")
+
+    assert first.model == "deterministic-seeded-conservative-interpolation-v1"
+    assert first.params == second.params
+    assert first.params != public.params
+    assert score_response(challenge, first, holdout)["status"] == "scored"
+
+    monkeypatch.setenv("AEROLOOP_MINER_SEED", "other-test-secret-seed")
+    other = solve_challenge(challenge, strategy="seeded-conservative")
+    assert other.params != first.params

@@ -13,7 +13,8 @@ uvicorn aeroloop_subnet.miner:create_app --factory --host 0.0.0.0 --port 8918 &
 pid_a=$!
 
 AEROLOOP_MINER_HOTKEY="$AEROLOOP_MINER_B_HOTKEY" \
-AEROLOOP_MINER_STRATEGY="conservative" \
+AEROLOOP_MINER_SEED="${AEROLOOP_MINER_B_SEED:?set AEROLOOP_MINER_B_SEED}" \
+AEROLOOP_MINER_STRATEGY="seeded-conservative" \
 uvicorn aeroloop_subnet.miner:create_app --factory --host 0.0.0.0 --port 8919 &
 pid_b=$!
 

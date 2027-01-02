@@ -71,22 +71,42 @@ def validate_cohort_roster(miners: list) -> None:
     seats in the reviewed cohort roster; undeclared sybil identities remain a
     documented limitation of open registration.
     """
-    missing = [str(miner.get("id")) for miner in miners if not miner.get("operator")]
+    missing = [
+        str(miner.get("id"))
+        for miner in miners
+        if not isinstance(miner.get("operator"), str) or not miner.get("operator", "").strip()
+    ]
     if missing:
         raise ValueError(
             "cohort roster requires an explicit operator for every weight-bearing seat; "
             f"missing: {', '.join(missing)}"
         )
-    seen: dict[str, str] = {}
+
+    required = ("id", "uid", "hotkey", "url")
+    seen_fields: dict[str, dict[str, str]] = {field: {} for field in required}
+    seen_operators: dict[str, str] = {}
     for miner in miners:
-        operator = str(miner["operator"])
-        miner_id = str(miner["id"])
-        if operator in seen:
+        miner_id = str(miner.get("id", "<missing>")).strip() or "<missing>"
+        for field in required:
+            value = str(miner.get(field, "")).strip()
+            if not value:
+                raise ValueError(f"cohort miner {miner_id!r} is missing required {field}")
+            key = value.casefold() if field in {"hotkey", "url"} else value
+            prior = seen_fields[field].get(key)
+            if prior is not None:
+                raise ValueError(
+                    f"cohort roster duplicate {field} {value!r} for miners {prior!r} and {miner_id!r}"
+                )
+            seen_fields[field][key] = miner_id
+
+        operator = str(miner["operator"]).strip()
+        operator_key = operator.casefold()
+        if operator_key in seen_operators:
             raise ValueError(
                 f"operator {operator!r} has multiple weight-bearing seats "
-                f"({seen[operator]!r}, {miner_id!r}); admit only one"
+                f"({seen_operators[operator_key]!r}, {miner_id!r}); admit only one"
             )
-        seen[operator] = miner_id
+        seen_operators[operator_key] = miner_id
 
 
 def preview(now: datetime) -> dict:

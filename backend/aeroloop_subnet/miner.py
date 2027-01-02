@@ -1,6 +1,7 @@
 """Reference miner: deterministic parametric correction strategy."""
 from __future__ import annotations
 
+import hashlib
 import os
 from typing import Callable, Optional
 
@@ -10,6 +11,14 @@ from pydantic import ValidationError
 import agent
 
 from .protocol import CorrectionChallenge, CorrectionResponse, PROTOCOL_VERSION, with_commitment
+
+
+def seeded_conservative_fraction() -> float:
+    seed = os.getenv("AEROLOOP_MINER_SEED", "")
+    if not seed:
+        raise ValueError("AEROLOOP_MINER_SEED is required for the seeded-conservative strategy")
+    digest = hashlib.sha256(seed.encode("utf-8")).digest()
+    return 0.32 + (int.from_bytes(digest[:4], "big") / 2**32) * 0.08
 
 
 def solve_challenge(
@@ -24,12 +33,17 @@ def solve_challenge(
     tune_errors = agent._errors_for(challenge.incumbent_params, tune)
     params = agent.heuristic_params(challenge.incumbent_params, tune_errors)
     model = "deterministic-heuristic-ols-v1"
-    if strategy == "conservative":
+    if strategy in {"conservative", "seeded-conservative"}:
+        fraction = 0.5 if strategy == "conservative" else seeded_conservative_fraction()
         params = {
-            key: challenge.incumbent_params[key] + (params[key] - challenge.incumbent_params[key]) * 0.5
+            key: challenge.incumbent_params[key] + (params[key] - challenge.incumbent_params[key]) * fraction
             for key in params
         }
-        model = "deterministic-conservative-interpolation-v1"
+        model = (
+            "deterministic-conservative-interpolation-v1"
+            if strategy == "conservative"
+            else "deterministic-seeded-conservative-interpolation-v1"
+        )
     elif strategy == "robust":
         params = agent.adaptive_robust_weather_params(challenge.incumbent_params, tune_errors)
         model = "deterministic-adaptive-robust-weather-v1"
