@@ -16,7 +16,7 @@
     body {
       --paper: var(--al-bg); --card: var(--al-surface-strong); --ink: var(--al-ink); --muted: var(--al-muted);
       --faint: var(--al-faint); --line: var(--al-line); --line-soft: color-mix(in srgb, var(--al-line) 62%, transparent);
-      --air: var(--al-teal); --beam: var(--al-violet); --moss: var(--al-good); --moss-bg: var(--al-good-soft);
+      --air: var(--al-teal); --beam: var(--al-ink); --moss: var(--al-good); --moss-bg: var(--al-good-soft);
       --pollen: var(--al-warn); --pollen-bg: var(--al-warn-soft); --brick: var(--al-bad); --brick-bg: var(--al-bad-soft);
       --slate-bg: var(--al-neutral-soft);
     }
@@ -242,7 +242,7 @@
       border-radius: 24px 15px 26px 17px;
       background:
         radial-gradient(circle at 72% 46%, var(--al-good-soft), transparent 32%),
-        radial-gradient(circle at 32% 52%, var(--al-violet-soft), transparent 35%),
+        radial-gradient(circle at 32% 52%, var(--al-teal-soft), transparent 35%),
         color-mix(in srgb, var(--al-surface-strong) 70%, transparent);
     }
     .proof-field-svg { display: block; width: 100%; height: auto; color: var(--al-ink); }
@@ -254,12 +254,12 @@
 
     .flow-line { fill: none; stroke-width: 1.4; stroke-dasharray: 5 8; animation: windmove 1.9s linear infinite; }
     .flow-one { stroke: var(--al-teal); opacity: .74; }
-    .flow-two { stroke: var(--al-violet); opacity: .62; animation-duration: 2.4s; }
+    .flow-two { stroke: var(--al-ink); opacity: .5; animation-duration: 2.4s; }
     .flow-three { stroke: var(--al-good); opacity: .52; animation-duration: 2.9s; }
     .proof-beam { fill: none; stroke: url(#proofBeam); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 8; animation: windmove 2.2s linear infinite; }
-    .uncertainty-plume { fill: var(--al-violet-soft); stroke: color-mix(in srgb, var(--al-violet) 32%, transparent); stroke-dasharray: 4 5; }
+    .uncertainty-plume { fill: var(--al-neutral-soft); stroke: color-mix(in srgb, var(--al-ink) 22%, transparent); stroke-dasharray: 4 5; }
     .mote { fill: var(--al-teal); opacity: .8; transform-box: fill-box; transform-origin: center; animation: mote-drift 5.8s ease-in-out infinite alternate; }
-    .mote-two { fill: var(--al-violet); animation-duration: 7.2s; animation-delay: -2s; }
+    .mote-two { fill: var(--al-ink); animation-duration: 7.2s; animation-delay: -2s; }
     .mote-three { fill: var(--al-good); animation-duration: 6.5s; animation-delay: -1s; }
     .mote-four { fill: var(--al-teal); animation-duration: 8s; animation-delay: -3s; }
     @keyframes mote-drift { to { transform: translate(28px, -9px); } }
@@ -328,19 +328,19 @@
       justify-content: space-between;
       gap: 14px;
       margin-top: 18px;
-      border: 1px solid color-mix(in srgb, var(--al-violet) 34%, var(--al-line));
+      border: 1px solid var(--al-line-strong);
       border-radius: 19px 13px 21px 15px;
       padding: 12px 14px;
       color: var(--al-ink);
       text-decoration: none;
       background:
-        radial-gradient(circle at 90% 20%, var(--al-violet-soft), transparent 44%),
+        radial-gradient(circle at 90% 20%, var(--al-teal-soft), transparent 44%),
         color-mix(in srgb, var(--al-surface-strong) 80%, transparent);
     }
     .proof-scene-cta strong { display: block; font-size: 13px; }
     .proof-scene-cta span { display: block; margin-top: 3px; color: var(--al-muted); font-size: 11.5px; line-height: 1.35; }
-    .proof-scene-cta em { flex: 0 0 auto; color: var(--al-violet); font-style: normal; font-weight: 800; }
-    .proof-scene-cta:hover { border-color: var(--al-violet); }
+    .proof-scene-cta em { flex: 0 0 auto; color: var(--al-ink); font-style: normal; font-weight: 800; }
+    .proof-scene-cta:hover { border-color: var(--al-ink); }
     .gstep.done { color: var(--al-good); border-color: color-mix(in srgb, var(--al-good) 36%, var(--al-line)); }
     .gstep.done span { color: var(--al-good); background: var(--al-good-soft); }
     .stat-band {
@@ -434,8 +434,8 @@
       box-shadow: 0 12px 30px rgba(42, 55, 46, .1);
     }
     .pair-tile.selected {
-      border-color: var(--al-violet);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--al-violet) 74%, white);
+      border-color: var(--al-ink);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--al-ink) 16%, transparent);
     }
     #scatterPanel {
       grid-template-columns: minmax(280px, 480px) minmax(260px, 1fr);
@@ -600,8 +600,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--al-violet);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--al-violet) 76%, transparent);
+      background: var(--al-teal);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--al-teal) 76%, transparent);
     }
     .orbit-particle.two::after { width: 6px; height: 6px; background: var(--al-good); }
     @keyframes orbit-spin { to { transform: rotate(1turn); } }
@@ -1483,6 +1483,7 @@
     }
 
     function sparkline(pts, w, h) {
+      const inkCol = () => document.body.dataset.theme === 'dark' ? '#edf4ee' : '#17211c';
       if (!pts.length) return `<svg width="${w}" height="${h}"></svg>`;
       const vals = pts.flatMap(p => [p.subject, p.reference]);
       const lo = Math.min(...vals), hi = Math.max(...vals), span = Math.max(.01, hi - lo);
@@ -1491,7 +1492,7 @@
       const line = (k, col, dash) =>
         `<polyline fill="none" stroke="${col}" stroke-width="1.8" ${dash ? 'stroke-dasharray="3,2"' : ''}
            points="${pts.map((p, i) => x(i) + ',' + y(p[k])).join(' ')}"/>`;
-      return `<svg width="${w}" height="${h}" style="display:block">${line('reference', '#9AA5B1', true)}${line('subject', '#0E7C9E', false)}</svg>`;
+      return `<svg width="${w}" height="${h}" style="display:block">${line('reference', '#0E7C9E', true)}${line('subject', inkCol(), false)}</svg>`;
     }
 
     function flyToPair(uid) {
@@ -1573,7 +1574,7 @@
       const gridCol = document.body.dataset.theme === 'dark' ? 'rgba(237,244,238,.18)' : '#EDF0EB';
       const axisCol = cs.getPropertyValue('--al-faint').trim() || '#8A978E';
       const tealCol = cs.getPropertyValue('--al-teal').trim() || '#0E7C9E';
-      const violetCol = cs.getPropertyValue('--al-violet').trim() || '#7C5CF6';
+      const violetCol = cs.getPropertyValue('--al-teal').trim() || '#0E7C9E';
       const W = 460, H = 300, pad = 42;
       const vals = pts.flatMap(p => [p.subject, p.reference]);
       const hi = Math.max(8, Math.ceil(Math.max(...vals) * 1.15));
@@ -2020,10 +2021,10 @@
         const cx = x(i);
         out += '<line x1="' + cx + '" y1="' + y(p.subject) + '" x2="' + cx + '" y2="' + y(p.reference) + '" stroke="rgba(120,120,120,.35)" stroke-width="1.5"/>';
         out += '<circle cx="' + cx + '" cy="' + y(p.reference) + '" r="3.5" fill="#0E7C9E"><title>' + p.day + ' monitor ' + p.reference.toFixed(1) + '</title></circle>';
-        out += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="3.5" fill="#c0392b"><title>' + p.day + ' sensor ' + p.subject.toFixed(1) + '</title></circle>';
+        out += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="3.5" fill="' + (document.body.dataset.theme === 'dark' ? '#edf4ee' : '#17211c') + '"><title>' + p.day + ' sensor ' + p.subject.toFixed(1) + '</title></circle>';
         if (points.length <= 10) out += '<text x="' + cx + '" y="' + (h - 4) + '" font-size="8.5" fill="#888" text-anchor="middle">' + String(p.day).slice(5) + '</text>';
       });
-      return out + '</svg><div style="font-size:10.5px;color:#777;margin-top:2px"><span style="color:#0E7C9E">●</span> official monitor &nbsp; <span style="color:#c0392b">●</span> cheap sensor — the whole audited week, best day included</div>';
+      return out + '</svg><div style="font-size:10.5px;color:#777;margin-top:2px"><span style="color:#0E7C9E">●</span> official monitor &nbsp; <span style="color:' + (document.body.dataset.theme === 'dark' ? '#edf4ee' : '#17211c') + '">●</span> cheap sensor — the whole audited week, best day included</div>';
     }
 
     function renderCertificate(uid) {
