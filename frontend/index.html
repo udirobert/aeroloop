@@ -37,7 +37,33 @@
     #passport .sheet { position: relative; max-width: 640px; width: 100%; max-height: 88vh; overflow: auto;
       background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
     @media print { .topbar, .hero, #statBand, #foldEngine, #foldDemo, footer.site, #passport { display: none !important; } .wrap { max-width: 720px; } #certificate { display: block !important; } }
-    #certificate { display: none; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; margin: 12px 0; }
+/* the certificate is an artifact — a sheet of evidence paper, not a modal panel */
+    #certificate { display: none; margin: 18px 0; }
+    .cert-sheet { position: relative; max-width: 640px; margin: 0 auto; padding: 44px 44px 34px;
+      background: var(--al-surface-strong, var(--surface-strong, #fff));
+      border: 1px solid var(--al-line, var(--line));
+      box-shadow: 0 1px 0 rgba(23,33,28,.04), 0 12px 40px -18px rgba(23,33,28,.28);
+      border-radius: 4px; }
+    body[data-theme="dark"] .cert-sheet { box-shadow: 0 1px 0 rgba(0,0,0,.4), 0 12px 40px -18px rgba(0,0,0,.75); }
+    .cert-rule { border: none; border-top: 1px solid var(--al-line, var(--line)); margin: 20px 0 0; }
+    .cert-head { font-family: var(--al-serif); font-weight: 460; letter-spacing: -0.012em; word-spacing: 0.02em;
+      line-height: .95; font-size: clamp(34px, 6vw, 52px); margin: 14px 0 6px; color: var(--al-ink, var(--ink)); }
+    .cert-sub { font-size: 13px; color: var(--al-muted, var(--muted)); max-width: 52ch; line-height: 1.5; }
+    .cert-numbers { display: flex; gap: 34px; flex-wrap: wrap; align-items: flex-end; margin: 18px 0 2px; }
+    .cert-num .lab { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; font-weight: 560; }
+    .cert-num .v { font-family: var(--al-serif); font-size: 56px; line-height: 1; letter-spacing: -0.01em;
+      font-variant-numeric: lining-nums tabular-nums; }
+    .cert-num .v small { font-family: var(--al-font, sans-serif); font-size: 13px; font-weight: 450; color: var(--al-faint, var(--faint)); margin-left: 4px; letter-spacing: 0; }
+    .cert-stamp { display: inline-block; font-family: var(--al-mono); font-size: 12px; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px 6px; border: 2px solid currentColor;
+      border-radius: 3px; transform: rotate(-3.5deg); opacity: .88;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+    .cert-receipt { font-family: var(--al-mono); font-size: 11px; line-height: 1.75; color: var(--al-muted, var(--muted));
+      display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; margin-top: 4px; }
+    .cert-receipt dt { color: var(--al-faint, var(--faint)); margin: 0; }
+    .cert-receipt dd { margin: 0; border-bottom: 1px solid color-mix(in srgb, var(--al-line, var(--line)) 55%, transparent); padding-bottom: 3px; margin-bottom: 3px; word-break: break-word; }
+    .cert-actions { max-width: 640px; margin: 12px auto 0; display: flex; gap: 10px; }
+    @media print { .cert-actions { display: none !important; } .cert-sheet { box-shadow: none; border-width: 0; max-width: none; } }
     button{cursor:pointer}button.primary:hover{filter:brightness(1.06)}button.primary:active{transform:translateY(1px)}
     ::selection{background:#CDE7D2}
     html{scroll-behavior:smooth}
@@ -2085,26 +2111,32 @@
       });
       const vcol = s.status === 'fit' ? '#0E7C9E' : s.status === 'unfit' ? '#c0392b' : '#b7791f';
       const auditedAt = (r.audited_at || '').slice(0, 10);
+      const verifyUrl = location.origin + '/appendix/' + encodeURIComponent(r.uid) + '?species=' + encodeURIComponent(r.species || 'PM25');
       document.getElementById('certificate').innerHTML = `
-        <div class="eyebrow">AeroLoop audit certificate — indicative, not certification</div>
-        <h2 style="margin:10px 0 2px;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;line-height:1.1">${hl.head}</h2>
-        <div style="font-size:13px;color:#666;margin-bottom:14px">${hl.sub}</div>
-        ${worst ? `<div style="display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 4px">
-          <div><div style="font-size:11px;color:#777">cheap sensor · ${worst.day}</div><div style="font-size:30px;font-weight:700;font-family:var(--al-serif,serif)">${worst.sensor.toFixed(1)} <span style="font-size:13px;font-weight:400;color:#777">µg/m³</span></div></div>
-          <div><div style="font-size:11px;color:#0E7C9E">official monitor · ${worst.day}</div><div style="font-size:30px;font-weight:700;font-family:var(--al-serif,serif);color:#0E7C9E">${worst.reference.toFixed(1)} <span style="font-size:13px;font-weight:400;color:#777">µg/m³</span></div></div>
-          <div style="align-self:end;padding-bottom:4px"><span style="display:inline-block;font-family:var(--al-mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border:1.5px solid ${vcol};color:${vcol};border-radius:999px">${statusLabel(s.status || 'unscored')}</span></div>
+        <div class="cert-sheet">
+          <div class="eyebrow" style="margin:0">AeroLoop audit certificate — indicative, not certification</div>
+          <h2 class="cert-head">${hl.head}</h2>
+          <div class="cert-sub">${hl.sub}</div>
+          ${worst ? `<div class="cert-numbers">
+            <div class="cert-num"><div class="lab" style="color:var(--al-faint)">cheap sensor · ${worst.day}</div><div class="v">${worst.sensor.toFixed(1)}<small>µg/m³</small></div></div>
+            <div class="cert-num"><div class="lab" style="color:#0E7C9E">official monitor · ${worst.day}</div><div class="v" style="color:#0E7C9E">${worst.reference.toFixed(1)}<small>µg/m³</small></div></div>
+            <div style="align-self:end;padding-bottom:8px"><span class="cert-stamp" style="color:${vcol}">${statusLabel(s.status || 'unscored')}</span></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--al-faint);margin-bottom:10px">worst day of the audited window — the whole week is below, best day included</div>` : ''}
+          ${certDotChart(points)}
+          <div style="font-size:13px;margin-top:14px;color:var(--al-muted);max-width:56ch;line-height:1.55">${shortVerdict(r)}</div>
+          <hr class="cert-rule">
+          <dl class="cert-receipt">
+            <dt>class</dt><dd>retrospective audit — run ${auditedAt || 'after the window closed'}, after the window closed · no correction, no held-out split</dd>
+            <dt>pair</dt><dd>${r.uid} vs ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''} · ${Math.round(r.distance_m)} m apart</dd>
+            <dt>window</dt><dd>${r.window_start} → ${r.window_end} · ${r.paired_hours} paired hours</dd>
+            <dt>method</dt><dd>US EPA 24-h sensor performance targets — indicative, not certification</dd>
+            <dt>verify</dt><dd>${verifyUrl} — the machine-readable original, hash-pinned</dd>
+          </dl>
+          <div style="font-size:10.5px;color:var(--al-faint);margin-top:12px">Contains Breathe London data under OGL v3.0 (https://www.breathelondon.org/). Synthetic rows labelled synthetic.</div>
         </div>
-        <div style="font-size:11.5px;color:#777;margin-bottom:8px">worst day of the audited window — the whole week is below, best day included</div>` : ''}
-        ${certDotChart(points)}
-        <div style="font-size:12.5px;margin-top:12px;color:#444">${shortVerdict(r)}</div>
-        <div style="font-family:var(--al-mono,monospace);font-size:10.5px;line-height:1.8;color:#888;border-top:1px solid #ddd;margin-top:12px;padding-top:10px">
-        Receipt: retrospective audit · ${r.uid} vs ${r.reference}${r.ref_name ? ' · ' + r.ref_name : ''} · ${Math.round(r.distance_m)} m apart ·
-        ${r.paired_hours} paired hours · window ${r.window_start} → ${r.window_end}${auditedAt ? ' · run ' + auditedAt + ', after the window closed' : ''} ·
-        no correction, no held-out split · US EPA 24-h sensor targets — indicative, not certification<br>
-        Verify the machine-readable original (hash-pinned): ${location.origin}/appendix/${encodeURIComponent(r.uid)}?species=${encodeURIComponent(r.species || 'PM25')}</div>
-        <div style="font-size:11px;color:#555;margin-top:10px">Contains Breathe London data under OGL v3.0 (https://www.breathelondon.org/). Synthetic rows labelled synthetic.</div>
-        <div class="controls" style="margin-top:10px"><button onclick="window.print()">Print / save PDF</button>
-        <button onclick="location.href='/appendix/' + encodeURIComponent('${r.uid}') + '?species=${r.species || 'PM25'}&format=html'">Open the proof dossier</button></div>`;
+        <div class="cert-actions"><button onclick="window.print()">Print / save PDF</button>
+        <button onclick="location.href='${verifyUrl}&format=html'">Open the proof dossier</button></div>`;
       document.getElementById('certificate').style.display = 'block';
       document.getElementById('certificate').scrollIntoView({ behavior: 'smooth' });
     }
