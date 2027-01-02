@@ -1579,7 +1579,7 @@
         const scanCanvas = document.getElementById('scan-hero');
         if (!scanCanvas || !window.mountScanField) return;
         const scanBaseY = window.innerWidth < 720 ? 0.40 : 0.56;
-        scanApi = window.mountScanField(scanCanvas, { baseY: scanBaseY, turbulence: 0.55, maskEl: '.hero-copy' });
+        scanApi = window.mountScanField(scanCanvas, { baseY: scanBaseY, turbulence: 0.55, maskEl: '.hero-copy', staticScan: window.innerWidth < 720 });
         if (scanApi) {
           window.__scanApi = scanApi;
           // one particle system per screen: the console strip's 2D field retires

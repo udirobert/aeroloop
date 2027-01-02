@@ -166,7 +166,7 @@ void main(){
       gapHere = uBias * smoothstep(0.15, 0.95, t);
     }
     gapHere *= (1.0 - uMerge);
-    float spread = (h1 - 0.5) * 0.012;
+    float spread = (h1 - 0.5) * 0.006;
     float targetY = isSensor ? (refY - gapHere + spread) : (refY + spread);
     // downstream flow: laminar, slow, ordered
     float flowX = 0.045 + 0.02*h2;
@@ -330,7 +330,7 @@ void main(){
   vec2 corner = vec2(float((gl_VertexID & 1) ^ ((gl_VertexID >> 1) & 1)), float((gl_VertexID >> 1) & 1)) * 2.0 - 1.0;
   vX = corner.x * 0.5 + 0.5; // 0 at trailing edge, 1 at leading edge
   float cx = uScanX * 2.0 - 1.0;
-  float wpx = 30.0;
+  float wpx = uResolution.x * 0.10;
   float ww = wpx / uResolution.x * 2.0;
   gl_Position = vec4(cx + (vX - 0.82) * ww, corner.y, 0.0, 1.0);
 }`;
@@ -463,11 +463,13 @@ function mountScanField(canvas, opts){
 
   function frame(now){
     raf = requestAnimationFrame(frame);
+    if(state.frozen) return; // static-scan end state: the frame persists, the GPU rests
     if(!visible()) { last = now; return; }
-    const dt = Math.min(0.05, (now - last)/1000);
+    const dt = Math.min(0.05, (now - last)/1000) * (opts.staticScan ? 5 : 1);
     last = now;
     resize();
     state.time += dt;
+    if(opts.staticScan && state.time > 4.5) state.frozen = true;
     pointer.s *= Math.pow(0.12, dt); // gust impulse decays in ~1s
 
     // advance the scan sheet toward its aperture target
@@ -514,7 +516,7 @@ function mountScanField(canvas, opts){
     // are redrawn every frame in the same place
     gl.useProgram(fadeProg);
     gl.uniform3f(gl.getUniformLocation(fadeProg, 'uPaper'), paper[0], paper[1], paper[2]);
-    gl.uniform1f(gl.getUniformLocation(fadeProg, 'uFade'), reduced ? 1.0 : 0.30);
+    gl.uniform1f(gl.getUniformLocation(fadeProg, 'uFade'), reduced ? 1.0 : 0.09);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.useProgram(drawProg);
@@ -523,7 +525,7 @@ function mountScanField(canvas, opts){
     gl.uniform1i(gl.getUniformLocation(drawProg, 'uPos'), 0);
     gl.uniform1i(gl.getUniformLocation(drawProg, 'uTexSize'), TEX_SIZE);
     gl.uniform2f(gl.getUniformLocation(drawProg, 'uResolution'), canvas.width, canvas.height);
-    const scaleBase = canvas.height < 240 ? 1.8 : Math.min(2.6, 1.2 * Math.pow(canvas.height / 560, 0.5) + 0.5);
+    const scaleBase = canvas.height < 240 ? 1.5 : Math.min(1.6, 0.62 * Math.pow(canvas.height / 560, 0.5) + 0.55);
     gl.uniform1f(gl.getUniformLocation(drawProg, 'uPointScale'), scaleBase);
     gl.uniform3f(gl.getUniformLocation(drawProg, 'uPaper'), paper[0], paper[1], paper[2]);
     const ink = dark ? [0.93, 0.96, 0.93] : [0.09, 0.13, 0.11];
