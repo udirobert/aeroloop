@@ -1651,15 +1651,18 @@
 
     function scanVerdict(r) {
       if (!scanApi) return;
-      const status = r && r.status ? r.status : null;
+      // the audit row carries status inside the rescored score, not top-level —
+      // reading r.status here silently never fired and the scan never measured
+      const sc = (r && r.score) || {};
+      const status = (r && r.status) || sc.status || null;
       if (!status) return;
       const pts = ((r.score || {}).daily_points) || [];
       const days = pts.length
         ? pts.slice().sort((a, b) => a.day < b.day ? -1 : 1).map(d => d.reference ? (d.subject - d.reference) : null)
         : null;
       scanApi.setVerdict(status, {
-        bias: r.bias != null ? r.bias : (r.mean_sensor != null && r.mean_reference != null ? r.mean_sensor - r.mean_reference : -4),
-        nDays: r.n_days || r.days || 7,
+        bias: r.bias != null ? r.bias : ((sc.hourly || {}).bias != null ? sc.hourly.bias : ((sc.daily || {}).bias != null ? sc.daily.bias : -4)),
+        nDays: sc.n_days || r.n_days || r.days || 7,
         days: days,
       });
     }
