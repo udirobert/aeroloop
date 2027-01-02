@@ -657,7 +657,10 @@ function mountScanField(canvas, opts){
         const arr = new Float32Array(8);
         for(let i = 0; i < Math.min(7, params.days.length); i++){
           const d = params.days[i];
-          arr[i] = d == null ? 0 : Math.sign(d) * Math.min(0.16, Math.abs(d) * 0.009);
+          // linear in the deviation — the weekend tear must dwarf the weekday
+          // drift because it does — but capped so the ink stays in the field:
+          // an off-canvas stream reads as nothing, not as evidence
+          arr[i] = d == null ? 0 : Math.sign(d) * Math.min(0.10, Math.abs(d) * 0.0045);
         }
         state.devs = arr;
         state.hasDays = 1;

@@ -454,7 +454,7 @@ function renderAnswer(data){
       ? 'There’s an official monitor ' + ref.distance_km + ' km away: ' + (ref.name || ref.code) + '.'
       : 'Sensors exist near you — none has been checked.';
     story.innerHTML = 'No sensor near you has been audited against it yet. <b>Use the monitor’s number.</b> The sensors around you are claims until we check them — that checking is exactly what nomination queues up.';
-    receipt.textContent = 'Nothing here carries a verdict yet. When an audit lands it will say what it is: retrospective or held-out, fit or unfit — never just “verified”.';
+    receipt.textContent = 'Nothing here carries a verdict yet. When an audit lands it will say what it is: retrospective or held-out, tracking or not — never just “verified”.';
     actions.innerHTML = '<button class="button" type="button" id="act-nominate">Nominate the sensor near you</button>';
   }
   else{ // none
