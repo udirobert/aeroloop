@@ -52,6 +52,8 @@ uniform float uScanX;        // scan front position in field x [0,1]
 uniform float uHalt;         // 1 when the sheet is parked at an aperture — containment applies
 uniform float uSweeping;     // 1 while the sheet is moving
 uniform float uBias;         // signed mean gap, in normalized stream units [0..~0.3]
+uniform float uDevs[8];      // per-day signed gaps — the week's actual measurements, scan order
+uniform float uHasDays;      // 1.0 when the streams are driven by daily evidence
 uniform float uMerge;        // 0 = separated streams, 1 = merged (fit)
 uniform float uDrift;        // downstream divergence factor (drifting)
 uniform float uAspect;
@@ -161,7 +163,15 @@ void main(){
     // negative bias (sensor reads low) places ink lower on screen — which in
     // this flipped field space means larger field y
     float gapHere = uBias;
-    if(uDrift > 0.0){
+    if(uHasDays > 0.5){
+      // the gap at this x IS the measured deviation of that day: seven days
+      // of audit evidence laid along the field, interpolated smoothly so a
+      // sign flip reads as the streams crossing — the swing made visible
+      float fx = clamp(pos.x, 0.0, 0.999) * 6.0;
+      int i0 = int(floor(fx));
+      int i1 = min(i0 + 1, 6);
+      gapHere = mix(uDevs[i0], uDevs[i1], fract(fx));
+    } else if(uDrift > 0.0){
       float t = clamp((pos.x - 0.05) / 0.9, 0.0, 1.0);
       gapHere = uBias * smoothstep(0.15, 0.95, t);
     }
@@ -431,6 +441,8 @@ function mountScanField(canvas, opts){
     scanTarget: 1.0,
     scanRate: 1/7,            // full sweep in ~7s at base rate
     bias: 0.06,
+    devs: new Float32Array(8),
+    hasDays: 0,
     merge: 0.0,
     drift: 0.0,
     running: true,
@@ -496,6 +508,8 @@ function mountScanField(canvas, opts){
     gl.uniform1f(gl.getUniformLocation(simProg, 'uTime'), state.time);
     gl.uniform1f(gl.getUniformLocation(simProg, 'uScanX'), state.scanX);
     gl.uniform1f(gl.getUniformLocation(simProg, 'uBias'), state.bias);
+    gl.uniform1fv(gl.getUniformLocation(simProg, 'uDevs[0]'), state.devs);
+    gl.uniform1f(gl.getUniformLocation(simProg, 'uHasDays'), state.hasDays);
     gl.uniform1f(gl.getUniformLocation(simProg, 'uMerge'), state.merge);
     gl.uniform1f(gl.getUniformLocation(simProg, 'uDrift'), state.drift);
     gl.uniform1f(gl.getUniformLocation(simProg, 'uAspect'), canvas.width/Math.max(1, canvas.height));
@@ -608,6 +622,8 @@ function mountScanField(canvas, opts){
       gl.uniform1f(gl.getUniformLocation(simProg, 'uTime'), state.time);
       gl.uniform1f(gl.getUniformLocation(simProg, 'uScanX'), state.scanX);
       gl.uniform1f(gl.getUniformLocation(simProg, 'uBias'), state.bias);
+    gl.uniform1fv(gl.getUniformLocation(simProg, 'uDevs[0]'), state.devs);
+    gl.uniform1f(gl.getUniformLocation(simProg, 'uHasDays'), state.hasDays);
       gl.uniform1f(gl.getUniformLocation(simProg, 'uMerge'), state.merge);
       gl.uniform1f(gl.getUniformLocation(simProg, 'uDrift'), state.drift);
       gl.uniform1f(gl.getUniformLocation(simProg, 'uAspect'), canvas.width/Math.max(1, canvas.height));
@@ -634,6 +650,18 @@ function mountScanField(canvas, opts){
       const biasNorm = Math.sign(params.bias || 1) * Math.min(0.16, Math.abs(params.bias || 0) * 0.009);
       const nDays = params.nDays != null ? params.nDays : 7;
       state.merge = 0; state.drift = 0; state.bias = Math.abs(biasNorm) < 0.012 ? 0.012*Math.sign(biasNorm||1) : biasNorm;
+      // per-day evidence: signed daily gaps (sensor − reference, µg/m³) in scan order.
+      // normalised with the same scale as the mean bias so the visual grammar is consistent
+      state.hasDays = 0;
+      if(params.days && params.days.length){
+        const arr = new Float32Array(8);
+        for(let i = 0; i < Math.min(7, params.days.length); i++){
+          const d = params.days[i];
+          arr[i] = d == null ? 0 : Math.sign(d) * Math.min(0.16, Math.abs(d) * 0.009);
+        }
+        state.devs = arr;
+        state.hasDays = 1;
+      }
       switch(verdict){
         case 'fit':
           state.merge = 1.0;

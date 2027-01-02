@@ -1573,7 +1573,7 @@
           }
           // the opening story is the product's central finding: a sensor that
           // reads low beside its monitor — two streams that never merge
-          scanApi.setVerdict('unfit', { bias: -5.3, nDays: 7 });
+          featureEvidenceOnScan();
         } else {
           scanCanvas.remove();
         }
@@ -1583,13 +1583,35 @@
     if (document.readyState === 'complete') initScan();
     else window.addEventListener('load', initScan);
 
+    // The hero scan is evidence, not decoration: it plays the actual audited week
+    // of whichever sensor's daily deviations swing widest — the flip made visible.
+    async function featureEvidenceOnScan() {
+      try {
+        const rows = await (await fetch(API + '/sensor-trust?species=PM10')).json();
+        let best = null, bestSpread = -1;
+        for (const r of rows) {
+          const pts = ((r.score || {}).daily_points) || [];
+          if (pts.length < 5) continue;
+          const devs = pts.map(d => d.reference ? (d.subject - d.reference) : 0);
+          const spread = Math.max(...devs) - Math.min(...devs);
+          if (spread > bestSpread) { bestSpread = spread; best = r; }
+        }
+        if (best) scanVerdict(best);
+      } catch (e) { /* evidence stays absent rather than invented */ }
+    }
+
     function scanVerdict(r) {
       if (!scanApi) return;
       const status = r && r.status ? r.status : null;
       if (!status) return;
+      const pts = ((r.score || {}).daily_points) || [];
+      const days = pts.length
+        ? pts.slice().sort((a, b) => a.day < b.day ? -1 : 1).map(d => d.reference ? (d.subject - d.reference) : null)
+        : null;
       scanApi.setVerdict(status, {
         bias: r.bias != null ? r.bias : (r.mean_sensor != null && r.mean_reference != null ? r.mean_sensor - r.mean_reference : -4),
         nDays: r.n_days || r.days || 7,
+        days: days,
       });
     }
 
