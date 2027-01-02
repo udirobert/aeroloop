@@ -668,9 +668,13 @@ function mountScanField(canvas, opts){
         for(let i = 0; i < Math.min(7, params.days.length); i++){
           const d = params.days[i];
           // linear in the deviation — the weekend tear must dwarf the weekday
-          // drift because it does — but capped so the ink stays in the field:
-          // an off-canvas stream reads as nothing, not as evidence
-          arr[i] = d == null ? 0 : Math.sign(d) * Math.min(0.085, Math.abs(d) * 0.0045);
+          // drift because it does. the scan now lives in its own strip with the
+          // band at vertical centre, so the amplitude can carry the truth:
+          // the corpus maximum (+64.5 µg/m³) renders inside the field WITHOUT
+          // capping — Saturday and Sunday stay distinct, because they are. the
+          // cap survives only as a safety net for future extremes: an
+          // off-canvas stream reads as nothing, not as evidence
+          arr[i] = d == null ? 0 : Math.sign(d) * Math.min(0.33, Math.abs(d) * 0.005);
         }
         state.devs = arr;
         state.hasDays = 1;

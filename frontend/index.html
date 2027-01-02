@@ -82,6 +82,17 @@
     .hero p.lede { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 56ch; }
     #scan-hero { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
       pointer-events: none; opacity: .9; }
+    /* the scan is its own unobstructed band below the hero — no copy over it,
+       no card beside it: the evidence runs end to end */
+    .scan-strip { position: relative; height: clamp(190px, 26vw, 270px); margin: 6px 0 26px;
+      border-top: 1px solid color-mix(in srgb, var(--al-line) 65%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--al-line) 65%, transparent); }
+    .scan-strip-hint { position: absolute; left: 2px; bottom: 7px; z-index: 1;
+      font-family: var(--al-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--al-faint); pointer-events: none; }
+    @media (max-width: 720px) {
+      .scan-strip { height: 170px; margin: 4px 0 18px; }
+    }
     .hero-copy, .hero-visual { position: relative; z-index: 1; }
     .hero-doors { margin: 20px 0 6px; border-top: 1px solid var(--al-line, var(--line)); }
     .door { display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
@@ -895,7 +906,6 @@
       .stat-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      #scan-hero { display: none; }
       .eyebrow { white-space: normal; line-height: 1.5; padding: 5px 12px; }
       .door { min-height: 44px; align-items: center; }
       .hero-doors .door { padding-top: 10px; padding-bottom: 10px; }
@@ -964,12 +974,6 @@
   <div class="wrap">
     <main id="main">
     <section class="hero" aria-labelledby="dashboardTitle">
-      <canvas id="scan-hero" aria-hidden="true"></canvas>
-      <div class="scan-labels" aria-hidden="true">
-        <span class="scan-label scan-label-ref" id="scanLabelRef"></span>
-        <span class="scan-label scan-label-sensor" id="scanLabelSensor"></span>
-        <span class="scan-label scan-caption" id="scanCaption"></span>
-      </div>
       <div class="hero-copy">
         <div class="eyebrow">Independent audit · proof you can check</div>
         <h1 id="dashboardTitle">Eleven cheap air sensors all read low on Wednesday. By Saturday, nine read high.</h1>
@@ -987,7 +991,6 @@
         </div>
         <div class="hero-nearby"><a href="/nearby">What can you trust near you? Type your place →</a></div>
         <div class="hero-proof" id="heroProof" aria-live="polite">Loading proof counts…</div>
-        <div class="scan-hint" style="font-family:var(--al-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--al-faint);margin-top:10px">disturb the air — the reference stream re-forms; the rest does not</div>
       </div>
       <div class="hero-visual verdict-console" role="group" aria-label="Audit journey and selected verdict">
         <div class="proof-field" aria-hidden="true">
@@ -1008,6 +1011,16 @@
         </a>
       </div>
 
+    </section>
+
+    <section class="scan-strip" aria-label="The scan: one audited week encoded as air">
+      <canvas id="scan-hero" aria-hidden="true"></canvas>
+      <div class="scan-labels" aria-hidden="true">
+        <span class="scan-label scan-label-ref" id="scanLabelRef"></span>
+        <span class="scan-label scan-label-sensor" id="scanLabelSensor"></span>
+        <span class="scan-label scan-caption" id="scanCaption"></span>
+      </div>
+      <div class="scan-strip-hint" aria-hidden="true">one audited week as air — disturb it: the reference stream re-forms, the rest does not</div>
     </section>
 
       <section class="panel audit-panel reveal" id="audits" aria-labelledby="auditsTitle">
@@ -1584,9 +1597,11 @@
         if (!scanCanvas || !window.mountScanField) return;
         // the streams own the upper band: clear of the console card on the right,
         // masked behind the headline on the left — an unobstructed lane for evidence
-        const scanBaseY = window.innerWidth < 720 ? 0.32 : 0.25;
+        // the strip is short and unobstructed: the stream band sits at its
+        // vertical centre, and nothing masks it — there is no copy above it
+        const scanBaseY = 0.5;
         window.__scanBaseY = scanBaseY;
-        scanApi = window.mountScanField(scanCanvas, { baseY: scanBaseY, turbulence: 0.55, maskEl: '.hero-copy', staticScan: window.innerWidth < 720 });
+        scanApi = window.mountScanField(scanCanvas, { baseY: scanBaseY, turbulence: 0.55, staticScan: window.innerWidth < 720 });
         if (scanApi) {
           window.__scanApi = scanApi;
           // one particle system per screen: the console strip's 2D field retires
@@ -1652,26 +1667,18 @@
       // contradiction, and it lives on the verdict itself
       const distTxt = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
       capEl.textContent = sp + distTxt + ' · µg/m³ · the gap is each measured day’s deviation';
-      // vertical placement follows the streams: reference above, sensor below the gap
-      const hero = document.querySelector('.hero');
-      if (hero) {
-        const baseY = window.__scanBaseY || 0.25;
-        const streamScreenY = baseY * hero.offsetHeight;
-        // direct labels in the unobstructed band: right of the copy column,
-        // above the console card — never floating over text
-        // the lines nearly coincide left of the crossing — labels there crowd.
-        // annotate where the evidence separates: the right half, ref beneath the
-        // teal line, sensor up in the tear zone, the caption beneath both
-        const clearX = Math.round(hero.offsetWidth * 0.56);
-        refEl.style.left = clearX + 'px';
-        refEl.style.top = Math.max(8, streamScreenY + 10) + 'px';
-        sensEl.style.left = clearX + 'px';
-        sensEl.style.top = Math.max(8, streamScreenY - 96) + 'px';
-        capEl.style.left = clearX + 'px';
-        capEl.style.right = 'auto';
-        capEl.style.bottom = 'auto';
-        capEl.style.top = Math.max(8, streamScreenY + 26) + 'px';
-        capEl.style.textAlign = 'left';
+      // the strip is unobstructed end to end — labels track the evidence:
+      // the reference beneath its line where the week is calm, the sensor up
+      // in the weekend tear zone where the deviation separates, the caption
+      // resting bottom-right by default
+      const strip = document.querySelector('.scan-strip');
+      if (strip) {
+        const baseY = window.__scanBaseY || 0.5;
+        const streamScreenY = baseY * strip.offsetHeight;
+        refEl.style.left = Math.round(strip.offsetWidth * 0.30) + 'px';
+        refEl.style.top = Math.max(8, streamScreenY + 16) + 'px';
+        sensEl.style.left = Math.round(strip.offsetWidth * 0.66) + 'px';
+        sensEl.style.top = Math.max(8, streamScreenY - 88) + 'px';
       }
     }
 
