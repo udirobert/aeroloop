@@ -2368,7 +2368,11 @@
       ['foldEngine','foldProof'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
     } catch (e) {}
     try { observeReveals(); } catch (e) {}
-    document.getElementById('strategy').addEventListener('change', refresh);
+    // the demo fold left the homepage in the declutter — guard every reference
+    // to its controls: an unguarded null here threw before refresh() and the
+    // entire evidence boot (proof counts, sensor tiles) silently never ran
+    const strategyEl = document.getElementById('strategy');
+    if (strategyEl) strategyEl.addEventListener('change', refresh);
     window.addEventListener('resize', () => { if (foldsLoaded.demo) drawChart(); if (leafletMap) leafletMap.invalidateSize(); });
     refresh();
     document.querySelectorAll('details.fold[open]').forEach(el => onFold(el));
