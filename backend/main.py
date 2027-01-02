@@ -938,7 +938,9 @@ def overview():
         src["total"] += 1
         src["indoor"] += int(bool(s["indoor"]))
     audits: Dict[str, Any] = {}
+    audited_uids = set()
     for a in db.get_sensor_audits():
+        audited_uids.add(a["uid"])
         sp = audits.setdefault(a["species"], {"scored": 0, "statuses": {}})
         st = (trust.rescore_stored_score(a.get("score") or {}, a["species"])
               .get("status") or "unknown")
@@ -955,7 +957,8 @@ def overview():
         "anchors": len(db.get_anchors(limit=1000)),
     }
     return {"reference_networks": networks, "sensors": sensors,
-            "sensor_audits": audits, "engine": engine}
+            "sensor_audits": audits, "audited_sensors": len(audited_uids),
+            "engine": engine}
 
 
 @app.get("/errors")

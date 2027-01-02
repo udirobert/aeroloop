@@ -1027,7 +1027,7 @@
           <div>
             <div class="kicker">Step 1 · choose evidence</div>
             <h2 id="auditsTitle">Pick a sensor–reference pair.</h2>
-            <p class="section-lede">Each tile is one low-cost sensor beside a reference monitor. Start with amber or red:
+            <p class="section-lede">Each tile is one low-cost sensor near a reference monitor. Start with amber or red:
               failures are usually the clearest way to understand what the audit is protecting you from.</p>
           </div>
           <div class="controls audit-controls">
@@ -1333,7 +1333,7 @@
         `<span class="chip"><b data-count="${nets.length}">0</b><span>reference networks<small>${nets.map(([n]) => n).join(' · ')}</small></span></span>`,
         `<span class="chip"><b data-count="${q}">0</b><span>qualifying reference sites<small>probed, not metadata</small></span></span>`,
         `<span class="chip"><b data-count="${sensors}">0</b><span>sensors listed<small>public network inventory</small></span></span>`,
-        `<span class="chip"><b data-count="${audits}">0</b><span>audited pairs<small>retrospective vs reference</small></span></span>`,
+        `<span class="chip"><b data-count="${d.audited_sensors || 0}">0</b><span>audited sensors<small>${audits} audits — sensor × pollutant, retrospective vs reference</small></span></span>`,
       ];
       const auditChips = Object.entries(d.sensor_audits || {}).map(([sp, a]) => {
         const parts = Object.entries(a.statuses).map(([st, n]) =>
@@ -1344,7 +1344,7 @@
       const statusStrip = document.getElementById('auditStatusStrip');
       if (statusStrip) statusStrip.innerHTML = auditChips.join('');
       document.getElementById('heroProof').innerHTML =
-        `<b data-count="${sensors}">0</b> sensors listed · <b data-count="${q}">0</b> qualifying references · <b data-count="${audits}">0</b> audited pairs — raw sensor vs reference, scored after the window closed`;
+        `<b data-count="${sensors}">0</b> sensors listed · <b data-count="${q}">0</b> qualifying references · <b data-count="${d.audited_sensors || 0}">0</b> audited sensors (${audits} audits) — raw sensor vs reference, scored after the window closed`;
       try {
         document.querySelectorAll('#statBand [data-count], #heroProof [data-count]').forEach(el =>
           countUp(el, +el.dataset.count));
@@ -1473,8 +1473,10 @@
       if (s.status === 'insufficient_evidence') return `Not enough days (${s.n_days}/${s.total_days}) to score.`;
       const failed = checksForSpecies(r.species).filter(([k]) => s.epa_checks && s.epa_checks[k] === false).map(([,l]) => l);
       const bias = dl.bias != null ? `${dl.bias >= 0 ? '+' : ''}${fmt(dl.bias,1)} µg/m³` : null;
-      if (!failed.length && !(s.drift && s.drift.drift_flag))
-        return `Tracks the reference${bias ? ` · bias ${bias}` : ''}. Fit.`;
+      if (!failed.length && !(s.drift && s.drift.drift_flag)) {
+        const pct = r.median_dev_pct != null ? ` · median ${r.median_dev_pct >= 0 ? '+' : ''}${fmt(r.median_dev_pct,0)}% vs reference` : '';
+        return `Tracks the reference${bias ? ` · bias ${bias}` : ''}${pct} — within the indicative targets, not a certification.`;
+      }
       if (s.drift && s.drift.drift_flag && !failed.length)
         return `Passes EPA checks but bias shifted — drifting.`;
       return `Fails ${failed.slice(0,2).join(' · ')}${bias ? ` · bias ${bias}` : ''}.`;
@@ -1635,10 +1637,10 @@
       const ink = dark ? '#d8dcd4' : '#1c2320';
       const teal = dark ? '#4ec8b8' : '#0E7C9E';
       const faint = dark ? 'rgba(180,190,186,.32)' : 'rgba(90,96,88,.30)';
-      const textCol = dark ? '#9aa79f' : '#7a7568';
+      const textCol = dark ? '#9aa79f' : '#57534a';
 
       const narrow = W < 560;
-      const padL = 40, padR = 14, padT = narrow ? 40 : 26, padB = 26;
+      const padL = 40, padR = 14, padT = 42, padB = 26;
       const iw = W - padL - padR, ih = H - padT - padB;
       const maxV = Math.max(...days.map(d => Math.max(d.subject, d.reference))) * 1.12;
       // round the ceiling up to a clean number — the axis must read as an axis
@@ -1658,28 +1660,25 @@
         ctx.fillStyle = textCol;
         ctx.fillText(v + '', padL - 7, y + 3);
       }
-      // units, legend and caveats all live inside the canvas in the empty
-      // upper lanes — no DOM overlay may collide with the drawing
+      // every annotation lives inside the canvas: a screenshot of the strip
+      // must stand alone — place, station, period, class, units, legend
       ctx.textAlign = 'left';
-      const laneY = narrow ? padT - 6 : padT - 6;
+      const fmtDay = iso => { const mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const dt = new Date(iso + 'T12:00:00Z'); return { d: dt.getUTCDate(), m: mo[dt.getUTCMonth()], y: dt.getUTCFullYear() }; };
+      const d1 = fmtDay(days[0].day), d2 = fmtDay(days[days.length - 1].day);
+      const period = d1.d + '–' + d2.d + ' ' + d1.m + ' ' + d1.y;
+      const distTxt2 = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
+      const spTxt = (r.species === 'PM25' ? 'PM2.5' : (r.species || ''));
+      const refSite = (r.ref_name ? r.ref_name + ' (' + r.reference + ')' : (r.reference || 'reference monitor'));
+      ctx.fillStyle = textCol;
+      const ctxLine = refSite + ' · ' + period + ' · ' + spTxt + distTxt2 + ' · retrospective audit';
+      ctx.fillText(ctxLine, padL, padT - 22, W - padL - padR);
+      const laneY = padT - 6;
       ctx.fillText('µg/m³ — daily mean', padL, laneY);
       ctx.fillStyle = ink;
-      const legX = narrow ? padL + 108 : padL + 130;
+      const legX = padL + 112;
       ctx.fillText('— sensor ' + r.uid, legX, laneY);
       ctx.fillStyle = teal;
       ctx.fillText('— reference', legX + ctx.measureText('— sensor ' + r.uid).width + 14, laneY);
-      const distTxt2 = r.distance_m != null ? ' · ' + Math.round(r.distance_m) + ' m apart' : '';
-      ctx.fillStyle = textCol;
-      if (narrow) {
-        // two lanes at phone widths — one line cannot carry units, legend and
-        // caveats without overlapping itself
-        ctx.textAlign = 'left';
-        ctx.fillText((r.species === 'PM25' ? 'PM2.5' : (r.species || '')) + distTxt2 + ' · the shaded gap is the measured disagreement', padL, padT - 20);
-      } else {
-        ctx.textAlign = 'right';
-        ctx.fillText((r.species === 'PM25' ? 'PM2.5' : (r.species || '')) + distTxt2 + ' · the shaded gap is the measured disagreement', W - padR, padT - 6);
-        ctx.textAlign = 'left';
-      }
 
       // day ticks
       ctx.textAlign = 'center';
