@@ -208,7 +208,7 @@
       letter-spacing: .1em; text-transform: uppercase; color: var(--al-faint); }
     .scan-label-ref { color: color-mix(in srgb, var(--al-teal) 72%, var(--al-faint)); }
     .scan-label-sensor { color: color-mix(in srgb, var(--al-ink) 55%, var(--al-faint)); }
-    .scan-caption { right: 18px; bottom: 12px; text-align: right; max-width: 46%; }
+    .scan-caption { right: 18px; bottom: 12px; text-align: right; max-width: 34%; line-height: 1.5; }
     @media (max-width: 720px) {
       /* mobile layout stacks the copy over the field — stream labels would
          collide with the story card. the caption moves below the scan instead,
@@ -1647,11 +1647,19 @@
         const streamScreenY = baseY * hero.offsetHeight;
         // direct labels in the unobstructed band: right of the copy column,
         // above the console card — never floating over text
-        const clearX = Math.round(hero.offsetWidth * 0.47);
+        // the lines nearly coincide left of the crossing — labels there crowd.
+        // annotate where the evidence separates: the right half, ref beneath the
+        // teal line, sensor up in the tear zone, the caption beneath both
+        const clearX = Math.round(hero.offsetWidth * 0.56);
         refEl.style.left = clearX + 'px';
-        refEl.style.top = Math.max(8, streamScreenY + 8) + 'px';
+        refEl.style.top = Math.max(8, streamScreenY + 10) + 'px';
         sensEl.style.left = clearX + 'px';
-        sensEl.style.top = Math.max(8, streamScreenY - 22) + 'px';
+        sensEl.style.top = Math.max(8, streamScreenY - 96) + 'px';
+        capEl.style.left = clearX + 'px';
+        capEl.style.right = 'auto';
+        capEl.style.bottom = 'auto';
+        capEl.style.top = Math.max(8, streamScreenY + 26) + 'px';
+        capEl.style.textAlign = 'left';
       }
     }
 
