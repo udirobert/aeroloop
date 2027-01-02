@@ -45,6 +45,10 @@
   .answer-card{background:var(--al-surface-strong);border:1px solid var(--al-line);border-radius:var(--al-radius-lg);overflow:hidden;box-shadow:var(--al-shadow-soft)}
   .answer-air{display:block;height:120px;width:100%}
   .answer-body{padding:clamp(18px,2.6vw,28px)}
+  @media(min-width:1080px){
+    .answer-cols{display:grid;grid-template-columns:56fr 44fr;gap:34px;align-items:start}
+  }
+  .receipt{font-size:12px;line-height:19px;max-width:560px}
   .stamps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
   .stamp{font-family:var(--al-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--al-line);color:var(--al-muted)}
   .stamp.verdict-fit{color:var(--al-teal);border-color:var(--al-teal)}
@@ -55,19 +59,25 @@
   .stamp.verdict-drifting{color:#b7791f;border-color:#b7791f}
   .stamp.eclass{color:var(--al-faint)}
   .answer-headline{font-family:var(--al-serif);font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 16px;max-width:26ch}
-  .twonum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+  .twonum{display:grid;grid-template-columns:1fr 1fr;margin:0 0 6px;border-top:1px solid var(--al-line);border-bottom:1px solid var(--al-line)}
   @media(max-width:560px){.twonum{grid-template-columns:1fr}}
-  .num-block{border:1px solid var(--al-line);border-radius:12px;padding:14px 16px}
-  .num-block .who{font-size:12px;color:var(--al-muted);line-height:1.45;margin-bottom:6px;min-height:2.9em}
-  .num-block .val{font-family:var(--al-serif);font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1}
-  .num-block .unit{font-size:13px;color:var(--al-faint);font-weight:400;margin-left:4px}
-  .num-block.monitor{border-color:var(--al-teal)}
-  .num-block.monitor .who{color:var(--al-teal)}
+  .num-block{padding:16px 18px 14px}
+  .num-block + .num-block{border-left:1px solid rgba(23,33,28,.12)}
+  body[data-theme=dark] .num-block + .num-block{border-left-color:rgba(237,244,238,.12)}
+  @media(max-width:560px){.num-block + .num-block{border-left:none;border-top:1px solid rgba(23,33,28,.12)}}
+  .num-block .who{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--al-muted);line-height:1.45;margin-bottom:8px;font-weight:560}
+  .num-block .val{font-family:var(--al-serif);font-size:clamp(44px,5.2vw,64px);font-weight:460;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums lining-nums;font-variation-settings:"opsz" 144}
+  .num-block .unit{font-size:14px;color:var(--al-faint);font-weight:400;margin-left:6px}
+  .num-block.monitor .val{color:var(--al-teal)}
+  .num-block .val{color:var(--al-ink)}
+  .bias-bracket{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-family:var(--al-mono);font-size:13px;color:var(--al-muted);font-variant-numeric:tabular-nums}
+  .bias-bracket::before,.bias-bracket::after{content:"";flex:1;height:1px;background:rgba(23,33,28,.14)}
+  body[data-theme=dark] .bias-bracket::before,body[data-theme=dark] .bias-bracket::after{background:rgba(237,244,238,.14)}
   .answer-story{font-size:15.5px;line-height:1.6;margin:0 0 14px;max-width:60ch}
   .answer-story b{font-weight:650}
   .dotchart{margin:4px 0 14px;max-width:520px}
   .dotchart svg{display:block;width:100%;height:auto}
-  .dotchart .dclabel{font-family:var(--al-mono);font-size:10px;fill:var(--al-faint)}
+  .dotchart .dclabel{font-family:var(--al-mono);font-size:11px;fill:var(--al-muted)}
   .chart-key{display:flex;gap:16px;font-size:11.5px;color:var(--al-muted);margin-bottom:14px}
   .chart-key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
   .receipt{border-top:1px solid var(--al-line);padding-top:12px;margin-top:4px;font-family:var(--al-mono);font-size:11px;line-height:1.7;color:var(--al-faint)}
@@ -148,6 +158,8 @@
     <div class="answer-air" id="answer-air" aria-hidden="true"></div>
     <div class="answer-body">
       <div class="stamps" id="stamps"></div>
+      <div class="answer-cols">
+      <div class="answer-col-main">
       <h2 class="answer-headline" id="answer-headline"></h2>
       <div class="twonum" id="twonum" style="display:none">
         <div class="num-block monitor">
@@ -159,11 +171,16 @@
           <div><span class="val" id="sensor-val"></span><span class="unit">µg/m³</span></div>
         </div>
       </div>
+      <div class="bias-bracket" id="bias-bracket" style="display:none"></div>
       <p class="answer-story" id="answer-story"></p>
+      </div>
+      <div class="answer-col-chart">
       <div class="dotchart" id="dotchart" style="display:none"></div>
       <div class="chart-key" id="chart-key" style="display:none">
         <span><i style="background:var(--al-teal)"></i>official monitor</span>
-        <span><i style="background:#c0392b"></i>cheap sensor</span>
+        <span><i style="background:var(--al-ink)"></i>cheap sensor</span>
+      </div>
+      </div>
       </div>
       <div class="second-sensor" id="second-sensor" style="display:none"></div>
       <div class="receipt" id="receipt"></div>
@@ -281,25 +298,30 @@ function mountAnswerAir(kind, audit){
 
 function dotChart(points){
   // paired dots per day: reference above/below sensor — the week at a glance
-  const w = 520, h = 96, padL = 20, padR = 8, padT = 10, padB = 22;
-  const maxV = Math.max(...points.map(p => Math.max(p.subject, p.reference)), 1) * 1.12;
+  const w = 520, h = 130, padL = 26, padR = 18, padT = 10, padB = 24;
+  const maxV = Math.max(20, Math.ceil(Math.max(...points.map(p => Math.max(p.subject, p.reference))) / 10) * 10);
   const iw = w - padL - padR, ih = h - padT - padB;
   const x = (i) => padL + iw * (points.length === 1 ? 0.5 : i / (points.length - 1));
   const y = (v) => padT + ih * (1 - v / maxV);
   const dark = document.body.dataset.theme === 'dark';
+  // one meaning per colour: the monitor is always teal, the sensor always ink.
+  // verdict red never appears on a data series.
   const refC = dark ? '#4ec8b8' : '#0E7C9E';
-  const senC = dark ? '#e74c3c' : '#c0392b';
-  const gridC = dark ? 'rgba(226,232,222,.14)' : 'rgba(26,36,32,.12)';
+  const senC = dark ? '#edf4ee' : '#17211c';
+  const gridC = dark ? 'rgba(237,244,238,.08)' : 'rgba(23,33,28,.08)';
   let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Daily means: sensor vs reference">';
-  for(let g = 1; g <= 3; g++){
-    const gy = padT + ih * g / 4;
+  // axis with a real domain: gridlines at thirds of the scale, value-labelled
+  for(let g = 0; g <= 2; g++){
+    const gv = maxV * g / 2;
+    const gy = y(gv);
     s += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="' + gridC + '" stroke-width="1"/>';
+    s += '<text class="dclabel" x="' + (padL - 4) + '" y="' + (gy + 3) + '" text-anchor="end">' + gv + '</text>';
   }
   points.forEach((p, i) => {
     const cx = x(i);
     s += '<line x1="' + cx + '" y1="' + y(p.subject) + '" x2="' + cx + '" y2="' + y(p.reference) + '" stroke="' + gridC + '" stroke-width="1.5"/>';
-    s += '<circle cx="' + cx + '" cy="' + y(p.reference) + '" r="4" fill="' + refC + '"><title>' + esc(p.day) + ' monitor ' + fmt1(p.reference) + '</title></circle>';
-    s += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="4" fill="' + senC + '"><title>' + esc(p.day) + ' sensor ' + fmt1(p.subject) + '</title></circle>';
+    s += '<circle cx="' + cx + '" cy="' + y(p.reference) + '" r="5" fill="' + refC + '"><title>' + esc(p.day) + ' monitor ' + fmt1(p.reference) + '</title></circle>';
+    s += '<circle cx="' + cx + '" cy="' + y(p.subject) + '" r="5" fill="' + senC + '"><title>' + esc(p.day) + ' sensor ' + fmt1(p.subject) + '</title></circle>';
     if(points.length <= 10){
       s += '<text class="dclabel" x="' + cx + '" y="' + (h - 6) + '" text-anchor="middle">' + esc(p.day.slice(5)) + '</text>';
     }
@@ -333,7 +355,7 @@ function renderAnswer(data){
         receipt = $('receipt'), actions = $('answer-actions'), placeCheck = $('place-check'),
         twonum = $('twonum'), dotchart = $('dotchart'), chartKey = $('chart-key'),
         secondSensor = $('second-sensor');
-  twonum.style.display = 'none'; dotchart.style.display = 'none'; chartKey.style.display = 'none';
+  twonum.style.display = 'none'; dotchart.style.display = 'none'; chartKey.style.display = 'none'; $('bias-bracket').style.display = 'none';
   secondSensor.style.display = 'none'; dotchart.innerHTML = '';
   stamps.innerHTML = ''; actions.innerHTML = ''; placeCheck.innerHTML = '';
 
@@ -362,6 +384,14 @@ function renderAnswer(data){
     $('monitor-val').textContent = fmt1(primary.mean_reference);
     $('sensor-val').textContent = fmt1(primary.mean_sensor);
     twonum.style.display = 'grid';
+    const bracket = $('bias-bracket');
+    if(primary.bias != null){
+      const sign = primary.bias < 0 ? '−' : '+';
+      bracket.textContent = sign + Math.abs(primary.bias).toFixed(1) + ' µg/m³ — the mean gap over the week';
+      bracket.style.display = 'flex';
+    } else {
+      bracket.style.display = 'none';
+    }
 
     const wd = primary.worst_day;
     const worstDir = wd ? (wd.sensor < wd.reference ? 'low' : (wd.sensor > wd.reference ? 'high' : 'even')) : '';
