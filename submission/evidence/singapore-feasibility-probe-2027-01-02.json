@@ -1,0 +1,77 @@
+{
+  "access_checks_no_credentials": {
+    "openaq_locations_no_key": {
+      "http_status": 401
+    },
+    "purpleair_sensors_no_key": {
+      "http_status": 403
+    }
+  },
+  "generated_at": "2027-01-02T05:28:27.649574+00:00",
+  "kind": "aeroloop-singapore-feasibility-probe-v1",
+  "nea_reference": {
+    "date": "2026-12-26",
+    "error": "",
+    "hours_per_region": {
+      "central": 24,
+      "east": 24,
+      "north": 24,
+      "south": 24,
+      "west": 24
+    },
+    "http_status": 200,
+    "items": 24,
+    "label_locations": {
+      "central": {
+        "latitude": 1.35735,
+        "longitude": 103.82
+      },
+      "east": {
+        "latitude": 1.35735,
+        "longitude": 103.94
+      },
+      "north": {
+        "latitude": 1.41803,
+        "longitude": 103.82
+      },
+      "south": {
+        "latitude": 1.29587,
+        "longitude": 103.82
+      },
+      "west": {
+        "latitude": 1.35735,
+        "longitude": 103.7
+      }
+    },
+    "note": "region-level readings; lat/lon are labelLocation map labels, not station coordinates",
+    "regions": [
+      "central",
+      "east",
+      "north",
+      "south",
+      "west"
+    ]
+  },
+  "nearest_to_region_labels": [],
+  "pair_diagnostics_regional_not_colocation": [],
+  "sensor_community_sg": {
+    "area_grid_rows_in_sg_bbox": 0,
+    "country_filter_pm_rows": 0,
+    "country_filter_status": "ok",
+    "in_bbox_country_values": [],
+    "outdoor_pm25_rows": 0,
+    "outdoor_rows_in_sg_bbox": 0,
+    "sensor_types": {},
+    "unique_outdoor_locations": 0
+  },
+  "sources": {
+    "nea": "https://api-open.data.gov.sg/v2/real-time/api/pm25?date=YYYY-MM-DD",
+    "sensor_community": "https://data.sensor.community/airrohr/v1/filter/country=SG",
+    "sensor_history": "archive.sensor.community daily CSVs"
+  },
+  "verdict_basis": "AeroLoop verified tier requires an outdoor sensor within 500 m of a qualifying reference *station*. NEA open data publishes no station coordinates, so label-point distances cannot establish that tier. See docs/research/singapore-feasibility-2027-01.md.",
+  "window_utc": [
+    "2026-12-20",
+    "2026-12-26"
+  ]
+}
