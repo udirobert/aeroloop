@@ -32,14 +32,21 @@ unless AeroLoop is blocked.
 
 ## Hackathon facts to design against
 
-- Final submission deadline: **2027-01-19 23:59 UTC+8 (15:59 UTC)**.
-- Official schedule checked 2026-12-24: registration and submission are both
-  open until the final deadline. Checkpoint #1 has passed; Checkpoint #2
-  (Working Prototype) ends **2026-12-25 23:59 UTC+8 (15:59 UTC)**. The public
-  page presents checkpoints as schedule milestones but does not state that
-  missing one eliminates eligibility; still confirm in HackQuest because they
-  may affect feedback or visibility.
-- Reward announcement is scheduled for **2027-01-23 23:59 UTC+8 (15:59 UTC)**.
+- Final submission date: **2027-01-19**. The official HackQuest page says all
+  schedules are UTC+8, but is internally inconsistent about the exact final
+  time: the schedule table ends LiveSubmission at **15:59 UTC+8 (07:59 UTC)**,
+  while the participation rules say rosters lock at **23:59 UTC+8 (15:59
+  UTC)**. Plan against the earlier time.
+- Checkpoint #3 (Build in Public / Social Media Showcase) runs **2026-12-28
+  16:00 UTC+8 through 2027-01-15 15:59 UTC+8 (07:59 UTC)**. Organiser answers in
+  the public hackathon channel describe it as brownie points/visibility rather
+  than a prize-eligibility gate, but it is worth doing.
+- Official schedule checked 2026-12-24 and again 2027-01-02: registration and
+  submission are both open until the final deadline. Checkpoint #1 and
+  Checkpoint #2 have passed. The public page presents checkpoints as schedule
+  milestones but does not state that missing one eliminates eligibility.
+- Reward announcement is scheduled for **2027-01-23**; exact time has the same
+  UTC+8 ambiguity as the submission deadline.
 - Track 1 judging weights incentive design and technical execution heavily:
   incentive mechanism design 30%, technical execution 25%, market relevance
   15%, suitability for Bittensor 10%, scalability/sustainability 10%, and
@@ -1054,13 +1061,15 @@ the loop documented for the first live round: frozen rounds, independent
 scoring, reviewed aggregate, operator-approved submission, revealed chain
 state matching the evidence.
 
-The 2026 Bittensor Global Hackathon registration/submission window closes
-**19 January 2027 15:59 UTC** (checked on the HackQuest schedule tab,
-29 December). The project page shows 100% info complete with the demo video
+The 2026 Bittensor Global Hackathon submission window closes on
+**19 January 2027**. The official page is internally inconsistent about the
+exact time: 15:59 UTC+8 (07:59 UTC) in the schedule table versus 23:59 UTC+8
+(15:59 UTC) in the participation rules. Use the earlier time as the operating
+deadline. The project page shows 100% info complete with the demo video
 already linked; the submission form itself (prize tracks, name, project
 name, Telegram) is not yet filled. The January 5–11 daily-challenge cohort
-would finish scoring around 12 January, inside the window with a week to
-spare.
+would finish scoring around 12 January, inside even the conservative window
+with days to spare.
 
 ### Protocol-confidence pass — 2026-12-25
 
